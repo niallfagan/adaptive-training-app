@@ -1,0 +1,76 @@
+/**
+ * Bounded data coverage metadata
+ */
+export interface DataCoverage {
+  lookbackDays: number;
+  completedWorkoutLimit: number;
+  hasCurrentReadinessToday: boolean;
+  dedicatedCyclingData: 'deferred';
+  ouraData: 'deferred';
+}
+
+/**
+ * Placeholder for future CoachingContext (durable derived insights)
+ * Declared as a lightweight placeholder structure that makes the future direction clear.
+ */
+export interface CoachingContextPlaceholder {
+  insightsSummary?: string | null;
+  notableModalityBalance?: string | null;
+  fatigueTrendScore?: number | null;
+  unresolvedPainAlerts?: string[] | null;
+}
+
+/**
+ * Placeholder for future TrainingPlanState (durable active program state)
+ * Declared as a lightweight placeholder structure that makes the future direction clear.
+ */
+export interface TrainingPlanStatePlaceholder {
+  activeMesocycle?: string | null;
+  currentMicrocycle?: string | null;
+  progressionTargets?: any[] | null;
+  deloadTriggers?: string[] | null;
+}
+
+/**
+ * Versioned Coaching Context response structure
+ */
+export interface CoachingContextResponse {
+  schemaVersion: string;
+  generatedAt: string;
+  integrationMode: 'read-only';
+  dataCoverage: DataCoverage;
+  readiness: {
+    latest: any | null;
+    isCurrentForToday: boolean;
+  };
+  programState: any | null;
+  coachingContext: CoachingContextPlaceholder | null;
+  trainingPlanState: TrainingPlanStatePlaceholder | null;
+  activeWorkouts: any[];
+  recentWorkouts: any[];
+}
+
+/**
+ * Exercise Library response structure
+ */
+export interface ExerciseLibraryResponse {
+  schemaVersion: string;
+  generatedAt: string;
+  exercises: any[];
+  exerciseAlternatives: any[];
+  metadata: {
+    totalExercises: number;
+    totalAlternatives: number;
+    activeOnly: boolean;
+  };
+}
+
+/**
+ * Standard API machine-readable error response
+ */
+export interface ApiErrorResponse {
+  error: {
+    code: 'INVALID_REQUEST' | 'UNAUTHENTICATED' | 'UNAUTHORIZED' | 'METHOD_NOT_ALLOWED' | 'INTERNAL_ERROR';
+    message: string;
+  };
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Adaptive Training App",
+  "description": "Adaptive training PWA providing strength and endurance conditioning cycles with readiness check-ins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

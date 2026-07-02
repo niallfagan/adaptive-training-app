@@ -1,0 +1,397 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net - deny all by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- REUSABLE SECURITY PRIMITIVES ---
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Verify authorized user with exact verified email njfagan@gmail.com
+    function isAuthorizedUser(userId) {
+      return isSignedIn() &&
+             request.auth.uid == userId &&
+             request.auth.token.email == 'njfagan@gmail.com' &&
+             request.auth.token.email_verified == true;
+    }
+
+    // Enforce basic alphanumeric/dash/underscore IDs under 128 chars to prevent injection/resource abuse
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Pattern to match seeded_workout_YYYY-MM-DD
+    function isSeededWorkoutId(workoutId) {
+      return workoutId.matches('^seeded_workout_[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    // Narrow development-only exception for Milestone 6 fixture reset
+    function isSeededWorkoutReset(workoutId, existingData, incomingData) {
+      return isSeededWorkoutId(workoutId) &&
+             existingData.workoutId == incomingData.workoutId &&
+             existingData.source == 'Manual' &&
+             incomingData.source == 'Manual' &&
+             incomingData.workoutStatus == 'Planned' &&
+             incomingData.completedAt == null &&
+             incomingData.startedAt == null &&
+             incomingData.sessionRPE == null &&
+             incomingData.howFeltPainIssues == '' &&
+             incomingData.workoutNotes == '' &&
+             incomingData.schemaVersion == '3.0' &&
+             incomingData.workoutType == 'Strength' &&
+             (incomingData.workoutName == 'Milestone 6 Peak Capacity Push' || incomingData.workoutName == 'Milestone 6 Peak Capacity Push - MODIFIED FIXTURE FIELD') &&
+             (incomingData.readinessId == null || incomingData.readinessId == incomingData.workoutDate) &&
+             incomingData.coachSummary == "Today's strength block focuses on mechanical tension in the Back Squat paired with controlled accessory volume. Move with intent." &&
+             incomingData.createdAt == existingData.createdAt &&
+             incomingData.updatedAt == request.time;
+    }
+
+    // Helper to check if a parent workout exists, is not manual, and not a seeded workout
+    function isParentWorkoutDeletable(userId, workoutId) {
+      let workoutPath = /databases/$(database)/documents/users/$(userId)/workouts/$(workoutId);
+      return exists(workoutPath) &&
+             (
+               get(workoutPath).data.source == 'Imported' ||
+               get(workoutPath).data.source == 'Custom GPT'
+             ) &&
+             !isSeededWorkoutId(workoutId);
+    }
+
+    // --- SCHEMAS VALIDATION FUNCTIONS ---
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['userId', 'email', 'displayName', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['userId', 'email', 'displayName', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+             data.userId is string && data.userId.size() <= 128 &&
+             data.email == 'njfagan@gmail.com' &&
+             (data.displayName == null || (data.displayName is string && data.displayName.size() <= 256)) &&
+             data.schemaVersion is string && data.schemaVersion.size() <= 32 &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidExercise(data) {
+      return data.keys().hasAll(['exerciseId', 'exerciseName']) &&
+             data.keys().hasOnly(['exerciseId', 'exerciseName', 'exerciseTier', 'exerciseCategory', 'equipment', 'movementPattern', 'unilateral', 'exercisePurpose', 'techniqueCues', 'programmingIntent', 'defaultRepRange', 'fatigueCost', 'progressionType', 'defaultLoadUnit', 'defaultLoadType', 'notes', 'active']) &&
+             data.exerciseId is string && data.exerciseId.size() <= 128 &&
+             data.exerciseName is string && data.exerciseName.size() <= 256 &&
+             (!('active' in data) || data.active is bool) &&
+             (!('exerciseTier' in data) || (data.exerciseTier is string && data.exerciseTier.size() <= 128)) &&
+             (!('exerciseCategory' in data) || (data.exerciseCategory is string && data.exerciseCategory.size() <= 128)) &&
+             (!('equipment' in data) || (data.equipment is string && data.equipment.size() <= 128)) &&
+             (!('movementPattern' in data) || (data.movementPattern is string && data.movementPattern.size() <= 128)) &&
+             (!('unilateral' in data) || (data.unilateral is bool)) &&
+             (!('exercisePurpose' in data) || (data.exercisePurpose is string && data.exercisePurpose.size() <= 256)) &&
+             (!('techniqueCues' in data) || (data.techniqueCues is list && data.techniqueCues.size() <= 50)) &&
+             (!('programmingIntent' in data) || (data.programmingIntent is string && data.programmingIntent.size() <= 512)) &&
+             (!('defaultRepRange' in data) || (data.defaultRepRange is string && data.defaultRepRange.size() <= 128)) &&
+             (!('fatigueCost' in data) || (data.fatigueCost is string && data.fatigueCost.size() <= 128)) &&
+             (!('progressionType' in data) || (data.progressionType is string && data.progressionType.size() <= 128)) &&
+             (!('defaultLoadUnit' in data) || (data.defaultLoadUnit is string && data.defaultLoadUnit.size() <= 32)) &&
+             (!('defaultLoadType' in data) || (data.defaultLoadType is string && data.defaultLoadType.size() <= 128)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 2048));
+    }
+
+    function isValidExerciseAlternative(data) {
+      return data.keys().hasAll(['alternativeId', 'exerciseId', 'alternativeExerciseId']) &&
+             data.keys().hasOnly(['alternativeId', 'exerciseId', 'alternativeExerciseId', 'alternativeReason', 'priority', 'notes', 'active']) &&
+             data.alternativeId is string && data.alternativeId.size() <= 128 &&
+             data.exerciseId is string && data.exerciseId.size() <= 128 &&
+             data.alternativeExerciseId is string && data.alternativeExerciseId.size() <= 128 &&
+             (!('active' in data) || data.active is bool) &&
+             (!('alternativeReason' in data) || (data.alternativeReason is string && data.alternativeReason.size() <= 512)) &&
+             (!('priority' in data) || (data.priority is int)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 2048));
+    }
+
+    function isValidReadiness(data) {
+      return data.keys().hasAll(['readinessId', 'date', 'sleepHours', 'stress', 'energy', 'legFreshness', 'otherSoreness', 'rideLoadYesterday', 'timeAvailableMin', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['readinessId', 'date', 'sleepHours', 'stress', 'energy', 'legFreshness', 'otherSoreness', 'rideLoadYesterday', 'timeAvailableMin', 'notes', 'createdAt', 'updatedAt']) &&
+             data.readinessId is string && data.readinessId.size() <= 128 &&
+             data.date is string && data.date.size() == 10 &&
+             data.sleepHours is number && data.sleepHours >= 0.0 && data.sleepHours <= 24.0 &&
+             data.stress is string && (data.stress == 'Low' || data.stress == 'Medium' || data.stress == 'High') &&
+             data.energy is string && (data.energy == 'Low' || data.energy == 'Medium' || data.energy == 'High') &&
+             data.legFreshness is string && (data.legFreshness == 'Fresh' || data.legFreshness == 'Neutral' || data.legFreshness == 'Heavy' || data.legFreshness == 'Very Heavy') &&
+             data.otherSoreness is string && (data.otherSoreness == 'None' || data.otherSoreness == 'Mild' || data.otherSoreness == 'Moderate' || data.otherSoreness == 'Severe') &&
+             data.rideLoadYesterday is string && (data.rideLoadYesterday == 'None' || data.rideLoadYesterday == 'Easy' || data.rideLoadYesterday == 'Moderate' || data.rideLoadYesterday == 'Hard') &&
+             data.timeAvailableMin is number && data.timeAvailableMin >= 0.0 && data.timeAvailableMin <= 1440.0 &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp &&
+             (!('notes' in data) || (data.notes == null || (data.notes is string && data.notes.size() <= 2048)));
+    }
+
+    function isValidWorkout(data) {
+      return data.keys().hasAll(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'source', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'startedAt', 'completedAt', 'readinessId', 'sessionRPE', 'howFeltPainIssues', 'workoutNotes', 'coachSummary', 'warmupPlan', 'cooldownPlan', 'source', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+             data.workoutId is string && data.workoutId.size() <= 128 &&
+             data.workoutName is string && data.workoutName.size() <= 256 &&
+             data.workoutDate is string && data.workoutDate.size() == 10 &&
+             data.workoutType is string && data.workoutType.size() <= 64 &&
+             data.workoutStatus is string && (data.workoutStatus == 'Planned' || data.workoutStatus == 'In Progress' || data.workoutStatus == 'Completed' || data.workoutStatus == 'Cancelled') &&
+             data.source is string && (data.source == 'Custom GPT' || data.source == 'Manual' || data.source == 'Imported' || data.source == 'Other') &&
+             data.schemaVersion is string && data.schemaVersion.size() <= 32 &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp &&
+             (!('startedAt' in data) || (data.startedAt == null || data.startedAt is timestamp)) &&
+             (!('completedAt' in data) || (data.completedAt == null || data.completedAt is timestamp)) &&
+             (!('readinessId' in data) || (data.readinessId == null || (data.readinessId is string && data.readinessId.size() <= 128))) &&
+             (!('sessionRPE' in data) || (data.sessionRPE == null || (data.sessionRPE is int && data.sessionRPE >= 1 && data.sessionRPE <= 10))) &&
+             (!('howFeltPainIssues' in data) || (data.howFeltPainIssues == null || (data.howFeltPainIssues is string && data.howFeltPainIssues.size() <= 2048))) &&
+             (!('workoutNotes' in data) || (data.workoutNotes == null || (data.workoutNotes is string && data.workoutNotes.size() <= 2048))) &&
+             (!('coachSummary' in data) || (data.coachSummary == null || (data.coachSummary is string && data.coachSummary.size() <= 4096))) &&
+             (!('warmupPlan' in data) || (data.warmupPlan == null || (data.warmupPlan is string && data.warmupPlan.size() <= 4096))) &&
+             (!('cooldownPlan' in data) || (data.cooldownPlan == null || (data.cooldownPlan is string && data.cooldownPlan.size() <= 4096)));
+    }
+
+    function isValidWorkoutExercise(data) {
+      return data.keys().hasAll(['workoutExerciseId', 'exerciseId', 'exerciseNameSnapshot', 'exerciseOrder']) &&
+             data.keys().hasOnly(['workoutExerciseId', 'exerciseId', 'exerciseNameSnapshot', 'exerciseOrder', 'targetSets', 'targetReps', 'targetDurationSec', 'recommendedRestSec', 'restBetweenExercisesSec', 'restBetweenRoundsSec', 'restAfterExerciseSec', 'targetLoadValue', 'targetLoadUnit', 'targetLoadType', 'targetRPE', 'displayedTechniqueCue', 'sessionCoaching', 'blockLabel', 'blockType', 'blockOrder', 'exerciseOrderInBlock', 'nextSessionAdjustment', 'substitutedFromExerciseId', 'substitutionReason', 'legacyCoachNotes']) &&
+             data.workoutExerciseId is string && data.workoutExerciseId.size() <= 128 &&
+             data.exerciseId is string && data.exerciseId.size() <= 128 &&
+             data.exerciseNameSnapshot is string && data.exerciseNameSnapshot.size() <= 256 &&
+             data.exerciseOrder is int && data.exerciseOrder >= 0 &&
+             (!('targetSets' in data) || (data.targetSets == null || (data.targetSets is int && data.targetSets >= 0))) &&
+             (!('targetReps' in data) || (data.targetReps == null || data.targetReps is string || data.targetReps is int)) &&
+             (!('targetDurationSec' in data) || (data.targetDurationSec == null || (data.targetDurationSec is int && data.targetDurationSec >= 0))) &&
+             (!('recommendedRestSec' in data) || (data.recommendedRestSec == null || (data.recommendedRestSec is int && data.recommendedRestSec >= 0))) &&
+             (!('restBetweenExercisesSec' in data) || (data.restBetweenExercisesSec == null || (data.restBetweenExercisesSec is int && data.restBetweenExercisesSec >= 0))) &&
+             (!('restBetweenRoundsSec' in data) || (data.restBetweenRoundsSec == null || (data.restBetweenRoundsSec is int && data.restBetweenRoundsSec >= 0))) &&
+             (!('restAfterExerciseSec' in data) || (data.restAfterExerciseSec == null || (data.restAfterExerciseSec is int && data.restAfterExerciseSec >= 0))) &&
+             (!('targetLoadValue' in data) || (data.targetLoadValue == null || data.targetLoadValue is number)) &&
+             (!('targetLoadUnit' in data) || (data.targetLoadUnit == null || (data.targetLoadUnit is string && data.targetLoadUnit.size() <= 32))) &&
+             (!('targetLoadType' in data) || (data.targetLoadType == null || (data.targetLoadType is string && data.targetLoadType.size() <= 128))) &&
+             (!('targetRPE' in data) || (data.targetRPE == null || (data.targetRPE is number && data.targetRPE >= 1.0 && data.targetRPE <= 10.0))) &&
+             (!('displayedTechniqueCue' in data) || (data.displayedTechniqueCue == null || (data.displayedTechniqueCue is string && data.displayedTechniqueCue.size() <= 1024))) &&
+             (!('sessionCoaching' in data) || (data.sessionCoaching == null || (data.sessionCoaching is string && data.sessionCoaching.size() <= 4096))) &&
+             (!('blockLabel' in data) || (data.blockLabel == null || (data.blockLabel is string && data.blockLabel.size() <= 32))) &&
+             (!('blockType' in data) || (data.blockType == null || (data.blockType is string && (data.blockType == 'Straight' || data.blockType == 'Superset' || data.blockType == 'Circuit')))) &&
+             (!('blockOrder' in data) || (data.blockOrder == null || (data.blockOrder is int && data.blockOrder >= 0))) &&
+             (!('exerciseOrderInBlock' in data) || (data.exerciseOrderInBlock == null || (data.exerciseOrderInBlock is int && data.exerciseOrderInBlock >= 0))) &&
+             (!('nextSessionAdjustment' in data) || (data.nextSessionAdjustment == null || (data.nextSessionAdjustment is string && data.nextSessionAdjustment.size() <= 128))) &&
+             (!('substitutedFromExerciseId' in data) || (data.substitutedFromExerciseId == null || (data.substitutedFromExerciseId is string && data.substitutedFromExerciseId.size() <= 128))) &&
+             (!('substitutionReason' in data) || (data.substitutionReason == null || (data.substitutionReason is string && data.substitutionReason.size() <= 1024))) &&
+             (!('legacyCoachNotes' in data) || (data.legacyCoachNotes == null || (data.legacyCoachNotes is string && data.legacyCoachNotes.size() <= 4096)));
+    }
+
+    function isValidWorkoutSet(data) {
+      return data.keys().hasAll(['setId', 'setNumber', 'completionStatus']) &&
+             data.keys().hasOnly(['setId', 'setNumber', 'actualLoadValue', 'actualLoadUnit', 'actualLoadType', 'actualReps', 'actualDurationSec', 'actualRPE', 'completionStatus', 'substitutionNotes', 'notes', 'completedAt', 'updatedAt']) &&
+             data.setId is string && data.setId.size() <= 128 &&
+             data.setNumber is int && data.setNumber >= 1 &&
+             data.completionStatus is string && (data.completionStatus == 'Pending' || data.completionStatus == 'Completed' || data.completionStatus == 'Skipped') &&
+             (!('actualLoadValue' in data) || (data.actualLoadValue == null || data.actualLoadValue is number)) &&
+             (!('actualLoadUnit' in data) || (data.actualLoadUnit == null || (data.actualLoadUnit is string && data.actualLoadUnit.size() <= 32))) &&
+             (!('actualLoadType' in data) || (data.actualLoadType == null || (data.actualLoadType is string && data.actualLoadType.size() <= 128))) &&
+             (!('actualReps' in data) || (data.actualReps == null || (data.actualReps is int && data.actualReps >= 0 && data.actualReps <= 500))) &&
+             (!('actualDurationSec' in data) || (data.actualDurationSec == null || (data.actualDurationSec is int && data.actualDurationSec >= 0))) &&
+             (!('actualRPE' in data) || (data.actualRPE == null || (data.actualRPE is number && data.actualRPE >= 1.0 && data.actualRPE <= 10.0))) &&
+             (!('substitutionNotes' in data) || (data.substitutionNotes == null || (data.substitutionNotes is string && data.substitutionNotes.size() <= 2048))) &&
+             (!('notes' in data) || (data.notes == null || (data.notes is string && data.notes.size() <= 2048))) &&
+             (!('completedAt' in data) || (data.completedAt == null || data.completedAt is timestamp)) &&
+             (!('updatedAt' in data) || (data.updatedAt == null || data.updatedAt is timestamp));
+    }
+
+    function isValidProgramState(data) {
+      return data.keys().hasAll(['stateId', 'updatedAt']) &&
+             data.keys().hasOnly(['stateId', 'currentTrainingPhase', 'deloadNeeded', 'currentCycleFocus', 'currentFatigueLevel', 'notes', 'updatedAt']) &&
+             data.stateId is string && data.stateId.size() <= 128 &&
+             data.updatedAt is timestamp &&
+             (!('currentTrainingPhase' in data) || (data.currentTrainingPhase == null || (data.currentTrainingPhase is string && data.currentTrainingPhase.size() <= 128))) &&
+             (!('deloadNeeded' in data) || (data.deloadNeeded == null || data.deloadNeeded is bool)) &&
+             (!('currentCycleFocus' in data) || (data.currentCycleFocus == null || (data.currentCycleFocus is string && data.currentCycleFocus.size() <= 128))) &&
+             (!('currentFatigueLevel' in data) || (data.currentFatigueLevel == null || (data.currentFatigueLevel is string && data.currentFatigueLevel.size() <= 128))) &&
+             (!('notes' in data) || (data.notes == null || (data.notes is string && data.notes.size() <= 2048)));
+    }
+
+    function isExistingWorkoutMutable(userId, workoutId) {
+      let workoutPath = /databases/$(database)/documents/users/$(userId)/workouts/$(workoutId);
+      return exists(workoutPath) &&
+             (
+               get(workoutPath).data.workoutStatus == 'Planned' ||
+               get(workoutPath).data.workoutStatus == 'In Progress'
+             );
+    }
+
+    function isNewPlannedWorkoutCreatedInBatch(userId, workoutId) {
+      let workoutPath = /databases/$(database)/documents/users/$(userId)/workouts/$(workoutId);
+      return !exists(workoutPath) &&
+             existsAfter(workoutPath) &&
+             getAfter(workoutPath).data.workoutId == workoutId &&
+             getAfter(workoutPath).data.workoutStatus == 'Planned';
+    }
+
+    function isValidWorkoutImportReceipt(data) {
+      return data.keys().hasAll(['importRequestId', 'workoutId', 'payloadHash', 'status', 'schemaVersion', 'createdAt']) &&
+             data.keys().hasOnly(['importRequestId', 'workoutId', 'payloadHash', 'status', 'schemaVersion', 'createdAt']) &&
+             data.importRequestId is string && data.importRequestId.size() <= 128 && data.importRequestId.matches('^[a-zA-Z0-9_\\-]+$') &&
+             data.workoutId is string && data.workoutId.size() <= 128 && data.workoutId.matches('^[a-zA-Z0-9_\\-]+$') &&
+             data.payloadHash is string && data.payloadHash.size() == 64 && data.payloadHash.matches('^[0-9a-f]{64}$') &&
+             data.status == 'Completed' &&
+             data.schemaVersion == '1.0' &&
+             data.createdAt is timestamp;
+    }
+
+    // --- COLLECTION PATH MATCHES ---
+
+    // 1. User Profiles
+    match /users/{userId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(userId);
+      allow create: if isAuthorizedUser(userId) && isValidId(userId) &&
+                       isValidUser(incoming()) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().createdAt == request.time &&
+                       incoming().updatedAt == request.time;
+      allow update: if isAuthorizedUser(userId) && isValidId(userId) &&
+                       isValidUser(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt == request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'schemaVersion', 'updatedAt']);
+      allow delete: if false; // Profile deletions forbidden
+    }
+
+    // 2. Personal Exercises
+    match /users/{userId}/exercises/{exerciseId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(exerciseId);
+      allow list: if isAuthorizedUser(userId);
+      allow create: if isAuthorizedUser(userId) && isValidId(exerciseId) &&
+                       isValidExercise(incoming()) &&
+                       incoming().exerciseId == exerciseId;
+      allow update: if isAuthorizedUser(userId) && isValidId(exerciseId) &&
+                       isValidExercise(incoming()) &&
+                       incoming().exerciseId == existing().exerciseId;
+      allow delete: if false; // Deletion of exercises forbidden
+    }
+
+    // 3. Exercise Alternatives
+    match /users/{userId}/exerciseAlternatives/{alternativeId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(alternativeId);
+      allow list: if isAuthorizedUser(userId);
+      allow create: if isAuthorizedUser(userId) && isValidId(alternativeId) &&
+                       isValidExerciseAlternative(incoming()) &&
+                       incoming().alternativeId == alternativeId;
+      allow update: if isAuthorizedUser(userId) && isValidId(alternativeId) &&
+                       isValidExerciseAlternative(incoming()) &&
+                       incoming().alternativeId == existing().alternativeId;
+      allow delete: if false; // Deletion of alternatives forbidden
+    }
+
+    // 4. Daily Readiness inputs
+    match /users/{userId}/readiness/{readinessId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(readinessId);
+      allow list: if isAuthorizedUser(userId);
+      allow create: if isAuthorizedUser(userId) && isValidId(readinessId) &&
+                       isValidReadiness(incoming()) &&
+                       incoming().readinessId == readinessId &&
+                       incoming().createdAt == request.time &&
+                       incoming().updatedAt == request.time;
+      allow update: if isAuthorizedUser(userId) && isValidId(readinessId) &&
+                       isValidReadiness(incoming()) &&
+                       incoming().readinessId == existing().readinessId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt == request.time;
+      allow delete: if false; // Deletion of readiness records forbidden
+    }
+
+    // 5. Workouts
+    match /users/{userId}/workouts/{workoutId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(workoutId);
+      allow list: if isAuthorizedUser(userId);
+      allow create: if isAuthorizedUser(userId) && isValidId(workoutId) &&
+                       isValidWorkout(incoming()) &&
+                       incoming().workoutId == workoutId &&
+                       incoming().createdAt == request.time &&
+                       incoming().updatedAt == request.time;
+      allow update: if isAuthorizedUser(userId) && isValidId(workoutId) &&
+                       isValidWorkout(incoming()) &&
+                       incoming().workoutId == existing().workoutId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt == request.time &&
+                       (existing().workoutStatus != 'Completed' ||
+                        isSeededWorkoutReset(workoutId, existing(), incoming()));
+      allow delete: if isAuthorizedUser(userId) &&
+                       isValidId(workoutId) &&
+                       (
+                         existing().source == 'Imported' ||
+                         existing().source == 'Custom GPT'
+                       ) &&
+                       !isSeededWorkoutId(workoutId);
+    }
+
+    // 6. Workout Exercises
+    match /users/{userId}/workouts/{workoutId}/exercises/{workoutExerciseId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(workoutExerciseId);
+      allow list: if isAuthorizedUser(userId) && isValidId(workoutId);
+      allow create: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(workoutExerciseId) &&
+                       isValidWorkoutExercise(incoming()) &&
+                       incoming().workoutExerciseId == workoutExerciseId &&
+                       (isExistingWorkoutMutable(userId, workoutId) || isNewPlannedWorkoutCreatedInBatch(userId, workoutId));
+      allow update: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(workoutExerciseId) &&
+                       isValidWorkoutExercise(incoming()) &&
+                       incoming().workoutExerciseId == existing().workoutExerciseId &&
+                       isExistingWorkoutMutable(userId, workoutId);
+      allow delete: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(workoutExerciseId) &&
+                       isParentWorkoutDeletable(userId, workoutId);
+    }
+
+    // 7. Workout Sets
+    match /users/{userId}/workouts/{workoutId}/exercises/{workoutExerciseId}/sets/{setId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(workoutExerciseId) && isValidId(setId);
+      allow list: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(workoutExerciseId);
+      allow create: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(workoutExerciseId) && isValidId(setId) &&
+                       isValidWorkoutSet(incoming()) &&
+                       incoming().setId == setId &&
+                       (isExistingWorkoutMutable(userId, workoutId) || isNewPlannedWorkoutCreatedInBatch(userId, workoutId));
+      allow update: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(workoutExerciseId) && isValidId(setId) &&
+                       isValidWorkoutSet(incoming()) &&
+                       incoming().setId == existing().setId &&
+                       isExistingWorkoutMutable(userId, workoutId);
+      allow delete: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(workoutExerciseId) && isValidId(setId) &&
+                       isParentWorkoutDeletable(userId, workoutId);
+    }
+
+    // 8. Program State
+    match /users/{userId}/programState/{stateId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(stateId);
+      allow list: if isAuthorizedUser(userId);
+      allow create: if isAuthorizedUser(userId) && isValidId(stateId) &&
+                       isValidProgramState(incoming()) &&
+                       incoming().stateId == stateId &&
+                       incoming().updatedAt == request.time;
+      allow update: if isAuthorizedUser(userId) && isValidId(stateId) &&
+                       isValidProgramState(incoming()) &&
+                       incoming().stateId == existing().stateId &&
+                       incoming().updatedAt == request.time;
+      allow delete: if false; // ProgramState deletion strictly forbidden
+    }
+
+    // 9. Workout Import Receipts
+    match /users/{userId}/workoutImports/{importRequestId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(importRequestId);
+      allow create: if isAuthorizedUser(userId) && isValidId(importRequestId) &&
+                       isValidWorkoutImportReceipt(incoming()) &&
+                       importRequestId == incoming().importRequestId &&
+                       incoming().createdAt == request.time &&
+                       isNewPlannedWorkoutCreatedInBatch(userId, incoming().workoutId);
+      allow list: if isAuthorizedUser(userId);
+      allow update: if false;
+      allow delete: if isAuthorizedUser(userId) && isValidId(importRequestId) &&
+                       isParentWorkoutDeletable(userId, resource.data.workoutId);
+    }
+  }
+}

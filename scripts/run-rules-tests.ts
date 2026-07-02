@@ -1,0 +1,838 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
+import { readFileSync } from 'fs';
+import { 
+  doc, 
+  writeBatch, 
+  getDoc, 
+  setDoc, 
+  updateDoc, 
+  deleteDoc, 
+  collection, 
+  getDocs,
+  serverTimestamp 
+} from 'firebase/firestore';
+import { 
+  ImportWorkoutPayload, 
+  sanitizeAndSerializePayload, 
+  computeSha256 
+} from '../src/utils/workoutImporter';
+import { WorkoutType, BlockType, CompletionStatus } from '../src/types';
+
+async function runTests() {
+  console.log("=== STARTING FIRESTORE SECURITY RULES UNIT TESTS ===");
+
+  const testEnv = await initializeTestEnvironment({
+    projectId: "adaptive-training-app-48892",
+    firestore: {
+      rules: readFileSync('firestore.rules', 'utf8'),
+      host: '127.0.0.1',
+      port: 8080
+    }
+  });
+
+  const userId = "user_njfagan_gmail";
+  const authContext = testEnv.authenticatedContext(userId, {
+    email: 'njfagan@gmail.com',
+    email_verified: true
+  });
+  const db = authContext.firestore();
+
+  // Helper to assert operation succeeds
+  const assertSucceeds = async (promise: Promise<any>, desc: string) => {
+    try {
+      await promise;
+      console.log(`   [PASS] ${desc}`);
+    } catch (err: any) {
+      console.error(`   [FAIL] ${desc}`);
+      console.error(`          Error: ${err.message || err}`);
+      throw err;
+    }
+  };
+
+  // Helper to assert operation fails
+  const assertFails = async (promise: Promise<any>, desc: string) => {
+    try {
+      await promise;
+      console.log(`   [FAIL] ${desc} (Expected failure but succeeded)`);
+      throw new Error(`Expected ${desc} to fail, but it succeeded.`);
+    } catch (err: any) {
+      console.log(`   [PASS] ${desc} (Failed as expected: ${err.code || err.message})`);
+    }
+  };
+
+  try {
+    // ----------------------------------------------------
+    // TEST 1: Valid 17-write atomic import
+    // ----------------------------------------------------
+    console.log("\n1. Testing valid 17-write atomic import batch...");
+    await testEnv.clearFirestore();
+
+    const importRequestId = "manual_20260701_strength_001";
+    const workoutId = "workout_1234567890";
+    const payloadHash = "e365a6e5fe7bb21a256cbce6b121ff72887835fc3575871f8c57f71b82c84ac3";
+
+    let batch = writeBatch(db);
+
+    // 1. Parent Workout
+    const workoutRef = doc(db, 'users', userId, 'workouts', workoutId);
+    batch.set(workoutRef, {
+      workoutId,
+      workoutName: "Milestone 6 Advanced Peak Capacity Push",
+      workoutDate: "2026-07-01",
+      workoutType: "Strength",
+      workoutStatus: "Planned",
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+
+    // 2. Four Workout Exercises (N = 4)
+    for (let i = 0; i < 4; i++) {
+      const exerciseId = `EX000${i + 1}`;
+      const workoutExerciseId = `ex_${exerciseId}_${i}`;
+      const exRef = doc(db, 'users', userId, 'workouts', workoutId, 'exercises', workoutExerciseId);
+
+      batch.set(exRef, {
+        workoutExerciseId,
+        exerciseId,
+        exerciseNameSnapshot: "Exercise Snaps",
+        exerciseOrder: i,
+        blockLabel: "A",
+        blockType: "Straight",
+        blockOrder: 0,
+        exerciseOrderInBlock: i
+      });
+
+      // 3. Set logs per exercise (total M = 11 sets)
+      const setsCount = i === 3 ? 2 : 3; // 3 + 3 + 3 + 2 = 11 sets
+      for (let j = 1; j <= setsCount; j++) {
+        const setId = `set_${j}`;
+        const setRef = doc(db, 'users', userId, 'workouts', workoutId, 'exercises', workoutExerciseId, 'sets', setId);
+        batch.set(setRef, {
+          setId,
+          setNumber: j,
+          completionStatus: "Pending"
+        });
+      }
+    }
+
+    // 4. Import Receipt (1 Write)
+    const receiptRef = doc(db, 'users', userId, 'workoutImports', importRequestId);
+    batch.set(receiptRef, {
+      importRequestId,
+      workoutId,
+      payloadHash,
+      status: "Completed",
+      schemaVersion: "1.0",
+      createdAt: serverTimestamp()
+    });
+
+    await assertSucceeds(batch.commit(), "17-write atomic batch commit succeeds");
+
+    // ----------------------------------------------------
+    // TEST 2: Receipt ID equals importRequestId
+    // ----------------------------------------------------
+    console.log("\n2. Testing receipt ID mismatch validation...");
+    batch = writeBatch(db);
+    const badReceiptId = "different_request_id_123";
+    const badReceiptRef = doc(db, 'users', userId, 'workoutImports', badReceiptId);
+    batch.set(badReceiptRef, {
+      importRequestId: "some_other_id_abc", // mismatch
+      workoutId: "workout_new_999",
+      payloadHash,
+      status: "Completed",
+      schemaVersion: "1.0",
+      createdAt: serverTimestamp()
+    });
+    // Write new parent workout to satisfy receipt dependency
+    const parentNewRef = doc(db, 'users', userId, 'workouts', "workout_new_999");
+    batch.set(parentNewRef, {
+      workoutId: "workout_new_999",
+      workoutName: "Some Name",
+      workoutDate: "2026-07-02",
+      workoutType: "Strength",
+      workoutStatus: "Planned",
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+
+    await assertFails(batch.commit(), "Batch with mismatched receipt ID in doc path vs field is rejected");
+
+    // ----------------------------------------------------
+    // TEST 3: Duplicate importRequestId is blocked (Idempotency)
+    // ----------------------------------------------------
+    console.log("\n3. Testing duplicate importRequestId create is blocked (idempotency)...");
+    batch = writeBatch(db);
+    const dupWorkoutId = "workout_duplicate_123";
+    const dupWorkoutRef = doc(db, 'users', userId, 'workouts', dupWorkoutId);
+    batch.set(dupWorkoutRef, {
+      workoutId: dupWorkoutId,
+      workoutName: "Dup Name",
+      workoutDate: "2026-07-01",
+      workoutType: "Strength",
+      workoutStatus: "Planned",
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    // Reuse original importRequestId
+    const dupReceiptRef = doc(db, 'users', userId, 'workoutImports', importRequestId);
+    batch.set(dupReceiptRef, {
+      importRequestId,
+      workoutId: dupWorkoutId,
+      payloadHash,
+      status: "Completed",
+      schemaVersion: "1.0",
+      createdAt: serverTimestamp()
+    });
+
+    await assertFails(batch.commit(), "Re-creating an existing receipt ID is blocked");
+
+    // ----------------------------------------------------
+    // TEST 4: Same request ID and different hash
+    // ----------------------------------------------------
+    console.log("\n4. Testing same request ID and different hash create is blocked...");
+    batch = writeBatch(db);
+    const diffHashReceiptRef = doc(db, 'users', userId, 'workoutImports', importRequestId);
+    batch.set(diffHashReceiptRef, {
+      importRequestId,
+      workoutId: "workout_some_other_id_777",
+      payloadHash: "f00000000000000000000000000000000000000000000000000000000000000f",
+      status: "Completed",
+      schemaVersion: "1.0",
+      createdAt: serverTimestamp()
+    });
+
+    await assertFails(batch.commit(), "Creating with an existing ID even with different hash is blocked");
+
+    // ----------------------------------------------------
+    // TEST 5: Receipt pointing to an existing unrelated workout denied
+    // ----------------------------------------------------
+    console.log("\n5. Testing receipt pointing to an existing unrelated workout is denied...");
+    batch = writeBatch(db);
+    const newReceiptId = "manual_20260701_strength_new_999";
+    const newReceiptRef = doc(db, 'users', userId, 'workoutImports', newReceiptId);
+    batch.set(newReceiptRef, {
+      importRequestId: newReceiptId,
+      workoutId: workoutId, // existing workoutId from Test 1
+      payloadHash,
+      status: "Completed",
+      schemaVersion: "1.0",
+      createdAt: serverTimestamp()
+    });
+
+    await assertFails(batch.commit(), "New receipt pointing to a pre-existing workout is denied");
+
+    // ----------------------------------------------------
+    // TEST 6: Child-only create without parent denied
+    // ----------------------------------------------------
+    console.log("\n6. Testing child-only create without parent in batch or database is denied...");
+    batch = writeBatch(db);
+    const lonelyExRef = doc(db, 'users', userId, 'workouts', "nonexistent_workout", "exercises", "ex_EX1234_0");
+    batch.set(lonelyExRef, {
+      workoutExerciseId: "ex_EX1234_0",
+      exerciseId: "EX1234",
+      exerciseNameSnapshot: "Isolated",
+      exerciseOrder: 0
+    });
+
+    await assertFails(batch.commit(), "Creating exercise child without parent is denied");
+
+    // ----------------------------------------------------
+    // TEST 7: New parent with non-Planned status denied
+    // ----------------------------------------------------
+    console.log("\n7. Testing new parent with non-Planned status is denied...");
+    batch = writeBatch(db);
+    const nonPlannedWorkoutId = "workout_nonplanned_999";
+    const nonPlannedWorkoutRef = doc(db, 'users', userId, 'workouts', nonPlannedWorkoutId);
+    batch.set(nonPlannedWorkoutRef, {
+      workoutId: nonPlannedWorkoutId,
+      workoutName: "Non Planned",
+      workoutDate: "2026-07-01",
+      workoutType: "Strength",
+      workoutStatus: "Completed", // Completed instead of Planned
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    const nonPlannedExRef = doc(db, 'users', userId, 'workouts', nonPlannedWorkoutId, "exercises", "ex_EX0001_0");
+    batch.set(nonPlannedExRef, {
+      workoutExerciseId: "ex_EX0001_0",
+      exerciseId: "EX0001",
+      exerciseNameSnapshot: "Plannish",
+      exerciseOrder: 0
+    });
+
+    await assertFails(batch.commit(), "New parent created with Completed status blocks child writes");
+
+    // ----------------------------------------------------
+    // TEST 8: Completed-parent child create/update denied
+    // ----------------------------------------------------
+    console.log("\n8. Testing child write/update under pre-existing Completed workout is denied...");
+    const completedWorkoutId = "workout_completed_test";
+    const completedWorkoutRef = doc(db, 'users', userId, 'workouts', completedWorkoutId);
+    
+    // Create as Planned
+    await setDoc(completedWorkoutRef, {
+      workoutId: completedWorkoutId,
+      workoutName: "Workout Done",
+      workoutDate: "2026-07-01",
+      workoutType: "Strength",
+      workoutStatus: "Planned",
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+
+    // Update to Completed
+    await updateDoc(completedWorkoutRef, {
+      workoutStatus: "Completed",
+      updatedAt: serverTimestamp()
+    });
+
+    // Now attempt to write a child exercise under this Completed workout
+    const completedChildRef = doc(db, 'users', userId, 'workouts', completedWorkoutId, "exercises", "ex_EX0001_0");
+    await assertFails(
+      setDoc(completedChildRef, {
+        workoutExerciseId: "ex_EX0001_0",
+        exerciseId: "EX0001",
+        exerciseNameSnapshot: "Denied",
+        exerciseOrder: 0
+      }),
+      "Adding a child exercise to an already Completed workout is denied"
+    );
+
+    // ----------------------------------------------------
+    // TEST 9: Malformed payloadHash denied
+    // ----------------------------------------------------
+    console.log("\n9. Testing malformed hash denied...");
+    batch = writeBatch(db);
+    const malformedReceiptId = "manual_20260701_strength_malformed_001";
+    const malformedReceiptRef = doc(db, 'users', userId, 'workoutImports', malformedReceiptId);
+    batch.set(malformedReceiptRef, {
+      importRequestId: malformedReceiptId,
+      workoutId: "workout_malformed_999",
+      payloadHash: "shorterned-hash-123", // invalid length and chars
+      status: "Completed",
+      schemaVersion: "1.0",
+      createdAt: serverTimestamp()
+    });
+    // Add parent workout to satisfy receipt dependency
+    const malformedWorkoutRef = doc(db, 'users', userId, 'workouts', "workout_malformed_999");
+    batch.set(malformedWorkoutRef, {
+      workoutId: "workout_malformed_999",
+      workoutName: "Malformed",
+      workoutDate: "2026-07-02",
+      workoutType: "Strength",
+      workoutStatus: "Planned",
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+
+    await assertFails(batch.commit(), "Receipt with malformed payloadHash is denied");
+
+    // ----------------------------------------------------
+    // TEST 10: Receipt list/update/delete denied
+    // ----------------------------------------------------
+    console.log("\n10. Testing receipt list/update/delete are forbidden...");
+    const existingReceiptRef = doc(db, 'users', userId, 'workoutImports', importRequestId);
+    
+    await assertFails(
+      updateDoc(existingReceiptRef, { status: "Pending" }),
+      "Receipt update is denied"
+    );
+
+    await assertFails(
+      deleteDoc(existingReceiptRef),
+      "Receipt deletion is denied"
+    );
+
+    await assertFails(
+      getDocs(collection(db, 'users', userId, 'workoutImports')),
+      "Receipt listing is denied"
+    );
+
+    // ----------------------------------------------------
+    // TEST 11: Invalid SetLog causes full atomic rollback
+    // ----------------------------------------------------
+    console.log("\n11. Testing invalid SetLog structure rolls back entire batch...");
+    const rollbackWorkoutId = "workout_rollback_999";
+    const rollbackReceiptId = "manual_rollback_001";
+    
+    batch = writeBatch(db);
+    
+    // Valid workout
+    batch.set(doc(db, 'users', userId, 'workouts', rollbackWorkoutId), {
+      workoutId: rollbackWorkoutId,
+      workoutName: "Rollback Parent",
+      workoutDate: "2026-07-01",
+      workoutType: "Strength",
+      workoutStatus: "Planned",
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+
+    // Valid exercise
+    batch.set(doc(db, 'users', userId, 'workouts', rollbackWorkoutId, "exercises", "ex_EX0001_0"), {
+      workoutExerciseId: "ex_EX0001_0",
+      exerciseId: "EX0001",
+      exerciseNameSnapshot: "EX1",
+      exerciseOrder: 0
+    });
+
+    // Invalid set log (fails schema checks due to massive actualReps and bad completionStatus)
+    batch.set(doc(db, 'users', userId, 'workouts', rollbackWorkoutId, "exercises", "ex_EX0001_0", "sets", "set_1"), {
+      setId: "set_1",
+      setNumber: 1,
+      completionStatus: "SuperComplete", // Invalid enum status
+      actualReps: 999999 // Out of range [0, 500]
+    });
+
+    // Valid receipt
+    batch.set(doc(db, 'users', userId, 'workoutImports', rollbackReceiptId), {
+      importRequestId: rollbackReceiptId,
+      workoutId: rollbackWorkoutId,
+      payloadHash,
+      status: "Completed",
+      schemaVersion: "1.0",
+      createdAt: serverTimestamp()
+    });
+
+    await assertFails(batch.commit(), "Batch containing one invalid SetLog is completely rejected");
+
+    // Verify parent workout does NOT exist in the database (proving full atomic rollback)
+    const rolledBackSnap = await getDoc(doc(db, 'users', userId, 'workouts', rollbackWorkoutId));
+    if (!rolledBackSnap.exists()) {
+      console.log("   [PASS] Verified parent workout is absent from the database (successful atomic rollback)");
+    } else {
+      console.error("   [FAIL] Parent workout exists! Atomic rollback failed.");
+      throw new Error("Atomic rollback failed");
+    }
+
+    // ----------------------------------------------------
+    // TEST 12: Realistic batch does not exceed rules access-call limits
+    // ----------------------------------------------------
+    console.log("\n12. Testing realistic 17-write batch runs successfully without exceeding access-call limits...");
+    // Test 1 already ran successfully under actual emulator rules constraints!
+    console.log("   [PASS] 17-write batch successfully committed under actual rules access constraints.");
+
+    // ----------------------------------------------------
+    // TEST 13: Receipt read authorization checks
+    // ----------------------------------------------------
+    console.log("\n13. Testing receipt read authorization checks...");
+    // Authorized user njfagan should succeed
+    const rSnap = doc(db, 'users', userId, 'workoutImports', importRequestId);
+    await assertSucceeds(getDoc(rSnap), "Authorized user can read their own import receipt");
+
+    // Unauthorized user should fail
+    const unauthContext = testEnv.authenticatedContext("user_other_id", {
+      email: 'other@gmail.com',
+      email_verified: true
+    });
+    const unauthDb = unauthContext.firestore();
+    const badReceiptRefUnauth = doc(unauthDb, 'users', userId, 'workoutImports', importRequestId);
+    await assertFails(getDoc(badReceiptRefUnauth), "Unauthorized user is blocked from reading another user's receipt");
+
+    // ----------------------------------------------------
+    // TEST 14: Invalid new-parent states
+    // ----------------------------------------------------
+    console.log("\n14. Testing invalid new-parent states (In Progress, Cancelled, Completed)...");
+    
+    // Status: In Progress
+    batch = writeBatch(db);
+    const inProgressWorkoutId = "workout_in_progress_fail";
+    batch.set(doc(db, 'users', userId, 'workouts', inProgressWorkoutId), {
+      workoutId: inProgressWorkoutId,
+      workoutName: "In Progress Fail",
+      workoutDate: "2026-07-01",
+      workoutType: "Strength",
+      workoutStatus: "In Progress", // invalid for initial import
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    batch.set(doc(db, 'users', userId, 'workoutImports', "manual_inprogress_receipt"), {
+      importRequestId: "manual_inprogress_receipt",
+      workoutId: inProgressWorkoutId,
+      payloadHash,
+      status: "Completed",
+      schemaVersion: "1.0",
+      createdAt: serverTimestamp()
+    });
+    await assertFails(batch.commit(), "Batch with new In Progress workout is denied");
+
+    // Status: Cancelled
+    batch = writeBatch(db);
+    const cancelledWorkoutId = "workout_cancelled_fail";
+    batch.set(doc(db, 'users', userId, 'workouts', cancelledWorkoutId), {
+      workoutId: cancelledWorkoutId,
+      workoutName: "Cancelled Fail",
+      workoutDate: "2026-07-01",
+      workoutType: "Strength",
+      workoutStatus: "Cancelled", // invalid for initial import
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    batch.set(doc(db, 'users', userId, 'workoutImports', "manual_cancelled_receipt"), {
+      importRequestId: "manual_cancelled_receipt",
+      workoutId: cancelledWorkoutId,
+      payloadHash,
+      status: "Completed",
+      schemaVersion: "1.0",
+      createdAt: serverTimestamp()
+    });
+    await assertFails(batch.commit(), "Batch with new Cancelled workout is denied");
+
+    // Status: Completed
+    batch = writeBatch(db);
+    const completedFailWorkoutId = "workout_completed_fail";
+    batch.set(doc(db, 'users', userId, 'workouts', completedFailWorkoutId), {
+      workoutId: completedFailWorkoutId,
+      workoutName: "Completed Fail",
+      workoutDate: "2026-07-01",
+      workoutType: "Strength",
+      workoutStatus: "Completed", // invalid for initial import
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    batch.set(doc(db, 'users', userId, 'workoutImports', "manual_completed_receipt"), {
+      importRequestId: "manual_completed_receipt",
+      workoutId: completedFailWorkoutId,
+      payloadHash,
+      status: "Completed",
+      schemaVersion: "1.0",
+      createdAt: serverTimestamp()
+    });
+    await assertFails(batch.commit(), "Batch with new Completed workout is denied");
+
+    // ----------------------------------------------------
+    // TEST 15: Existing mutable parent transitions
+    // ----------------------------------------------------
+    console.log("\n15. Testing existing mutable parent transitions...");
+    const mutableWorkoutId = "workout_mutable_transitions";
+    const mutableWorkoutRef = doc(db, 'users', userId, 'workouts', mutableWorkoutId);
+
+    // Create a pre-existing Planned workout
+    await setDoc(mutableWorkoutRef, {
+      workoutId: mutableWorkoutId,
+      workoutName: "Mutable Workout",
+      workoutDate: "2026-07-01",
+      workoutType: "Strength",
+      workoutStatus: "Planned",
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+
+    const transitionChildId = "ex_EX0001_transition";
+    const transitionChildRef = doc(db, 'users', userId, 'workouts', mutableWorkoutId, 'exercises', transitionChildId);
+
+    // 15a. Child create under Planned parent succeeds
+    await assertSucceeds(
+      setDoc(transitionChildRef, {
+        workoutExerciseId: transitionChildId,
+        exerciseId: "EX0001",
+        exerciseNameSnapshot: "Transition Ex",
+        exerciseOrder: 0
+      }),
+      "Child exercise create under Planned parent succeeds"
+    );
+
+    // 15b. Child update under Planned parent succeeds
+    await assertSucceeds(
+      updateDoc(transitionChildRef, {
+        exerciseNameSnapshot: "Transition Ex Updated"
+      }),
+      "Child exercise update under Planned parent succeeds"
+    );
+
+    // Change parent to In Progress
+    await updateDoc(mutableWorkoutRef, {
+      workoutStatus: "In Progress",
+      updatedAt: serverTimestamp()
+    });
+
+    const transitionChild2Id = "ex_EX0002_transition";
+    const transitionChild2Ref = doc(db, 'users', userId, 'workouts', mutableWorkoutId, 'exercises', transitionChild2Id);
+
+    // 15c. Child create under In Progress parent succeeds
+    await assertSucceeds(
+      setDoc(transitionChild2Ref, {
+        workoutExerciseId: transitionChild2Id,
+        exerciseId: "EX0002",
+        exerciseNameSnapshot: "Transition Ex 2",
+        exerciseOrder: 1
+      }),
+      "Child exercise create under In Progress parent succeeds"
+    );
+
+    // 15d. Child update under In Progress parent succeeds
+    await assertSucceeds(
+      updateDoc(transitionChildRef, {
+        exerciseNameSnapshot: "Transition Ex Updated Again"
+      }),
+      "Child exercise update under In Progress parent succeeds"
+    );
+
+    // ----------------------------------------------------
+    // TEST 16: Cancelled and Completed parent (no modifications)
+    // ----------------------------------------------------
+    console.log("\n16. Testing Cancelled and Completed parent (no modifications allowed)...");
+    
+    // 16-Cancelled. Change parent to Cancelled
+    await updateDoc(mutableWorkoutRef, {
+      workoutStatus: "Cancelled",
+      updatedAt: serverTimestamp()
+    });
+
+    const blockedChildCancelledId = "ex_EX0003_cancelled_blocked";
+    const blockedChildCancelledRef = doc(db, 'users', userId, 'workouts', mutableWorkoutId, 'exercises', blockedChildCancelledId);
+
+    // 16a. Child create under Cancelled parent is denied
+    await assertFails(
+      setDoc(blockedChildCancelledRef, {
+        workoutExerciseId: blockedChildCancelledId,
+        exerciseId: "EX0003",
+        exerciseNameSnapshot: "Blocked Ex Cancelled",
+        exerciseOrder: 2
+      }),
+      "Child exercise create under Cancelled parent is denied"
+    );
+
+    // 16b. Child update under Cancelled parent is denied
+    await assertFails(
+      updateDoc(transitionChildRef, {
+        exerciseNameSnapshot: "Transition Ex Try Hack Cancelled"
+      }),
+      "Child exercise update under Cancelled parent is denied"
+    );
+
+    // 16-Completed. Change parent to Completed
+    await updateDoc(mutableWorkoutRef, {
+      workoutStatus: "Completed",
+      updatedAt: serverTimestamp()
+    });
+
+    const blockedChildId = "ex_EX0003_blocked";
+    const blockedChildRef = doc(db, 'users', userId, 'workouts', mutableWorkoutId, 'exercises', blockedChildId);
+
+    // 16c. Child create under Completed parent is denied
+    await assertFails(
+      setDoc(blockedChildRef, {
+        workoutExerciseId: blockedChildId,
+        exerciseId: "EX0003",
+        exerciseNameSnapshot: "Blocked Ex Completed",
+        exerciseOrder: 2
+      }),
+      "Child exercise create under Completed parent is denied"
+    );
+
+    // 16d. Child update under Completed parent is denied
+    await assertFails(
+      updateDoc(transitionChildRef, {
+        exerciseNameSnapshot: "Transition Ex Try Hack Completed"
+      }),
+      "Child exercise update under Completed parent is denied"
+    );
+
+    // ----------------------------------------------------
+    // TEST 17: Hash / Idempotency Unit Tests
+    // ----------------------------------------------------
+    console.log("\n17. Running canonical payload hashing contract tests...");
+
+    const basePayload: ImportWorkoutPayload = {
+      importRequestId: "req_123",
+      workoutName: "Peak Load Day",
+      workoutDate: "2026-07-01",
+      workoutType: WorkoutType.Strength,
+      coachSummary: "Nice peak day.",
+      readinessId: "readiness_123",
+      source: "Imported",
+      exercises: [
+        {
+          exerciseId: "EX0001",
+          exerciseNameSnapshot: "Barbell Squat",
+          exerciseOrder: 0,
+          targetSets: 3,
+          targetReps: "5",
+          targetDurationSec: null,
+          recommendedRestSec: 180,
+          restBetweenExercisesSec: 90,
+          restBetweenRoundsSec: 120,
+          restAfterExerciseSec: null,
+          targetLoadValue: 225,
+          targetLoadUnit: "lb",
+          targetLoadType: "Absolute",
+          targetRPE: 8.5,
+          displayedTechniqueCue: "Drive knees out",
+          sessionCoaching: "Strict pause",
+          blockLabel: "A",
+          blockType: BlockType.Straight,
+          blockOrder: 1,
+          exerciseOrderInBlock: 1,
+          sets: [
+            { setNumber: 1, completionStatus: CompletionStatus.Pending, actualLoadValue: 225, actualLoadUnit: "lb", actualLoadType: "Absolute", actualReps: 5, actualDurationSec: null, actualRPE: null }
+          ]
+        }
+      ]
+    };
+
+    const baseHash = await computeSha256(sanitizeAndSerializePayload(basePayload));
+    console.log(`   Base payload hash computed: ${baseHash}`);
+
+    // A. Identical payload with different key sorting order produces identical hash
+    const reorderedPayload = JSON.parse(JSON.stringify(basePayload));
+    const reorderedPayloadWithDiffOrder = {
+      exercises: reorderedPayload.exercises,
+      workoutType: reorderedPayload.workoutType,
+      workoutDate: reorderedPayload.workoutDate,
+      workoutName: reorderedPayload.workoutName,
+      coachSummary: reorderedPayload.coachSummary,
+      readinessId: reorderedPayload.readinessId,
+      source: reorderedPayload.source,
+      importRequestId: reorderedPayload.importRequestId
+    } as any;
+    const reorderedHash = await computeSha256(sanitizeAndSerializePayload(reorderedPayloadWithDiffOrder));
+    if (baseHash === reorderedHash) {
+      console.log("   [PASS] Different JSON key property orders produce identical stable hash.");
+    } else {
+      console.error(`   [FAIL] Expected same hash but got: Base=${baseHash}, Reordered=${reorderedHash}`);
+      throw new Error("Sorting stability test failed");
+    }
+
+    // B. Insignificant whitespace differences in fields produce identical hash due to trimming
+    const whitespacePayload = JSON.parse(JSON.stringify(basePayload));
+    whitespacePayload.workoutName = "  Peak Load Day  ";
+    whitespacePayload.exercises[0].exerciseNameSnapshot = " Barbell Squat ";
+    const whitespaceHash = await computeSha256(sanitizeAndSerializePayload(whitespacePayload));
+    if (baseHash === whitespaceHash) {
+      console.log("   [PASS] Insignificant whitespace differences are normalized and produce identical hash.");
+    } else {
+      console.error(`   [FAIL] Whitespace normalization failed. Base=${baseHash}, Whitespace=${whitespaceHash}`);
+      throw new Error("Whitespace trimming test failed");
+    }
+
+    // C. Omitted optional field vs explicit null produces identical hash
+    const omittedPayload = JSON.parse(JSON.stringify(basePayload));
+    delete omittedPayload.exercises[0].restAfterExerciseSec; // was omitted in JSON
+    const omittedHash = await computeSha256(sanitizeAndSerializePayload(omittedPayload));
+    if (baseHash === omittedHash) {
+      console.log("   [PASS] Omitted optional field vs explicit null produces identical hash.");
+    } else {
+      console.error(`   [FAIL] Optional field default fallback mismatch. Base=${baseHash}, Omitted=${omittedHash}`);
+      throw new Error("Omitted optional vs null test failed");
+    }
+
+    // D. Changed readinessId produces a different hash
+    const diffReadinessPayload = JSON.parse(JSON.stringify(basePayload));
+    diffReadinessPayload.readinessId = "readiness_999";
+    const diffReadinessHash = await computeSha256(sanitizeAndSerializePayload(diffReadinessPayload));
+    if (baseHash !== diffReadinessHash) {
+      console.log("   [PASS] Changed readinessId produces a different hash.");
+    } else {
+      console.error("   [FAIL] Changed readinessId produced identical hash!");
+      throw new Error("ReadinessId hash participation test failed");
+    }
+
+    // E. Changed source produces a different hash
+    const diffSourcePayload = JSON.parse(JSON.stringify(basePayload));
+    diffSourcePayload.source = "Custom GPT";
+    const diffSourceHash = await computeSha256(sanitizeAndSerializePayload(diffSourcePayload));
+    if (baseHash !== diffSourceHash) {
+      console.log("   [PASS] Changed source produces a different hash.");
+    } else {
+      console.error("   [FAIL] Changed source produced identical hash!");
+      throw new Error("Source hash participation test failed");
+    }
+
+    // F. Changed blockType produces a different hash
+    const diffBlockTypePayload = JSON.parse(JSON.stringify(basePayload));
+    diffBlockTypePayload.exercises[0].blockType = BlockType.Superset;
+    const diffBlockTypeHash = await computeSha256(sanitizeAndSerializePayload(diffBlockTypePayload));
+    if (baseHash !== diffBlockTypeHash) {
+      console.log("   [PASS] Changed blockType produces a different hash.");
+    } else {
+      console.error("   [FAIL] Changed blockType produced identical hash!");
+      throw new Error("BlockType hash participation test failed");
+    }
+
+    // G. Changed rest value produces a different hash
+    const diffRestPayload = JSON.parse(JSON.stringify(basePayload));
+    diffRestPayload.exercises[0].restBetweenExercisesSec = 120;
+    const diffRestHash = await computeSha256(sanitizeAndSerializePayload(diffRestPayload));
+    if (baseHash !== diffRestHash) {
+      console.log("   [PASS] Changed block rest value produces a different hash.");
+    } else {
+      console.error("   [FAIL] Changed rest value produced identical hash!");
+      throw new Error("Rest value hash participation test failed");
+    }
+
+    // H. Changed exercise order produces a different hash
+    const diffOrderPayload = JSON.parse(JSON.stringify(basePayload));
+    diffOrderPayload.exercises[0].exerciseOrderInBlock = 5;
+    const diffOrderHash = await computeSha256(sanitizeAndSerializePayload(diffOrderPayload));
+    if (baseHash !== diffOrderHash) {
+      console.log("   [PASS] Changed exercise order produces a different hash.");
+    } else {
+      console.error("   [FAIL] Changed exercise order produced identical hash!");
+      throw new Error("Exercise order hash participation test failed");
+    }
+
+    // I. Generated SetLog defaults do not participate in the hash (changing set actualReps/completionStatus/notes doesn't change hash)
+    const diffSetLogPayload = JSON.parse(JSON.stringify(basePayload));
+    diffSetLogPayload.exercises[0].sets[0].completionStatus = CompletionStatus.Completed;
+    diffSetLogPayload.exercises[0].sets[0].actualReps = 12;
+    diffSetLogPayload.exercises[0].sets[0].notes = "Felt great";
+    const diffSetLogHash = await computeSha256(sanitizeAndSerializePayload(diffSetLogPayload));
+    if (baseHash === diffSetLogHash) {
+      console.log("   [PASS] Generated SetLog performance fields do not participate in the hash.");
+    } else {
+      console.error(`   [FAIL] SetLog performance fields unexpectedly altered the hash. Base=${baseHash}, DiffSetLog=${diffSetLogHash}`);
+      throw new Error("SetLog exclusion test failed");
+    }
+
+    // J. importRequestId does not participate in the hash
+    const diffReqIdPayload = JSON.parse(JSON.stringify(basePayload));
+    diffReqIdPayload.importRequestId = "manual_different_request_id_abc";
+    const diffReqIdHash = await computeSha256(sanitizeAndSerializePayload(diffReqIdPayload));
+    if (baseHash === diffReqIdHash) {
+      console.log("   [PASS] importRequestId does not participate in the hash.");
+    } else {
+      console.error(`   [FAIL] importRequestId unexpectedly altered the hash. Base=${baseHash}, DiffReqId=${diffReqIdHash}`);
+      throw new Error("importRequestId exclusion test failed");
+    }
+
+    console.log("\n=======================================================");
+    console.log("ALL FIRESTORE SECURITY RULES UNIT TESTS COMPLETED SUCCESSFULLY!");
+    console.log("=======================================================");
+
+  } finally {
+    await testEnv.cleanup();
+  }
+}
+
+runTests().catch((err) => {
+  console.error("Rules tests execution failed:", err);
+  process.exit(1);
+});

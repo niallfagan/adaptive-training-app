@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile document containing core account information",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "schemaVersion": { "type": "string" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "email", "schemaVersion", "createdAt", "updatedAt"]
+    },
+    "Exercise": {
+      "title": "Exercise",
+      "description": "User customized exercise catalog definition",
+      "type": "object",
+      "properties": {
+        "exerciseId": { "type": "string" },
+        "exerciseName": { "type": "string" },
+        "exerciseTier": { "type": "string" },
+        "exerciseCategory": { "type": "string" },
+        "equipment": { "type": "string" },
+        "movementPattern": { "type": "string" },
+        "unilateral": { "type": "boolean" },
+        "exercisePurpose": { "type": "string" },
+        "techniqueCues": { "type": "array" },
+        "programmingIntent": { "type": "string" },
+        "defaultRepRange": { "type": "string" },
+        "fatigueCost": { "type": "string" },
+        "progressionType": { "type": "string" },
+        "defaultLoadUnit": { "type": "string" },
+        "defaultLoadType": { "type": "string" },
+        "notes": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["exerciseId", "exerciseName"]
+    },
+    "ExerciseAlternative": {
+      "title": "ExerciseAlternative",
+      "description": "Alternative mappings for exercises",
+      "type": "object",
+      "properties": {
+        "alternativeId": { "type": "string" },
+        "exerciseId": { "type": "string" },
+        "alternativeExerciseId": { "type": "string" },
+        "alternativeReason": { "type": "string" },
+        "priority": { "type": "integer" },
+        "notes": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["alternativeId", "exerciseId", "alternativeExerciseId"]
+    },
+    "Readiness": {
+      "title": "Readiness",
+      "description": "Daily user readiness survey and scoring",
+      "type": "object",
+      "properties": {
+        "readinessId": { "type": "string" },
+        "date": { "type": "string" },
+        "sleepHours": { "type": "number" },
+        "stress": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "energy": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "legFreshness": { "type": "string", "enum": ["Fresh", "Neutral", "Heavy", "Very Heavy"] },
+        "otherSoreness": { "type": "string", "enum": ["None", "Mild", "Moderate", "Severe"] },
+        "rideLoadYesterday": { "type": "string", "enum": ["None", "Easy", "Moderate", "Hard"] },
+        "timeAvailableMin": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["readinessId", "date", "sleepHours", "stress", "energy", "legFreshness", "otherSoreness", "rideLoadYesterday", "timeAvailableMin", "createdAt", "updatedAt"]
+    },
+    "Workout": {
+      "title": "Workout",
+      "description": "A single training session event",
+      "type": "object",
+      "properties": {
+        "workoutId": { "type": "string" },
+        "workoutName": { "type": "string" },
+        "workoutDate": { "type": "string" },
+        "workoutType": { "type": "string" },
+        "workoutStatus": { "type": "string", "enum": ["Planned", "In Progress", "Completed", "Cancelled"] },
+        "startedAt": { "type": "timestamp" },
+        "completedAt": { "type": "timestamp" },
+        "readinessId": { "type": "string" },
+        "sessionRPE": { "type": "integer" },
+        "howFeltPainIssues": { "type": "string" },
+        "workoutNotes": { "type": "string" },
+        "coachSummary": { "type": "string" },
+        "warmupPlan": { "type": "string" },
+        "cooldownPlan": { "type": "string" },
+        "source": { "type": "string", "enum": ["Custom GPT", "Manual", "Imported", "Other"] },
+        "schemaVersion": { "type": "string" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["workoutId", "workoutName", "workoutDate", "workoutType", "workoutStatus", "source", "schemaVersion", "createdAt", "updatedAt"]
+    },
+    "WorkoutExercise": {
+      "title": "WorkoutExercise",
+      "description": "An exercise assigned within a specific workout",
+      "type": "object",
+      "properties": {
+        "workoutExerciseId": { "type": "string" },
+        "exerciseId": { "type": "string" },
+        "exerciseNameSnapshot": { "type": "string" },
+        "exerciseOrder": { "type": "integer" },
+        "targetSets": { "type": "integer" },
+        "targetReps": { "type": "string" },
+        "targetDurationSec": { "type": "integer" },
+        "recommendedRestSec": { "type": "integer" },
+        "restBetweenExercisesSec": { "type": "integer" },
+        "restBetweenRoundsSec": { "type": "integer" },
+        "restAfterExerciseSec": { "type": "integer" },
+        "targetLoadValue": { "type": "number" },
+        "targetLoadUnit": { "type": "string" },
+        "targetLoadType": { "type": "string" },
+        "targetRPE": { "type": "number" },
+        "displayedTechniqueCue": { "type": "string" },
+        "sessionCoaching": { "type": "string" },
+        "blockLabel": { "type": "string" },
+        "blockType": { "type": "string", "enum": ["Straight", "Superset", "Circuit"] },
+        "blockOrder": { "type": "integer" },
+        "exerciseOrderInBlock": { "type": "integer" },
+        "nextSessionAdjustment": { "type": "string" },
+        "substitutedFromExerciseId": { "type": "string" },
+        "substitutionReason": { "type": "string" },
+        "legacyCoachNotes": { "type": "string" }
+      },
+      "required": ["workoutExerciseId", "exerciseId", "exerciseNameSnapshot", "exerciseOrder"]
+    },
+    "WorkoutSet": {
+      "title": "WorkoutSet",
+      "description": "An individual training set performed under a workout exercise",
+      "type": "object",
+      "properties": {
+        "setId": { "type": "string" },
+        "setNumber": { "type": "integer" },
+        "actualLoadValue": { "type": "number" },
+        "actualLoadUnit": { "type": "string" },
+        "actualLoadType": { "type": "string" },
+        "actualReps": { "type": "integer" },
+        "actualDurationSec": { "type": "integer" },
+        "actualRPE": { "type": "number" },
+        "completionStatus": { "type": "string", "enum": ["Pending", "Completed", "Skipped"] },
+        "substitutionNotes": { "type": "string" },
+        "notes": { "type": "string" },
+        "completedAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["setId", "setNumber", "completionStatus"]
+    },
+    "ProgramState": {
+      "title": "ProgramState",
+      "description": "User current training program state tracking",
+      "type": "object",
+      "properties": {
+        "stateId": { "type": "string" },
+        "currentTrainingPhase": { "type": "string" },
+        "deloadNeeded": { "type": "boolean" },
+        "currentCycleFocus": { "type": "string" },
+        "currentFatigueLevel": { "type": "string" },
+        "notes": { "type": "string" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["stateId", "updatedAt"]
+    },
+    "WorkoutImportReceipt": {
+      "title": "WorkoutImportReceipt",
+      "description": "Idempotency receipt to track imported workout payloads",
+      "type": "object",
+      "properties": {
+        "importRequestId": { "type": "string" },
+        "workoutId": { "type": "string" },
+        "payloadHash": { "type": "string" },
+        "status": { "type": "string", "enum": ["Completed"] },
+        "schemaVersion": { "type": "string", "enum": ["1.0"] },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["importRequestId", "workoutId", "payloadHash", "status", "schemaVersion", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Primary user profiles"
+    },
+    "/users/{userId}/exercises/{exerciseId}": {
+      "schema": "Exercise",
+      "description": "Personal exercise catalog records"
+    },
+    "/users/{userId}/exerciseAlternatives/{alternativeId}": {
+      "schema": "ExerciseAlternative",
+      "description": "Mapping from parent exercise to allowed alternative replacements"
+    },
+    "/users/{userId}/readiness/{readinessId}": {
+      "schema": "Readiness",
+      "description": "Daily subjective training readiness inputs"
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": "Workout",
+      "description": "Log of generated, current, and historical workouts"
+    },
+    "/users/{userId}/workouts/{workoutId}/exercises/{workoutExerciseId}": {
+      "schema": "WorkoutExercise",
+      "description": "Exercises associated with a workout session"
+    },
+    "/users/{userId}/workouts/{workoutId}/exercises/{workoutExerciseId}/sets/{setId}": {
+      "schema": "WorkoutSet",
+      "description": "Logged exercise sets with loads, reps, RPE, and status"
+    },
+    "/users/{userId}/programState/{stateId}": {
+      "schema": "ProgramState",
+      "description": "User active program position in cycle/periodization schedule"
+    },
+    "/users/{userId}/workoutImports/{importRequestId}": {
+      "schema": "WorkoutImportReceipt",
+      "description": "Durable and immutable idempotency receipt for structural workout imports"
+    }
+  }
+}

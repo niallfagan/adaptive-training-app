@@ -1,0 +1,206 @@
+ExerciseID,ExerciseName,ExerciseTier,ExerciseCategory,Equipment,MovementPattern,Unilateral,ExercisePurpose,TechniqueCues,ProgrammingIntent,DefaultRepRange,FatigueCost,ProgressionType,DefaultLoadUnit,DefaultLoadType,Notes
+EX0001,Back Squat,Primary,Strength,Barbell,Squat,No,Strength,,,3-8,High,Load,lb,Total Load,Sustainable if volume controlled
+EX0002,Front Squat,Primary,Strength,Barbell,Squat,No,Strength,,,3-8,High,Load,lb,Total Load,Lower systemic cost than back squat
+EX0003,Pause Squat,Secondary,Strength,Barbell,Squat,No,Strength,,,3-6,High,Load,lb,Total Load,"High local fatigue, moderate load"
+EX0004,Tempo Squat,Secondary,Strength,Barbell,Squat,No,Strength,,,5-8,High,Load,lb,Total Load,Sneaky muscular fatigue
+EX0005,Deadlift,Primary,Strength,Barbell,Hinge,No,Strength,,,2-6,Very High,Load,lb,Total Load,Highest systemic recovery demand
+EX0006,Romanian Deadlift,Primary,Strength,Barbell,Hinge,No,Strength,,,5-10,High,Load,lb,Total Load,Excellent stimulus-to-fatigue ratio
+EX0007,Barbell Hip Thrust,Secondary,Strength,Barbell,Hinge,No,Strength,,,6-12,Low-Moderate,Load,lb,Total Load,Glute stimulus with manageable recovery
+EX0008,Bench Press,Primary,Strength,Barbell,Horizontal Push,No,Strength,,,3-8,Moderate,Load,lb,Total Load,Usually recovers well
+EX0009,Incline Bench Press,Secondary,Strength,Barbell,Horizontal Push,No,Strength,,,5-10,Moderate,Load,lb,Total Load,Slightly lower loading than flat bench
+EX0010,Overhead Press,Primary,Strength,Barbell,Vertical Push,No,Strength,,,3-8,Moderate,Load,lb,Total Load,More CNS cost than DB press
+EX0011,Barbell Row,Secondary,Strength,Barbell,Horizontal Pull,No,Strength,,,5-10,Moderate,Load,lb,Total Load,Depends heavily on loading
+EX0012,Pendlay Row,Secondary,Strength,Barbell,Horizontal Pull,No,Strength,,,5-8,Moderate-High,Load,lb,Total Load,More explosive/systemic than standard row
+EX0013,DB Bench Press,Primary,Strength,Dumbbell,Horizontal Push,No,Strength,,,6-12,Moderate,Load,lb,Per Hand,Excellent sustainable press
+EX0014,DB Incline Bench Press,Secondary,Strength,Dumbbell,Horizontal Push,No,Strength,,,6-12,Moderate,Load,lb,Per Hand,Shoulder-friendly
+EX0015,DB Overhead Press,Secondary,Strength,Dumbbell,Vertical Push,No,Strength,,,6-12,Moderate,Load,lb,Per Hand,Lower systemic cost than barbell OHP
+EX0016,DB Row,Secondary,Strength,Dumbbell,Horizontal Pull,No,Strength,,,6-12,Low,Load,lb,Per Hand,Very recoverable
+EX0017,Chest-Supported DB Row,Secondary,Strength,Dumbbell,Horizontal Pull,No,Strength,,,8-15,Very Low,Load,lb,Per Hand,Outstanding stimulus-to-fatigue ratio
+EX0018,DB Romanian Deadlift,Secondary,Strength,Dumbbell,Hinge,No,Strength,,,8-12,Moderate,Load,lb,Per Hand,Lower systemic fatigue than barbell
+EX0019,DB Reverse Lunge,Secondary,Strength,Dumbbell,Single Leg,Yes,Strength,,,6-10/leg,Moderate,Load,lb,Per Hand,Usually manageable
+EX0020,DB Bulgarian Split Squat,Secondary,Strength,Dumbbell,Single Leg,Yes,Strength,,,6-10/leg,Very High,Load,lb,Per Hand,Massive soreness/recovery cost
+EX0021,DB Step-Up,Secondary,Strength,Dumbbell,Single Leg,Yes,Strength,,,8-12/leg,Moderate,Load,lb,Per Hand,Athletic and recoverable
+EX0022,KB Swing,Secondary,Strength,Kettlebell,Hinge,No,Strength,,,10-20,Moderate,Density,kg,Per Hand,Excellent conditioning-to-fatigue ratio
+EX0023,Double KB Swing,Secondary,Strength,Kettlebell,Hinge,No,Strength,,,10-20,Moderate,Density,kg,Per Hand,Higher grip/core demand
+EX0024,KB Clean,Secondary,Strength,Kettlebell,Pull,Yes,Strength,,,5-10/side,Moderate,Density,kg,Per Hand,Technical but manageable
+EX0025,Double KB Clean,Secondary,Strength,Kettlebell,Pull,No,Strength,,,5-10,Moderate,Density,kg,Per Hand,More systemic than single
+EX0026,KB Clean & Press,Secondary,Strength,Kettlebell,Vertical Push,Yes,Strength,,,3-8/side,Moderate,Density,kg,Per Hand,Excellent hybrid movement
+EX0027,Double KB Clean & Press,Secondary,Strength,Kettlebell,Vertical Push,No,Strength,,,3-8,High,Density,kg,Per Hand,Can become systemically taxing
+EX0028,KB Front Squat,Secondary,Strength,Kettlebell,Squat,No,Strength,,,5-10,Moderate,Density,kg,Per Hand,Lower spinal load than barbell
+EX0029,Double KB Front Squat,Secondary,Strength,Kettlebell,Squat,No,Strength,,,5-10,High,Density,kg,Per Hand,Hard but usually recoverable
+EX0030,KB Goblet Squat,Accessory,Strength,Kettlebell,Squat,No,Strength,,,8-15,Low,Density,kg,Per Hand,Great low-cost movement
+EX0031,KB Snatch,Secondary,Strength,Kettlebell,Pull,Yes,Strength,,,5-10/side,High,Density,kg,Per Hand,Explosive + technical fatigue
+EX0032,KB Turkish Get-Up,Accessory,Strength,Kettlebell,Core/Stability,Yes,Strength,,,1-5/side,Low-Moderate,Skill,kg,Per Hand,More neurological than muscular fatigue
+EX0033,KB Windmill,Accessory,Prehab,Kettlebell,Core/Stability,Yes,Prehab,,,3-8/side,Low,Skill,kg,Per Hand,Mobility/stability focused
+EX0034,KB Halo,Mobility,Mobility,Kettlebell,Mobility,No,Mobility,,,5-15,Very Low,Skill,sec,Time,Primarily movement prep
+EX0035,KB Suitcase Carry,Accessory,Strength,Kettlebell,Carry,Yes,Strength,,,30-90 sec,Low,Density,sec,Time,Excellent low-cost core work
+EX0036,KB Farmer Carry,Accessory,Strength,Kettlebell,Carry,No,Strength,,,30-90 sec,Moderate,Density,sec,Time,Great athletic stimulus
+EX0037,KB Rack Carry,Accessory,Strength,Kettlebell,Carry,No,Strength,,,30-90 sec,Moderate,Density,sec,Time,High trunk/bracing demand
+EX0038,Cable Chest Press,Accessory,Strength,Cable,Horizontal Push,No,Strength,,,8-15,Low,Volume,lb,Cable Stack,Joint-friendly pressing
+EX0039,Cable Fly,Accessory,Strength,Cable,Horizontal Push,No,Hypertrophy,,,10-20,Low,Volume,lb,Cable Stack,Local fatigue only
+EX0040,Cable Incline Press,Accessory,Strength,Cable,Horizontal Push,No,Strength,,,8-15,Low,Volume,lb,Cable Stack,Very recoverable
+EX0041,Cable Pushdown,Accessory,Strength,Cable,Accessory Push,No,Hypertrophy,,,10-20,Very Low,Volume,lb,Cable Stack,Minimal systemic cost
+EX0042,Overhead Cable Tricep Extension,Accessory,Strength,Cable,Accessory Push,No,Hypertrophy,,,10-20,Very Low,Volume,lb,Cable Stack,Isolation movement
+EX0043,Lat Pulldown,Secondary,Strength,Cable,Vertical Pull,No,Hypertrophy,,,8-15,Low,Volume,lb,Cable Stack,Easy to recover from
+EX0044,Seated Cable Row,Secondary,Strength,Cable,Horizontal Pull,No,Strength,,,8-15,Low,Volume,lb,Cable Stack,Excellent sustainable volume
+EX0045,Single-Arm Cable Row,Accessory,Strength,Cable,Horizontal Pull,Yes,Strength,,,8-15/side,Low,Volume,lb,Cable Stack,Great unilateral option
+EX0046,Face Pull,Accessory,Prehab,Cable,Accessory Pull,No,Prehab,,,12-20,Very Low,Volume,lb,Cable Stack,Great shoulder health movement
+EX0047,Straight-Arm Pulldown,Accessory,Strength,Cable,Vertical Pull,No,Hypertrophy,,,10-20,Very Low,Volume,lb,Cable Stack,Low-fatigue lat work
+EX0048,Cable Lateral Raise,Accessory,Strength,Cable,Accessory Push,No,Hypertrophy,,,10-20,Very Low,Volume,lb,Cable Stack,Isolation
+EX0049,Cable Front Raise,Accessory,Strength,Cable,Accessory Push,No,Hypertrophy,,,10-20,Very Low,Volume,lb,Cable Stack,Isolation
+EX0050,Cable Rear Delt Fly,Accessory,Strength,Cable,Accessory Pull,No,Hypertrophy,,,10-20,Very Low,Volume,lb,Cable Stack,Isolation
+EX0051,Cable Pull-Through,Accessory,Strength,Cable,Hinge,No,Strength,,,10-20,Low,Volume,lb,Cable Stack,Great hinge pattern with low recovery cost
+EX0052,Cable Pallof Press,Accessory,Prehab,Cable,Core/Stability,Yes,Prehab,,,8-15/side,Very Low,Skill,lb,Cable Stack,Anti-rotation stability
+EX0053,Cable Wood Chop,Accessory,Strength,Cable,Rotation/Core,Yes,Strength,,,8-15/side,Low,Skill,lb,Cable Stack,Athletic rotational work
+EX0054,Cable Lift,Accessory,Strength,Cable,Rotation/Core,Yes,Strength,,,8-15/side,Low,Skill,lb,Cable Stack,Rotational stability
+EX0055,Cable Crunch,Accessory,Strength,Cable,Core,No,Hypertrophy,,,10-20,Low,Volume,lb,Cable Stack,Local fatigue only
+EX0056,Landmine Press,Secondary,Strength,Barbell + Landmine,Vertical Push,Yes,Strength,,,6-12/side,Low,Load,lb,Total Load,One of best adult-life movements
+EX0057,Half-Kneeling Landmine Press,Accessory,Strength,Barbell + Landmine,Vertical Push,Yes,Strength,,,6-12/side,Very Low,Load,lb,Total Load,Stable and shoulder-friendly
+EX0058,Landmine Row,Secondary,Strength,Barbell + Landmine,Horizontal Pull,No,Strength,,,6-12,Low,Load,lb,Total Load,Very recoverable
+EX0059,Meadows Row,Secondary,Strength,Barbell + Landmine,Horizontal Pull,Yes,Strength,,,6-12/side,Moderate,Load,lb,Total Load,More loading/stability demand
+EX0060,Landmine Squat,Secondary,Strength,Barbell + Landmine,Squat,No,Strength,,,6-12,Low-Moderate,Load,lb,Total Load,Great stimulus-to-fatigue ratio
+EX0061,Landmine Reverse Lunge,Secondary,Strength,Barbell + Landmine,Single Leg,Yes,Strength,,,6-10/leg,Moderate,Load,lb,Total Load,Athletic and joint-friendly
+EX0062,Landmine Romanian Deadlift,Secondary,Strength,Barbell + Landmine,Hinge,No,Strength,,,8-12,Moderate,Load,lb,Total Load,Good posterior-chain option
+EX0063,Landmine Rotation,Accessory,Strength,Barbell + Landmine,Rotation/Core,Yes,Strength,,,8-15/side,Low,Skill,lb,Total Load,Athletic rotational training
+EX0064,Landmine Thruster,Conditioning,Conditioning,Barbell + Landmine,Full Body Power,No,Conditioning,,,6-10,High,Density,lb,Total Load,Fatigue concentrator
+EX0065,Pullup,Primary,Strength,Pullup Bar,Vertical Pull,No,Strength,,,5-10,Moderate,Reps,BW,Bodyweight,Depends heavily on proximity to failure
+EX0066,Chinup,Secondary,Strength,Pullup Bar,Vertical Pull,No,Strength,,,5-10,Moderate,Reps,BW,Bodyweight,Usually slightly easier recovery
+EX0067,Neutral-Grip Pullup,Secondary,Strength,Pullup Bar,Vertical Pull,No,Strength,,,5-10,Moderate,Reps,BW,Bodyweight,Elbow-friendly variation
+EX0068,Pushup,Secondary,Strength,Floor,Horizontal Push,No,Strength,,,8-25,Low,Reps,BW,Bodyweight,Highly sustainable
+EX0069,Feet-Elevated Pushup,Secondary,Strength,Bench,Horizontal Push,No,Strength,,,8-20,Moderate,Reps,BW,Bodyweight,Strong progression option
+EX0070,Ring Pushup,Secondary,Strength,Rings,Horizontal Push,No,Strength,,,6-15,Moderate,Reps,BW,Bodyweight,High stabilization demand
+EX0071,Dip,Secondary,Strength,Dip Bars,Horizontal Push,No,Strength,,,5-12,Moderate,Reps,BW,Bodyweight,Can stress shoulders/sternum
+EX0072,Ring Dip,Secondary,Strength,Rings,Horizontal Push,No,Strength,,,3-10,High,Reps,BW,Bodyweight,Significant stabilization + shoulder stress
+EX0073,Inverted Row,Secondary,Strength,Bar/Rings,Horizontal Pull,No,Strength,,,8-20,Low,Reps,BW,Bodyweight,Very recoverable
+EX0074,Ring Row,Secondary,Strength,Rings,Horizontal Pull,No,Strength,,,8-15,Low-Moderate,Reps,BW,Bodyweight,Excellent athletic pull
+EX0075,Pike Pushup,Secondary,Strength,Floor,Vertical Push,No,Strength,,,5-15,Moderate,Reps,BW,Bodyweight,Great bodyweight shoulder work
+EX0076,Handstand Pushup,Secondary,Strength,Wall/Floor,Vertical Push,No,Strength,,,1-8,High,Skill,BW,Bodyweight,Skill + fatigue intensive
+EX0077,Walking Lunge,Accessory,Strength,Floor,Single Leg,Yes,Strength,,,10-20/leg,Moderate,Volume,BW,Bodyweight,Athletic movement
+EX0078,Reverse Lunge,Accessory,Strength,Floor,Single Leg,Yes,Strength,,,8-15/leg,Moderate,Volume,BW,Bodyweight,Lower knee stress
+EX0079,Split Squat,Accessory,Strength,Floor,Single Leg,Yes,Strength,,,8-15/leg,Moderate,Volume,BW,Bodyweight,Lower fatigue than Bulgarians
+EX0080,Jump Squat,Conditioning,Strength,Floor,Power,No,Power,,,3-10,Moderate,Power,BW,Bodyweight,Keep volume controlled
+EX0081,Broad Jump,Conditioning,Strength,Floor,Power,No,Power,,,3-8,Low-Moderate,Power,BW,Bodyweight,Neural/power emphasis
+EX0082,Box Jump,Conditioning,Strength,Box,Power,No,Power,,,3-8,Moderate,Power,BW,Bodyweight,Low volume only
+EX0083,Burpee,Conditioning,Conditioning,Floor,Full Body Conditioning,No,Conditioning,,,5-20,High,Density,BW,Bodyweight,Very systemically taxing
+EX0084,Mountain Climber,Conditioning,Conditioning,Floor,Conditioning/Core,No,Conditioning,,,20-60 sec,Moderate,Density,sec,Time,Good low-equipment conditioning
+EX0085,Bear Crawl,Conditioning,Strength,Floor,Core/Locomotion,No,Strength,,,20-60 sec,Moderate,Density,sec,Time,Great athletic movement
+EX0086,Crab Walk,Accessory,Strength,Floor,Locomotion/Stability,No,Strength,,,20-60 sec,Low-Moderate,Density,sec,Time,Shoulder/trunk coordination
+EX0087,Plank,Accessory,Strength,Floor,Core,No,Strength,,,30-90 sec,Very Low,Time,sec,Time,Stability-focused
+EX0088,Side Plank,Accessory,Strength,Floor,Core,No,Strength,,,20-60 sec,Very Low,Time,sec,Time,Stability-focused
+EX0089,Dead Bug,Mobility,Mobility,Floor,Core,No,Mobility,,,5-15,Very Low,Skill,BW,Bodyweight,Movement quality exercise
+EX0090,Hollow Hold,Accessory,Strength,Floor,Core,No,Strength,,,20-60 sec,Moderate,Time,sec,Time,Significant trunk fatigue
+EX0091,Hollow Rock,Accessory,Strength,Floor,Core,No,Strength,,,10-30,Moderate,Density,BW,Bodyweight,Athletic trunk work
+EX0092,Hanging Knee Raise,Accessory,Strength,Pullup Bar,Core,No,Strength,,,8-20,Low,Reps,BW,Bodyweight,Grip + trunk fatigue
+EX0093,Hanging Leg Raise,Accessory,Strength,Pullup Bar,Core,No,Strength,,,5-15,Moderate,Reps,BW,Bodyweight,More demanding than knee raise
+EX0094,Toes-to-Bar,Conditioning,Strength,Pullup Bar,Core,No,Strength,,,3-15,High,Skill,BW,Bodyweight,Grip + trunk + skill
+EX0095,Bird Dog,Mobility,Prehab,Floor,Core/Stability,No,Prehab,,,5-15,Very Low,Skill,BW,Bodyweight,Recovery/stability movement
+EX0096,Glute Bridge,Mobility,Mobility,Floor,Hinge/Glute,No,Mobility,,,10-25,Very Low,Volume,BW,Bodyweight,Great recovery activation
+EX0097,Single-Leg Glute Bridge,Accessory,Strength,Floor,Hinge/Glute,Yes,Strength,,,8-15,Low,Volume,BW,Bodyweight,Athletic unilateral hinge
+EX0098,Copenhagen Plank,Accessory,Strength,Bench,Adductor/Core,No,Strength,,,10-45 sec,Moderate,Time,sec,Time,Excellent durability exercise
+EX0099,Scap Pushup,Mobility,Prehab,Floor,Shoulder Stability,No,Prehab,,,8-20,Very Low,Skill,BW,Bodyweight,Great warmup/prehab
+EX0100,Wall Slide,Mobility,Mobility,Wall,Shoulder Mobility,No,Mobility,,,5-15,Very Low,Skill,sec,Time,Movement quality
+EX0101,Dead Hang,Mobility,Prehab,Pullup Bar,Grip/Shoulder,No,Prehab,,,20-90 sec,Very Low,Time,sec,Time,Recovery/mobility
+EX0102,Active Hang,Mobility,Prehab,Pullup Bar,Grip/Scapular Stability,No,Prehab,,,10-60 sec,Low,Time,sec,Time,Great shoulder health movement
+EX0103,Landmine Split Squat,Secondary,Strength,Barbell + Landmine,Single Leg,Yes,Strength,,,6-10/leg,Moderate,Load,lb,Total Load,Athletic unilateral lower-body option
+EX0104,Single-Arm Landmine Row,Secondary,Strength,Barbell + Landmine,Horizontal Pull,Yes,Strength,,,6-12/side,Low-Moderate,Load,lb,Total Load,Unilateral landmine row variation
+EX0105,Low Cable Fly,Accessory,Strength,Cable,Horizontal Push,No,Hypertrophy,,,10-20,Very Low,Volume,lb,Cable Stack,Low-to-high chest fly
+EX0106,High Cable Fly,Accessory,Strength,Cable,Horizontal Push,No,Hypertrophy,,,10-20,Very Low,Volume,lb,Cable Stack,High-to-low chest fly
+EX0107,Cable Pullover,Accessory,Strength,Cable,Vertical Pull,No,Hypertrophy,,,10-20,Very Low,Volume,lb,Cable Stack,Low-fatigue lat/serratus work
+EX0108,Cable External Rotation,Prehab,Prehab,Cable,Shoulder Health,Yes,Prehab,,,10-20/side,Very Low,Volume,lb,Cable Stack,Rotator cuff external rotation
+EX0109,Cable Internal Rotation,Prehab,Prehab,Cable,Shoulder Health,Yes,Prehab,,,10-20/side,Very Low,Volume,lb,Cable Stack,Rotator cuff internal rotation
+EX0110,Cable Upright Row,Accessory,Strength,Cable,Accessory Pull,No,Hypertrophy,,,8-15,Low,Volume,lb,Cable Stack,Use only if shoulders tolerate it
+EX0111,KB Push Press,Secondary,Strength,Kettlebell,Vertical Push,Yes,Power,,,3-8/side,Moderate,Power,kg,Per Hand,Explosive single-arm press
+EX0112,Double KB Push Press,Secondary,Strength,Kettlebell,Vertical Push,No,Power,,,3-8,High,Power,kg,Per Hand,Explosive double press
+EX0113,KB Strict Press,Secondary,Strength,Kettlebell,Vertical Push,Yes,Strength,,,3-8/side,Moderate,Load,kg,Per Hand,Strict single-arm overhead press
+EX0114,Double KB Strict Press,Secondary,Strength,Kettlebell,Vertical Push,No,Strength,,,3-8,High,Load,kg,Per Hand,Strict double overhead press
+EX0115,Double KB Romanian Deadlift,Secondary,Strength,Kettlebell,Hinge,No,Strength,,,8-12,Moderate,Load,kg,Per Hand,Low complexity posterior-chain work
+EX0116,Double KB Deadlift,Secondary,Strength,Kettlebell,Hinge,No,Strength,,,6-12,Moderate,Load,kg,Per Hand,Manageable hinge variation
+EX0117,Double KB Walking Lunge,Secondary,Strength,Kettlebell,Single Leg,Yes,Strength,,,8-20/leg,High,Load,kg,Per Hand,Loaded unilateral gait pattern
+EX0118,KB Overhead Carry,Accessory,Prehab,Kettlebell,Carry,Yes,Prehab,,,20-60 sec/side,Low-Moderate,Time,sec,Time,Shoulder stability carry
+EX0119,Farmer Carry,Accessory,Strength,Dumbbell/Kettlebell,Carry,No,Strength,,,30-90 sec,Moderate,Time,sec,Time,General heavy carry
+EX0120,Suitcase Carry,Accessory,Prehab,Dumbbell/Kettlebell,Anti-Rotation,Yes,Prehab,,,30-90 sec/side,Low,Time,sec,Time,Anti-lateral-flexion trunk work
+EX0121,Front Rack Carry,Accessory,Strength,Kettlebell,Carry,No,Strength,,,30-90 sec,Moderate,Time,sec,Time,High bracing demand
+EX0122,Waiter Carry,Accessory,Prehab,Kettlebell/Dumbbell,Shoulder Health,Yes,Prehab,,,20-60 sec/side,Low,Time,sec,Time,Overhead stability carry
+EX0123,Overhead Carry,Accessory,Prehab,Kettlebell/Dumbbell,Shoulder Health,Yes,Prehab,,,20-60 sec/side,Low-Moderate,Time,sec,Time,Loaded overhead stability
+EX0124,Offset Carry,Accessory,Prehab,Kettlebell/Dumbbell,Anti-Rotation,Yes,Prehab,,,30-90 sec/side,Moderate,Time,sec,Time,Asymmetric loaded carry
+EX0125,Step-Up,Secondary,Strength,Box/Bench,Single Leg,Yes,Strength,,,8-12/leg,Moderate,Load,BW,Bodyweight,Cycling-friendly unilateral strength
+EX0126,Lateral Step-Up,Accessory,Prehab,Box/Bench,Single Leg,Yes,Prehab,,,8-12/leg,Moderate,Load,BW,Bodyweight,Frontal-plane hip/knee durability
+EX0127,Rear Foot Elevated Split Squat,Secondary,Strength,Bench + Dumbbells,Single Leg,Yes,Strength,,,6-10/leg,Very High,Load,lb,Per Hand,Same family as Bulgarian split squat
+EX0128,Single-Leg RDL,Secondary,Strength,Dumbbell/Kettlebell,Hinge,Yes,Strength,,,6-12/leg,Moderate,Load,lb,Per Hand,Hip stability and posterior-chain work
+EX0129,Spanish Squat,Prehab,Prehab,Strap/Band,Knee Health,No,Prehab,,,20-60 sec,Low,Time,sec,Time,Quad tendon/knee-friendly isometric
+EX0130,Terminal Knee Extension,Prehab,Prehab,Band,Knee Health,Yes,Prehab,,,10-20/leg,Very Low,Volume,None,Band Resistance,Knee extension control
+EX0131,Peterson Step-Up,Prehab,Prehab,Step,Knee Health,Yes,Prehab,,,6-12/leg,Low-Moderate,Volume,BW,Bodyweight,Knee/VMO durability
+EX0132,Poliquin Step-Up,Prehab,Prehab,Step,Knee Health,Yes,Prehab,,,6-12/leg,Low-Moderate,Volume,BW,Bodyweight,Knee/ankle durability
+EX0133,Tibialis Raise,Prehab,Prehab,Wall/Floor,Ankle Health,No,Prehab,,,15-30,Very Low,Volume,BW,Bodyweight,Shin/ankle resilience
+EX0134,Toe Raise,Prehab,Prehab,Wall/Floor,Ankle Health,No,Prehab,,,15-30,Very Low,Volume,BW,Bodyweight,Anterior lower-leg work
+EX0135,Standing Calf Raise,Accessory,Strength,Bodyweight/Dumbbell,Ankle Health,No,Strength,,,10-25,Low,Volume,BW,Bodyweight,Calf/ankle capacity
+EX0136,Seated Calf Raise,Accessory,Strength,Bench/Dumbbell,Ankle Health,No,Strength,,,10-25,Low,Volume,BW,Bodyweight,Soleus-biased calf work
+EX0137,Single Leg Balance,Prehab,Prehab,Floor,Ankle Health,Yes,Prehab,,,20-60 sec/side,Very Low,Time,sec,Time,Foot/ankle proprioception
+EX0138,Short Foot Exercise,Prehab,Prehab,Floor,Ankle Health,No,Prehab,,,5-15,Very Low,Skill,BW,Bodyweight,Intrinsic foot strength
+EX0139,McGill Curl-Up,Prehab,Prehab,Floor,Core,No,Prehab,,,5-15,Very Low,Skill,BW,Bodyweight,Low-back-friendly core drill
+EX0140,Ab Wheel Rollout,Accessory,Strength,Ab Wheel,Core,No,Strength,,,5-15,Moderate-High,Reps,BW,Bodyweight,High-tension anterior core
+EX0141,Russian Twist,Accessory,Conditioning,Floor,Rotation,No,Conditioning,,,10-30,Low-Moderate,Volume,BW,Bodyweight,Rotational trunk work
+EX0142,Clamshell,Prehab,Prehab,Band,Hip Stability,Yes,Prehab,,,10-25/side,Very Low,Volume,None,Band Resistance,Glute med activation
+EX0143,Monster Walk,Prehab,Prehab,Band,Hip Stability,No,Prehab,,,10-30 steps,Low,Volume,None,Band Resistance,Lateral hip stability
+EX0144,Lateral Band Walk,Prehab,Prehab,Band,Hip Stability,No,Prehab,,,10-30 steps,Low,Volume,None,Band Resistance,Glute med endurance
+EX0145,Hip Airplane,Prehab,Prehab,Floor,Hip Stability,Yes,Prehab,,,3-8/side,Low-Moderate,Skill,BW,Bodyweight,Hip control and balance
+EX0146,90/90 Hip Flow,Mobility,Mobility,Floor,Mobility,Yes,Mobility,,,5-10/side,Very Low,Skill,sec,Time,Hip internal/external rotation flow
+EX0147,90/90 Hold,Mobility,Mobility,Floor,Mobility,Yes,Mobility,,,20-60 sec/side,Very Low,Time,sec,Time,Static hip rotation hold
+EX0148,Pigeon Stretch,Mobility,Mobility,Floor,Mobility,Yes,Mobility,,,30-90 sec/side,Very Low,Time,sec,Time,Hip external rotation stretch
+EX0149,Couch Stretch,Mobility,Mobility,Wall/Bench,Mobility,Yes,Mobility,,,30-120 sec/side,Very Low,Time,sec,Time,Hip flexor/quad stretch
+EX0150,Frog Stretch,Mobility,Mobility,Floor,Mobility,No,Mobility,,,30-120 sec,Very Low,Time,sec,Time,Adductor mobility
+EX0151,Adductor Rock Back,Mobility,Mobility,Floor,Mobility,Yes,Mobility,,,8-15/side,Very Low,Skill,sec,Time,Adductor mobility drill
+EX0152,Standing Hamstring Stretch,Mobility,Mobility,Floor,Mobility,Yes,Mobility,,,30-90 sec/side,Very Low,Time,sec,Time,Hamstring mobility
+EX0153,Band Hamstring Stretch,Mobility,Mobility,Band,Mobility,Yes,Mobility,,,30-90 sec/side,Very Low,Time,sec,Time,Supine hamstring stretch with band
+EX0154,Knee Over Toe Ankle Mobilization,Mobility,Mobility,Wall/Floor,Ankle Health,Yes,Mobility,,,8-15/side,Very Low,Skill,BW,Bodyweight,Ankle dorsiflexion mobility
+EX0155,Calf Stretch,Mobility,Mobility,Wall/Floor,Ankle Health,Yes,Mobility,,,30-90 sec/side,Very Low,Time,sec,Time,Gastrocnemius stretch
+EX0156,Soleus Stretch,Mobility,Mobility,Wall/Floor,Ankle Health,Yes,Mobility,,,30-90 sec/side,Very Low,Time,sec,Time,Bent-knee calf stretch
+EX0157,Open Book,Mobility,Mobility,Floor,Mobility,Yes,Mobility,,,5-15/side,Very Low,Skill,sec,Time,Thoracic rotation drill
+EX0158,Thoracic Rotation,Mobility,Mobility,Floor,Mobility,Yes,Mobility,,,5-15/side,Very Low,Skill,sec,Time,General T-spine rotation
+EX0159,Thread The Needle,Mobility,Mobility,Floor,Mobility,Yes,Mobility,,,5-15/side,Very Low,Skill,sec,Time,Thoracic/shoulder mobility
+EX0160,Cat Cow,Mobility,Mobility,Floor,Mobility,No,Mobility,,,5-15,Very Low,Skill,sec,Time,Spinal mobility
+EX0161,Shoulder CARs,Mobility,Mobility,Floor,Shoulder Health,Yes,Mobility,,,3-8/side,Very Low,Skill,BW,Bodyweight,Controlled shoulder articulation
+EX0162,Band Shoulder Dislocates,Mobility,Mobility,Band,Shoulder Health,No,Mobility,,,8-20,Very Low,Skill,None,Band Resistance,Shoulder mobility with band
+EX0163,Band Pull-Apart,Prehab,Prehab,Band,Shoulder Health,No,Prehab,,,12-25,Very Low,Volume,None,Band Resistance,Upper-back and shoulder health
+EX0164,Cuban Press,Prehab,Prehab,Dumbbells,Shoulder Health,No,Prehab,,,8-15,Low,Volume,lb,Per Hand,Shoulder external rotation/press pattern
+EX0165,Neck Flexion,Prehab,Prehab,Floor/Bench,Neck,No,Prehab,,,10-20,Very Low,Volume,BW,Bodyweight,Neck flexor capacity
+EX0166,Neck Extension,Prehab,Prehab,Floor/Bench,Neck,No,Prehab,,,10-20,Very Low,Volume,BW,Bodyweight,Neck extensor capacity
+EX0167,Neck Lateral Flexion,Prehab,Prehab,Floor/Bench,Neck,Yes,Prehab,,,10-20/side,Very Low,Volume,BW,Bodyweight,Side neck strength
+EX0168,Neck Rotation,Prehab,Prehab,Floor/Bench,Neck,Yes,Prehab,,,10-20/side,Very Low,Volume,BW,Bodyweight,Neck rotation control
+EX0169,Easy Walk,Recovery,Recovery,Outdoor/Treadmill,Recovery,No,Recovery,,,10-60 min,Very Low,Time,sec,Time,Low-stress recovery activity
+EX0170,Light Zone 1 Spin,Recovery,Recovery,Bike,Recovery,No,Recovery,,,10-60 min,Very Low,Time,sec,Time,Easy cycling recovery
+EX0171,Foam Rolling,Recovery,Recovery,Foam Roller,Recovery,No,Recovery,,,5-15 min,Very Low,Time,sec,Time,Soft tissue recovery work
+EX0172,Mobility Circuit,Recovery,Recovery,Bodyweight,Recovery,No,Recovery,,,5-20 min,Very Low,Time,sec,Time,Easy mixed mobility flow
+EX0173,Air Squat,Accessory,Strength,Bodyweight,Squat,No,Strength,,,10-20,Very Low,Reps,BW,Bodyweight,
+EX0174,Bodyweight Squat Hold,Accessory,Mobility,Bodyweight,Mobility,No,Mobility,,,30-60 sec,Very Low,Time,sec,Time,
+EX0175,Goblet Squat Hold,Accessory,Mobility,Kettlebell,Mobility,No,Mobility,,,30-60 sec,Very Low,Time,sec,Time,
+EX0176,KB Deadlift,Secondary,Strength,Kettlebell,Hinge,No,Strength,,,5-12,Low,Load,kg,Per Hand,
+EX0177,Single-Arm KB Row,Secondary,Strength,Kettlebell,Horizontal Pull,Yes,Strength,,,6-15,Low,Load,kg,Per Hand,
+EX0178,DB Farmer Carry,Accessory,Conditioning,Dumbbell,Carry,No,Conditioning,,,60-200 ft,Moderate,Distance,lb,Per Hand,
+EX0179,DB Suitcase Carry,Accessory,Conditioning,Dumbbell,Carry,Yes,Conditioning,,,40-100 ft/side,Moderate,Distance,lb,Per Hand,
+EX0180,Band Row,Accessory,Prehab,Band,Horizontal Pull,No,Prehab,,,10-20,Very Low,Reps,None,Band Resistance,
+EX0181,Band Lat Pulldown,Accessory,Prehab,Band,Vertical Pull,No,Prehab,,,10-20,Very Low,Reps,None,Band Resistance,
+EX0182,Band Face Pull,Accessory,Prehab,Band,Shoulder Health,No,Prehab,,,10-20,Very Low,Reps,None,Band Resistance,
+EX0183,Band Tricep Pushdown,Accessory,Strength,Band,Accessory,No,Hypertrophy,,,10-20,Very Low,Reps,None,Band Resistance,
+EX0184,Band External Rotation,Accessory,Prehab,Band,Shoulder Health,Yes,Prehab,,,10-20,Very Low,Reps,None,Band Resistance,
+EX0185,Band Internal Rotation,Accessory,Prehab,Band,Shoulder Health,Yes,Prehab,,,10-20,Very Low,Reps,None,Band Resistance,
+EX0186,Incline Pushup,Accessory,Strength,Bodyweight,Horizontal Push,No,Strength,,,8-20,Low,Reps,BW,Bodyweight,
+EX0187,Eccentric Pullup,Accessory,Strength,Bodyweight,Vertical Pull,No,Strength,,,3-8,Moderate,Reps,BW,Bodyweight,
+EX0188,Scap Pullup,Accessory,Prehab,Bodyweight,Shoulder Health,No,Prehab,,,5-15,Very Low,Reps,BW,Bodyweight,
+EX0189,World's Greatest Stretch,Accessory,Mobility,Bodyweight,Mobility,No,Mobility,,,30-60 sec,Very Low,Time,sec,Time,
+EX0190,Hip Flexor Rock Back,Accessory,Mobility,Bodyweight,Mobility,No,Mobility,,,30-60 sec,Very Low,Time,sec,Time,
+EX0191,Deep Squat Pry,Accessory,Mobility,Kettlebell,Mobility,No,Mobility,,,30-60 sec,Very Low,Time,sec,Time,
+EX0192,Lat Stretch,Accessory,Mobility,Bodyweight,Mobility,No,Mobility,,,30-60 sec,Very Low,Time,sec,Time,
+EX0193,Pec Stretch,Accessory,Mobility,Bodyweight,Mobility,No,Mobility,,,30-60 sec,Very Low,Time,sec,Time,
+EX0194,Child's Pose Lat Reach,Accessory,Mobility,Bodyweight,Mobility,No,Mobility,,,30-60 sec,Very Low,Time,sec,Time,
+EX0195,Downward Dog Calf Pedal,Accessory,Mobility,Bodyweight,Mobility,No,Mobility,,,30-60 sec,Very Low,Time,sec,Time,
+EX0196,Wrist CARs,Accessory,Mobility,Bodyweight,Mobility,No,Mobility,,,5-10,Very Low,Reps,sec,Time,
+EX0197,Ankle CARs,Accessory,Mobility,Bodyweight,Ankle Health,No,Mobility,,,5-10,Very Low,Reps,BW,Bodyweight,
+EX0198,Shoulder Extension Stretch,Accessory,Mobility,Bodyweight,Mobility,No,Mobility,,,30-60 sec,Very Low,Time,sec,Time,
+EX0199,Breathing Drill,Accessory,Recovery,Bodyweight,Recovery,No,Recovery,,,2-5 min,Very Low,Time,sec,Time,
+EX0200,Box Breathing,Accessory,Recovery,Bodyweight,Recovery,No,Recovery,,,2-5 min,Very Low,Time,sec,Time,
+EX0201,Crocodile Breathing,Accessory,Recovery,Bodyweight,Recovery,No,Recovery,,,2-5 min,Very Low,Time,sec,Time,
+EX0202,Legs Up Wall,Accessory,Recovery,Bodyweight,Recovery,No,Recovery,,,2-10 min,Very Low,Time,sec,Time,
+EX0203,Easy Mobility Flow,Accessory,Recovery,Bodyweight,Recovery,No,Recovery,,,5-15 min,Very Low,Time,sec,Time,
+EX0204,Cooldown Walk,Accessory,Recovery,Bodyweight,Recovery,No,Recovery,,,5-20 min,Very Low,Time,sec,Time,
+EX0205,Cooldown Spin,Accessory,Recovery,Bike,Recovery,No,Recovery,,,5-20 min,Very Low,Time,sec,Time,
