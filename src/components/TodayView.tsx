@@ -18,9 +18,10 @@ import {
   CheckCircle2, 
   Settings, 
   Clock,
+  Play,
   HelpCircle
 } from 'lucide-react';
-import { collection, getDocs, doc, getDoc, query, orderBy, setDoc, serverTimestamp, writeBatch, where } from 'firebase/firestore';
+import { collection, getDocs, doc, getDoc, query, orderBy, setDoc, serverTimestamp, writeBatch, where, runTransaction } from 'firebase/firestore';
 import { db } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import { WorkoutRecord, WorkoutExercise, SetLog, BlockType, CompletionStatus, WorkoutStatus } from '../types';
@@ -63,6 +64,11 @@ export default function TodayView() {
   const [isCancelling, setIsCancelling] = useState(false);
   const [cancellationError, setCancellationError] = useState<string | null>(null);
 
+  // Workout start / active duration states
+  const [isStarting, setIsStarting] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
+  const [elapsedNow, setElapsedNow] = useState(() => Date.now());
+
   // Diagnostics states
   const [showDiagnostics, setShowDiagnostics] = useState(false);
   const [testLogs, setTestLogs] = useState<string[]>([]);
@@ -80,6 +86,14 @@ export default function TodayView() {
       window.removeEventListener('offline', handleOffline);
     };
   }, []);
+
+  useEffect(() => {
+    if (workout?.workoutStatus !== WorkoutStatus.InProgress || !workout.startedAt) return;
+
+    setElapsedNow(Date.now());
+    const intervalId = window.setInterval(() => setElapsedNow(Date.now()), 1000);
+    return () => window.clearInterval(intervalId);
+  }, [workout?.workoutStatus, workout?.startedAt]);
 
   const getLocalDateString = () => {
     const d = new Date();
@@ -405,6 +419,79 @@ export default function TodayView() {
       return parseInt(trimmed, 10);
     }
     return null;
+  };
+
+  const timestampToMillis = (value: any): number | null => {
+    if (!value) return null;
+    if (typeof value.toMillis === 'function') return value.toMillis();
+    if (value instanceof Date) return value.getTime();
+    if (typeof value === 'number') return value;
+    if (typeof value === 'string') {
+      const parsed = Date.parse(value);
+      return Number.isNaN(parsed) ? null : parsed;
+    }
+    if (typeof value.seconds === 'number') return value.seconds * 1000;
+    return null;
+  };
+
+  const formatElapsedDuration = (startValue: any, endMillis = elapsedNow): string | null => {
+    const startMillis = timestampToMillis(startValue);
+    if (startMillis === null) return null;
+
+    const totalSeconds = Math.max(0, Math.floor((endMillis - startMillis) / 1000));
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    return hours > 0
+      ? `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
+      : `${minutes}:${String(seconds).padStart(2, '0')}`;
+  };
+
+  const handleStartWorkout = async () => {
+    if (!user || !workout || isStarting) return;
+
+    setIsStarting(true);
+    setStartError(null);
+
+    try {
+      const workoutRef = doc(db, 'users', user.uid, 'workouts', workout.workoutId);
+
+      await runTransaction(db, async (transaction) => {
+        const snapshot = await transaction.get(workoutRef);
+        if (!snapshot.exists()) {
+          throw new Error('Workout no longer exists.');
+        }
+
+        const current = snapshot.data() as WorkoutRecord;
+        if (current.workoutStatus === WorkoutStatus.InProgress) return;
+        if (current.workoutStatus !== WorkoutStatus.Planned) {
+          throw new Error(`Only a Planned workout can be started. Current status: ${current.workoutStatus}.`);
+        }
+
+        const updates: Record<string, any> = {
+          workoutStatus: WorkoutStatus.InProgress,
+          updatedAt: serverTimestamp(),
+        };
+        if (!current.startedAt) updates.startedAt = serverTimestamp();
+
+        transaction.update(workoutRef, updates);
+      });
+
+      setWorkout(prev => prev ? {
+        ...prev,
+        workoutStatus: WorkoutStatus.InProgress,
+        startedAt: prev.startedAt || new Date(),
+        updatedAt: new Date(),
+      } : null);
+      setElapsedNow(Date.now());
+      await fetchTodayWorkoutQuiet();
+    } catch (err: any) {
+      console.error('Workout start failed:', err);
+      setStartError(err.message || String(err));
+    } finally {
+      setIsStarting(false);
+    }
   };
 
   const cleanWorkoutPayload = (w: any, status?: string, startedAt?: any) => {
@@ -1078,6 +1165,13 @@ export default function TodayView() {
 
   const handleSetDone = async (exercise: WorkoutExercise, set: SetLog) => {
     if (!user || !workout) return;
+    if (workout.workoutStatus !== WorkoutStatus.InProgress) {
+      setWriteError(prev => ({
+        ...prev,
+        [`${exercise.workoutExerciseId}_${set.setId}`]: 'Start the workout before logging sets.'
+      }));
+      return;
+    }
 
     const setId = set.setId;
     const compositeKey = `${exercise.workoutExerciseId}_${setId}`;
@@ -1090,7 +1184,6 @@ export default function TodayView() {
     setWriteError(prev => ({ ...prev, [compositeKey]: null }));
 
     try {
-      const isPlanned = workout.workoutStatus === WorkoutStatus.Planned;
       const isDurationBased = exercise.targetDurationSec !== null && exercise.targetDurationSec > 0;
 
       let actualLoadValue: number | null = null;
@@ -1175,17 +1268,6 @@ export default function TodayView() {
         };
       });
 
-      if (isPlanned) {
-        setWorkout(prev => {
-          if (!prev) return null;
-          return {
-            ...prev,
-            workoutStatus: WorkoutStatus.InProgress,
-            startedAt: prev.startedAt || new Date()
-          };
-        });
-      }
-
       // References
       const workoutId = workout.workoutId;
       const workoutRef = doc(db, 'users', user.uid, 'workouts', workoutId);
@@ -1194,15 +1276,9 @@ export default function TodayView() {
       // Perform set update promise
       const setWritePromise = setDoc(setRef, setLogPayload);
 
-      // Perform workout status start-behavior update promise if first completion
-      let workoutWritePromise = Promise.resolve();
-      if (isPlanned) {
-        const workoutPayload = cleanWorkoutPayload(workout, 'In Progress', serverTimestamp());
-        workoutWritePromise = setDoc(workoutRef, workoutPayload);
-      } else {
-        const workoutPayload = cleanWorkoutPayload(workout);
-        workoutWritePromise = setDoc(workoutRef, workoutPayload);
-      }
+      // Keep the parent workout's updatedAt current without changing its start timestamp or status.
+      const workoutPayload = cleanWorkoutPayload(workout);
+      const workoutWritePromise = setDoc(workoutRef, workoutPayload);
 
       const savePromise = Promise.all([workoutWritePromise, setWritePromise]);
 
@@ -1560,9 +1636,9 @@ export default function TodayView() {
                       Skipped
                     </div>
                   ) : (
-                    workout.workoutStatus === WorkoutStatus.Completed ? (
+                    workout.workoutStatus !== WorkoutStatus.InProgress ? (
                       <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-lg">
-                        Pending
+                        {workout.workoutStatus === WorkoutStatus.Planned ? 'Start First' : 'Pending'}
                       </div>
                     ) : (
                       <button
@@ -1833,6 +1909,45 @@ export default function TodayView() {
         <div className="flex items-center gap-2 p-3.5 bg-amber-50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900/30 rounded-xl text-xs font-semibold">
           <WifiOff className="w-4 h-4 text-amber-500 shrink-0 animate-bounce" />
           <span>Offline mode — workout exercises loaded securely from Firestore local cache.</span>
+        </div>
+      )}
+
+      {workout.workoutStatus === WorkoutStatus.Planned && (
+        <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 shadow-sm space-y-3">
+          <button
+            id="btn-start-workout"
+            onClick={handleStartWorkout}
+            disabled={isStarting || isOffline}
+            className="w-full px-8 py-4 bg-zinc-950 text-zinc-50 hover:bg-zinc-900 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 font-extrabold text-base rounded-2xl shadow-lg transition-all active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isStarting ? <RefreshCw className="w-5 h-5 animate-spin" /> : <Play className="w-5 h-5 fill-current" />}
+            <span>{isStarting ? 'Starting…' : 'Start Workout'}</span>
+          </button>
+          {isOffline && (
+            <p className="text-xs text-amber-700 dark:text-amber-300 text-center">Connect to the internet to start this workout accurately.</p>
+          )}
+          {startError && (
+            <p className="text-xs text-red-700 dark:text-red-300 text-center">{startError}</p>
+          )}
+        </div>
+      )}
+
+      {workout.workoutStatus === WorkoutStatus.InProgress && (
+        <div className="flex items-center justify-between gap-4 p-4 bg-emerald-50 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900/40 rounded-2xl shadow-sm">
+          <div className="flex items-center gap-3">
+            <span className="relative flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+            </span>
+            <div>
+              <p className="text-sm font-extrabold text-emerald-900 dark:text-emerald-200">Workout in progress</p>
+              <p className="text-xs text-emerald-700 dark:text-emerald-400">Your start time is saved and this session can be resumed after closing the app.</p>
+            </div>
+          </div>
+          <div className="shrink-0 text-right">
+            <p className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-mono">Elapsed</p>
+            <p className="text-xl font-black tabular-nums text-emerald-950 dark:text-emerald-100">{formatElapsedDuration(workout.startedAt) || '0:00'}</p>
+          </div>
         </div>
       )}
 
@@ -2123,13 +2238,15 @@ export default function TodayView() {
       {/* Workout actions */}
       {(workout.workoutStatus === WorkoutStatus.Planned || workout.workoutStatus === WorkoutStatus.InProgress) && (
         <div className="flex flex-col sm:flex-row justify-center gap-3 pt-6">
-          <button
-            id="btn-finish-workout"
-            onClick={openFinishWorkout}
-            className="w-full sm:w-auto px-8 py-4 bg-zinc-950 text-zinc-50 hover:bg-zinc-900 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 font-extrabold text-base rounded-2xl shadow-lg transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>Finish Workout</span>
-          </button>
+          {workout.workoutStatus === WorkoutStatus.InProgress && (
+            <button
+              id="btn-finish-workout"
+              onClick={openFinishWorkout}
+              className="w-full sm:w-auto px-8 py-4 bg-zinc-950 text-zinc-50 hover:bg-zinc-900 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 font-extrabold text-base rounded-2xl shadow-lg transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Finish Workout</span>
+            </button>
+          )}
 
           <button
             id="btn-cancel-workout"
