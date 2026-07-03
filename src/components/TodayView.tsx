@@ -58,6 +58,11 @@ export default function TodayView() {
   const [completionError, setCompletionError] = useState<string | null>(null);
   const [showSyncPendingMessage, setShowSyncPendingMessage] = useState(false);
 
+  // Workout cancellation states
+  const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
+  const [isCancelling, setIsCancelling] = useState(false);
+  const [cancellationError, setCancellationError] = useState<string | null>(null);
+
   // Diagnostics states
   const [showDiagnostics, setShowDiagnostics] = useState(false);
   const [testLogs, setTestLogs] = useState<string[]>([]);
@@ -619,6 +624,101 @@ export default function TodayView() {
       // Note: Do not clear local backup on error! Do not trap the user.
     } finally {
       setIsCompleting(false);
+    }
+  };
+
+  const handleCancelWorkout = async () => {
+    if (!user || !workout) return;
+
+    setIsCancelling(true);
+    setCancellationError(null);
+
+    try {
+      const batch = writeBatch(db);
+      const nowTimestamp = serverTimestamp();
+      const workoutId = workout.workoutId;
+      const workoutRef = doc(db, 'users', user.uid, 'workouts', workoutId);
+
+      // Partial update preserves all existing workout fields, including startedAt,
+      // session feedback, notes, coaching content, warmup, and cooldown.
+      batch.update(workoutRef, {
+        workoutStatus: WorkoutStatus.Cancelled,
+        completedAt: null,
+        updatedAt: nowTimestamp,
+      });
+
+      // Preserve Completed and already Skipped sets. Only Pending sets are changed.
+      for (const ex of exercises) {
+        const exSets = setsMap[ex.workoutExerciseId] || [];
+
+        for (const set of exSets) {
+          if (set.completionStatus !== CompletionStatus.Pending) continue;
+
+          const setRef = doc(
+            db,
+            'users',
+            user.uid,
+            'workouts',
+            workoutId,
+            'exercises',
+            ex.workoutExerciseId,
+            'sets',
+            set.setId
+          );
+
+          batch.update(setRef, {
+            completionStatus: CompletionStatus.Skipped,
+            completedAt: null,
+            updatedAt: nowTimestamp,
+          });
+        }
+      }
+
+      await batch.commit();
+
+      // Optimistic local update while the full Today query refreshes.
+      setWorkout(prev => prev ? {
+        ...prev,
+        workoutStatus: WorkoutStatus.Cancelled,
+        completedAt: null,
+      } : null);
+
+      setSetsMap(prev => {
+        const nextSetsMap = { ...prev };
+
+        for (const ex of exercises) {
+          const currentSets = nextSetsMap[ex.workoutExerciseId];
+          if (!currentSets) continue;
+
+          nextSetsMap[ex.workoutExerciseId] = currentSets.map(set =>
+            set.completionStatus === CompletionStatus.Pending
+              ? {
+                  ...set,
+                  completionStatus: CompletionStatus.Skipped,
+                  completedAt: null,
+                  updatedAt: new Date(),
+                }
+              : set
+          );
+        }
+
+        return nextSetsMap;
+      });
+
+      setIsCancelModalOpen(false);
+
+      // Full refresh removes Cancelled workouts from Today's eligible list.
+      await fetchTodayWorkout();
+    } catch (err: any) {
+      console.error('Workout cancellation failed:', err);
+
+      if (err.message && err.message.includes('permission-denied')) {
+        setCancellationError('Permission Denied: Your security configuration blocks this action.');
+      } else {
+        setCancellationError(err.message || String(err));
+      }
+    } finally {
+      setIsCancelling(false);
     }
   };
 
@@ -2020,9 +2120,9 @@ export default function TodayView() {
         />
       )}
 
-      {/* Finish Workout Button */}
+      {/* Workout actions */}
       {(workout.workoutStatus === WorkoutStatus.Planned || workout.workoutStatus === WorkoutStatus.InProgress) && (
-        <div className="flex justify-center pt-6">
+        <div className="flex flex-col sm:flex-row justify-center gap-3 pt-6">
           <button
             id="btn-finish-workout"
             onClick={openFinishWorkout}
@@ -2030,6 +2130,89 @@ export default function TodayView() {
           >
             <span>Finish Workout</span>
           </button>
+
+          <button
+            id="btn-cancel-workout"
+            onClick={() => {
+              setCancellationError(null);
+              setIsCancelModalOpen(true);
+            }}
+            className="w-full sm:w-auto px-8 py-4 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 border border-red-200 dark:border-red-900/50 font-extrabold text-base rounded-2xl shadow-sm transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Cancel Workout</span>
+          </button>
+        </div>
+      )}
+
+      {/* Cancel Workout Modal */}
+      {isCancelModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
+          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden">
+            <div className="p-6 border-b border-zinc-150 dark:border-zinc-800 flex justify-between items-center bg-zinc-50/50 dark:bg-zinc-950/20">
+              <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-50">
+                Cancel This Workout?
+              </h3>
+              <button
+                disabled={isCancelling}
+                onClick={() => setIsCancelModalOpen(false)}
+                className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all cursor-pointer disabled:opacity-50"
+              >
+                <span className="text-xl font-bold font-sans">&times;</span>
+              </button>
+            </div>
+
+            <div className="p-6 space-y-5">
+              {cancellationError && (
+                <div className="p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 rounded-2xl flex items-start gap-3">
+                  <AlertTriangle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <span className="text-xs font-bold text-red-800 dark:text-red-400 uppercase tracking-wide">
+                      Error Cancelling Workout
+                    </span>
+                    <p className="text-xs text-red-700 dark:text-red-300">
+                      {cancellationError}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                This workout will be marked <strong>Cancelled</strong> and will not be counted as a completed workout.
+              </p>
+
+              <ul className="text-sm text-zinc-600 dark:text-zinc-400 space-y-2 list-disc pl-5">
+                <li>Completed sets will be preserved.</li>
+                <li>Already skipped sets will be preserved.</li>
+                <li>Remaining pending sets will be marked skipped.</li>
+                <li>No workout, exercise, or set records will be deleted.</li>
+              </ul>
+            </div>
+
+            <div className="p-6 border-t border-zinc-150 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/20 flex flex-col sm:flex-row sm:justify-end gap-3">
+              <button
+                disabled={isCancelling}
+                onClick={() => setIsCancelModalOpen(false)}
+                className="py-3 px-5 border border-zinc-200 dark:border-zinc-750 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-850 rounded-xl font-bold text-xs cursor-pointer transition-all disabled:opacity-50"
+              >
+                Keep Workout
+              </button>
+
+              <button
+                disabled={isCancelling}
+                onClick={handleCancelWorkout}
+                className="py-3 px-6 bg-red-700 text-white hover:bg-red-800 dark:bg-red-600 dark:hover:bg-red-500 rounded-xl font-black text-xs cursor-pointer transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                {isCancelling ? (
+                  <>
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    <span>Cancelling...</span>
+                  </>
+                ) : (
+                  <span>Confirm Cancel Workout</span>
+                )}
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

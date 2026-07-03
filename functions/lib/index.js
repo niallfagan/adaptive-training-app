@@ -39,10 +39,14 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.app = exports.coachingApi = void 0;
 exports.setTestDb = setTestDb;
 const https_1 = require("firebase-functions/v2/https");
+const params_1 = require("firebase-functions/params");
 const admin = __importStar(require("firebase-admin"));
 const express_1 = __importDefault(require("express"));
 const auth_1 = require("./auth");
 const coachingContextService_1 = require("./coachingContextService");
+// Define secrets to be securely managed by GCP Secret Manager in production
+const coachApiKey = (0, params_1.defineSecret)('COACH_API_KEY');
+const authorizedUserUid = (0, params_1.defineSecret)('AUTHORIZED_USER_UID');
 // Initialize Firebase Admin SDK
 if (admin.apps.length === 0) {
     admin.initializeApp();
@@ -84,8 +88,9 @@ app.get('/api/v1/coaching-context', auth_1.authenticateApiKey, async (req, res) 
         const programState = await service.getLatestProgramState(userId);
         // Fetch separate, bounded, deterministically ordered Active workouts (Planned/In Progress)
         const activeWorkouts = await service.getActiveWorkouts(userId);
-        // Fetch separate, bounded, deterministically ordered Completed workouts (42 days lookback, max 50)
-        const recentWorkouts = await service.getRecentCompletedWorkouts(userId, 42, 50);
+        // Fetch separate, bounded, deterministically ordered recent closed workouts
+        // (Completed or Cancelled; 42 days lookback, max 50 combined)
+        const recentWorkouts = await service.getRecentWorkouts(userId, 42, 50);
         // Compose structured response payload
         const response = {
             schemaVersion: '1.0',
@@ -143,9 +148,9 @@ app.get('/api/v1/exercise-library', auth_1.authenticateApiKey, async (req, res) 
             return;
         }
         const service = new coachingContextService_1.CoachingContextService(db);
-        // Fetch active canonical exercise library
-        const exercises = await service.getExerciseLibrary();
-        // Fetch active exercise alternatives
+        // Fetch active canonical exercise library scoped to the authorized user
+        const exercises = await service.getExerciseLibrary(userId);
+        // Fetch active exercise alternatives (returns empty array for now)
         const exerciseAlternatives = await service.getExerciseAlternatives();
         // Compose response payload
         const response = {
@@ -192,7 +197,8 @@ app.use((req, res) => {
 // Expose HTTPS Cloud Function trigger with cost controls (maxInstances) and disabled CORS (server-to-server)
 exports.coachingApi = (0, https_1.onRequest)({
     cors: false, // Server-to-server integration only, no browser CORS required
-    maxInstances: 10, // Cost control scaling limit
+    maxInstances: 2, // Cost control scaling limit
+    secrets: [coachApiKey, authorizedUserUid], // Bind the secrets to the Cloud Function
 }, app);
 /**
  * Formats standard date in user timezone as YYYY-MM-DD

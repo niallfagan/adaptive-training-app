@@ -62,8 +62,9 @@ app.get('/api/v1/coaching-context', authenticateApiKey, async (req, res) => {
     // Fetch separate, bounded, deterministically ordered Active workouts (Planned/In Progress)
     const activeWorkouts = await service.getActiveWorkouts(userId);
 
-    // Fetch separate, bounded, deterministically ordered Completed workouts (42 days lookback, max 50)
-    const recentWorkouts = await service.getRecentCompletedWorkouts(userId, 42, 50);
+    // Fetch separate, bounded, deterministically ordered recent closed workouts
+    // (Completed or Cancelled; 42 days lookback, max 50 combined)
+    const recentWorkouts = await service.getRecentWorkouts(userId, 42, 50);
 
     // Compose structured response payload
     const response: CoachingContextResponse = {
@@ -126,10 +127,10 @@ app.get('/api/v1/exercise-library', authenticateApiKey, async (req, res) => {
 
     const service = new CoachingContextService(db);
 
-    // Fetch active canonical exercise library
-    const exercises = await service.getExerciseLibrary();
+    // Fetch active canonical exercise library scoped to the authorized user
+    const exercises = await service.getExerciseLibrary(userId);
 
-    // Fetch active exercise alternatives
+    // Fetch active exercise alternatives (returns empty array for now)
     const exerciseAlternatives = await service.getExerciseAlternatives();
 
     // Compose response payload

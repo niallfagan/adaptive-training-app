@@ -14,7 +14,9 @@ import {
   limit, 
   startAfter, 
   QueryDocumentSnapshot, 
-  DocumentData 
+  DocumentData,
+  writeBatch,
+  serverTimestamp
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { useAuth } from '../context/AuthContext';
@@ -67,6 +69,11 @@ export default function HistoryView() {
   const [detailsCache, setDetailsCache] = useState<Record<string, { exercises: WorkoutExercise[], setsMap: Record<string, SetLog[]> }>>({});
   const [loadingOnDemand, setLoadingOnDemand] = useState(false);
   const [expandedCoaching, setExpandedCoaching] = useState<Record<string, boolean>>({});
+
+  // Historical workout cancellation states
+  const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
+  const [isCancelling, setIsCancelling] = useState(false);
+  const [cancellationError, setCancellationError] = useState<string | null>(null);
 
   // Client-side & Server-side Filter States
   const [statusFilter, setStatusFilter] = useState<string>('Completed');
@@ -296,6 +303,140 @@ export default function HistoryView() {
     });
 
     return { completed, skipped, pending, total };
+  };
+
+  const handleCancelHistoricalWorkout = async () => {
+    if (!user || !selectedWorkoutId) return;
+
+    const workout = workouts.find(w => w.workoutId === selectedWorkoutId);
+    const detail = detailsCache[selectedWorkoutId];
+
+    if (!workout) {
+      setCancellationError('The selected workout could not be found.');
+      return;
+    }
+
+    if (
+      workout.workoutStatus !== WorkoutStatus.Planned &&
+      workout.workoutStatus !== WorkoutStatus.InProgress
+    ) {
+      setCancellationError('Only Planned or In Progress workouts can be cancelled.');
+      return;
+    }
+
+    if (!detail) {
+      setCancellationError('Workout details are still loading. Please wait and try again.');
+      return;
+    }
+
+    setIsCancelling(true);
+    setCancellationError(null);
+
+    try {
+      const batch = writeBatch(db);
+      const nowTimestamp = serverTimestamp();
+      const workoutRef = doc(
+        db,
+        'users',
+        user.uid,
+        'workouts',
+        selectedWorkoutId
+      );
+
+      batch.update(workoutRef, {
+        workoutStatus: WorkoutStatus.Cancelled,
+        completedAt: null,
+        updatedAt: nowTimestamp,
+      });
+
+      for (const exercise of detail.exercises) {
+        const sets = detail.setsMap[exercise.workoutExerciseId] || [];
+
+        for (const set of sets) {
+          if (set.completionStatus !== CompletionStatus.Pending) continue;
+
+          const setRef = doc(
+            db,
+            'users',
+            user.uid,
+            'workouts',
+            selectedWorkoutId,
+            'exercises',
+            exercise.workoutExerciseId,
+            'sets',
+            set.setId
+          );
+
+          batch.update(setRef, {
+            completionStatus: CompletionStatus.Skipped,
+            completedAt: null,
+            updatedAt: nowTimestamp,
+          });
+        }
+      }
+
+      await batch.commit();
+
+      setWorkouts(prev =>
+        prev.map(item =>
+          item.workoutId === selectedWorkoutId
+            ? {
+                ...item,
+                workoutStatus: WorkoutStatus.Cancelled,
+                completedAt: null,
+              }
+            : item
+        )
+      );
+
+      setDetailsCache(prev => {
+        const cachedDetail = prev[selectedWorkoutId];
+        if (!cachedDetail) return prev;
+
+        const updatedSetsMap: Record<string, SetLog[]> = {};
+
+        for (const exercise of cachedDetail.exercises) {
+          const sets = cachedDetail.setsMap[exercise.workoutExerciseId] || [];
+
+          updatedSetsMap[exercise.workoutExerciseId] = sets.map(set =>
+            set.completionStatus === CompletionStatus.Pending
+              ? {
+                  ...set,
+                  completionStatus: CompletionStatus.Skipped,
+                  completedAt: null,
+                  updatedAt: new Date(),
+                }
+              : set
+          );
+        }
+
+        return {
+          ...prev,
+          [selectedWorkoutId]: {
+            ...cachedDetail,
+            setsMap: updatedSetsMap,
+          },
+        };
+      });
+
+      setIsCancelModalOpen(false);
+      setSelectedWorkoutId(null);
+      setView('list');
+
+      await fetchParentWorkouts(true);
+    } catch (err: any) {
+      console.error('Historical workout cancellation failed:', err);
+
+      if (err.message && err.message.includes('permission-denied')) {
+        setCancellationError(
+          'Permission Denied: Your security configuration blocks this action.'
+        );
+      } else {
+        setCancellationError(err.message || String(err));
+      }
+    } finally {
+      setIsCancelling(false);
+    }
   };
 
   // 4. Utility formatters
@@ -999,15 +1140,102 @@ export default function HistoryView() {
               )}
             </div>
 
-            {/* Back Button Footer */}
-            <div className="flex justify-center pt-4">
+            {/* Historical workout actions */}
+            <div className="flex flex-col sm:flex-row justify-center gap-3 pt-4">
               <button
                 onClick={() => setView('list')}
                 className="w-full sm:w-auto px-6 py-3 bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950 hover:bg-zinc-900 dark:hover:bg-zinc-150 rounded-xl text-xs font-bold transition-all transform active:scale-95 cursor-pointer"
               >
                 Back to History List
               </button>
+
+              {(workout.workoutStatus === WorkoutStatus.Planned ||
+                workout.workoutStatus === WorkoutStatus.InProgress) && (
+                <button
+                  onClick={() => {
+                    setCancellationError(null);
+                    setIsCancelModalOpen(true);
+                  }}
+                  className="w-full sm:w-auto px-6 py-3 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 border border-red-200 dark:border-red-900/50 rounded-xl text-xs font-bold transition-all transform active:scale-95 cursor-pointer"
+                >
+                  Cancel Workout
+                </button>
+              )}
             </div>
+
+            {isCancelModalOpen && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
+                <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden">
+                  <div className="p-6 border-b border-zinc-150 dark:border-zinc-800 flex justify-between items-center bg-zinc-50/50 dark:bg-zinc-950/20">
+                    <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-50">
+                      Cancel This Workout?
+                    </h3>
+
+                    <button
+                      disabled={isCancelling}
+                      onClick={() => setIsCancelModalOpen(false)}
+                      className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all cursor-pointer disabled:opacity-50"
+                    >
+                      <span className="text-xl font-bold font-sans">&times;</span>
+                    </button>
+                  </div>
+
+                  <div className="p-6 space-y-5">
+                    {cancellationError && (
+                      <div className="p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 rounded-2xl flex items-start gap-3">
+                        <AlertTriangle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+                        <div className="space-y-1">
+                          <span className="text-xs font-bold text-red-800 dark:text-red-400 uppercase tracking-wide">
+                            Error Cancelling Workout
+                          </span>
+                          <p className="text-xs text-red-700 dark:text-red-300">
+                            {cancellationError}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
+                    <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                      <strong>{workout.workoutName}</strong> will be marked{' '}
+                      <strong>Cancelled</strong> and will not be counted as a
+                      completed workout.
+                    </p>
+
+                    <ul className="text-sm text-zinc-600 dark:text-zinc-400 space-y-2 list-disc pl-5">
+                      <li>Completed sets will be preserved.</li>
+                      <li>Already skipped sets will be preserved.</li>
+                      <li>Remaining pending sets will be marked skipped.</li>
+                      <li>No workout, exercise, or set records will be deleted.</li>
+                    </ul>
+                  </div>
+
+                  <div className="p-6 border-t border-zinc-150 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/20 flex flex-col sm:flex-row sm:justify-end gap-3">
+                    <button
+                      disabled={isCancelling}
+                      onClick={() => setIsCancelModalOpen(false)}
+                      className="py-3 px-5 border border-zinc-200 dark:border-zinc-750 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-850 rounded-xl font-bold text-xs cursor-pointer transition-all disabled:opacity-50"
+                    >
+                      Keep Workout
+                    </button>
+
+                    <button
+                      disabled={isCancelling}
+                      onClick={handleCancelHistoricalWorkout}
+                      className="py-3 px-6 bg-red-700 text-white hover:bg-red-800 dark:bg-red-600 dark:hover:bg-red-500 rounded-xl font-black text-xs cursor-pointer transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+                    >
+                      {isCancelling ? (
+                        <>
+                          <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                          <span>Cancelling...</span>
+                        </>
+                      ) : (
+                        <span>Confirm Cancel Workout</span>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         );
       })()}

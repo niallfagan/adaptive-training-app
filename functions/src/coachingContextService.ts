@@ -99,37 +99,57 @@ export class CoachingContextService {
   }
 
   /**
-   * Get recent completed workouts, bounded by a lookback window (days) and maximum count.
-   * Only the first 10 completed workouts are fully expanded with exercise and set details;
-   * older ones are kept compact (empty exercises array) to control payload size and DB reads.
+   * Get recent closed workouts (Completed or Cancelled), bounded by a lookback
+   * window and maximum combined count.
+   *
+   * Separate status queries avoid requiring a more complex composite index.
+   * Only the first 10 merged workouts are fully expanded with exercise and set
+   * details; older ones remain compact to control payload size and DB reads.
    */
-  async getRecentCompletedWorkouts(userId: string, lookbackDays: number, maxCount: number): Promise<any[]> {
+  async getRecentWorkouts(userId: string, lookbackDays: number, maxCount: number): Promise<any[]> {
     try {
       const workoutsRef = this.db.collection('users').doc(userId).collection('workouts');
 
-      // Calculate lookback date threshold YYYY-MM-DD
+      // Calculate lookback date threshold YYYY-MM-DD.
       const lookbackDate = new Date();
       lookbackDate.setDate(lookbackDate.getDate() - lookbackDays);
       const lookbackDateStr = lookbackDate.toISOString().split('T')[0];
 
-      // Query with status == Completed, date >= lookbackDateStr, ordered by date desc with limit
-      const snap = await workoutsRef
-        .where('workoutStatus', '==', 'Completed')
-        .where('workoutDate', '>=', lookbackDateStr)
-        .orderBy('workoutDate', 'desc')
-        .limit(maxCount)
-        .get();
+      const [completedSnap, cancelledSnap] = await Promise.all([
+        workoutsRef
+          .where('workoutStatus', '==', 'Completed')
+          .where('workoutDate', '>=', lookbackDateStr)
+          .orderBy('workoutDate', 'desc')
+          .limit(maxCount)
+          .get(),
+        workoutsRef
+          .where('workoutStatus', '==', 'Cancelled')
+          .where('workoutDate', '>=', lookbackDateStr)
+          .orderBy('workoutDate', 'desc')
+          .limit(maxCount)
+          .get()
+      ]);
 
-      if (snap.empty) return [];
+      const merged = [
+        ...completedSnap.docs.map(doc => doc.data()),
+        ...cancelledSnap.docs.map(doc => doc.data())
+      ]
+        .sort((a, b) => {
+          const dateComparison = (b.workoutDate || '').localeCompare(a.workoutDate || '');
+          if (dateComparison !== 0) return dateComparison;
 
-      const rawWorkouts = snap.docs.map(doc => doc.data());
+          const aUpdated = a.updatedAt?.toMillis?.() ?? a.updatedAt?.seconds ?? 0;
+          const bUpdated = b.updatedAt?.toMillis?.() ?? b.updatedAt?.seconds ?? 0;
+          return bUpdated - aUpdated;
+        })
+        .slice(0, maxCount);
 
-      // Only fully populate the first 10 completed workouts
+      if (merged.length === 0) return [];
+
       const detailedCount = 10;
-      const workoutsToFullyPopulate = rawWorkouts.slice(0, detailedCount);
-      const workoutsToKeepCompact = rawWorkouts.slice(detailedCount);
+      const workoutsToFullyPopulate = merged.slice(0, detailedCount);
+      const workoutsToKeepCompact = merged.slice(detailedCount);
 
-      // Populate exercises and sets
       const populated = await this.populateWorkoutDetails(userId, workoutsToFullyPopulate);
       const compact = workoutsToKeepCompact.map(w => ({
         ...w,
@@ -138,17 +158,19 @@ export class CoachingContextService {
 
       return serializeDocument([...populated, ...compact]);
     } catch (error) {
-      console.error(`Error fetching completed workouts for ${userId}:`, error);
+      console.error(`Error fetching recent workouts for ${userId}:`, error);
       return [];
     }
   }
 
   /**
-   * Get active canonical exercise library sorted by exerciseName ascending
+   * Get active canonical exercise library sorted by exerciseName ascending (user-scoped)
    */
-  async getExerciseLibrary(): Promise<any[]> {
+  async getExerciseLibrary(userId: string): Promise<any[]> {
     try {
       const snap = await this.db
+        .collection('users')
+        .doc(userId)
         .collection('exercises')
         .where('active', '==', true)
         .get();
@@ -158,7 +180,7 @@ export class CoachingContextService {
       data.sort((a, b) => (a.exerciseName || '').localeCompare(b.exerciseName || ''));
       return serializeDocument(data);
     } catch (error) {
-      console.error('Error fetching exercise library:', error);
+      console.error(`Error fetching exercise library for user ${userId}:`, error);
       return [];
     }
   }

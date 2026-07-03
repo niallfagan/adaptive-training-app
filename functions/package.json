@@ -8,21 +8,21 @@
     "start": "npm run serve"
   },
   "engines": {
-    "node": "20"
+    "node": "22"
   },
   "main": "lib/index.js",
   "dependencies": {
-    "firebase-admin": "^12.0.0",
-    "firebase-functions": "^6.0.1",
+    "cors": "^2.8.5",
     "express": "^4.19.2",
-    "cors": "^2.8.5"
+    "firebase-admin": "^12.0.0",
+    "firebase-functions": "^6.0.1"
   },
   "devDependencies": {
-    "typescript": "^5.0.0",
-    "firebase-functions-test": "^3.1.0",
-    "@types/express": "^4.17.21",
     "@types/cors": "^2.8.12",
-    "@types/node": "^20.0.0"
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.0.0",
+    "firebase-functions-test": "^3.1.0",
+    "typescript": "^5.0.0"
   },
   "private": true
 }
