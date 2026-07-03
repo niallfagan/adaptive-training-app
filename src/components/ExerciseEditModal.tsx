@@ -428,11 +428,11 @@ export default function ExerciseEditModal({
           }
         }
 
-        // actualRPE: 1 to 10 or null
+        // actualRPE: optional number from 1 to 10
         if (s.actualRPE !== null && s.actualRPE !== undefined) {
           const val = Number(s.actualRPE);
-          if (isNaN(val) || !Number.isInteger(val) || val < 1 || val > 10) {
-            errors[`${setKey}_rpe`] = 'RPE must be an integer between 1 and 10';
+          if (isNaN(val) || val < 1 || val > 10) {
+            errors[`${setKey}_rpe`] = 'RPE must be a number between 1 and 10';
             isValid = false;
           }
         }
@@ -1431,7 +1431,12 @@ export default function ExerciseEditModal({
                           <label className="block text-[10px] font-bold text-zinc-500">
                             Actual RPE
                           </label>
-                          <select
+                          <input
+                            type="number"
+                            min="1"
+                            max="10"
+                            step="0.5"
+                            placeholder="--"
                             disabled={isSaving}
                             value={getFieldDisplayValue(s, 'actualRPE')}
                             onChange={(e) => handleFieldChange(s.setId, 'actualRPE', e.target.value !== '' ? Number(e.target.value) : null)}
@@ -1440,12 +1445,7 @@ export default function ExerciseEditModal({
                                 ? 'border-dashed border-zinc-300 text-zinc-400 dark:border-zinc-700/80'
                                 : 'border-zinc-200 text-zinc-900 dark:border-zinc-800'
                             }`}
-                          >
-                            <option value="">--</option>
-                            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => (
-                              <option key={n} value={n}>{n}</option>
-                            ))}
-                          </select>
+                          />
                           {validationErrors[`${s.setId}_rpe`] && (
                             <span className="text-[9px] text-red-500 font-mono block">{validationErrors[`${s.setId}_rpe`]}</span>
                           )}
