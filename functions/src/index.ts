@@ -8,6 +8,10 @@ import { CoachingContextResponse, ExerciseLibraryResponse } from './contracts';
 import { WorkoutImportValidationService } from './workoutImportValidationService';
 import { WorkoutCreateService } from './workoutCreateService';
 import { ApiError, sendApiError, sendUnexpectedError, validationErrorsToDetails } from './apiErrors';
+import {
+  validateWorkoutId,
+  validateWorkoutRevisionEnvelope
+} from './workoutRevisionValidation';
 
 // Define secrets to be securely managed by GCP Secret Manager in production
 const coachApiKey = defineSecret('COACH_API_KEY');
@@ -282,63 +286,17 @@ app.put(
         return;
       }
 
-      const body =
-        req.body && typeof req.body === 'object'
-          ? req.body as Record<string, unknown>
-          : {};
-
-      const allowedKeys = new Set([
-        'revisionRequestId',
-        'expectedPlanVersion',
-        'workout'
-      ]);
-
-      const unknownKeys = Object.keys(body).filter(
-        key => !allowedKeys.has(key)
+      const workoutIdErrors = validateWorkoutId(
+        req.params.workoutId
       );
 
-      const requestErrors: Array<{
-        path: string;
-        message: string;
-        value?: unknown;
-      }> = unknownKeys.map(key => ({
-        path: key,
-        message: `Unknown revision request field "${key}".`,
-        value: body[key]
-      }));
+      const envelopeValidation =
+        validateWorkoutRevisionEnvelope(req.body);
 
-      if (
-        typeof body.revisionRequestId !== 'string' ||
-        body.revisionRequestId.length === 0 ||
-        body.revisionRequestId.length > 128 ||
-        !/^[a-zA-Z0-9_-]+$/.test(body.revisionRequestId)
-      ) {
-        requestErrors.push({
-          path: 'revisionRequestId',
-          message:
-            'revisionRequestId must be a non-empty alphanumeric/dash/underscore string under 128 characters.',
-          value: body.revisionRequestId
-        });
-      }
-
-      if (
-        !Number.isInteger(body.expectedPlanVersion) ||
-        Number(body.expectedPlanVersion) < 1
-      ) {
-        requestErrors.push({
-          path: 'expectedPlanVersion',
-          message:
-            'expectedPlanVersion must be a positive integer.',
-          value: body.expectedPlanVersion
-        });
-      }
-
-      if (!('workout' in body)) {
-        requestErrors.push({
-          path: 'workout',
-          message: 'Missing required field "workout".'
-        });
-      }
+      const requestErrors = [
+        ...workoutIdErrors,
+        ...envelopeValidation.errors
+      ];
 
       if (requestErrors.length > 0) {
         sendApiError(
@@ -353,10 +311,13 @@ app.put(
         return;
       }
 
+      const revisionRequest =
+        envelopeValidation.value!;
+
       const service = new WorkoutImportValidationService(db);
       const validation = await service.validate(
         userId,
-        body.workout
+        revisionRequest.workout
       );
 
       if (!validation.valid) {

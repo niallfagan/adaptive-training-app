@@ -643,6 +643,43 @@ async function run() {
       '[PASS] Malformed revision envelope is rejected.'
     );
 
+    const invalidWorkoutIdRevision = await request(
+      baseUrl,
+      '/api/v1/workouts/invalid%20workout/plan',
+      {
+        method: 'PUT',
+        headers: authHeaders,
+        body: JSON.stringify({
+          revisionRequestId: 'route_revision_invalid_id',
+          expectedPlanVersion: 1,
+          workout: {
+            ...validWorkout,
+            importRequestId:
+              'route_revision_invalid_id_payload'
+          }
+        })
+      }
+    );
+
+    assert(
+      invalidWorkoutIdRevision.status === 400,
+      'Invalid workout ID should return 400.'
+    );
+    assert(
+      invalidWorkoutIdRevision.body.error?.code ===
+        'VALIDATION_ERROR',
+      'Invalid workout ID should return VALIDATION_ERROR.'
+    );
+    assert(
+      invalidWorkoutIdRevision.body.error?.details?.some(
+        (detail: any) => detail.path === 'workoutId'
+      ),
+      'Invalid workout ID should return workoutId detail.'
+    );
+    console.log(
+      '[PASS] Invalid revision workout ID is rejected.'
+    );
+
     const validRevision = await request(
       baseUrl,
       '/api/v1/workouts/workout-123/plan',

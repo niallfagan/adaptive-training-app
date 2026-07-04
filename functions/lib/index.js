@@ -47,6 +47,7 @@ const coachingContextService_1 = require("./coachingContextService");
 const workoutImportValidationService_1 = require("./workoutImportValidationService");
 const workoutCreateService_1 = require("./workoutCreateService");
 const apiErrors_1 = require("./apiErrors");
+const workoutRevisionValidation_1 = require("./workoutRevisionValidation");
 // Define secrets to be securely managed by GCP Secret Manager in production
 const coachApiKey = (0, params_1.defineSecret)('COACH_API_KEY');
 const authorizedUserUid = (0, params_1.defineSecret)('AUTHORIZED_USER_UID');
@@ -237,50 +238,19 @@ app.put('/api/v1/workouts/:workoutId/plan', auth_1.authenticateApiKey, async (re
             (0, apiErrors_1.sendApiError)(res, new apiErrors_1.ApiError(403, 'UNAUTHORIZED', 'Not authorized for this operation.'));
             return;
         }
-        const body = req.body && typeof req.body === 'object'
-            ? req.body
-            : {};
-        const allowedKeys = new Set([
-            'revisionRequestId',
-            'expectedPlanVersion',
-            'workout'
-        ]);
-        const unknownKeys = Object.keys(body).filter(key => !allowedKeys.has(key));
-        const requestErrors = unknownKeys.map(key => ({
-            path: key,
-            message: `Unknown revision request field "${key}".`,
-            value: body[key]
-        }));
-        if (typeof body.revisionRequestId !== 'string' ||
-            body.revisionRequestId.length === 0 ||
-            body.revisionRequestId.length > 128 ||
-            !/^[a-zA-Z0-9_-]+$/.test(body.revisionRequestId)) {
-            requestErrors.push({
-                path: 'revisionRequestId',
-                message: 'revisionRequestId must be a non-empty alphanumeric/dash/underscore string under 128 characters.',
-                value: body.revisionRequestId
-            });
-        }
-        if (!Number.isInteger(body.expectedPlanVersion) ||
-            Number(body.expectedPlanVersion) < 1) {
-            requestErrors.push({
-                path: 'expectedPlanVersion',
-                message: 'expectedPlanVersion must be a positive integer.',
-                value: body.expectedPlanVersion
-            });
-        }
-        if (!('workout' in body)) {
-            requestErrors.push({
-                path: 'workout',
-                message: 'Missing required field "workout".'
-            });
-        }
+        const workoutIdErrors = (0, workoutRevisionValidation_1.validateWorkoutId)(req.params.workoutId);
+        const envelopeValidation = (0, workoutRevisionValidation_1.validateWorkoutRevisionEnvelope)(req.body);
+        const requestErrors = [
+            ...workoutIdErrors,
+            ...envelopeValidation.errors
+        ];
         if (requestErrors.length > 0) {
             (0, apiErrors_1.sendApiError)(res, new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', 'The workout revision request failed validation.', requestErrors));
             return;
         }
+        const revisionRequest = envelopeValidation.value;
         const service = new workoutImportValidationService_1.WorkoutImportValidationService(db);
-        const validation = await service.validate(userId, body.workout);
+        const validation = await service.validate(userId, revisionRequest.workout);
         if (!validation.valid) {
             (0, apiErrors_1.sendApiError)(res, new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', 'The replacement workout payload failed validation.', (0, apiErrors_1.validationErrorsToDetails)(validation.errors)));
             return;
