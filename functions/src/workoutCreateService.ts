@@ -158,6 +158,37 @@ export class WorkoutCreateService {
         );
       }
 
+      const plannedSameDayQuery = userRef
+        .collection('workouts')
+        .where('workoutStatus', '==', 'Planned')
+        .where('workoutDate', '==', payload.workoutDate)
+        .limit(10);
+
+      const plannedSameDaySnapshot =
+        await transaction.get(plannedSameDayQuery);
+
+      if (!plannedSameDaySnapshot.empty) {
+        const existingWorkoutIds =
+          plannedSameDaySnapshot.docs.map(
+            snapshot => snapshot.id
+          );
+
+        throw new ApiError(
+          409,
+          'DUPLICATE_RISK',
+          'A Planned workout already exists for this date. Revise the existing Planned workout instead of creating another one.',
+          [
+            {
+              path: 'workoutDate',
+              message:
+                'Existing same-day Planned workout detected.',
+              value: payload.workoutDate,
+              candidates: existingWorkoutIds
+            }
+          ]
+        );
+      }
+
       const readinessId = normalizeString(payload.readinessId);
       const locationSnapshot =
         await this.resolveLocationSnapshot(

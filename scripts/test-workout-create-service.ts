@@ -30,9 +30,66 @@ class MockDocumentReference {
   }
 }
 
+class MockQuery {
+  private filters: Array<{
+    field: string;
+    value: unknown;
+  }> = [];
+
+  constructor(
+    readonly path: string,
+    private readonly store: Map<string, StoredDocument>
+  ) {}
+
+  where(
+    field: string,
+    operator: string,
+    value: unknown
+  ) {
+    if (operator !== '==') {
+      throw new Error(`Unsupported mock operator: ${operator}`);
+    }
+
+    const next = new MockQuery(this.path, this.store);
+    next.filters = [
+      ...this.filters,
+      { field, value }
+    ];
+    return next;
+  }
+
+  limit() {
+    return this;
+  }
+
+  getDocuments() {
+    const prefix = `${this.path}/`;
+
+    return Array.from(this.store.entries())
+      .filter(([documentPath, document]) => {
+        if (!documentPath.startsWith(prefix)) {
+          return false;
+        }
+
+        const remainder = documentPath.slice(prefix.length);
+        if (remainder.includes('/')) {
+          return false;
+        }
+
+        return this.filters.every(
+          filter => document[filter.field] === filter.value
+        );
+      })
+      .map(([documentPath, document]) => ({
+        id: documentPath.slice(prefix.length),
+        data: () => document
+      }));
+  }
+}
+
 class MockCollectionReference {
   constructor(
-    private readonly path: string,
+    readonly path: string,
     private readonly store: Map<string, StoredDocument>
   ) {}
 
@@ -42,6 +99,18 @@ class MockCollectionReference {
       this.store
     );
   }
+
+  where(
+    field: string,
+    operator: string,
+    value: unknown
+  ) {
+    return new MockQuery(this.path, this.store).where(
+      field,
+      operator,
+      value
+    );
+  }
 }
 
 class MockTransaction {
@@ -49,7 +118,16 @@ class MockTransaction {
     private readonly store: Map<string, StoredDocument>
   ) {}
 
-  async get(ref: MockDocumentReference) {
+  async get(ref: MockDocumentReference | MockQuery) {
+    if (ref instanceof MockQuery) {
+      const docs = ref.getDocuments();
+
+      return {
+        empty: docs.length === 0,
+        docs
+      };
+    }
+
     const data = this.store.get(ref.path);
 
     return {
@@ -348,9 +426,55 @@ async function run() {
     '[PASS] Same request ID and different hash conflicts.'
   );
 
+  const duplicateCandidatePath =
+    `users/${userId}/workouts/existing-planned`;
+  store.set(duplicateCandidatePath, {
+    workoutId: 'existing-planned',
+    workoutDate: '2026-07-05',
+    workoutStatus: 'Planned'
+  });
+
+  let duplicateRisk: unknown;
+
+  try {
+    await service.create(userId, {
+      ...payload,
+      importRequestId: 'create_service_duplicate',
+      workoutDate: '2026-07-05'
+    });
+  } catch (error) {
+    duplicateRisk = error;
+  }
+
+  assert(
+    duplicateRisk instanceof ApiError,
+    'Same-day Planned workout should throw ApiError.'
+  );
+  assert(
+    duplicateRisk.code === 'DUPLICATE_RISK',
+    'Same-day Planned workout should return DUPLICATE_RISK.'
+  );
+  assert(
+    duplicateRisk.statusCode === 409,
+    'Duplicate risk should use HTTP 409.'
+  );
+  assert(
+    duplicateRisk.details?.[0]?.candidates?.includes(
+      'existing-planned'
+    ),
+    'Duplicate response should identify the existing workout.'
+  );
+
+  console.log(
+    '[PASS] Same-day Planned workout is blocked as duplicate risk.'
+  );
+
+  store.delete(duplicateCandidatePath);
+
   const fallbackPayload: ImportWorkoutPayload = {
     ...payload,
     importRequestId: 'create_service_002',
+    workoutDate: '2026-07-06',
     readinessId: null
   };
 

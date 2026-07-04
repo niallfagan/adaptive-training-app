@@ -217,11 +217,11 @@ app.post('/api/v1/workouts/import', auth_1.authenticateApiKey, async (req, res) 
             .json(result);
     }
     catch (error) {
-        console.error('API Error in POST /api/v1/workouts/import:', error);
         if (error instanceof apiErrors_1.ApiError) {
             (0, apiErrors_1.sendApiError)(res, error);
             return;
         }
+        console.error('Unexpected API error in POST /api/v1/workouts/import:', error);
         (0, apiErrors_1.sendUnexpectedError)(res, 'An internal error occurred while creating the workout.');
     }
 });

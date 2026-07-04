@@ -40,8 +40,8 @@ class MockQuery {
     return this;
   }
 
-  async get() {
-    const docs = Array.from(this.documents.entries())
+  getDocuments() {
+    return Array.from(this.documents.entries())
       .filter(([, document]) =>
         this.filters.every(filter =>
           document[filter.field] === filter.value
@@ -52,6 +52,10 @@ class MockQuery {
         exists: true,
         data: () => document
       }));
+  }
+
+  async get() {
+    const docs = this.getDocuments();
 
     return {
       empty: docs.length === 0,
@@ -143,6 +147,17 @@ class MockTransaction {
   ) {}
 
   async get(ref: any) {
+    if (
+      typeof ref.getDocuments === 'function'
+    ) {
+      const docs = ref.getDocuments();
+
+      return {
+        empty: docs.length === 0,
+        docs
+      };
+    }
+
     const data = this.store.get(ref.path);
 
     return {
@@ -554,6 +569,52 @@ async function run() {
 
     console.log(
       '[PASS] Route exposes idempotency conflicts correctly.'
+    );
+
+    store.set(
+      `users/${authorizedUid}/workouts/existing-planned`,
+      {
+        workoutId: 'existing-planned',
+        workoutDate: '2026-07-05',
+        workoutStatus: 'Planned'
+      }
+    );
+
+    const duplicateRisk = await request(
+      baseUrl,
+      '/api/v1/workouts/import',
+      {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({
+          ...validWorkout,
+          importRequestId: 'route_duplicate_001',
+          workoutDate: '2026-07-05'
+        })
+      }
+    );
+
+    assert(
+      duplicateRisk.status === 409,
+      'Same-day Planned workout should return 409.'
+    );
+    assert(
+      duplicateRisk.body.error?.code ===
+        'DUPLICATE_RISK',
+      'Same-day Planned workout should return DUPLICATE_RISK.'
+    );
+    assert(
+      duplicateRisk.body.error?.details?.[0]
+        ?.candidates?.includes('existing-planned'),
+      'Duplicate response should identify existing workout.'
+    );
+
+    store.delete(
+      `users/${authorizedUid}/workouts/existing-planned`
+    );
+
+    console.log(
+      '[PASS] Route blocks same-day Planned workout duplicates.'
     );
 
     const malformedRevision = await request(

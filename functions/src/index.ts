@@ -233,15 +233,15 @@ app.post('/api/v1/workouts/import', authenticateApiKey, async (req, res) => {
       .status(result.status === 'created' ? 201 : 200)
       .json(result);
   } catch (error) {
-    console.error(
-      'API Error in POST /api/v1/workouts/import:',
-      error
-    );
-
     if (error instanceof ApiError) {
       sendApiError(res, error);
       return;
     }
+
+    console.error(
+      'Unexpected API error in POST /api/v1/workouts/import:',
+      error
+    );
 
     sendUnexpectedError(
       res,
