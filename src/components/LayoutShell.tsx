@@ -73,7 +73,7 @@ export default function LayoutShell({ children, syncState = 'synced' }: LayoutSh
             <div className="w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center text-white dark:text-zinc-900">
               <Dumbbell className="w-4.5 h-4.5" />
             </div>
-            <span className="font-bold tracking-tight text-lg text-zinc-900 dark:text-zinc-50">Adaptive Training</span>
+            <span className="font-bold tracking-tight text-lg text-zinc-900 dark:text-zinc-50">Strength AI</span>
           </div>
         </div>
 
@@ -126,7 +126,7 @@ export default function LayoutShell({ children, syncState = 'synced' }: LayoutSh
             <div className="w-7 h-7 rounded bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center text-white dark:text-zinc-900">
               <Dumbbell className="w-3.5 h-3.5" />
             </div>
-            <span className="font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Adaptive Training</span>
+            <span className="font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Strength AI</span>
           </div>
 
           <div className="flex items-center space-x-1">

@@ -13,9 +13,9 @@ export default defineConfig(() => {
         registerType: 'prompt',
         injectRegister: 'auto',
         manifest: {
-          name: 'Adaptive Training App',
-          short_name: 'Adaptive Training',
-          description: 'Adaptive training PWA providing strength and endurance conditioning cycles with readiness check-ins.',
+          name: 'Strength AI',
+          short_name: 'Strength AI',
+          description: 'Strength and cycling coaching app with readiness check-ins and adaptive workout guidance.',
           theme_color: '#09090b',
           background_color: '#09090b',
           display: 'standalone',
