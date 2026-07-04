@@ -12,7 +12,8 @@ class MockQuery {
   }> = [];
 
   constructor(
-    private readonly documents: Map<string, StoredDocument>
+    protected readonly path: string,
+    protected readonly store: Map<string, StoredDocument>
   ) {}
 
   where(
@@ -24,7 +25,7 @@ class MockQuery {
       throw new Error(`Unsupported mock operator: ${operator}`);
     }
 
-    const next = new MockQuery(this.documents);
+    const next = new MockQuery(this.path, this.store);
     next.filters = [
       ...this.filters,
       { field, operator, value }
@@ -41,17 +42,37 @@ class MockQuery {
   }
 
   getDocuments() {
-    return Array.from(this.documents.entries())
-      .filter(([, document]) =>
-        this.filters.every(filter =>
+    const prefix = `${this.path}/`;
+
+    return Array.from(this.store.entries())
+      .filter(([documentPath, document]) => {
+        if (!documentPath.startsWith(prefix)) {
+          return false;
+        }
+
+        const remainder = documentPath.slice(prefix.length);
+
+        if (remainder.includes('/')) {
+          return false;
+        }
+
+        return this.filters.every(filter =>
           document[filter.field] === filter.value
-        )
-      )
-      .map(([id, document]) => ({
-        id,
-        exists: true,
-        data: () => document
-      }));
+        );
+      })
+      .map(([documentPath, document]) => {
+        const ref = new MockDocument(
+          documentPath,
+          this.store
+        );
+
+        return {
+          id: ref.id,
+          ref,
+          exists: true,
+          data: () => document
+        };
+      });
   }
 
   async get() {
@@ -64,64 +85,31 @@ class MockQuery {
   }
 }
 
-class MockCollection {
+class MockCollection extends MockQuery {
   constructor(
-    private readonly path: string,
-    private readonly store: Map<string, StoredDocument>
-  ) {}
+    path: string,
+    store: Map<string, StoredDocument>
+  ) {
+    super(path, store);
+  }
 
   doc(id: string) {
-    return new MockDocument(`${this.path}/${id}`, this.store);
-  }
-
-  where(
-    field: string,
-    operator: string,
-    value: unknown
-  ) {
-    return new MockQuery(this.directDocuments()).where(
-      field,
-      operator,
-      value
+    return new MockDocument(
+      `${this.path}/${id}`,
+      this.store
     );
-  }
-
-  orderBy() {
-    return new MockQuery(this.directDocuments());
-  }
-
-  limit() {
-    return new MockQuery(this.directDocuments());
-  }
-
-  async get() {
-    return new MockQuery(this.directDocuments()).get();
-  }
-
-  private directDocuments(): Map<string, StoredDocument> {
-    const result = new Map<string, StoredDocument>();
-    const prefix = `${this.path}/`;
-
-    for (const [path, document] of this.store.entries()) {
-      if (!path.startsWith(prefix)) {
-        continue;
-      }
-
-      const remainder = path.slice(prefix.length);
-      if (!remainder.includes('/')) {
-        result.set(remainder, document);
-      }
-    }
-
-    return result;
   }
 }
 
 class MockDocument {
   constructor(
-    private readonly path: string,
+    readonly path: string,
     private readonly store: Map<string, StoredDocument>
   ) {}
+
+  get id() {
+    return this.path.split('/').at(-1) ?? '';
+  }
 
   collection(name: string) {
     return new MockCollection(
@@ -169,6 +157,11 @@ class MockTransaction {
 
   set(ref: any, data: StoredDocument) {
     this.store.set(ref.path, data);
+    return this;
+  }
+
+  delete(ref: any) {
+    this.store.delete(ref.path);
     return this;
   }
 }
@@ -680,34 +673,293 @@ async function run() {
       '[PASS] Invalid revision workout ID is rejected.'
     );
 
+    const revisionWorkoutId = 'workout-123';
+    const revisionWorkoutPath =
+      `users/${authorizedUid}/workouts/${revisionWorkoutId}`;
+
+    store.set(revisionWorkoutPath, {
+      workoutId: revisionWorkoutId,
+      workoutName: 'Original Route Workout',
+      workoutDate: '2026-07-08',
+      workoutType: 'Strength',
+      workoutStatus: 'Planned',
+      planVersion: 1,
+      startedAt: null,
+      completedAt: null,
+      readinessId: 'readiness-001',
+      trainingLocationId: 'location-shellbourne',
+      trainingLocationNameSnapshot: 'Shellbourne',
+      equipmentIdsSnapshot: ['barbell', 'bench'],
+      loadCapabilitiesSnapshot: {},
+      sessionRPE: null,
+      howFeltPainIssues: '',
+      workoutNotes: '',
+      coachSummary: 'Original route plan.',
+      warmupPlan: null,
+      cooldownPlan: null,
+      source: 'Custom GPT',
+      schemaVersion: '3.0',
+      createdAt: 'original-created-at',
+      updatedAt: 'original-updated-at'
+    });
+
+    store.set(
+      `${revisionWorkoutPath}/exercises/ex_EX0002_0`,
+      {
+        workoutExerciseId: 'ex_EX0002_0',
+        exerciseId: 'EX0002',
+        exerciseNameSnapshot: 'Cable Row'
+      }
+    );
+
+    store.set(
+      `${revisionWorkoutPath}/exercises/ex_EX0002_0/sets/set_1`,
+      {
+        setId: 'set_1',
+        setNumber: 1,
+        completionStatus: 'Pending'
+      }
+    );
+
+    const replacementWorkout = {
+      ...validWorkout,
+      importRequestId: 'route_revision_payload_001',
+      workoutName: 'Revised Route Workout',
+      workoutDate: '2026-07-09'
+    };
+
+    const revisionBody = {
+      revisionRequestId: 'route_revision_001',
+      expectedPlanVersion: 1,
+      workout: replacementWorkout
+    };
+
     const validRevision = await request(
       baseUrl,
-      '/api/v1/workouts/workout-123/plan',
+      `/api/v1/workouts/${revisionWorkoutId}/plan`,
+      {
+        method: 'PUT',
+        headers: authHeaders,
+        body: JSON.stringify(revisionBody)
+      }
+    );
+
+    assert(
+      validRevision.status === 200,
+      'Valid revision request should return 200.'
+    );
+    assert(
+      validRevision.body.status === 'revised',
+      'Valid revision request should return revised.'
+    );
+    assert(
+      validRevision.body.previousPlanVersion === 1 &&
+        validRevision.body.planVersion === 2,
+      'Revision route should increment planVersion.'
+    );
+    assert(
+      validRevision.body.operations.exercisesDeleted === 1 &&
+        validRevision.body.operations.setsDeleted === 1 &&
+        validRevision.body.operations.exercisesCreated === 1 &&
+        validRevision.body.operations.setsCreated === 3 &&
+        validRevision.body.operations.revisionReceiptsCreated === 1,
+      'Revision route should expose exact operation counts.'
+    );
+
+    const revisedRouteWorkout =
+      store.get(revisionWorkoutPath);
+
+    assert(
+      revisedRouteWorkout?.workoutName ===
+        'Revised Route Workout',
+      'Revision route should replace workout metadata.'
+    );
+    assert(
+      revisedRouteWorkout?.createdAt ===
+        'original-created-at',
+      'Revision route should preserve createdAt.'
+    );
+    assert(
+      !store.has(
+        `${revisionWorkoutPath}/exercises/ex_EX0002_0`
+      ),
+      'Revision route should delete old exercises.'
+    );
+    assert(
+      store.has(
+        `${revisionWorkoutPath}/exercises/ex_EX0001_0/sets/set_3`
+      ),
+      'Revision route should create replacement sets.'
+    );
+
+    console.log(
+      '[PASS] Valid revision request atomically replaces the plan.'
+    );
+
+    const idempotentRevision = await request(
+      baseUrl,
+      `/api/v1/workouts/${revisionWorkoutId}/plan`,
+      {
+        method: 'PUT',
+        headers: authHeaders,
+        body: JSON.stringify(revisionBody)
+      }
+    );
+
+    assert(
+      idempotentRevision.status === 200,
+      'Identical revision retry should return 200.'
+    );
+    assert(
+      idempotentRevision.body.status ===
+        'already_revised',
+      'Identical revision retry should be idempotent.'
+    );
+    assert(
+      idempotentRevision.body.operations.total === 0,
+      'Identical revision retry should perform no writes.'
+    );
+
+    console.log(
+      '[PASS] Identical revision retry is idempotent through the route.'
+    );
+
+    const revisionIdConflict = await request(
+      baseUrl,
+      `/api/v1/workouts/${revisionWorkoutId}/plan`,
       {
         method: 'PUT',
         headers: authHeaders,
         body: JSON.stringify({
-          revisionRequestId: 'route_revision_001',
-          expectedPlanVersion: 1,
+          ...revisionBody,
           workout: {
-            ...validWorkout,
-            importRequestId: 'route_revision_payload_001'
+            ...replacementWorkout,
+            workoutName: 'Different Route Revision'
           }
         })
       }
     );
 
     assert(
-      validRevision.status === 501,
-      'Valid revision request should stop at 501.'
+      revisionIdConflict.status === 409,
+      'Changed revision payload should return 409.'
     );
     assert(
-      validRevision.body.error?.code ===
-        'WRITE_NOT_IMPLEMENTED',
-      'Valid revision request should stop before writes.'
+      revisionIdConflict.body.error?.code ===
+        'IDEMPOTENCY_CONFLICT',
+      'Changed revision payload should return IDEMPOTENCY_CONFLICT.'
     );
+
     console.log(
-      '[PASS] Valid revision request validates without writing.'
+      '[PASS] Route exposes revision idempotency conflicts.'
+    );
+
+    const staleRevision = await request(
+      baseUrl,
+      `/api/v1/workouts/${revisionWorkoutId}/plan`,
+      {
+        method: 'PUT',
+        headers: authHeaders,
+        body: JSON.stringify({
+          revisionRequestId: 'route_revision_stale',
+          expectedPlanVersion: 1,
+          workout: {
+            ...replacementWorkout,
+            importRequestId:
+              'route_revision_stale_payload'
+          }
+        })
+      }
+    );
+
+    assert(
+      staleRevision.status === 409,
+      'Stale revision should return 409.'
+    );
+    assert(
+      staleRevision.body.error?.code ===
+        'PLAN_VERSION_CONFLICT',
+      'Stale revision should return PLAN_VERSION_CONFLICT.'
+    );
+
+    console.log(
+      '[PASS] Route rejects stale revision versions.'
+    );
+
+    store.set(revisionWorkoutPath, {
+      ...store.get(revisionWorkoutPath),
+      workoutStatus: 'In Progress',
+      startedAt: 'started'
+    });
+
+    const startedRevision = await request(
+      baseUrl,
+      `/api/v1/workouts/${revisionWorkoutId}/plan`,
+      {
+        method: 'PUT',
+        headers: authHeaders,
+        body: JSON.stringify({
+          revisionRequestId: 'route_revision_started',
+          expectedPlanVersion: 2,
+          workout: {
+            ...replacementWorkout,
+            importRequestId:
+              'route_revision_started_payload'
+          }
+        })
+      }
+    );
+
+    assert(
+      startedRevision.status === 409,
+      'In Progress revision should return 409.'
+    );
+    assert(
+      startedRevision.body.error?.code ===
+        'WORKOUT_NOT_PLANNED',
+      'In Progress revision should return WORKOUT_NOT_PLANNED.'
+    );
+
+    store.set(revisionWorkoutPath, {
+      ...store.get(revisionWorkoutPath),
+      workoutStatus: 'Planned',
+      startedAt: null
+    });
+
+    console.log(
+      '[PASS] Route blocks revision after workout start.'
+    );
+
+    const missingRevision = await request(
+      baseUrl,
+      '/api/v1/workouts/missing-workout/plan',
+      {
+        method: 'PUT',
+        headers: authHeaders,
+        body: JSON.stringify({
+          revisionRequestId: 'route_revision_missing',
+          expectedPlanVersion: 1,
+          workout: {
+            ...replacementWorkout,
+            importRequestId:
+              'route_revision_missing_payload'
+          }
+        })
+      }
+    );
+
+    assert(
+      missingRevision.status === 404,
+      'Missing workout revision should return 404.'
+    );
+    assert(
+      missingRevision.body.error?.code ===
+        'WORKOUT_NOT_FOUND',
+      'Missing workout revision should return WORKOUT_NOT_FOUND.'
+    );
+
+    console.log(
+      '[PASS] Route returns stable missing-workout error.'
     );
 
     const wrongCreateMethod = await request(

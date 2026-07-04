@@ -7,6 +7,7 @@ import { CoachingContextService } from './coachingContextService';
 import { CoachingContextResponse, ExerciseLibraryResponse } from './contracts';
 import { WorkoutImportValidationService } from './workoutImportValidationService';
 import { WorkoutCreateService } from './workoutCreateService';
+import { WorkoutRevisionService } from './workoutRevisionService';
 import { ApiError, sendApiError, sendUnexpectedError, validationErrorsToDetails } from './apiErrors';
 import {
   validateWorkoutId,
@@ -333,22 +334,38 @@ app.put(
         return;
       }
 
-      sendApiError(
-        res,
-        new ApiError(
-          501,
-          'WRITE_NOT_IMPLEMENTED',
-          `Workout ${req.params.workoutId} revision validated successfully, but write execution is not implemented yet.`
-        )
+      if (!validation.mappedPayload) {
+        throw new ApiError(
+          500,
+          'INTERNAL_ERROR',
+          'Validated replacement workout payload was not mapped.'
+        );
+      }
+
+      const revisionService = new WorkoutRevisionService(db);
+      const result = await revisionService.revise(
+        userId,
+        req.params.workoutId,
+        revisionRequest.revisionRequestId,
+        revisionRequest.expectedPlanVersion,
+        validation.mappedPayload
       );
+
+      res.status(200).json(result);
     } catch (error) {
+      if (error instanceof ApiError) {
+        sendApiError(res, error);
+        return;
+      }
+
       console.error(
-        'API Error in PUT /api/v1/workouts/:workoutId/plan:',
+        'Unexpected API error in PUT /api/v1/workouts/:workoutId/plan:',
         error
       );
+
       sendUnexpectedError(
         res,
-        'An internal error occurred while validating the workout revision request.'
+        'An internal error occurred while revising the workout.'
       );
     }
   }

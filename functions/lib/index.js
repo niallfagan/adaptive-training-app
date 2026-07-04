@@ -46,6 +46,7 @@ const auth_1 = require("./auth");
 const coachingContextService_1 = require("./coachingContextService");
 const workoutImportValidationService_1 = require("./workoutImportValidationService");
 const workoutCreateService_1 = require("./workoutCreateService");
+const workoutRevisionService_1 = require("./workoutRevisionService");
 const apiErrors_1 = require("./apiErrors");
 const workoutRevisionValidation_1 = require("./workoutRevisionValidation");
 // Define secrets to be securely managed by GCP Secret Manager in production
@@ -255,11 +256,20 @@ app.put('/api/v1/workouts/:workoutId/plan', auth_1.authenticateApiKey, async (re
             (0, apiErrors_1.sendApiError)(res, new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', 'The replacement workout payload failed validation.', (0, apiErrors_1.validationErrorsToDetails)(validation.errors)));
             return;
         }
-        (0, apiErrors_1.sendApiError)(res, new apiErrors_1.ApiError(501, 'WRITE_NOT_IMPLEMENTED', `Workout ${req.params.workoutId} revision validated successfully, but write execution is not implemented yet.`));
+        if (!validation.mappedPayload) {
+            throw new apiErrors_1.ApiError(500, 'INTERNAL_ERROR', 'Validated replacement workout payload was not mapped.');
+        }
+        const revisionService = new workoutRevisionService_1.WorkoutRevisionService(db);
+        const result = await revisionService.revise(userId, req.params.workoutId, revisionRequest.revisionRequestId, revisionRequest.expectedPlanVersion, validation.mappedPayload);
+        res.status(200).json(result);
     }
     catch (error) {
-        console.error('API Error in PUT /api/v1/workouts/:workoutId/plan:', error);
-        (0, apiErrors_1.sendUnexpectedError)(res, 'An internal error occurred while validating the workout revision request.');
+        if (error instanceof apiErrors_1.ApiError) {
+            (0, apiErrors_1.sendApiError)(res, error);
+            return;
+        }
+        console.error('Unexpected API error in PUT /api/v1/workouts/:workoutId/plan:', error);
+        (0, apiErrors_1.sendUnexpectedError)(res, 'An internal error occurred while revising the workout.');
     }
 });
 app.all('/api/v1/workouts/:workoutId/plan', (req, res) => {
