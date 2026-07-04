@@ -12,7 +12,8 @@ import {
   EnergyLevel,
   LegFreshness,
   SorenessLevel,
-  RideLoad
+  RideLoad,
+  TrainingLocation
 } from '../types';
 import {
   Calendar,
@@ -32,8 +33,10 @@ import {
   CloudOff,
   CloudLightning,
   AlertTriangle,
-  History
+  History,
+  MapPin
 } from 'lucide-react';
+import { getTrainingLocationsSnapshot } from '../services/trainingLocations';
 
 const DEFAULT_FORM_VALUES = {
   sleepHours: 6.5,
@@ -59,6 +62,11 @@ export default function ReadinessView() {
   const [rideLoadYesterday, setRideLoadYesterday] = useState<RideLoad>(DEFAULT_FORM_VALUES.rideLoadYesterday);
   const [timeAvailableMin, setTimeAvailableMin] = useState<number>(DEFAULT_FORM_VALUES.timeAvailableMin);
   const [notes, setNotes] = useState<string>(DEFAULT_FORM_VALUES.notes);
+  const [trainingLocations, setTrainingLocations] = useState<TrainingLocation[]>([]);
+  const [defaultTrainingLocationId, setDefaultTrainingLocationId] = useState<string | null>(null);
+  const [selectedTrainingLocationId, setSelectedTrainingLocationId] = useState<string>('');
+  const [loadingLocations, setLoadingLocations] = useState(true);
+  const [locationsError, setLocationsError] = useState<string | null>(null);
 
   // UI / UX States
   const [loadingToday, setLoadingToday] = useState(true);
@@ -92,6 +100,40 @@ export default function ReadinessView() {
     });
     return () => unsubscribe();
   }, []);
+
+  // Load training locations and the user's default location.
+  useEffect(() => {
+    if (!userId) {
+      setTrainingLocations([]);
+      setDefaultTrainingLocationId(null);
+      setSelectedTrainingLocationId('');
+      setLoadingLocations(false);
+      return;
+    }
+
+    let cancelled = false;
+    setLoadingLocations(true);
+    setLocationsError(null);
+
+    getTrainingLocationsSnapshot(userId)
+      .then(({ locations, settings }) => {
+        if (cancelled) return;
+        setTrainingLocations(locations);
+        setDefaultTrainingLocationId(settings?.defaultTrainingLocationId ?? null);
+      })
+      .catch((err: any) => {
+        if (cancelled) return;
+        console.error('Error loading training locations:', err);
+        setLocationsError(err.message || String(err));
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingLocations(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
 
   // Default date to user's local timezone YYYY-MM-DD on load
   useEffect(() => {
@@ -139,7 +181,7 @@ export default function ReadinessView() {
 
   // Fetch or load record for the selected Date
   useEffect(() => {
-    if (!userId || !date) return;
+    if (!userId || !date || loadingLocations) return;
 
     const loadDateRecord = async () => {
       setLoadingToday(true);
@@ -191,7 +233,7 @@ export default function ReadinessView() {
     };
 
     loadDateRecord();
-  }, [date, userId, historyList.length]);
+  }, [date, userId, historyList.length, loadingLocations, defaultTrainingLocationId]);
 
   // Persist Unsaved State locally to device during temporary navigation
   useEffect(() => {
@@ -206,6 +248,7 @@ export default function ReadinessView() {
       otherSoreness,
       rideLoadYesterday,
       timeAvailableMin,
+      trainingLocationId: selectedTrainingLocationId || null,
       notes,
     };
 
@@ -219,6 +262,7 @@ export default function ReadinessView() {
         a.otherSoreness !== b.otherSoreness ||
         a.rideLoadYesterday !== b.rideLoadYesterday ||
         a.timeAvailableMin !== b.timeAvailableMin ||
+        a.trainingLocationId !== b.trainingLocationId ||
         a.notes !== b.notes
       );
     };
@@ -229,7 +273,7 @@ export default function ReadinessView() {
     } else {
       localStorage.removeItem(localKey);
     }
-  }, [sleepHours, stress, energy, legFreshness, otherSoreness, rideLoadYesterday, timeAvailableMin, notes, userId, date, loadingToday, loadedValues]);
+  }, [sleepHours, stress, energy, legFreshness, otherSoreness, rideLoadYesterday, timeAvailableMin, selectedTrainingLocationId, notes, userId, date, loadingToday, loadedValues]);
 
   const applyRecordToForm = (record: ReadinessRecord) => {
     applyFormValues(record, record.createdAt);
@@ -241,6 +285,7 @@ export default function ReadinessView() {
       otherSoreness: record.otherSoreness,
       rideLoadYesterday: record.rideLoadYesterday,
       timeAvailableMin: record.timeAvailableMin,
+      trainingLocationId: record.trainingLocationId ?? null,
       notes: record.notes || '',
     });
   };
@@ -253,13 +298,18 @@ export default function ReadinessView() {
     setOtherSoreness(data.otherSoreness || DEFAULT_FORM_VALUES.otherSoreness);
     setRideLoadYesterday(data.rideLoadYesterday || DEFAULT_FORM_VALUES.rideLoadYesterday);
     setTimeAvailableMin(data.timeAvailableMin !== undefined ? Number(data.timeAvailableMin) : DEFAULT_FORM_VALUES.timeAvailableMin);
+    setSelectedTrainingLocationId(data.trainingLocationId || defaultTrainingLocationId || '');
     setNotes(data.notes || '');
     setOriginalCreatedAt(createdAt);
   };
 
   const resetToDefaults = () => {
-    applyFormValues(DEFAULT_FORM_VALUES, null);
-    setLoadedValues(DEFAULT_FORM_VALUES);
+    const defaults = {
+      ...DEFAULT_FORM_VALUES,
+      trainingLocationId: defaultTrainingLocationId
+    };
+    applyFormValues(defaults, null);
+    setLoadedValues(defaults);
   };
 
   const logDiagnostic = (msg: string) => {
@@ -291,6 +341,7 @@ export default function ReadinessView() {
     const targetLegFreshness = customState?.legFreshness ?? legFreshness;
     const targetOtherSoreness = customState?.otherSoreness ?? otherSoreness;
     const targetRideLoadYesterday = customState?.rideLoadYesterday ?? rideLoadYesterday;
+    const targetTrainingLocationId = customState?.trainingLocationId ?? selectedTrainingLocationId;
 
     // YYYY-MM-DD pattern regex
     if (!targetDate || !/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) {
@@ -300,6 +351,16 @@ export default function ReadinessView() {
       if (isNaN(parsed.getTime())) {
         errors.push('The chosen date is calendar-invalid.');
       }
+    }
+
+
+    const selectedLocation = trainingLocations.find(
+      (location) => location.locationId === targetTrainingLocationId
+    );
+    if (!targetTrainingLocationId) {
+      errors.push('Select a training location for this readiness entry.');
+    } else if (!selectedLocation) {
+      errors.push('The selected training location no longer exists.');
     }
 
     // sleepHours: 0 to 24
@@ -355,6 +416,10 @@ export default function ReadinessView() {
     setSaveError(null);
     setValidationErrors([]);
 
+    const selectedLocation = trainingLocations.find(
+      (location) => location.locationId === selectedTrainingLocationId
+    );
+
     const payload: any = {
       readinessId: date,
       date,
@@ -365,6 +430,8 @@ export default function ReadinessView() {
       otherSoreness: otherSoreness,
       rideLoadYesterday,
       timeAvailableMin: Number(timeAvailableMin),
+      trainingLocationId: selectedLocation?.locationId ?? null,
+      trainingLocationNameSnapshot: selectedLocation?.name ?? null,
       notes: notes.trim(),
       updatedAt: serverTimestamp(),
     };
@@ -403,6 +470,7 @@ export default function ReadinessView() {
           otherSoreness: payload.otherSoreness,
           rideLoadYesterday: payload.rideLoadYesterday,
           timeAvailableMin: payload.timeAvailableMin,
+          trainingLocationId: payload.trainingLocationId,
           notes: payload.notes,
         });
 
@@ -486,6 +554,8 @@ export default function ReadinessView() {
         otherSoreness: SorenessLevel.None,
         rideLoadYesterday: RideLoad.None,
         timeAvailableMin: 60,
+        trainingLocationId: null,
+        trainingLocationNameSnapshot: null,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       };
@@ -611,6 +681,37 @@ export default function ReadinessView() {
             ) : (
               <div className="space-y-6">
                 
+                {/* Training Location */}
+                <div className="space-y-2">
+                  <label className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-zinc-500" />
+                    Training Location
+                  </label>
+                  <select
+                    value={selectedTrainingLocationId}
+                    onChange={(e) => setSelectedTrainingLocationId(e.target.value)}
+                    disabled={submitting || loadingLocations}
+                    className="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-800 dark:text-zinc-100 text-sm focus:outline-none focus:ring-1 focus:ring-zinc-950 dark:focus:ring-zinc-50 font-medium"
+                    style={{ minHeight: '44px' }}
+                  >
+                    <option value="">Select a location</option>
+                    {trainingLocations
+                      .filter((location) => location.isActive || location.locationId === selectedTrainingLocationId)
+                      .map((location) => (
+                        <option key={location.locationId} value={location.locationId}>
+                          {location.name}{location.isActive ? '' : ' (Inactive)'}
+                        </option>
+                      ))}
+                  </select>
+                  {locationsError ? (
+                    <p className="text-[11px] text-red-500">Could not load locations: {locationsError}</p>
+                  ) : trainingLocations.filter((location) => location.isActive).length === 0 ? (
+                    <p className="text-[11px] text-amber-600 dark:text-amber-400">Create an active training location in Settings before saving readiness.</p>
+                  ) : (
+                    <p className="text-[11px] text-zinc-400">New days default to your default location. Existing entries retain their saved location.</p>
+                  )}
+                </div>
+
                 {/* Numeric Inputs Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Sleep Hours */}
@@ -889,6 +990,13 @@ export default function ReadinessView() {
                         <span className="text-zinc-800 dark:text-zinc-200 font-semibold">{rec.legFreshness}</span>
                       </div>
                     </div>
+
+                    {(rec.trainingLocationNameSnapshot || rec.trainingLocationId) && (
+                      <div className="flex items-center gap-1.5 text-[10px] text-zinc-500 dark:text-zinc-400 border-t border-zinc-200/50 dark:border-zinc-800/50 pt-1 mt-0.5">
+                        <MapPin className="w-3 h-3" />
+                        <span className="font-medium">{rec.trainingLocationNameSnapshot || rec.trainingLocationId}</span>
+                      </div>
+                    )}
 
                     {rec.notes && (
                       <p className="text-[10px] text-zinc-400 italic line-clamp-1 border-t border-zinc-200/50 dark:border-zinc-800/50 pt-1 mt-0.5">

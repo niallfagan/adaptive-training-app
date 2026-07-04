@@ -96,6 +96,8 @@ export interface ReadinessRecord {
   otherSoreness: SorenessLevel;
   rideLoadYesterday: RideLoad;
   timeAvailableMin: number; // default 55
+  trainingLocationId?: string | null;
+  trainingLocationNameSnapshot?: string | null;
   notes: string;
   createdAt: any;
   updatedAt: any;
@@ -125,6 +127,10 @@ export interface WorkoutRecord {
   startedAt: any | null;
   completedAt: any | null;
   readinessId: string | null; // linked daily readiness
+  trainingLocationId?: string | null;
+  trainingLocationNameSnapshot?: string | null;
+  equipmentIdsSnapshot?: string[];
+  loadCapabilitiesSnapshot?: TrainingLocationLoadCapabilities | null;
   sessionRPE: number | null; // 1-10 rating on completion
   howFeltPainIssues: string; // combined post-session feedback
   workoutNotes: string; // user adjustments notes

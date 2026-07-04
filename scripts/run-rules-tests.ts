@@ -144,6 +144,56 @@ async function runTests() {
 
     await assertFails(deleteDoc(homeLocationRef), 'Training location deletion is forbidden');
 
+    const readinessWithLocationRef = doc(db, 'users', userId, 'readiness', '2026-07-04');
+    await assertSucceeds(setDoc(readinessWithLocationRef, {
+      readinessId: '2026-07-04',
+      date: '2026-07-04',
+      sleepHours: 7.5,
+      stress: 'Low',
+      energy: 'High',
+      legFreshness: 'Neutral',
+      otherSoreness: 'None',
+      rideLoadYesterday: 'Easy',
+      timeAvailableMin: 55,
+      trainingLocationId: 'school',
+      trainingLocationNameSnapshot: 'School',
+      notes: '',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    }), 'Readiness can store a valid training-location reference and name snapshot');
+
+    await assertFails(setDoc(doc(db, 'users', userId, 'readiness', '2026-07-05'), {
+      readinessId: '2026-07-05',
+      date: '2026-07-05',
+      sleepHours: 7,
+      stress: 'Low',
+      energy: 'Medium',
+      legFreshness: 'Neutral',
+      otherSoreness: 'None',
+      rideLoadYesterday: 'None',
+      timeAvailableMin: 55,
+      trainingLocationId: 'school',
+      trainingLocationNameSnapshot: 'Wrong Name',
+      notes: '',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    }), 'Readiness rejects a mismatched location name snapshot');
+
+    await assertSucceeds(setDoc(doc(db, 'users', userId, 'readiness', '2026-06-30'), {
+      readinessId: '2026-06-30',
+      date: '2026-06-30',
+      sleepHours: 6.5,
+      stress: 'Medium',
+      energy: 'Medium',
+      legFreshness: 'Neutral',
+      otherSoreness: 'None',
+      rideLoadYesterday: 'None',
+      timeAvailableMin: 55,
+      notes: '',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    }), 'Legacy readiness without location fields remains valid');
+
     const unauthorizedDb = testEnv.authenticatedContext('other_user', {
       email: 'other@example.com',
       email_verified: true
@@ -170,6 +220,14 @@ async function runTests() {
       workoutDate: "2026-07-01",
       workoutType: "Strength",
       workoutStatus: "Planned",
+      trainingLocationId: "school",
+      trainingLocationNameSnapshot: "School",
+      equipmentIdsSnapshot: ["bodyweight", "floor_space"],
+      loadCapabilitiesSnapshot: {
+        dumbbells: { minLb: null, maxLb: null, incrementLb: null },
+        kettlebells: { weightsKg: [] },
+        weightPlates: { maxTotalLoadLb: null }
+      },
       source: "Imported",
       schemaVersion: "3.0",
       createdAt: serverTimestamp(),

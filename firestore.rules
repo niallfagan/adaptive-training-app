@@ -120,7 +120,7 @@ service cloud.firestore {
 
     function isValidReadiness(data) {
       return data.keys().hasAll(['readinessId', 'date', 'sleepHours', 'stress', 'energy', 'legFreshness', 'otherSoreness', 'rideLoadYesterday', 'timeAvailableMin', 'createdAt', 'updatedAt']) &&
-             data.keys().hasOnly(['readinessId', 'date', 'sleepHours', 'stress', 'energy', 'legFreshness', 'otherSoreness', 'rideLoadYesterday', 'timeAvailableMin', 'notes', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['readinessId', 'date', 'sleepHours', 'stress', 'energy', 'legFreshness', 'otherSoreness', 'rideLoadYesterday', 'timeAvailableMin', 'trainingLocationId', 'trainingLocationNameSnapshot', 'notes', 'createdAt', 'updatedAt']) &&
              data.readinessId is string && data.readinessId.size() <= 128 &&
              data.date is string && data.date.size() == 10 &&
              data.sleepHours is number && data.sleepHours >= 0.0 && data.sleepHours <= 24.0 &&
@@ -130,6 +130,12 @@ service cloud.firestore {
              data.otherSoreness is string && (data.otherSoreness == 'None' || data.otherSoreness == 'Mild' || data.otherSoreness == 'Moderate' || data.otherSoreness == 'Severe') &&
              data.rideLoadYesterday is string && (data.rideLoadYesterday == 'None' || data.rideLoadYesterday == 'Easy' || data.rideLoadYesterday == 'Moderate' || data.rideLoadYesterday == 'Hard') &&
              data.timeAvailableMin is number && data.timeAvailableMin >= 0.0 && data.timeAvailableMin <= 1440.0 &&
+             (!('trainingLocationId' in data) || (data.trainingLocationId == null || isValidId(data.trainingLocationId))) &&
+             (!('trainingLocationNameSnapshot' in data) || (data.trainingLocationNameSnapshot == null || (data.trainingLocationNameSnapshot is string && data.trainingLocationNameSnapshot.size() > 0 && data.trainingLocationNameSnapshot.size() <= 80))) &&
+             ((!('trainingLocationId' in data) && !('trainingLocationNameSnapshot' in data)) ||
+              (('trainingLocationId' in data) && ('trainingLocationNameSnapshot' in data) &&
+               ((data.trainingLocationId == null && data.trainingLocationNameSnapshot == null) ||
+                (data.trainingLocationId is string && data.trainingLocationNameSnapshot is string)))) &&
              data.createdAt is timestamp &&
              data.updatedAt is timestamp &&
              (!('notes' in data) || (data.notes == null || (data.notes is string && data.notes.size() <= 2048)));
@@ -137,7 +143,7 @@ service cloud.firestore {
 
     function isValidWorkout(data) {
       return data.keys().hasAll(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'source', 'schemaVersion', 'createdAt', 'updatedAt']) &&
-             data.keys().hasOnly(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'startedAt', 'completedAt', 'readinessId', 'sessionRPE', 'howFeltPainIssues', 'workoutNotes', 'coachSummary', 'warmupPlan', 'cooldownPlan', 'source', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'startedAt', 'completedAt', 'readinessId', 'trainingLocationId', 'trainingLocationNameSnapshot', 'equipmentIdsSnapshot', 'loadCapabilitiesSnapshot', 'sessionRPE', 'howFeltPainIssues', 'workoutNotes', 'coachSummary', 'warmupPlan', 'cooldownPlan', 'source', 'schemaVersion', 'createdAt', 'updatedAt']) &&
              data.workoutId is string && data.workoutId.size() <= 128 &&
              data.workoutName is string && data.workoutName.size() <= 256 &&
              data.workoutDate is string && data.workoutDate.size() == 10 &&
@@ -150,6 +156,13 @@ service cloud.firestore {
              (!('startedAt' in data) || (data.startedAt == null || data.startedAt is timestamp)) &&
              (!('completedAt' in data) || (data.completedAt == null || data.completedAt is timestamp)) &&
              (!('readinessId' in data) || (data.readinessId == null || (data.readinessId is string && data.readinessId.size() <= 128))) &&
+             (!('trainingLocationId' in data) || (data.trainingLocationId == null || isValidId(data.trainingLocationId))) &&
+             (!('trainingLocationNameSnapshot' in data) || (data.trainingLocationNameSnapshot == null || (data.trainingLocationNameSnapshot is string && data.trainingLocationNameSnapshot.size() > 0 && data.trainingLocationNameSnapshot.size() <= 80))) &&
+             (!('equipmentIdsSnapshot' in data) || (data.equipmentIdsSnapshot is list && data.equipmentIdsSnapshot.size() <= 50)) &&
+             (!('loadCapabilitiesSnapshot' in data) || (data.loadCapabilitiesSnapshot is map && isValidLoadCapabilities(data.loadCapabilitiesSnapshot))) &&
+             ((!('trainingLocationId' in data) && !('trainingLocationNameSnapshot' in data) && !('equipmentIdsSnapshot' in data) && !('loadCapabilitiesSnapshot' in data)) ||
+              (('trainingLocationId' in data) && ('trainingLocationNameSnapshot' in data) && ('equipmentIdsSnapshot' in data) && ('loadCapabilitiesSnapshot' in data) &&
+               data.trainingLocationId is string && data.trainingLocationNameSnapshot is string && data.equipmentIdsSnapshot is list && data.loadCapabilitiesSnapshot is map)) &&
              (!('sessionRPE' in data) || (data.sessionRPE == null || (data.sessionRPE is int && data.sessionRPE >= 1 && data.sessionRPE <= 10))) &&
              (!('howFeltPainIssues' in data) || (data.howFeltPainIssues == null || (data.howFeltPainIssues is string && data.howFeltPainIssues.size() <= 2048))) &&
              (!('workoutNotes' in data) || (data.workoutNotes == null || (data.workoutNotes is string && data.workoutNotes.size() <= 2048))) &&
@@ -312,6 +325,14 @@ service cloud.firestore {
              data.createdAt is timestamp;
     }
 
+    function readinessLocationIsValid(userId, data) {
+      return !('trainingLocationId' in data) || data.trainingLocationId == null ||
+             (
+               exists(/databases/$(database)/documents/users/$(userId)/trainingLocations/$(data.trainingLocationId)) &&
+               get(/databases/$(database)/documents/users/$(userId)/trainingLocations/$(data.trainingLocationId)).data.name == data.trainingLocationNameSnapshot
+             );
+    }
+
     // --- COLLECTION PATH MATCHES ---
 
     // 1. User Profiles
@@ -363,11 +384,13 @@ service cloud.firestore {
       allow list: if isAuthorizedUser(userId);
       allow create: if isAuthorizedUser(userId) && isValidId(readinessId) &&
                        isValidReadiness(incoming()) &&
+                       readinessLocationIsValid(userId, incoming()) &&
                        incoming().readinessId == readinessId &&
                        incoming().createdAt == request.time &&
                        incoming().updatedAt == request.time;
       allow update: if isAuthorizedUser(userId) && isValidId(readinessId) &&
                        isValidReadiness(incoming()) &&
+                       readinessLocationIsValid(userId, incoming()) &&
                        incoming().readinessId == existing().readinessId &&
                        incoming().createdAt == existing().createdAt &&
                        incoming().updatedAt == request.time;

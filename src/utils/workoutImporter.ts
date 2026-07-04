@@ -5,7 +5,14 @@
 
 import { doc, getDoc, writeBatch, serverTimestamp, Timestamp, collection, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
-import { WorkoutStatus, WorkoutType, BlockType, CompletionStatus } from '../types';
+import {
+  WorkoutStatus,
+  WorkoutType,
+  BlockType,
+  CompletionStatus,
+  TrainingLocation,
+  TrainingLocationLoadCapabilities
+} from '../types';
 
 export interface ImportSetPayload {
   setNumber: number;
@@ -59,6 +66,60 @@ export interface ImportWorkoutPayload {
   readinessId?: string | null;
   source?: 'Custom GPT' | 'Manual' | 'Imported' | 'Other' | null;
   exercises: ImportExercisePayload[];
+}
+
+
+interface WorkoutLocationSnapshot {
+  trainingLocationId: string;
+  trainingLocationNameSnapshot: string;
+  equipmentIdsSnapshot: string[];
+  loadCapabilitiesSnapshot: TrainingLocationLoadCapabilities;
+}
+
+async function resolveWorkoutLocationSnapshot(
+  userId: string,
+  readinessId: string | null
+): Promise<WorkoutLocationSnapshot> {
+  let locationId: string | null = null;
+
+  if (readinessId) {
+    const readinessRef = doc(db, 'users', userId, 'readiness', readinessId);
+    const readinessSnap = await getDoc(readinessRef);
+    if (readinessSnap.exists()) {
+      const readinessData = readinessSnap.data();
+      locationId = normalizeString(readinessData.trainingLocationId);
+    }
+  }
+
+  if (!locationId) {
+    const settingsRef = doc(db, 'users', userId, 'settings', 'training');
+    const settingsSnap = await getDoc(settingsRef);
+    if (settingsSnap.exists()) {
+      locationId = normalizeString(settingsSnap.data().defaultTrainingLocationId);
+    }
+  }
+
+  if (!locationId) {
+    throw new Error('No training location is available. Select a location in Readiness or configure a default location in Settings.');
+  }
+
+  const locationRef = doc(db, 'users', userId, 'trainingLocations', locationId);
+  const locationSnap = await getDoc(locationRef);
+  if (!locationSnap.exists()) {
+    throw new Error('The selected training location no longer exists. Update Readiness or choose a valid default location.');
+  }
+
+  const location = locationSnap.data() as TrainingLocation;
+  return {
+    trainingLocationId: location.locationId,
+    trainingLocationNameSnapshot: location.name,
+    equipmentIdsSnapshot: [...location.equipmentIds],
+    loadCapabilitiesSnapshot: {
+      dumbbells: { ...location.loadCapabilities.dumbbells },
+      kettlebells: { weightsKg: [...location.loadCapabilities.kettlebells.weightsKg] },
+      weightPlates: { ...location.loadCapabilities.weightPlates }
+    }
+  };
 }
 
 export interface ImportResult {
@@ -311,7 +372,11 @@ export async function importWorkoutAtomics(
       }
     }
 
-    // 4. Calculate Operation Count
+    // 4. Resolve the training location from linked readiness, then fall back to the active default.
+    const readinessId = normalizeString(payload.readinessId);
+    const locationSnapshot = await resolveWorkoutLocationSnapshot(userId, readinessId);
+
+    // 5. Calculate Operation Count
     const N = payload.exercises.length;
     const M = payload.exercises.reduce((sum, ex) => sum + (ex.sets ? ex.sets.length : 0), 0);
     const totalOperations = 2 + N + M;
@@ -326,15 +391,15 @@ export async function importWorkoutAtomics(
       };
     }
 
-    // 5. Build Write Batch
+    // 6. Build Write Batch
     const batch = writeBatch(db);
 
-    // 5a. Generate Workout ID
+    // 6a. Generate Workout ID
     const randomSuffix = Math.random().toString(36).substring(2, 8);
     const workoutId = `imported_workout_${Date.now()}_${randomSuffix}`;
     const workoutRef = doc(db, 'users', userId, 'workouts', workoutId);
 
-    // 5b. Queue Parent Workout Document
+    // 6b. Queue Parent Workout Document
     batch.set(workoutRef, {
       workoutId,
       workoutName: payload.workoutName,
@@ -343,7 +408,11 @@ export async function importWorkoutAtomics(
       workoutStatus: WorkoutStatus.Planned,
       startedAt: null,
       completedAt: null,
-      readinessId: normalizeString(payload.readinessId),
+      readinessId,
+      trainingLocationId: locationSnapshot.trainingLocationId,
+      trainingLocationNameSnapshot: locationSnapshot.trainingLocationNameSnapshot,
+      equipmentIdsSnapshot: locationSnapshot.equipmentIdsSnapshot,
+      loadCapabilitiesSnapshot: locationSnapshot.loadCapabilitiesSnapshot,
       sessionRPE: null,
       howFeltPainIssues: '',
       workoutNotes: '',
@@ -356,7 +425,7 @@ export async function importWorkoutAtomics(
       updatedAt: serverTimestamp()
     });
 
-    // 5c. Queue Workout Exercises
+    // 6c. Queue Workout Exercises
     payload.exercises.forEach((ex, exIndex) => {
       const workoutExerciseId = `ex_${ex.exerciseId}_${exIndex}`;
       const exRef = doc(db, 'users', userId, 'workouts', workoutId, 'exercises', workoutExerciseId);
@@ -389,7 +458,7 @@ export async function importWorkoutAtomics(
         legacyCoachNotes: ex.legacyCoachNotes ?? null
       });
 
-      // 5d. Queue Set Logs
+      // 6d. Queue Set Logs
       if (ex.sets) {
         ex.sets.forEach((set) => {
           const setId = `set_${set.setNumber}`;
@@ -414,7 +483,7 @@ export async function importWorkoutAtomics(
       }
     });
 
-    // 5e. Queue WorkoutImportReceipt Document with the payloadHash inside
+    // 6e. Queue WorkoutImportReceipt Document with the payloadHash inside
     batch.set(receiptRef, {
       importRequestId,
       workoutId,
