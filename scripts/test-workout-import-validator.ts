@@ -13,6 +13,11 @@ const catalogue: CanonicalExercise[] = [
     exerciseId: 'EX0002',
     exerciseName: 'Cable Row',
     active: true
+  },
+  {
+    exerciseId: 'EX0147',
+    exerciseName: '90/90 Hold',
+    active: true
   }
 ];
 
@@ -252,4 +257,139 @@ assert(
 );
 
 console.log('[PASS] Malformed payloads are rejected.');
+
+const timedExerciseResult =
+  validateWorkoutImportPayloadCore(
+    {
+      ...validPayload,
+      importRequestId: 'validator_timed_exercise_001',
+      workoutType: 'Mobility',
+      blocks: [
+        {
+          blockType: 'Straight',
+          blockOrder: 1,
+          blockLabel: 'A',
+          exercises: [
+            {
+              exerciseId: 'EX0147',
+              exerciseName: '90/90 Hold',
+              exerciseOrderInBlock: 1,
+              targetSets: 2,
+              targetReps: '45 sec',
+              targetDurationSec: 45,
+              targetLoadValue: null,
+              targetLoadUnit: null,
+              targetLoadType: null,
+              targetRPE: 5,
+              recommendedRestSec: 30
+            }
+          ]
+        }
+      ]
+    },
+    catalogue
+  );
+
+assert(
+  timedExerciseResult.valid,
+  'Timed exercise with targetReps and targetDurationSec should pass.'
+);
+assert(
+  timedExerciseResult.mappedPayload,
+  'Timed exercise should produce a mapped payload.'
+);
+assert(
+  timedExerciseResult.mappedPayload.exercises[0].targetReps === '45 sec',
+  'Timed exercise should preserve targetReps.'
+);
+assert(
+  timedExerciseResult.mappedPayload.exercises[0].targetDurationSec === 45,
+  'Timed exercise should preserve targetDurationSec.'
+);
+
+console.log('[PASS] Timed exercise with targetReps is accepted.');
+
+const missingTargetRepsExercise = {
+  exerciseId: 'EX0147',
+  exerciseName: '90/90 Hold',
+  exerciseOrderInBlock: 1,
+  targetSets: 2,
+  targetDurationSec: 45,
+  targetLoadValue: null,
+  targetLoadUnit: null,
+  targetLoadType: null,
+  targetRPE: 5,
+  recommendedRestSec: 30
+};
+
+const missingTargetRepsResult =
+  validateWorkoutImportPayloadCore(
+    {
+      ...validPayload,
+      importRequestId: 'validator_missing_target_reps_001',
+      workoutType: 'Mobility',
+      blocks: [
+        {
+          blockType: 'Straight',
+          blockOrder: 1,
+          blockLabel: 'A',
+          exercises: [missingTargetRepsExercise]
+        }
+      ]
+    },
+    catalogue
+  );
+
+assert(
+  !missingTargetRepsResult.valid,
+  'Exercise missing targetReps should fail.'
+);
+assert(
+  missingTargetRepsResult.errors.some(
+    error =>
+      error.path === 'blocks[0].exercises[0].targetReps' &&
+      error.message.includes('Missing required field')
+  ),
+  'Missing targetReps error should identify the exact field.'
+);
+
+console.log('[PASS] Missing targetReps is rejected.');
+
+const nullTargetRepsResult =
+  validateWorkoutImportPayloadCore(
+    {
+      ...validPayload,
+      importRequestId: 'validator_null_target_reps_001',
+      workoutType: 'Mobility',
+      blocks: [
+        {
+          blockType: 'Straight',
+          blockOrder: 1,
+          blockLabel: 'A',
+          exercises: [
+            {
+              ...missingTargetRepsExercise,
+              targetReps: null
+            }
+          ]
+        }
+      ]
+    },
+    catalogue
+  );
+
+assert(
+  !nullTargetRepsResult.valid,
+  'Exercise with null targetReps should fail.'
+);
+assert(
+  nullTargetRepsResult.errors.some(
+    error =>
+      error.path === 'blocks[0].exercises[0].targetReps' &&
+      error.message.includes('Missing required field')
+  ),
+  'Null targetReps error should identify the exact field.'
+);
+
+console.log('[PASS] Null targetReps is rejected.');
 console.log('ALL SHARED VALIDATOR TESTS PASSED.');

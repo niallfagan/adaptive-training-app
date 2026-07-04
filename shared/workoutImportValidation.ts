@@ -363,6 +363,41 @@ const allowedBlockKeys = [
         });
       }
 
+      if (ex.targetReps === undefined || ex.targetReps === null) {
+        errors.push({
+          path: `${exPath}.targetReps`,
+          value: ex.targetReps,
+          message: 'Missing required field "targetReps".'
+        });
+      } else if (
+        typeof ex.targetReps !== 'string' &&
+        typeof ex.targetReps !== 'number'
+      ) {
+        errors.push({
+          path: `${exPath}.targetReps`,
+          value: ex.targetReps,
+          message: 'targetReps must be a non-empty string or a finite number.'
+        });
+      } else if (
+        typeof ex.targetReps === 'string' &&
+        ex.targetReps.trim() === ''
+      ) {
+        errors.push({
+          path: `${exPath}.targetReps`,
+          value: ex.targetReps,
+          message: 'targetReps must be a non-empty string or a finite number.'
+        });
+      } else if (
+        typeof ex.targetReps === 'number' &&
+        !Number.isFinite(ex.targetReps)
+      ) {
+        errors.push({
+          path: `${exPath}.targetReps`,
+          value: ex.targetReps,
+          message: 'targetReps must be a non-empty string or a finite number.'
+        });
+      }
+
       if (ex.targetDurationSec !== undefined && ex.targetDurationSec !== null) {
         if (!Number.isInteger(ex.targetDurationSec) || ex.targetDurationSec < 0) {
           errors.push({
