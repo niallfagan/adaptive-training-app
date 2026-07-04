@@ -13,6 +13,7 @@ import alternativesSeed from '../data/exercise_alternatives_seed.json';
 import { runWorkoutSeeder, SeederStats } from '../utils/seeder';
 import { Dumbbell, CloudOff } from 'lucide-react';
 import { validateWorkoutImportPayload, importWorkoutAtomics, ValidationError } from '../utils/workoutImporter';
+import TrainingLocationsSettings from './TrainingLocationsSettings';
 
 interface SettingsViewProps {
   onSignOut?: () => void;
@@ -70,7 +71,7 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
   const [importValidationErrors, setImportValidationErrors] = useState<ValidationError[]>([]);
   const [importValidationStats, setImportValidationStats] = useState<{ totalOperations: number; numExercises: number; numSets: number } | null>(null);
   const [importMappedPayload, setImportMappedPayload] = useState<any | null>(null);
-  
+
   const [importRunning, setImportRunning] = useState(false);
   const [importSuccessResult, setImportSuccessResult] = useState<{
     success: boolean;
@@ -112,42 +113,42 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
       const workoutsRef = collection(db, 'users', uid, 'workouts');
       const q = query(workoutsRef, where('workoutDate', '==', deleteDate));
       const qSnap = await getDocs(q);
-      
+
       const loadedWorkouts: any[] = [];
-      
+
       for (const d of qSnap.docs) {
         const data = d.data();
         const workoutId = d.id;
-        
+
         // Filter out: Exclude Manual workouts and seeded_workout_YYYY-MM-DD
         const source = data.source;
         const isSeeded = workoutId.startsWith('seeded_workout_');
-        
+
         if (source === 'Manual' || isSeeded) {
           continue;
         }
-        
+
         if (source !== 'Imported' && source !== 'Custom GPT') {
           continue;
         }
-        
+
         // Fetch exercise count and set count
         const exercisesRef = collection(db, 'users', uid, 'workouts', workoutId, 'exercises');
         const exercisesSnap = await getDocs(exercisesRef);
         const exerciseCount = exercisesSnap.size;
-        
+
         let setCount = 0;
         for (const exDoc of exercisesSnap.docs) {
           const setsRef = collection(db, 'users', uid, 'workouts', workoutId, 'exercises', exDoc.id, 'sets');
           const setsSnap = await getDocs(setsRef);
           setCount += setsSnap.size;
         }
-        
+
         // Find matching receipt
         const receiptQuery = query(collection(db, 'users', uid, 'workoutImports'), where('workoutId', '==', workoutId));
         const receiptSnap = await getDocs(receiptQuery);
         const importRequestId = receiptSnap.empty ? 'None' : receiptSnap.docs[0].id;
-        
+
         loadedWorkouts.push({
           workoutId,
           workoutName: data.workoutName,
@@ -159,7 +160,7 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
           setCount
         });
       }
-      
+
       setWorkoutsList(loadedWorkouts);
     } catch (err: any) {
       console.error('Failed to load workouts for deletion: ', err);
@@ -171,44 +172,44 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
 
   const handleDeleteWorkout = async (workout: any) => {
     if (!auth.currentUser) return;
-    
+
     // Guard: double-click or multiple parallel clicks are ignored
     if (deletingWorkoutId !== null) {
       console.warn('Deletion is already in progress. Ignoring duplicate trigger.');
       return;
     }
-    
+
     const workoutId = workout.workoutId;
     setDeletingWorkoutId(workoutId);
     setDeleteError(null);
     setDeleteSuccess(null);
-    
+
     const logs: string[] = [];
     const addLog = (msg: string) => {
       console.log(msg);
       logs.push(`[${new Date().toLocaleTimeString()}] ${msg}`);
       setDeletionLogs([...logs]);
     };
-    
+
     addLog(`Initiating deletion for Workout ID: ${workoutId}`);
-    
+
     try {
       if (deleteConfirmText !== 'DELETE') {
         throw new Error('Confirmation text mismatch. Please type DELETE to confirm.');
       }
-      
+
       const uid = auth.currentUser.uid;
-      
+
       // 1. Fetch all Exercises
       addLog('Retrieving nested exercises...');
       const exercisesRef = collection(db, 'users', uid, 'workouts', workoutId, 'exercises');
       const exercisesSnap = await getDocs(exercisesRef);
       addLog(`Found ${exercisesSnap.size} exercises.`);
-      
+
       // 2. Fetch all sets for each exercise and collect them
       let totalSetsCount = 0;
       const exerciseSetsSnapshots: { exId: string; docs: any[] }[] = [];
-      
+
       for (const exDoc of exercisesSnap.docs) {
         const exId = exDoc.id;
         addLog(`Retrieving sets for exercise: ${exId}`);
@@ -218,25 +219,25 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
         exerciseSetsSnapshots.push({ exId, docs: setsSnap.docs });
         totalSetsCount += setsSnap.size;
       }
-      
+
       // 3. Find matching WorkoutImportReceipt
       addLog('Scanning for associated WorkoutImportReceipt...');
       const receiptQuery = query(collection(db, 'users', uid, 'workoutImports'), where('workoutId', '==', workoutId));
       const receiptSnap = await getDocs(receiptQuery);
       const receiptCount = receiptSnap.size;
       addLog(`Found ${receiptCount} matching import receipts.`);
-      
+
       // 4. Calculate totalDeletes before queueing batch deletes
       const totalDeletes = totalSetsCount + exercisesSnap.size + receiptCount + 1;
       addLog(`Total calculated deletes: ${totalDeletes} (Sets: ${totalSetsCount}, Exercises: ${exercisesSnap.size}, Receipts: ${receiptCount}, Parent: 1)`);
-      
+
       if (totalDeletes > 500) {
         throw new Error('This workout contains more than 500 related documents and cannot be deleted with the developer cleanup tool.');
       }
-      
+
       // Now create the deletion batch
       const batch = writeBatch(db);
-      
+
       // Queue sets deletions
       for (const item of exerciseSetsSnapshots) {
         addLog(`Queuing set deletions for exercise ${item.exId}...`);
@@ -244,54 +245,54 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
           batch.delete(setDoc.ref);
         });
       }
-      
+
       // Queue exercises deletions
       exercisesSnap.docs.forEach((exDoc) => {
         addLog(`Queuing deletion for exercise document: ${exDoc.id}`);
         batch.delete(exDoc.ref);
       });
-      
+
       // Queue matching receipt deletions
       receiptSnap.docs.forEach((receiptDoc) => {
         addLog(`Queuing deletion for import receipt document: ${receiptDoc.id}`);
         batch.delete(receiptDoc.ref);
       });
-      
+
       // Queue parent Workout deletion
       addLog('Queuing deletion for parent Workout document.');
       const workoutRef = doc(db, 'users', uid, 'workouts', workoutId);
       batch.delete(workoutRef);
-      
+
       // 5. Commit batch write
       addLog('Executing atomic batch deletion commit in Firestore...');
       await batch.commit();
       addLog('Atomic batch write committed successfully.');
-      
+
       // 6. Verification check
       addLog('Verifying that no related documents remain...');
       const checkWorkoutSnap = await getDoc(workoutRef);
       if (checkWorkoutSnap.exists()) {
         throw new Error('Verification Failed: Parent workout document still exists after deletion!');
       }
-      
+
       const checkExercisesSnap = await getDocs(exercisesRef);
       if (!checkExercisesSnap.empty) {
         throw new Error('Verification Failed: Nested exercise documents still exist after deletion!');
       }
-      
+
       if (!receiptSnap.empty) {
         const checkReceiptSnap = await getDoc(receiptSnap.docs[0].ref);
         if (checkReceiptSnap.exists()) {
           throw new Error('Verification Failed: Associated import receipt still exists after deletion!');
         }
       }
-      
+
       addLog('Verification Complete: All related documents and subcollections successfully purged.');
       setDeleteSuccess(`Workout "${workout.workoutName}" and all associated nested exercises, set logs, and import receipts were successfully deleted.`);
       setDeleteConfirmText('');
       setConfirmingWorkoutId(null);
       setDeletionLogs([]);
-      
+
       // Refresh list
       await fetchWorkoutsForDeletion();
     } catch (err: any) {
@@ -492,7 +493,7 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
       if (!workoutImportJson.trim()) {
         throw new Error("JSON payload cannot be empty.");
       }
-      
+
       let parsed: any;
       try {
         parsed = JSON.parse(workoutImportJson);
@@ -501,10 +502,10 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
       }
 
       const res = await validateWorkoutImportPayload(parsed, auth.currentUser.uid);
-      
+
       setImportValidationErrors(res.errors);
       setImportValidationSuccess(res.valid);
-      
+
       if (res.valid && res.mappedPayload && res.stats) {
         setImportMappedPayload(res.mappedPayload);
         setImportValidationStats({
@@ -532,9 +533,9 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
 
     try {
       const res = await importWorkoutAtomics(auth.currentUser.uid, importMappedPayload);
-      
+
       const isConflict = !res.success && !!(res.errorMessage && res.errorMessage.includes('Idempotency Conflict'));
-      
+
       setImportSuccessResult({
         success: res.success,
         alreadyImported: res.alreadyImported,
@@ -624,6 +625,8 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
         </div>
       </div>
 
+      <TrainingLocationsSettings />
+
       {/* App Versions */}
       <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 shadow-sm space-y-4">
         <h3 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">System Metadata</h3>
@@ -677,7 +680,7 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
 
           {devToolsExpanded && (
             <div className="p-5 space-y-8 divide-y divide-zinc-200 dark:divide-zinc-800">
-              
+
               {/* SECTION 1: Structured Workout Import (Stage B) */}
               <div className="space-y-4">
                 <div className="flex items-center space-x-2">
@@ -686,7 +689,7 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
                     Structured Workout Import
                   </h4>
                 </div>
-                
+
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
                   Validate and create a full workout template from raw JSON input. The importer matches exercises against your library, checks positional rules, evaluates operation counts, and executes an atomic write.
                 </p>
@@ -771,7 +774,7 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
                         <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
                         <span>Validation Successful & Resolved!</span>
                       </div>
-                      
+
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="bg-white dark:bg-zinc-950 p-2.5 rounded-lg border border-zinc-150 dark:border-zinc-850">
                           <span className="text-zinc-500 block text-[9px] uppercase font-mono">Operations Count</span>
@@ -806,7 +809,7 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
                       <h5 className="text-xs font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider font-mono">
                         Import Preview:
                       </h5>
-                      
+
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                         <div>
                           <span className="text-zinc-500 block">Workout Name:</span>
@@ -882,14 +885,14 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
                 {/* Import Creation Result Log */}
                 {importSuccessResult && (
                   <div className={`p-4 rounded-xl space-y-3 text-xs ${
-                    importSuccessResult.success 
+                    importSuccessResult.success
                       ? 'bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/30 text-emerald-800 dark:text-emerald-300'
                       : 'bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 text-red-800 dark:text-red-300'
                   }`}>
                     <div className="flex items-center justify-between border-b pb-2 border-current/20">
                       <span className="font-bold text-sm">Workout Creation Result:</span>
                       <span className="px-2 py-0.5 rounded-full font-extrabold uppercase text-[10px] bg-white/40 dark:bg-black/40 border border-current/20">
-                        {importSuccessResult.success 
+                        {importSuccessResult.success
                           ? (importSuccessResult.alreadyImported ? 'Already Imported' : 'Success')
                           : (importSuccessResult.isIdempotencyConflict ? 'Idempotency Conflict' : 'Failed')}
                       </span>
@@ -898,7 +901,7 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
                     {importSuccessResult.success ? (
                       <div className="space-y-3">
                         <p className="font-medium text-emerald-900 dark:text-emerald-300">
-                          {importSuccessResult.alreadyImported 
+                          {importSuccessResult.alreadyImported
                             ? 'Already imported: This workout was previously successfully imported. Returning cached success ID safely (idempotent contract).'
                             : 'The workout template was written successfully and atomics resolved completely.'}
                         </p>
@@ -955,14 +958,14 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
                     V7 Exercise Library Importer
                   </h4>
                 </div>
-                
+
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
                   Controls the V7 Exercise Library and Alternatives idempotent import engine. All imports are batched and executed securely client-side.
                 </p>
 
                 <div className="space-y-3 p-3 bg-zinc-50 dark:bg-zinc-850/40 rounded-xl border border-zinc-200 dark:border-zinc-800/80">
                   <h5 className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Test Execution Flags:</h5>
-                  
+
                   <label className="flex items-center space-x-2 text-xs text-zinc-600 dark:text-zinc-400 cursor-pointer select-none">
                     <input
                       type="checkbox"
@@ -1156,8 +1159,8 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
                 </div>
 
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                  Development fixture tool to seed one representative strength workout to 
-                  <code className="font-mono text-[10.5px] bg-zinc-100 dark:bg-zinc-850 px-1 py-0.5 rounded text-zinc-800 dark:text-zinc-300 mx-1">/users/{"{uid}"}/workouts/{"{deterministic_workout_id}"}</code> 
+                  Development fixture tool to seed one representative strength workout to
+                  <code className="font-mono text-[10.5px] bg-zinc-100 dark:bg-zinc-850 px-1 py-0.5 rounded text-zinc-800 dark:text-zinc-300 mx-1">/users/{"{uid}"}/workouts/{"{deterministic_workout_id}"}</code>
                   along with exercise targets and empty logs. Operates idempotently to prevent duplicates.
                 </p>
 
@@ -1274,7 +1277,7 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
                     Delete Test Workout (Admin Tool)
                   </h4>
                 </div>
-                
+
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
                   Query and delete imported or Custom GPT workouts. This tool allows verified administrators to permanently purge test workouts along with their nested exercises, set logs, and import receipts, ensuring the database remains pristine.
                 </p>

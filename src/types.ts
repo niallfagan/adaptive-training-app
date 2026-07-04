@@ -222,3 +222,36 @@ export interface WorkoutImportReceipt {
   schemaVersion: '1.0';
   createdAt: Timestamp;
 }
+
+export interface TrainingLocationLoadCapabilities {
+  dumbbells: {
+    minLb: number | null;
+    maxLb: number | null;
+    incrementLb: number | null;
+  };
+  kettlebells: {
+    weightsKg: number[];
+  };
+  weightPlates: {
+    maxTotalLoadLb: number | null;
+  };
+}
+
+export interface TrainingLocation {
+  locationId: string;
+  name: string;
+  normalizedName: string;
+  isActive: boolean;
+  equipmentIds: string[];
+  loadCapabilities: TrainingLocationLoadCapabilities;
+  notes: string;
+  schemaVersion: '1.0';
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+}
+
+export interface TrainingSettings {
+  defaultTrainingLocationId: string | null;
+  schemaVersion: '1.0';
+  updatedAt: Timestamp;
+}

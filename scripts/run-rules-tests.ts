@@ -5,21 +5,21 @@
 
 import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'fs';
-import { 
-  doc, 
-  writeBatch, 
-  getDoc, 
-  setDoc, 
-  updateDoc, 
-  deleteDoc, 
-  collection, 
+import {
+  doc,
+  writeBatch,
+  getDoc,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  collection,
   getDocs,
-  serverTimestamp 
+  serverTimestamp
 } from 'firebase/firestore';
-import { 
-  ImportWorkoutPayload, 
-  sanitizeAndSerializePayload, 
-  computeSha256 
+import {
+  ImportWorkoutPayload,
+  sanitizeAndSerializePayload,
+  computeSha256
 } from '../src/utils/workoutImporter';
 import { WorkoutType, BlockType, CompletionStatus } from '../src/types';
 
@@ -31,7 +31,7 @@ async function runTests() {
     firestore: {
       rules: readFileSync('firestore.rules', 'utf8'),
       host: '127.0.0.1',
-      port: 8080
+      port: Number(process.env.FIRESTORE_EMULATOR_PORT || 8080)
     }
   });
 
@@ -58,14 +58,98 @@ async function runTests() {
   const assertFails = async (promise: Promise<any>, desc: string) => {
     try {
       await promise;
-      console.log(`   [FAIL] ${desc} (Expected failure but succeeded)`);
-      throw new Error(`Expected ${desc} to fail, but it succeeded.`);
     } catch (err: any) {
       console.log(`   [PASS] ${desc} (Failed as expected: ${err.code || err.message})`);
+      return;
     }
+
+    console.error(`   [FAIL] ${desc} (Expected failure but succeeded)`);
+    throw new Error(`Expected ${desc} to fail, but it succeeded.`);
   };
 
+  let batch = writeBatch(db);
+
   try {
+    // ----------------------------------------------------
+    // TRAINING LOCATIONS FOUNDATION TESTS
+    // ----------------------------------------------------
+    console.log("\n0. Testing training locations and default-location invariants...");
+    await testEnv.clearFirestore();
+
+    const baseCapabilities = {
+      dumbbells: { minLb: 5, maxLb: 50, incrementLb: 5 },
+      kettlebells: { weightsKg: [8, 12, 16, 20, 24] },
+      weightPlates: { maxTotalLoadLb: 405 }
+    };
+
+    const homeLocationRef = doc(db, 'users', userId, 'trainingLocations', 'home');
+    const trainingSettingsRef = doc(db, 'users', userId, 'settings', 'training');
+    batch = writeBatch(db);
+    batch.set(homeLocationRef, {
+      locationId: 'home',
+      name: 'Home',
+      normalizedName: 'home',
+      isActive: true,
+      equipmentIds: ['barbell', 'weight_plates', 'dumbbells', 'kettlebells'],
+      loadCapabilities: baseCapabilities,
+      notes: '',
+      schemaVersion: '1.0',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    batch.set(trainingSettingsRef, {
+      defaultTrainingLocationId: 'home',
+      schemaVersion: '1.0',
+      updatedAt: serverTimestamp()
+    });
+    await assertSucceeds(batch.commit(), 'First active location and default settings can be created atomically');
+
+    await assertFails(setDoc(doc(db, 'users', userId, 'settings', 'training'), {
+      defaultTrainingLocationId: 'missing_location',
+      schemaVersion: '1.0',
+      updatedAt: serverTimestamp()
+    }), 'Default cannot point to a nonexistent location');
+
+    await assertFails(updateDoc(homeLocationRef, {
+      isActive: false,
+      updatedAt: serverTimestamp()
+    }), 'Current default cannot be deactivated without changing the default pointer');
+
+    const schoolLocationRef = doc(db, 'users', userId, 'trainingLocations', 'school');
+    await assertSucceeds(setDoc(schoolLocationRef, {
+      locationId: 'school',
+      name: 'School',
+      normalizedName: 'school',
+      isActive: true,
+      equipmentIds: ['bodyweight', 'floor_space'],
+      loadCapabilities: {
+        dumbbells: { minLb: null, maxLb: null, incrementLb: null },
+        kettlebells: { weightsKg: [] },
+        weightPlates: { maxTotalLoadLb: null }
+      },
+      notes: '',
+      schemaVersion: '1.0',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    }), 'A second valid active location can be created');
+
+    batch = writeBatch(db);
+    batch.update(homeLocationRef, { isActive: false, updatedAt: serverTimestamp() });
+    batch.set(trainingSettingsRef, {
+      defaultTrainingLocationId: 'school',
+      schemaVersion: '1.0',
+      updatedAt: serverTimestamp()
+    });
+    await assertSucceeds(batch.commit(), 'Default switch and prior-default deactivation succeed atomically');
+
+    await assertFails(deleteDoc(homeLocationRef), 'Training location deletion is forbidden');
+
+    const unauthorizedDb = testEnv.authenticatedContext('other_user', {
+      email: 'other@example.com',
+      email_verified: true
+    }).firestore();
+    await assertFails(getDocs(collection(unauthorizedDb, 'users', userId, 'trainingLocations')), 'Unauthorized user cannot list training locations');
+
     // ----------------------------------------------------
     // TEST 1: Valid 17-write atomic import
     // ----------------------------------------------------
@@ -76,7 +160,7 @@ async function runTests() {
     const workoutId = "workout_1234567890";
     const payloadHash = "e365a6e5fe7bb21a256cbce6b121ff72887835fc3575871f8c57f71b82c84ac3";
 
-    let batch = writeBatch(db);
+    batch = writeBatch(db);
 
     // 1. Parent Workout
     const workoutRef = doc(db, 'users', userId, 'workouts', workoutId);
@@ -281,7 +365,7 @@ async function runTests() {
     console.log("\n8. Testing child write/update under pre-existing Completed workout is denied...");
     const completedWorkoutId = "workout_completed_test";
     const completedWorkoutRef = doc(db, 'users', userId, 'workouts', completedWorkoutId);
-    
+
     // Create as Planned
     await setDoc(completedWorkoutRef, {
       workoutId: completedWorkoutId,
@@ -345,24 +429,26 @@ async function runTests() {
     await assertFails(batch.commit(), "Receipt with malformed payloadHash is denied");
 
     // ----------------------------------------------------
-    // TEST 10: Receipt list/update/delete denied
     // ----------------------------------------------------
-    console.log("\n10. Testing receipt list/update/delete are forbidden...");
+    // TEST 10: Receipt update denied; authorized listing and
+    // conditional deletion remain allowed
+    // ----------------------------------------------------
+    console.log("\n10. Testing workout-import receipt permissions...");
     const existingReceiptRef = doc(db, 'users', userId, 'workoutImports', importRequestId);
-    
+
     await assertFails(
       updateDoc(existingReceiptRef, { status: "Pending" }),
       "Receipt update is denied"
     );
 
-    await assertFails(
-      deleteDoc(existingReceiptRef),
-      "Receipt deletion is denied"
+    await assertSucceeds(
+      getDocs(collection(db, 'users', userId, 'workoutImports')),
+      "Authorized user can list their workout-import receipts"
     );
 
-    await assertFails(
-      getDocs(collection(db, 'users', userId, 'workoutImports')),
-      "Receipt listing is denied"
+    await assertSucceeds(
+      deleteDoc(existingReceiptRef),
+      "Receipt deletion succeeds when the linked workout is deletable"
     );
 
     // ----------------------------------------------------
@@ -371,9 +457,9 @@ async function runTests() {
     console.log("\n11. Testing invalid SetLog structure rolls back entire batch...");
     const rollbackWorkoutId = "workout_rollback_999";
     const rollbackReceiptId = "manual_rollback_001";
-    
+
     batch = writeBatch(db);
-    
+
     // Valid workout
     batch.set(doc(db, 'users', userId, 'workouts', rollbackWorkoutId), {
       workoutId: rollbackWorkoutId,
@@ -452,7 +538,7 @@ async function runTests() {
     // TEST 14: Invalid new-parent states
     // ----------------------------------------------------
     console.log("\n14. Testing invalid new-parent states (In Progress, Cancelled, Completed)...");
-    
+
     // Status: In Progress
     batch = writeBatch(db);
     const inProgressWorkoutId = "workout_in_progress_fail";
@@ -599,7 +685,7 @@ async function runTests() {
     // TEST 16: Cancelled and Completed parent (no modifications)
     // ----------------------------------------------------
     console.log("\n16. Testing Cancelled and Completed parent (no modifications allowed)...");
-    
+
     // 16-Cancelled. Change parent to Cancelled
     await updateDoc(mutableWorkoutRef, {
       workoutStatus: "Cancelled",

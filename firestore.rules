@@ -206,6 +206,72 @@ service cloud.firestore {
              (!('updatedAt' in data) || (data.updatedAt == null || data.updatedAt is timestamp));
     }
 
+    function isValidDumbbellCapabilities(data) {
+      return data.keys().hasAll(['minLb', 'maxLb', 'incrementLb']) &&
+             data.keys().hasOnly(['minLb', 'maxLb', 'incrementLb']) &&
+             (data.minLb == null || (data.minLb is number && data.minLb > 0 && data.minLb <= 500)) &&
+             (data.maxLb == null || (data.maxLb is number && data.maxLb > 0 && data.maxLb <= 500)) &&
+             (data.incrementLb == null || (data.incrementLb is number && data.incrementLb > 0 && data.incrementLb <= 100)) &&
+             ((data.minLb == null && data.maxLb == null && data.incrementLb == null) ||
+              (data.minLb is number && data.maxLb is number && data.incrementLb is number && data.minLb <= data.maxLb));
+    }
+
+    function isValidKettlebellCapabilities(data) {
+      return data.keys().hasAll(['weightsKg']) &&
+             data.keys().hasOnly(['weightsKg']) &&
+             data.weightsKg is list &&
+             data.weightsKg.size() <= 30;
+    }
+
+    function isValidWeightPlateCapabilities(data) {
+      return data.keys().hasAll(['maxTotalLoadLb']) &&
+             data.keys().hasOnly(['maxTotalLoadLb']) &&
+             (data.maxTotalLoadLb == null ||
+              (data.maxTotalLoadLb is number && data.maxTotalLoadLb > 0 && data.maxTotalLoadLb <= 5000));
+    }
+
+    function isValidLoadCapabilities(data) {
+      return data.keys().hasAll(['dumbbells', 'kettlebells', 'weightPlates']) &&
+             data.keys().hasOnly(['dumbbells', 'kettlebells', 'weightPlates']) &&
+             data.dumbbells is map && isValidDumbbellCapabilities(data.dumbbells) &&
+             data.kettlebells is map && isValidKettlebellCapabilities(data.kettlebells) &&
+             data.weightPlates is map && isValidWeightPlateCapabilities(data.weightPlates);
+    }
+
+    function isValidTrainingLocation(data) {
+      return data.keys().hasAll(['locationId', 'name', 'normalizedName', 'isActive', 'equipmentIds', 'loadCapabilities', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['locationId', 'name', 'normalizedName', 'isActive', 'equipmentIds', 'loadCapabilities', 'notes', 'schemaVersion', 'createdAt', 'updatedAt']) &&
+             isValidId(data.locationId) &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 80 &&
+             data.normalizedName is string && data.normalizedName.size() > 0 && data.normalizedName.size() <= 80 &&
+             data.isActive is bool &&
+             data.equipmentIds is list && data.equipmentIds.size() <= 50 &&
+             data.loadCapabilities is map && isValidLoadCapabilities(data.loadCapabilities) &&
+             data.notes is string && data.notes.size() <= 2048 &&
+             data.schemaVersion == '1.0' &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidTrainingSettings(data) {
+      return data.keys().hasAll(['defaultTrainingLocationId', 'schemaVersion', 'updatedAt']) &&
+             data.keys().hasOnly(['defaultTrainingLocationId', 'schemaVersion', 'updatedAt']) &&
+             (data.defaultTrainingLocationId == null || isValidId(data.defaultTrainingLocationId)) &&
+             data.schemaVersion == '1.0' &&
+             data.updatedAt is timestamp;
+    }
+
+    function defaultLocationIsActiveAfter(userId, locationId) {
+      let locationPath = /databases/$(database)/documents/users/$(userId)/trainingLocations/$(locationId);
+      return existsAfter(locationPath) && getAfter(locationPath).data.isActive == true;
+    }
+
+    function defaultDoesNotPointToInactiveLocationAfter(userId, locationId) {
+      let settingsPath = /databases/$(database)/documents/users/$(userId)/settings/training;
+      return !existsAfter(settingsPath) ||
+             getAfter(settingsPath).data.defaultTrainingLocationId != locationId;
+    }
+
     function isValidProgramState(data) {
       return data.keys().hasAll(['stateId', 'updatedAt']) &&
              data.keys().hasOnly(['stateId', 'currentTrainingPhase', 'deloadNeeded', 'currentCycleFocus', 'currentFatigueLevel', 'notes', 'updatedAt']) &&
@@ -365,7 +431,38 @@ service cloud.firestore {
                        isParentWorkoutDeletable(userId, workoutId);
     }
 
-    // 8. Program State
+    // 8. Training Locations
+    match /users/{userId}/trainingLocations/{locationId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(locationId);
+      allow list: if isAuthorizedUser(userId);
+      allow create: if isAuthorizedUser(userId) && isValidId(locationId) &&
+                       isValidTrainingLocation(incoming()) &&
+                       incoming().locationId == locationId &&
+                       incoming().createdAt == request.time &&
+                       incoming().updatedAt == request.time;
+      allow update: if isAuthorizedUser(userId) && isValidId(locationId) &&
+                       isValidTrainingLocation(incoming()) &&
+                       incoming().locationId == existing().locationId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt == request.time &&
+                       (incoming().isActive == true ||
+                        defaultDoesNotPointToInactiveLocationAfter(userId, locationId));
+      allow delete: if false;
+    }
+
+    // 9. Training Settings
+    match /users/{userId}/settings/{settingsId} {
+      allow get: if isAuthorizedUser(userId) && settingsId == 'training';
+      allow list: if false;
+      allow create, update: if isAuthorizedUser(userId) && settingsId == 'training' &&
+                              isValidTrainingSettings(incoming()) &&
+                              incoming().updatedAt == request.time &&
+                              (incoming().defaultTrainingLocationId == null ||
+                               defaultLocationIsActiveAfter(userId, incoming().defaultTrainingLocationId));
+      allow delete: if false;
+    }
+
+    // 10. Program State
     match /users/{userId}/programState/{stateId} {
       allow get: if isAuthorizedUser(userId) && isValidId(stateId);
       allow list: if isAuthorizedUser(userId);
@@ -380,7 +477,7 @@ service cloud.firestore {
       allow delete: if false; // ProgramState deletion strictly forbidden
     }
 
-    // 9. Workout Import Receipts
+    // 11. Workout Import Receipts
     match /users/{userId}/workoutImports/{importRequestId} {
       allow get: if isAuthorizedUser(userId) && isValidId(importRequestId);
       allow create: if isAuthorizedUser(userId) && isValidId(importRequestId) &&
