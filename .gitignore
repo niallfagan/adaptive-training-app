@@ -9,3 +9,7 @@ coverage/
 .secret*
 
 .firebase/
+
+# Generated from root shared/ before Functions build
+functions/src/shared/
+functions/lib/shared/

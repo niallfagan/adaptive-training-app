@@ -5,7 +5,9 @@
     "build:watch": "tsc --watch",
     "serve": "npm run build && firebase emulators:start --only functions",
     "shell": "npm run build && firebase functions:shell",
-    "start": "npm run serve"
+    "start": "npm run serve",
+    "sync:shared": "node scripts/sync-shared.cjs",
+    "prebuild": "npm run sync:shared"
   },
   "engines": {
     "node": "22"
