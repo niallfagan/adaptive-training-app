@@ -1,0 +1,542 @@
+import type { AddressInfo } from 'node:net';
+import type { Server } from 'node:http';
+import { app, setTestDb } from '../functions/src/index';
+
+type StoredDocument = Record<string, unknown>;
+
+class MockQuery {
+  private filters: Array<{
+    field: string;
+    operator: string;
+    value: unknown;
+  }> = [];
+
+  constructor(
+    private readonly documents: Map<string, StoredDocument>
+  ) {}
+
+  where(
+    field: string,
+    operator: string,
+    value: unknown
+  ) {
+    if (operator !== '==') {
+      throw new Error(`Unsupported mock operator: ${operator}`);
+    }
+
+    const next = new MockQuery(this.documents);
+    next.filters = [
+      ...this.filters,
+      { field, operator, value }
+    ];
+    return next;
+  }
+
+  orderBy() {
+    return this;
+  }
+
+  limit() {
+    return this;
+  }
+
+  async get() {
+    const docs = Array.from(this.documents.entries())
+      .filter(([, document]) =>
+        this.filters.every(filter =>
+          document[filter.field] === filter.value
+        )
+      )
+      .map(([id, document]) => ({
+        id,
+        exists: true,
+        data: () => document
+      }));
+
+    return {
+      empty: docs.length === 0,
+      docs
+    };
+  }
+}
+
+class MockCollection {
+  constructor(
+    private readonly path: string,
+    private readonly store: Map<string, StoredDocument>
+  ) {}
+
+  doc(id: string) {
+    return new MockDocument(`${this.path}/${id}`, this.store);
+  }
+
+  where(
+    field: string,
+    operator: string,
+    value: unknown
+  ) {
+    return new MockQuery(this.directDocuments()).where(
+      field,
+      operator,
+      value
+    );
+  }
+
+  orderBy() {
+    return new MockQuery(this.directDocuments());
+  }
+
+  limit() {
+    return new MockQuery(this.directDocuments());
+  }
+
+  async get() {
+    return new MockQuery(this.directDocuments()).get();
+  }
+
+  private directDocuments(): Map<string, StoredDocument> {
+    const result = new Map<string, StoredDocument>();
+    const prefix = `${this.path}/`;
+
+    for (const [path, document] of this.store.entries()) {
+      if (!path.startsWith(prefix)) {
+        continue;
+      }
+
+      const remainder = path.slice(prefix.length);
+      if (!remainder.includes('/')) {
+        result.set(remainder, document);
+      }
+    }
+
+    return result;
+  }
+}
+
+class MockDocument {
+  constructor(
+    private readonly path: string,
+    private readonly store: Map<string, StoredDocument>
+  ) {}
+
+  collection(name: string) {
+    return new MockCollection(
+      `${this.path}/${name}`,
+      this.store
+    );
+  }
+
+  async get() {
+    const document = this.store.get(this.path);
+
+    return {
+      id: this.path.split('/').at(-1),
+      exists: document !== undefined,
+      data: () => document
+    };
+  }
+}
+
+class MockFirestore {
+  constructor(
+    private readonly store: Map<string, StoredDocument>
+  ) {}
+
+  collection(name: string) {
+    return new MockCollection(name, this.store);
+  }
+}
+
+function assert(
+  condition: unknown,
+  message: string
+): asserts condition {
+  if (!condition) {
+    throw new Error(message);
+  }
+}
+
+async function request(
+  baseUrl: string,
+  path: string,
+  options: RequestInit = {}
+) {
+  const response = await fetch(`${baseUrl}${path}`, options);
+  const body = await response.json();
+
+  return {
+    status: response.status,
+    body
+  };
+}
+
+const authorizedUid = 'authorized-user';
+const apiKey = 'route-test-secret';
+
+const store = new Map<string, StoredDocument>([
+  [
+    `users/${authorizedUid}/exercises/EX0001`,
+    {
+      exerciseId: 'EX0001',
+      exerciseName: 'Barbell Bench Press',
+      active: true
+    }
+  ],
+  [
+    `users/${authorizedUid}/exercises/EX0002`,
+    {
+      exerciseId: 'EX0002',
+      exerciseName: 'Cable Row',
+      active: true
+    }
+  ]
+]);
+
+const validWorkout = {
+  importRequestId: 'route_create_001',
+  workoutName: 'Route Test Workout',
+  workoutDate: '2026-07-04',
+  workoutType: 'Strength',
+  coachSummary: 'Route-level integration test.',
+  warmupPlan: null,
+  cooldownPlan: null,
+  readinessId: null,
+  source: 'Custom GPT',
+  blocks: [
+    {
+      blockType: 'Straight',
+      blockOrder: 1,
+      blockLabel: 'A',
+      exercises: [
+        {
+          exerciseId: 'EX0001',
+          exerciseName: 'Barbell Bench Press',
+          exerciseOrderInBlock: 1,
+          targetSets: 3,
+          targetReps: 5,
+          targetLoadValue: 135,
+          targetLoadUnit: 'lb',
+          targetLoadType: 'Total Load',
+          targetRPE: 7,
+          recommendedRestSec: 150
+        }
+      ]
+    }
+  ]
+};
+
+async function run() {
+  console.log('=== WORKOUT WRITE ROUTE INTEGRATION TESTS ===');
+
+  process.env.COACH_API_KEY = apiKey;
+  process.env.AUTHORIZED_USER_UID = authorizedUid;
+  setTestDb(new MockFirestore(store));
+
+  const server: Server = app.listen(0);
+  await new Promise<void>(resolve =>
+    server.once('listening', () => resolve())
+  );
+
+  const address = server.address() as AddressInfo;
+  const baseUrl = `http://127.0.0.1:${address.port}`;
+
+  const authHeaders = {
+    authorization: `Bearer ${apiKey}`,
+    'content-type': 'application/json'
+  };
+
+  try {
+    const missingAuth = await request(
+      baseUrl,
+      '/api/v1/workouts/import',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json'
+        },
+        body: JSON.stringify(validWorkout)
+      }
+    );
+
+    assert(
+      missingAuth.status === 401,
+      'Missing bearer token should return 401.'
+    );
+    assert(
+      missingAuth.body.error?.code === 'UNAUTHENTICATED',
+      'Missing bearer token should return UNAUTHENTICATED.'
+    );
+    console.log('[PASS] Missing bearer token is rejected.');
+
+    const invalidAuth = await request(
+      baseUrl,
+      '/api/v1/workouts/import',
+      {
+        method: 'POST',
+        headers: {
+          authorization: 'Bearer wrong-secret',
+          'content-type': 'application/json'
+        },
+        body: JSON.stringify(validWorkout)
+      }
+    );
+
+    assert(
+      invalidAuth.status === 401,
+      'Invalid bearer token should return 401.'
+    );
+    console.log('[PASS] Invalid bearer token is rejected.');
+
+    const callerUidAttempt = await request(
+      baseUrl,
+      '/api/v1/workouts/import?uid=attacker-user',
+      {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({
+          ...validWorkout,
+          userId: 'attacker-user'
+        })
+      }
+    );
+
+    assert(
+      callerUidAttempt.status === 400,
+      'Caller-supplied userId should not be accepted.'
+    );
+    assert(
+      callerUidAttempt.body.error?.code ===
+        'VALIDATION_ERROR',
+      'Caller-supplied userId should be treated as an invalid payload field.'
+    );
+    assert(
+      callerUidAttempt.body.error?.details?.some(
+        (detail: { path?: string }) =>
+          detail.path === 'userId'
+      ),
+      'Validation details should identify userId.'
+    );
+    console.log(
+      '[PASS] Caller-supplied UID cannot redirect access.'
+    );
+
+    const malformedCreate = await request(
+      baseUrl,
+      '/api/v1/workouts/import',
+      {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({
+          importRequestId: 'bad_create'
+        })
+      }
+    );
+
+    assert(
+      malformedCreate.status === 400,
+      'Malformed creation payload should return 400.'
+    );
+    assert(
+      malformedCreate.body.error?.code ===
+        'VALIDATION_ERROR',
+      'Malformed creation payload should return VALIDATION_ERROR.'
+    );
+    console.log(
+      '[PASS] Malformed creation payload returns validation details.'
+    );
+
+    const validCreate = await request(
+      baseUrl,
+      '/api/v1/workouts/import',
+      {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify(validWorkout)
+      }
+    );
+
+    assert(
+      validCreate.status === 501,
+      'Valid creation payload should stop at 501.'
+    );
+    assert(
+      validCreate.body.error?.code ===
+        'WRITE_NOT_IMPLEMENTED',
+      'Valid creation payload should stop before writes.'
+    );
+    console.log(
+      '[PASS] Valid creation request validates without writing.'
+    );
+
+    const malformedRevision = await request(
+      baseUrl,
+      '/api/v1/workouts/workout-123/plan',
+      {
+        method: 'PUT',
+        headers: authHeaders,
+        body: JSON.stringify({
+          revisionRequestId: '',
+          expectedPlanVersion: 0
+        })
+      }
+    );
+
+    assert(
+      malformedRevision.status === 400,
+      'Malformed revision envelope should return 400.'
+    );
+    assert(
+      malformedRevision.body.error?.code ===
+        'VALIDATION_ERROR',
+      'Malformed revision envelope should return VALIDATION_ERROR.'
+    );
+    console.log(
+      '[PASS] Malformed revision envelope is rejected.'
+    );
+
+    const validRevision = await request(
+      baseUrl,
+      '/api/v1/workouts/workout-123/plan',
+      {
+        method: 'PUT',
+        headers: authHeaders,
+        body: JSON.stringify({
+          revisionRequestId: 'route_revision_001',
+          expectedPlanVersion: 1,
+          workout: {
+            ...validWorkout,
+            importRequestId: 'route_revision_payload_001'
+          }
+        })
+      }
+    );
+
+    assert(
+      validRevision.status === 501,
+      'Valid revision request should stop at 501.'
+    );
+    assert(
+      validRevision.body.error?.code ===
+        'WRITE_NOT_IMPLEMENTED',
+      'Valid revision request should stop before writes.'
+    );
+    console.log(
+      '[PASS] Valid revision request validates without writing.'
+    );
+
+    const wrongCreateMethod = await request(
+      baseUrl,
+      '/api/v1/workouts/import',
+      {
+        method: 'GET',
+        headers: {
+          authorization: `Bearer ${apiKey}`
+        }
+      }
+    );
+
+    assert(
+      wrongCreateMethod.status === 405,
+      'Wrong creation method should return 405.'
+    );
+    assert(
+      wrongCreateMethod.body.error?.code ===
+        'METHOD_NOT_ALLOWED',
+      'Wrong creation method should return METHOD_NOT_ALLOWED.'
+    );
+    console.log('[PASS] Creation route enforces POST.');
+
+    const wrongRevisionMethod = await request(
+      baseUrl,
+      '/api/v1/workouts/workout-123/plan',
+      {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({})
+      }
+    );
+
+    assert(
+      wrongRevisionMethod.status === 405,
+      'Wrong revision method should return 405.'
+    );
+    console.log('[PASS] Revision route enforces PUT.');
+
+    const existingGetAuth = await request(
+      baseUrl,
+      '/api/v1/exercise-library'
+    );
+
+    assert(
+      existingGetAuth.status === 401,
+      'Existing GET route should retain authentication.'
+    );
+    assert(
+      existingGetAuth.body.error?.code ===
+        'UNAUTHENTICATED',
+      'Existing GET route should retain its auth error code.'
+    );
+    console.log(
+      '[PASS] Existing GET route authentication remains unchanged.'
+    );
+
+    const existingGetWrongMethod = await request(
+      baseUrl,
+      '/api/v1/exercise-library',
+      {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({})
+      }
+    );
+
+    assert(
+      existingGetWrongMethod.status === 405,
+      'Existing GET route should retain 405 behavior.'
+    );
+    assert(
+      existingGetWrongMethod.body.error?.code ===
+        'METHOD_NOT_ALLOWED',
+      'Existing GET route should retain METHOD_NOT_ALLOWED.'
+    );
+    console.log(
+      '[PASS] Existing GET route method handling remains unchanged.'
+    );
+
+    const notFound = await request(
+      baseUrl,
+      '/api/v1/does-not-exist',
+      {
+        headers: {
+          authorization: `Bearer ${apiKey}`
+        }
+      }
+    );
+
+    assert(
+      notFound.status === 404,
+      'Unknown route should return 404.'
+    );
+    assert(
+      notFound.body.error?.code === 'INVALID_REQUEST',
+      'Unknown route should retain INVALID_REQUEST.'
+    );
+    console.log('[PASS] Fallback route remains unchanged.');
+
+    console.log(
+      'ALL WORKOUT WRITE ROUTE INTEGRATION TESTS PASSED.'
+    );
+  } finally {
+    await new Promise<void>((resolve, reject) => {
+      server.close(error => {
+        if (error) reject(error);
+        else resolve();
+      });
+    });
+  }
+}
+
+run().catch(error => {
+  console.error(error);
+  process.exit(1);
+});
