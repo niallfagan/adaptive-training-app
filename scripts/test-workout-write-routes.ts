@@ -137,13 +137,51 @@ class MockDocument {
   }
 }
 
-class MockFirestore {
+class MockTransaction {
   constructor(
     private readonly store: Map<string, StoredDocument>
   ) {}
 
+  async get(ref: any) {
+    const data = this.store.get(ref.path);
+
+    return {
+      id: ref.id,
+      exists: data !== undefined,
+      data: () => data
+    };
+  }
+
+  set(ref: any, data: StoredDocument) {
+    this.store.set(ref.path, data);
+    return this;
+  }
+}
+
+class MockFirestore {
+  constructor(
+    readonly store: Map<string, StoredDocument>
+  ) {}
+
   collection(name: string) {
     return new MockCollection(name, this.store);
+  }
+
+  async runTransaction<T>(
+    updateFunction: (
+      transaction: MockTransaction
+    ) => Promise<T>
+  ): Promise<T> {
+    const snapshot = new Map(this.store);
+    const transaction = new MockTransaction(snapshot);
+    const result = await updateFunction(transaction);
+
+    this.store.clear();
+    for (const [path, document] of snapshot.entries()) {
+      this.store.set(path, document);
+    }
+
+    return result;
   }
 }
 
@@ -189,6 +227,63 @@ const store = new Map<string, StoredDocument>([
       exerciseName: 'Cable Row',
       active: true
     }
+  ],
+  [
+    `users/${authorizedUid}/readiness/readiness-001`,
+    {
+      readinessId: 'readiness-001',
+      trainingLocationId: 'location-shellbourne'
+    }
+  ],
+  [
+    `users/${authorizedUid}/settings/training`,
+    {
+      defaultTrainingLocationId: 'location-default'
+    }
+  ],
+  [
+    `users/${authorizedUid}/trainingLocations/location-shellbourne`,
+    {
+      locationId: 'location-shellbourne',
+      name: 'Shellbourne',
+      isActive: true,
+      equipmentIds: ['barbell', 'bench'],
+      loadCapabilities: {
+        dumbbells: {
+          minLb: 5,
+          maxLb: 75,
+          incrementLb: 5
+        },
+        kettlebells: {
+          weightsKg: [8, 12, 16, 20, 24]
+        },
+        weightPlates: {
+          maxTotalLoadLb: 405
+        }
+      }
+    }
+  ],
+  [
+    `users/${authorizedUid}/trainingLocations/location-default`,
+    {
+      locationId: 'location-default',
+      name: 'Default Gym',
+      isActive: true,
+      equipmentIds: ['cable'],
+      loadCapabilities: {
+        dumbbells: {
+          minLb: null,
+          maxLb: null,
+          incrementLb: null
+        },
+        kettlebells: {
+          weightsKg: []
+        },
+        weightPlates: {
+          maxTotalLoadLb: null
+        }
+      }
+    }
   ]
 ]);
 
@@ -200,7 +295,7 @@ const validWorkout = {
   coachSummary: 'Route-level integration test.',
   warmupPlan: null,
   cooldownPlan: null,
-  readinessId: null,
+  readinessId: 'readiness-001',
   source: 'Custom GPT',
   blocks: [
     {
@@ -230,7 +325,8 @@ async function run() {
 
   process.env.COACH_API_KEY = apiKey;
   process.env.AUTHORIZED_USER_UID = authorizedUid;
-  setTestDb(new MockFirestore(store));
+  const db = new MockFirestore(store);
+  setTestDb(db);
 
   const server: Server = app.listen(0);
   await new Promise<void>(resolve =>
@@ -355,17 +451,109 @@ async function run() {
       }
     );
 
+    const beforeCreateCount = store.size;
+
     assert(
-      validCreate.status === 501,
-      'Valid creation payload should stop at 501.'
+      validCreate.status === 201,
+      'Valid creation payload should return 201.'
     );
     assert(
-      validCreate.body.error?.code ===
-        'WRITE_NOT_IMPLEMENTED',
-      'Valid creation payload should stop before writes.'
+      validCreate.body.success === true,
+      'Valid creation response should set success=true.'
     );
+    assert(
+      validCreate.body.status === 'created',
+      'First valid request should return created.'
+    );
+    assert(
+      validCreate.body.workoutStatus === 'Planned',
+      'Created workout should be Planned.'
+    );
+    assert(
+      validCreate.body.operations.total === 6,
+      'Expected 1 workout + 1 exercise + 3 sets + 1 receipt.'
+    );
+
+    const createdWorkoutId = validCreate.body.workoutId;
+    const createdWorkout = store.get(
+      `users/${authorizedUid}/workouts/${createdWorkoutId}`
+    );
+
+    assert(
+      createdWorkout?.planVersion === 1,
+      'Created workout should have planVersion 1.'
+    );
+    assert(
+      createdWorkout?.trainingLocationId ===
+        'location-shellbourne',
+      'Readiness location should be snapshotted.'
+    );
+
     console.log(
-      '[PASS] Valid creation request validates without writing.'
+      '[PASS] Valid creation request performs the atomic write.'
+    );
+
+    const beforeRetryCount = store.size;
+    const idempotentRetry = await request(
+      baseUrl,
+      '/api/v1/workouts/import',
+      {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify(validWorkout)
+      }
+    );
+
+    assert(
+      idempotentRetry.status === 200,
+      'Identical retry should return 200.'
+    );
+    assert(
+      idempotentRetry.body.status === 'already_created',
+      'Identical retry should return already_created.'
+    );
+    assert(
+      idempotentRetry.body.workoutId === createdWorkoutId,
+      'Identical retry should return the same workout ID.'
+    );
+    assert(
+      idempotentRetry.body.operations.total === 0,
+      'Identical retry should perform no writes.'
+    );
+    assert(
+      store.size === beforeRetryCount,
+      'Identical retry should not change storage.'
+    );
+
+    console.log(
+      '[PASS] Identical retry is idempotent through the route.'
+    );
+
+    const idempotencyConflict = await request(
+      baseUrl,
+      '/api/v1/workouts/import',
+      {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({
+          ...validWorkout,
+          workoutName: 'Different Route Test Workout'
+        })
+      }
+    );
+
+    assert(
+      idempotencyConflict.status === 409,
+      'Different payload with same ID should return 409.'
+    );
+    assert(
+      idempotencyConflict.body.error?.code ===
+        'IDEMPOTENCY_CONFLICT',
+      'Different payload should return IDEMPOTENCY_CONFLICT.'
+    );
+
+    console.log(
+      '[PASS] Route exposes idempotency conflicts correctly.'
     );
 
     const malformedRevision = await request(

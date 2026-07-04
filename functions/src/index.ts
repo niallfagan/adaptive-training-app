@@ -6,6 +6,7 @@ import { authenticateApiKey } from './auth';
 import { CoachingContextService } from './coachingContextService';
 import { CoachingContextResponse, ExerciseLibraryResponse } from './contracts';
 import { WorkoutImportValidationService } from './workoutImportValidationService';
+import { WorkoutCreateService } from './workoutCreateService';
 import { ApiError, sendApiError, sendUnexpectedError, validationErrorsToDetails } from './apiErrors';
 
 // Define secrets to be securely managed by GCP Secret Manager in production
@@ -214,22 +215,37 @@ app.post('/api/v1/workouts/import', authenticateApiKey, async (req, res) => {
       return;
     }
 
-    sendApiError(
-      res,
-      new ApiError(
-        501,
-        'WRITE_NOT_IMPLEMENTED',
-        'Workout creation has validated successfully, but write execution is not implemented yet.'
-      )
+    if (!validation.mappedPayload) {
+      throw new ApiError(
+        500,
+        'INTERNAL_ERROR',
+        'Validated workout payload was not mapped.'
+      );
+    }
+
+    const createService = new WorkoutCreateService(db);
+    const result = await createService.create(
+      userId,
+      validation.mappedPayload
     );
+
+    res
+      .status(result.status === 'created' ? 201 : 200)
+      .json(result);
   } catch (error) {
     console.error(
       'API Error in POST /api/v1/workouts/import:',
       error
     );
+
+    if (error instanceof ApiError) {
+      sendApiError(res, error);
+      return;
+    }
+
     sendUnexpectedError(
       res,
-      'An internal error occurred while validating the workout creation request.'
+      'An internal error occurred while creating the workout.'
     );
   }
 });

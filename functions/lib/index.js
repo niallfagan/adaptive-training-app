@@ -45,6 +45,7 @@ const express_1 = __importDefault(require("express"));
 const auth_1 = require("./auth");
 const coachingContextService_1 = require("./coachingContextService");
 const workoutImportValidationService_1 = require("./workoutImportValidationService");
+const workoutCreateService_1 = require("./workoutCreateService");
 const apiErrors_1 = require("./apiErrors");
 // Define secrets to be securely managed by GCP Secret Manager in production
 const coachApiKey = (0, params_1.defineSecret)('COACH_API_KEY');
@@ -206,11 +207,22 @@ app.post('/api/v1/workouts/import', auth_1.authenticateApiKey, async (req, res) 
             (0, apiErrors_1.sendApiError)(res, new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', 'The workout payload failed validation.', (0, apiErrors_1.validationErrorsToDetails)(validation.errors)));
             return;
         }
-        (0, apiErrors_1.sendApiError)(res, new apiErrors_1.ApiError(501, 'WRITE_NOT_IMPLEMENTED', 'Workout creation has validated successfully, but write execution is not implemented yet.'));
+        if (!validation.mappedPayload) {
+            throw new apiErrors_1.ApiError(500, 'INTERNAL_ERROR', 'Validated workout payload was not mapped.');
+        }
+        const createService = new workoutCreateService_1.WorkoutCreateService(db);
+        const result = await createService.create(userId, validation.mappedPayload);
+        res
+            .status(result.status === 'created' ? 201 : 200)
+            .json(result);
     }
     catch (error) {
         console.error('API Error in POST /api/v1/workouts/import:', error);
-        (0, apiErrors_1.sendUnexpectedError)(res, 'An internal error occurred while validating the workout creation request.');
+        if (error instanceof apiErrors_1.ApiError) {
+            (0, apiErrors_1.sendApiError)(res, error);
+            return;
+        }
+        (0, apiErrors_1.sendUnexpectedError)(res, 'An internal error occurred while creating the workout.');
     }
 });
 app.all('/api/v1/workouts/import', (req, res) => {
