@@ -99,3 +99,50 @@ export interface ApiErrorResponse {
     message: string;
   };
 }
+
+export interface WorkoutWriteOperations {
+  workoutsCreated: number;
+  exercisesCreated: number;
+  setsCreated: number;
+  receiptsCreated: number;
+  total: number;
+}
+
+export interface WorkoutCreateSuccessResponse {
+  success: true;
+  status: 'created' | 'already_created';
+  schemaVersion: '1.0';
+  importRequestId: string;
+  workoutId: string;
+  payloadHash: string;
+  workoutStatus: 'Planned';
+  operations: WorkoutWriteOperations;
+  createdAt: string;
+}
+
+export interface WorkoutRevisionSuccessResponse {
+  success: true;
+  status: 'revised' | 'already_revised';
+  schemaVersion: '1.0';
+  revisionRequestId: string;
+  workoutId: string;
+  payloadHash: string;
+  workoutStatus: 'Planned';
+  previousPlanVersion: number;
+  planVersion: number;
+  operations: {
+    exercisesDeleted: number;
+    setsDeleted: number;
+    exercisesCreated: number;
+    setsCreated: number;
+    revisionReceiptsCreated: number;
+    total: number;
+  };
+  revisedAt: string;
+}
+
+export interface WorkoutRevisionRequest {
+  revisionRequestId: string;
+  expectedPlanVersion: number;
+  workout: unknown;
+}

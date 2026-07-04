@@ -5,6 +5,8 @@ import express from 'express';
 import { authenticateApiKey } from './auth';
 import { CoachingContextService } from './coachingContextService';
 import { CoachingContextResponse, ExerciseLibraryResponse } from './contracts';
+import { WorkoutImportValidationService } from './workoutImportValidationService';
+import { ApiError, sendApiError, sendUnexpectedError, validationErrorsToDetails } from './apiErrors';
 
 // Define secrets to be securely managed by GCP Secret Manager in production
 const coachApiKey = defineSecret('COACH_API_KEY');
@@ -175,6 +177,215 @@ app.all('/api/v1/exercise-library', (req, res) => {
       message: 'Method not allowed. Use GET.'
     }
   });
+});
+
+
+// 3. POST /api/v1/workouts/import
+// Validation-only route skeleton. No Firestore writes occur in this slice.
+app.post('/api/v1/workouts/import', authenticateApiKey, async (req, res) => {
+  try {
+    const userId = res.locals.authorizedUid;
+
+    if (!userId) {
+      sendApiError(
+        res,
+        new ApiError(
+          403,
+          'UNAUTHORIZED',
+          'Not authorized for this operation.'
+        )
+      );
+      return;
+    }
+
+    const service = new WorkoutImportValidationService(db);
+    const validation = await service.validate(userId, req.body);
+
+    if (!validation.valid) {
+      sendApiError(
+        res,
+        new ApiError(
+          400,
+          'VALIDATION_ERROR',
+          'The workout payload failed validation.',
+          validationErrorsToDetails(validation.errors)
+        )
+      );
+      return;
+    }
+
+    sendApiError(
+      res,
+      new ApiError(
+        501,
+        'WRITE_NOT_IMPLEMENTED',
+        'Workout creation has validated successfully, but write execution is not implemented yet.'
+      )
+    );
+  } catch (error) {
+    console.error(
+      'API Error in POST /api/v1/workouts/import:',
+      error
+    );
+    sendUnexpectedError(
+      res,
+      'An internal error occurred while validating the workout creation request.'
+    );
+  }
+});
+
+app.all('/api/v1/workouts/import', (req, res) => {
+  sendApiError(
+    res,
+    new ApiError(
+      405,
+      'METHOD_NOT_ALLOWED',
+      'Method not allowed. Use POST.'
+    )
+  );
+});
+
+// 4. PUT /api/v1/workouts/:workoutId/plan
+// Validation-only route skeleton. No Firestore writes occur in this slice.
+app.put(
+  '/api/v1/workouts/:workoutId/plan',
+  authenticateApiKey,
+  async (req, res) => {
+    try {
+      const userId = res.locals.authorizedUid;
+
+      if (!userId) {
+        sendApiError(
+          res,
+          new ApiError(
+            403,
+            'UNAUTHORIZED',
+            'Not authorized for this operation.'
+          )
+        );
+        return;
+      }
+
+      const body =
+        req.body && typeof req.body === 'object'
+          ? req.body as Record<string, unknown>
+          : {};
+
+      const allowedKeys = new Set([
+        'revisionRequestId',
+        'expectedPlanVersion',
+        'workout'
+      ]);
+
+      const unknownKeys = Object.keys(body).filter(
+        key => !allowedKeys.has(key)
+      );
+
+      const requestErrors: Array<{
+        path: string;
+        message: string;
+        value?: unknown;
+      }> = unknownKeys.map(key => ({
+        path: key,
+        message: `Unknown revision request field "${key}".`,
+        value: body[key]
+      }));
+
+      if (
+        typeof body.revisionRequestId !== 'string' ||
+        body.revisionRequestId.length === 0 ||
+        body.revisionRequestId.length > 128 ||
+        !/^[a-zA-Z0-9_-]+$/.test(body.revisionRequestId)
+      ) {
+        requestErrors.push({
+          path: 'revisionRequestId',
+          message:
+            'revisionRequestId must be a non-empty alphanumeric/dash/underscore string under 128 characters.',
+          value: body.revisionRequestId
+        });
+      }
+
+      if (
+        !Number.isInteger(body.expectedPlanVersion) ||
+        Number(body.expectedPlanVersion) < 1
+      ) {
+        requestErrors.push({
+          path: 'expectedPlanVersion',
+          message:
+            'expectedPlanVersion must be a positive integer.',
+          value: body.expectedPlanVersion
+        });
+      }
+
+      if (!('workout' in body)) {
+        requestErrors.push({
+          path: 'workout',
+          message: 'Missing required field "workout".'
+        });
+      }
+
+      if (requestErrors.length > 0) {
+        sendApiError(
+          res,
+          new ApiError(
+            400,
+            'VALIDATION_ERROR',
+            'The workout revision request failed validation.',
+            requestErrors
+          )
+        );
+        return;
+      }
+
+      const service = new WorkoutImportValidationService(db);
+      const validation = await service.validate(
+        userId,
+        body.workout
+      );
+
+      if (!validation.valid) {
+        sendApiError(
+          res,
+          new ApiError(
+            400,
+            'VALIDATION_ERROR',
+            'The replacement workout payload failed validation.',
+            validationErrorsToDetails(validation.errors)
+          )
+        );
+        return;
+      }
+
+      sendApiError(
+        res,
+        new ApiError(
+          501,
+          'WRITE_NOT_IMPLEMENTED',
+          `Workout ${req.params.workoutId} revision validated successfully, but write execution is not implemented yet.`
+        )
+      );
+    } catch (error) {
+      console.error(
+        'API Error in PUT /api/v1/workouts/:workoutId/plan:',
+        error
+      );
+      sendUnexpectedError(
+        res,
+        'An internal error occurred while validating the workout revision request.'
+      );
+    }
+  }
+);
+
+app.all('/api/v1/workouts/:workoutId/plan', (req, res) => {
+  sendApiError(
+    res,
+    new ApiError(
+      405,
+      'METHOD_NOT_ALLOWED',
+      'Method not allowed. Use PUT.'
+    )
+  );
 });
 
 // Fallback for other unmatched endpoints
