@@ -398,34 +398,129 @@ const allowedBlockKeys = [
         });
       }
 
-      if (ex.targetDurationSec !== undefined && ex.targetDurationSec !== null) {
-        if (!Number.isInteger(ex.targetDurationSec) || ex.targetDurationSec < 0) {
-          errors.push({
-            path: `${exPath}.targetDurationSec`,
-            value: ex.targetDurationSec,
-            message: 'targetDurationSec must be a non-negative integer.'
-          });
-        }
+      if (ex.targetDurationSec === undefined || ex.targetDurationSec === null) {
+        errors.push({
+          path: `${exPath}.targetDurationSec`,
+          value: ex.targetDurationSec,
+          message: 'Missing required field "targetDurationSec".'
+        });
+      } else if (
+        !Number.isInteger(ex.targetDurationSec) ||
+        ex.targetDurationSec < 0
+      ) {
+        errors.push({
+          path: `${exPath}.targetDurationSec`,
+          value: ex.targetDurationSec,
+          message: 'targetDurationSec must be a non-negative integer.'
+        });
       }
 
-      if (ex.targetLoadValue !== undefined && ex.targetLoadValue !== null) {
-        if (typeof ex.targetLoadValue !== 'number' || ex.targetLoadValue < 0) {
-          errors.push({
-            path: `${exPath}.targetLoadValue`,
-            value: ex.targetLoadValue,
-            message: 'targetLoadValue must be a non-negative number.'
-          });
-        }
+      if (ex.targetLoadValue === undefined) {
+        errors.push({
+          path: `${exPath}.targetLoadValue`,
+          value: ex.targetLoadValue,
+          message: 'Missing required field "targetLoadValue".'
+        });
+      } else if (
+        ex.targetLoadValue !== null &&
+        (
+          typeof ex.targetLoadValue !== 'number' ||
+          !Number.isFinite(ex.targetLoadValue) ||
+          ex.targetLoadValue < 0
+        )
+      ) {
+        errors.push({
+          path: `${exPath}.targetLoadValue`,
+          value: ex.targetLoadValue,
+          message: 'targetLoadValue must be null or a non-negative finite number.'
+        });
       }
 
-      if (ex.targetRPE !== undefined && ex.targetRPE !== null) {
-        if (typeof ex.targetRPE !== 'number' || ex.targetRPE < 1.0 || ex.targetRPE > 10.0) {
-          errors.push({
-            path: `${exPath}.targetRPE`,
-            value: ex.targetRPE,
-            message: 'targetRPE must be a number between 1.0 and 10.0.'
-          });
-        }
+      if (ex.targetLoadUnit === undefined) {
+        errors.push({
+          path: `${exPath}.targetLoadUnit`,
+          value: ex.targetLoadUnit,
+          message: 'Missing required field "targetLoadUnit".'
+        });
+      } else if (
+        ex.targetLoadUnit !== null &&
+        (
+          typeof ex.targetLoadUnit !== 'string' ||
+          ex.targetLoadUnit.trim() === ''
+        )
+      ) {
+        errors.push({
+          path: `${exPath}.targetLoadUnit`,
+          value: ex.targetLoadUnit,
+          message: 'targetLoadUnit must be null or a non-empty string.'
+        });
+      }
+
+      if (ex.targetLoadType === undefined) {
+        errors.push({
+          path: `${exPath}.targetLoadType`,
+          value: ex.targetLoadType,
+          message: 'Missing required field "targetLoadType".'
+        });
+      } else if (
+        ex.targetLoadType !== null &&
+        (
+          typeof ex.targetLoadType !== 'string' ||
+          ex.targetLoadType.trim() === ''
+        )
+      ) {
+        errors.push({
+          path: `${exPath}.targetLoadType`,
+          value: ex.targetLoadType,
+          message: 'targetLoadType must be null or a non-empty string.'
+        });
+      }
+
+      if (
+        typeof ex.targetLoadValue === 'number' &&
+        (
+          typeof ex.targetLoadUnit !== 'string' ||
+          ex.targetLoadUnit.trim() === ''
+        )
+      ) {
+        errors.push({
+          path: `${exPath}.targetLoadUnit`,
+          value: ex.targetLoadUnit,
+          message: 'targetLoadUnit is required when targetLoadValue is numeric.'
+        });
+      }
+
+      if (
+        typeof ex.targetLoadValue === 'number' &&
+        (
+          typeof ex.targetLoadType !== 'string' ||
+          ex.targetLoadType.trim() === ''
+        )
+      ) {
+        errors.push({
+          path: `${exPath}.targetLoadType`,
+          value: ex.targetLoadType,
+          message: 'targetLoadType is required when targetLoadValue is numeric.'
+        });
+      }
+
+      if (ex.targetRPE === undefined || ex.targetRPE === null) {
+        errors.push({
+          path: `${exPath}.targetRPE`,
+          value: ex.targetRPE,
+          message: 'Missing required field "targetRPE".'
+        });
+      } else if (
+        typeof ex.targetRPE !== 'number' ||
+        !Number.isFinite(ex.targetRPE) ||
+        ex.targetRPE < 1.0 ||
+        ex.targetRPE > 10.0
+      ) {
+        errors.push({
+          path: `${exPath}.targetRPE`,
+          value: ex.targetRPE,
+          message: 'targetRPE must be a finite number between 1.0 and 10.0.'
+        });
       }
 
       if (ex.recommendedRestSec !== undefined && ex.recommendedRestSec !== null) {

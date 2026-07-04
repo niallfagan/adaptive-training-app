@@ -168,6 +168,7 @@ const validPayload = {
           exerciseOrderInBlock: 1,
           targetSets: 3,
           targetReps: 5,
+          targetDurationSec: 0,
           targetLoadValue: 135,
           targetLoadUnit: 'lb',
           targetLoadType: 'Total Load',

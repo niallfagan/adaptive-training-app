@@ -43,6 +43,7 @@ const validPayload = {
           exerciseOrderInBlock: 1,
           targetSets: 3,
           targetReps: '5',
+          targetDurationSec: 0,
           targetLoadValue: 135,
           targetLoadUnit: 'lb',
           targetLoadType: 'Total Load',
@@ -64,6 +65,7 @@ const validPayload = {
           exerciseOrderInBlock: 1,
           targetSets: 2,
           targetReps: 10,
+          targetDurationSec: 0,
           targetLoadValue: 80,
           targetLoadUnit: 'lb',
           targetLoadType: 'Cable Stack',
@@ -392,4 +394,146 @@ assert(
 );
 
 console.log('[PASS] Null targetReps is rejected.');
+
+const requiredPrescriptionBase = {
+  exerciseId: 'EX0147',
+  exerciseName: '90/90 Hold',
+  exerciseOrderInBlock: 1,
+  targetSets: 2,
+  targetReps: '45 sec',
+  targetDurationSec: 45,
+  targetLoadValue: null,
+  targetLoadUnit: null,
+  targetLoadType: null,
+  targetRPE: 5,
+  recommendedRestSec: 30
+};
+
+const validateSingleExercise = (
+  importRequestId: string,
+  exercise: Record<string, unknown>
+) =>
+  validateWorkoutImportPayloadCore(
+    {
+      ...validPayload,
+      importRequestId,
+      workoutType: 'Mobility',
+      blocks: [
+        {
+          blockType: 'Straight',
+          blockOrder: 1,
+          blockLabel: 'A',
+          exercises: [exercise]
+        }
+      ]
+    },
+    catalogue
+  );
+
+for (const field of [
+  'targetDurationSec',
+  'targetLoadValue',
+  'targetLoadUnit',
+  'targetLoadType',
+  'targetRPE'
+]) {
+  const exercise = { ...requiredPrescriptionBase };
+  delete exercise[field];
+
+  const result = validateSingleExercise(
+    `validator_missing_${field}_001`,
+    exercise
+  );
+
+  assert(
+    !result.valid,
+    `Exercise missing ${field} should fail.`
+  );
+  assert(
+    result.errors.some(
+      error =>
+        error.path === `blocks[0].exercises[0].${field}` &&
+        error.message.includes('Missing required field')
+    ),
+    `Missing ${field} error should identify the exact field.`
+  );
+}
+
+console.log(
+  '[PASS] Duration, load fields, and targetRPE are required.'
+);
+
+const numericLoadMissingUnitResult = validateSingleExercise(
+  'validator_numeric_load_missing_unit_001',
+  {
+    ...requiredPrescriptionBase,
+    targetLoadValue: 20,
+    targetLoadUnit: null,
+    targetLoadType: 'Per Hand'
+  }
+);
+
+assert(
+  !numericLoadMissingUnitResult.valid,
+  'Numeric load without targetLoadUnit should fail.'
+);
+assert(
+  numericLoadMissingUnitResult.errors.some(
+    error =>
+      error.path === 'blocks[0].exercises[0].targetLoadUnit' &&
+      error.message.includes('required when targetLoadValue is numeric')
+  ),
+  'Numeric-load unit error should identify targetLoadUnit.'
+);
+
+const numericLoadMissingTypeResult = validateSingleExercise(
+  'validator_numeric_load_missing_type_001',
+  {
+    ...requiredPrescriptionBase,
+    targetLoadValue: 20,
+    targetLoadUnit: 'lb',
+    targetLoadType: null
+  }
+);
+
+assert(
+  !numericLoadMissingTypeResult.valid,
+  'Numeric load without targetLoadType should fail.'
+);
+assert(
+  numericLoadMissingTypeResult.errors.some(
+    error =>
+      error.path === 'blocks[0].exercises[0].targetLoadType' &&
+      error.message.includes('required when targetLoadValue is numeric')
+  ),
+  'Numeric-load type error should identify targetLoadType.'
+);
+
+console.log(
+  '[PASS] Numeric load requires load unit and load type.'
+);
+
+const zeroDurationRepExerciseResult = validateSingleExercise(
+  'validator_zero_duration_rep_exercise_001',
+  {
+    ...requiredPrescriptionBase,
+    exerciseId: 'EX0001',
+    exerciseName: 'Barbell Bench Press',
+    targetReps: '5',
+    targetDurationSec: 0,
+    targetLoadValue: 135,
+    targetLoadUnit: 'lb',
+    targetLoadType: 'Total Load',
+    targetRPE: 7
+  }
+);
+
+assert(
+  zeroDurationRepExerciseResult.valid,
+  'Rep-based loaded exercise with targetDurationSec 0 should pass.'
+);
+
+console.log(
+  '[PASS] Rep-based work accepts explicit targetDurationSec 0.'
+);
 console.log('ALL SHARED VALIDATOR TESTS PASSED.');
