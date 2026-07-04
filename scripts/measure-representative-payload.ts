@@ -238,11 +238,33 @@ async function measurePayload() {
       rideLoadYesterday: 'Hard',
       timeAvailableMin: 60,
       notes: 'Felt good, solid sleep.',
+      trainingLocationId: 'location-home',
+      trainingLocationNameSnapshot: 'Home',
       createdAt: Timestamp.fromDate(new Date('2026-07-02T06:00:00.000Z')),
       updatedAt: Timestamp.fromDate(new Date('2026-07-02T06:00:00.000Z'))
     };
 
-    // 4. Seed Active Workouts: 2 workouts (1 Planned, 1 In Progress)
+    // 4. Seed representative training-location context.
+    mockDbStore['users/user-123-uid/trainingLocations/location-home'] = {
+      locationId: 'location-home',
+      name: 'Home',
+      isActive: true,
+      equipmentIds: [
+        'barbell', 'weight_plates', 'rack', 'bench_adjustable', 'dumbbells',
+        'kettlebells', 'cable_station', 'landmine_attachment', 'pullup_bar',
+        'resistance_bands', 'cycling_trainer'
+      ],
+      loadCapabilities: {
+        dumbbells: { minLb: 5, maxLb: 100, incrementLb: 5 },
+        kettlebells: { weightsKg: [8, 12, 16, 20, 24] },
+        weightPlates: { maxTotalLoadLb: 500 }
+      }
+    };
+    mockDbStore['users/user-123-uid/settings/training'] = {
+      defaultTrainingLocationId: 'location-home'
+    };
+
+    // 5. Seed Active Workouts: 2 workouts (1 Planned, 1 In Progress)
     // Workout 1: Planned
     mockDbStore['users/user-123-uid/workouts/active-planned'] = {
       workoutId: 'active-planned',
@@ -338,7 +360,7 @@ async function measurePayload() {
       }
     }
 
-    // 5. Seed Completed Workouts: 18 workouts in the 42-day lookback window (June-July 2026)
+    // 6. Seed Completed Workouts: 18 workouts in the 42-day lookback window (June-July 2026)
     // Each completed workout has 5 exercises with 3 completed sets.
     for (let w = 1; w <= 18; w++) {
       const wId = `completed-workout-${w}`;
@@ -395,7 +417,7 @@ async function measurePayload() {
       }
     }
 
-    // 6. Seed full active exercise library from Exercises_v7.csv
+    // 7. Seed full active exercise library from Exercises_v7.csv
     const exercisesCsvPath = path.join(process.cwd(), 'Exercises_v7.csv');
     const csvContent = fs.readFileSync(exercisesCsvPath, 'utf8');
     const lines = csvContent.split('\n').filter(line => line.trim().length > 0);
@@ -411,7 +433,7 @@ async function measurePayload() {
         const active = true;
 
         if (exerciseId && exerciseName) {
-          mockDbStore[`exercises/${exerciseId}`] = {
+          mockDbStore[`users/user-123-uid/exercises/${exerciseId}`] = {
             exerciseId,
             exerciseName,
             exerciseCategory: cols[3]?.trim() || '',
@@ -426,7 +448,7 @@ async function measurePayload() {
       }
     }
 
-    // 7. Seed 20 representative alternatives in the alternatives collection
+    // 8. Seed 20 representative alternatives in the alternatives collection
     for (let i = 1; i <= 20; i++) {
       const altId = `ALT${i.toString().padStart(4, '0')}`;
       const exId = `EX${i.toString().padStart(4, '0')}`;
@@ -473,6 +495,7 @@ async function measurePayload() {
     // Calculate actual billable Firestore document reads
     let billableReadsContext = 1; // User profile document fetch
     if (data.readiness && data.readiness.latest) billableReadsContext += 1;
+    if (data.trainingLocation && data.trainingLocation.locationId) billableReadsContext += 1;
     if (data.programState) billableReadsContext += 1;
     
     billableReadsContext += data.activeWorkouts.length;
@@ -510,7 +533,7 @@ async function measurePayload() {
     console.log('GET /api/v1/coaching-context:');
     console.log(`- Serialized JSON Byte Size:        ${byteSize} bytes (${(byteSize / 1024).toFixed(2)} KB)`);
     console.log(`- Approximate Token Count:          ~${estimatedTokensContext} tokens (estimate 2.8 chars/token)`);
-    console.log(`- Billable Firestore Doc Reads:     ${billableReadsContext} reads (1 profile + 1 readiness + 1 progState + workouts/exercises/sets docs)`);
+    console.log(`- Billable Firestore Doc Reads:     ${billableReadsContext} reads (profile + readiness + training location + program state + workouts/exercises/sets docs)`);
     console.log('--------------------------------------------------');
     console.log('GET /api/v1/exercise-library:');
     console.log(`- Serialized JSON Byte Size:        ${libByteSize} bytes (${(libByteSize / 1024).toFixed(2)} KB)`);

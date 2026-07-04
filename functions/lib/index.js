@@ -84,6 +84,9 @@ app.get('/api/v1/coaching-context', auth_1.authenticateApiKey, async (req, res) 
             const todayStr = getTodayInTimezone(timezone);
             isCurrentForToday = latestReadiness.date === todayStr;
         }
+        // Resolve the current actionable training location. Current-day readiness
+        // takes priority; otherwise the active default location is used.
+        const trainingLocation = await service.getTrainingLocationContext(userId, latestReadiness, isCurrentForToday);
         // Fetch deterministic latest ProgramState
         const programState = await service.getLatestProgramState(userId);
         // Fetch separate, bounded, deterministically ordered Active workouts (Planned/In Progress)
@@ -93,7 +96,7 @@ app.get('/api/v1/coaching-context', auth_1.authenticateApiKey, async (req, res) 
         const recentWorkouts = await service.getRecentWorkouts(userId, 42, 50);
         // Compose structured response payload
         const response = {
-            schemaVersion: '1.0',
+            schemaVersion: '1.1',
             generatedAt: new Date().toISOString(),
             integrationMode: 'read-only',
             dataCoverage: {
@@ -107,6 +110,7 @@ app.get('/api/v1/coaching-context', auth_1.authenticateApiKey, async (req, res) 
                 latest: latestReadiness,
                 isCurrentForToday,
             },
+            trainingLocation,
             programState,
             coachingContext: null, // Nullable stable placeholder for future derived intelligence
             trainingPlanState: null, // Nullable stable placeholder for future active microcycle plan

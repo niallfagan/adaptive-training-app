@@ -229,6 +229,20 @@ function assert(cond: boolean, message: string) {
   }
 }
 
+function getDateInTimezone(timezone: string): string {
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: timezone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+  const parts = formatter.formatToParts(new Date());
+  const year = parts.find(part => part.type === 'year')?.value;
+  const month = parts.find(part => part.type === 'month')?.value;
+  const day = parts.find(part => part.type === 'day')?.value;
+  return `${year}-${month}-${day}`;
+}
+
 // Test Suite
 async function runE2ETests() {
   console.log('==================================================');
@@ -299,7 +313,7 @@ async function runE2ETests() {
 
     // Seed Readiness Check-in for today (in America/New_York timezone)
     // Local date formatted as YYYY-MM-DD
-    const todayNY = '2026-07-02'; // Matching metadata local time
+    const todayNY = getDateInTimezone('America/New_York');
     mockDbStore[`users/user-123-uid/readiness/${todayNY}`] = {
       readinessId: todayNY,
       date: todayNY,
@@ -311,8 +325,37 @@ async function runE2ETests() {
       rideLoadYesterday: 'Moderate',
       timeAvailableMin: 90,
       notes: 'Feeling phenomenal!',
+      trainingLocationId: 'location-shellbourne',
+      trainingLocationNameSnapshot: 'Shellbourne',
       createdAt: Timestamp.fromDate(new Date('2026-07-02T08:00:00Z')),
       updatedAt: Timestamp.fromDate(new Date('2026-07-02T08:00:00Z'))
+    };
+
+    // Seed current-readiness and default locations. Current readiness should win.
+    mockDbStore['users/user-123-uid/trainingLocations/location-shellbourne'] = {
+      locationId: 'location-shellbourne',
+      name: 'Shellbourne',
+      isActive: true,
+      equipmentIds: ['cable_station', 'dumbbells', 'pullup_bar'],
+      loadCapabilities: {
+        dumbbells: { minLb: 5, maxLb: 100, incrementLb: 5 },
+        kettlebells: { weightsKg: [] },
+        weightPlates: { maxTotalLoadLb: null }
+      }
+    };
+    mockDbStore['users/user-123-uid/trainingLocations/location-home'] = {
+      locationId: 'location-home',
+      name: 'Home',
+      isActive: true,
+      equipmentIds: ['barbell', 'rack', 'kettlebells', 'weight_plates'],
+      loadCapabilities: {
+        dumbbells: { minLb: 5, maxLb: 50, incrementLb: 5 },
+        kettlebells: { weightsKg: [8, 12, 16, 20, 24] },
+        weightPlates: { maxTotalLoadLb: 500 }
+      }
+    };
+    mockDbStore['users/user-123-uid/settings/training'] = {
+      defaultTrainingLocationId: 'location-home'
     };
 
     // Seed ProgramState
@@ -403,7 +446,7 @@ async function runE2ETests() {
     };
 
     // Seed Exercise Library and Alternatives
-    mockDbStore['exercises/EX001'] = {
+    mockDbStore['users/user-123-uid/exercises/EX001'] = {
       exerciseId: 'EX001',
       exerciseName: 'Back Squat',
       active: true
@@ -422,7 +465,7 @@ async function runE2ETests() {
     const data = JSON.parse(res.body);
 
     // Verify Schema structure and versioning
-    assert(data.schemaVersion === '1.0', 'Returns schemaVersion 1.0');
+    assert(data.schemaVersion === '1.1', 'Returns coaching-context schemaVersion 1.1');
     assert(data.integrationMode === 'read-only', 'Reports read-only integrationMode');
 
     // Verify Readiness mapping and currency
@@ -430,6 +473,13 @@ async function runE2ETests() {
     assert(data.readiness.latest.sleepHours === 8.2, 'Correct readiness fields mapped');
     assert(data.readiness.latest.createdAt === '2026-07-02T08:00:00.000Z', 'Firestore Timestamp serialized safely to ISO 8601');
     assert(data.readiness.isCurrentForToday === true, 'Determines readiness isCurrentForToday correctly in Eastern timezone');
+
+    // Verify current-readiness location takes priority over the configured default.
+    assert(data.trainingLocation.selectionSource === 'current_readiness', 'Uses current readiness as the training-location source');
+    assert(data.trainingLocation.locationId === 'location-shellbourne', 'Returns the readiness-selected location ID');
+    assert(data.trainingLocation.name === 'Shellbourne', 'Returns the readiness-selected location name');
+    assert(data.trainingLocation.equipmentIds.includes('cable_station'), 'Returns readiness-location equipment IDs');
+    assert(data.trainingLocation.loadCapabilities.dumbbells.maxLb === 100, 'Returns readiness-location dumbbell capacity');
 
     // Verify ProgramState mapping
     assert(data.programState !== null, 'Mapped ProgramState successfully');
@@ -478,9 +528,36 @@ async function runE2ETests() {
 
 
     // ----------------------------------------------------
-    // VERIFICATION 3: EMPTY AND PARTIAL STATES
+    // VERIFICATION 3: LOCATION FALLBACK SEMANTICS
     // ----------------------------------------------------
-    console.log('\n--- 3. Verification: Empty and Partial States ---');
+    console.log('\n--- 3. Verification: Training Location Fallback Semantics ---');
+
+    // Stale readiness must not override the active default location.
+    mockDbStore[`users/user-123-uid/readiness/${todayNY}`].date = '2000-01-01';
+    const resDefaultFallback = await makeRequest('GET', '/api/v1/coaching-context', { 'Authorization': 'Bearer test-coaching-secret-key' });
+    assert(resDefaultFallback.status === 200, 'Returns 200 for default-location fallback');
+    const defaultFallbackData = JSON.parse(resDefaultFallback.body);
+    assert(defaultFallbackData.readiness.isCurrentForToday === false, 'Marks stale readiness as not current');
+    assert(defaultFallbackData.trainingLocation.selectionSource === 'default_location', 'Stale readiness falls back to default location');
+    assert(defaultFallbackData.trainingLocation.locationId === 'location-home', 'Returns configured active default location');
+    assert(defaultFallbackData.trainingLocation.loadCapabilities.kettlebells.weightsKg.includes(24), 'Serializes default-location kettlebell weights');
+    assert(defaultFallbackData.trainingLocation.loadCapabilities.weightPlates.maxTotalLoadLb === 500, 'Serializes default-location plate capacity');
+
+    // A current readiness-selected location remains authoritative even if later deactivated.
+    mockDbStore[`users/user-123-uid/readiness/${todayNY}`].date = todayNY;
+    mockDbStore['users/user-123-uid/trainingLocations/location-shellbourne'].isActive = false;
+    const resInactiveCurrent = await makeRequest('GET', '/api/v1/coaching-context', { 'Authorization': 'Bearer test-coaching-secret-key' });
+    const inactiveCurrentData = JSON.parse(resInactiveCurrent.body);
+    assert(inactiveCurrentData.trainingLocation.selectionSource === 'current_readiness', 'Current readiness remains authoritative when its location is inactive');
+    assert(inactiveCurrentData.trainingLocation.isActive === false, 'Reports inactive current-readiness location explicitly');
+
+    // Restore for later tests.
+    mockDbStore['users/user-123-uid/trainingLocations/location-shellbourne'].isActive = true;
+
+    // ----------------------------------------------------
+    // VERIFICATION 4: EMPTY AND PARTIAL STATES
+    // ----------------------------------------------------
+    console.log('\n--- 4. Verification: Empty and Partial States ---');
     mockDbStore = {}; // Completely empty
 
     // Call API with no seeded data
@@ -493,6 +570,11 @@ async function runE2ETests() {
     assert(emptyData.programState === null, 'Handles absent ProgramState safely returning null');
     assert(emptyData.activeWorkouts.length === 0, 'Handles absent active workouts safely returning empty array');
     assert(emptyData.recentWorkouts.length === 0, 'Handles absent completed workouts safely returning empty array');
+
+    assert(emptyData.trainingLocation.selectionSource === 'none', 'Returns none when no readiness or default location exists');
+    assert(emptyData.trainingLocation.locationId === null, 'No-location fallback has null locationId');
+    assert(emptyData.trainingLocation.equipmentIds.length === 0, 'No-location fallback has an empty equipment list');
+    assert(emptyData.trainingLocation.loadCapabilities === null, 'No-location fallback has null load capabilities');
 
     // Call separate empty Exercise Library endpoint
     const resLibEmpty = await makeRequest('GET', '/api/v1/exercise-library', { 'Authorization': 'Bearer test-coaching-secret-key' });
@@ -522,9 +604,9 @@ async function runE2ETests() {
 
 
     // ----------------------------------------------------
-    // VERIFICATION 4: QUERY BOUNDING AND DETERMINISM
+    // VERIFICATION 5: QUERY BOUNDING AND DETERMINISM
     // ----------------------------------------------------
-    console.log('\n--- 4. Verification: Query Bounding & Determinism ---');
+    console.log('\n--- 5. Verification: Query Bounding & Determinism ---');
     // Checked statically on the service codebase:
     // Planned workouts query: status == 'Planned', orderBy('workoutDate', 'asc'), limit(20)
     // In Progress query: status == 'In Progress', orderBy('workoutDate', 'asc'), limit(20)
@@ -536,9 +618,9 @@ async function runE2ETests() {
 
 
     // ----------------------------------------------------
-    // VERIFICATION 5: READ-ONLY PROOF
+    // VERIFICATION 6: READ-ONLY PROOF
     // ----------------------------------------------------
-    console.log('\n--- 5. Verification: Read-Only Proof ---');
+    console.log('\n--- 6. Verification: Read-Only Proof ---');
     // Reset and seed data
     mockDbStore = {};
     mockDbStore['users/user-123-uid'] = { timezone: 'America/Los_Angeles' };
@@ -566,9 +648,9 @@ async function runE2ETests() {
 
 
     // ----------------------------------------------------
-    // VERIFICATION 6: RESPONSE MEASUREMENTS & TELEMETRY
+    // VERIFICATION 7: RESPONSE MEASUREMENTS & TELEMETRY
     // ----------------------------------------------------
-    console.log('\n--- 6. Verification: Response Measurements & Telemetry ---');
+    console.log('\n--- 7. Verification: Response Measurements & Telemetry ---');
     // Restore representative data
     mockDbStore = {};
     mockDbStore['users/user-123-uid'] = { timezone: 'America/Los_Angeles' };
@@ -604,7 +686,7 @@ async function runE2ETests() {
     };
 
     // Seed Library
-    mockDbStore['exercises/EX1'] = { exerciseId: 'EX1', exerciseName: 'Back Squat', active: true };
+    mockDbStore['users/user-123-uid/exercises/EX1'] = { exerciseId: 'EX1', exerciseName: 'Back Squat', active: true };
     mockDbStore['exerciseAlternatives/ALT1'] = { alternativeId: 'ALT1', exerciseId: 'EX1', alternativeExerciseId: 'EX2', active: true };
 
     dbReadCounter = 0;

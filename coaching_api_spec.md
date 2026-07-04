@@ -45,20 +45,20 @@ To support safe, intelligent, and context-aware coaching decisions, the Adaptive
 
 ### GET `/api/v1/coaching-context`
 
-Retrieves a bounded, timezone-accurate coaching snapshot for Niall Fagan, which includes active workouts, recent completed history, readiness check-in, program state, and active exercise library constraints.
+Retrieves a bounded, timezone-accurate coaching snapshot for Niall Fagan, which includes active workouts, recent completed history, readiness check-in, resolved training-location equipment, and program state.
 
 * **Method**: `GET`
 * **Path**: `/api/v1/coaching-context`
 * **Headers**:
   * `Authorization: Bearer <COACH_API_KEY>`
 
-### 2.1 Success Response Schema (Version 1.0)
+### 2.1 Success Response Schema (Version 1.1)
 
 Returns a JSON object matching the `CoachingContextResponse` contract:
 
 ```json
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "generatedAt": "2026-07-02T12:00:00.000Z",
   "integrationMode": "read-only",
   "dataCoverage": {
@@ -80,10 +80,43 @@ Returns a JSON object matching the `CoachingContextResponse` contract:
       "rideLoadYesterday": "Hard",
       "timeAvailableMin": 60,
       "notes": "Felt good, solid sleep.",
+      "trainingLocationId": "location-home",
+      "trainingLocationNameSnapshot": "Home",
       "createdAt": "2026-07-02T06:00:00.000Z",
       "updatedAt": "2026-07-02T06:00:00.000Z"
     },
     "isCurrentForToday": true
+  },
+  "trainingLocation": {
+    "selectionSource": "current_readiness",
+    "locationId": "location-home",
+    "name": "Home",
+    "isActive": true,
+    "equipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack",
+      "bench_adjustable",
+      "dumbbells",
+      "kettlebells",
+      "cable_station",
+      "landmine_attachment",
+      "pullup_bar",
+      "cycling_trainer"
+    ],
+    "loadCapabilities": {
+      "dumbbells": {
+        "minLb": 5,
+        "maxLb": 100,
+        "incrementLb": 5
+      },
+      "kettlebells": {
+        "weightsKg": [8, 12, 16, 20, 24]
+      },
+      "weightPlates": {
+        "maxTotalLoadLb": 500
+      }
+    }
   },
   "programState": {
     "stateId": "active",
@@ -159,6 +192,22 @@ Returns a JSON object matching the `CoachingContextResponse` contract:
   "exerciseAlternatives": []
 }
 ```
+
+---
+
+### 2.2 Training-location resolution
+
+The top-level `trainingLocation` object is the authoritative equipment constraint for designing the current session.
+
+Resolution order:
+
+1. If the latest readiness record is for the user's current local date and contains `trainingLocationId`, that location is returned with `selectionSource: "current_readiness"`.
+2. Otherwise, the active location referenced by `users/{uid}/settings/training.defaultTrainingLocationId` is returned with `selectionSource: "default_location"`.
+3. If neither source resolves safely, the API returns `selectionSource: "none"`, null identity fields, an empty `equipmentIds` array, and `loadCapabilities: null`.
+
+A stale readiness record never overrides the current default location. A location explicitly selected in today's readiness remains visible even if it was subsequently deactivated; in that case `isActive` is `false` so the coach can flag the inconsistency rather than silently substituting equipment.
+
+The Custom GPT must not prescribe equipment absent from `equipmentIds`, and it must respect the dumbbell, kettlebell, and plate capacity values. Historical workouts retain and expose their own stored location snapshots separately.
 
 ---
 

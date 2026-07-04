@@ -56,6 +56,14 @@ app.get('/api/v1/coaching-context', authenticateApiKey, async (req, res) => {
       isCurrentForToday = latestReadiness.date === todayStr;
     }
 
+    // Resolve the current actionable training location. Current-day readiness
+    // takes priority; otherwise the active default location is used.
+    const trainingLocation = await service.getTrainingLocationContext(
+      userId,
+      latestReadiness,
+      isCurrentForToday
+    );
+
     // Fetch deterministic latest ProgramState
     const programState = await service.getLatestProgramState(userId);
 
@@ -68,7 +76,7 @@ app.get('/api/v1/coaching-context', authenticateApiKey, async (req, res) => {
 
     // Compose structured response payload
     const response: CoachingContextResponse = {
-      schemaVersion: '1.0',
+      schemaVersion: '1.1',
       generatedAt: new Date().toISOString(),
       integrationMode: 'read-only',
       dataCoverage: {
@@ -82,6 +90,7 @@ app.get('/api/v1/coaching-context', authenticateApiKey, async (req, res) => {
         latest: latestReadiness,
         isCurrentForToday,
       },
+      trainingLocation,
       programState,
       coachingContext: null, // Nullable stable placeholder for future derived intelligence
       trainingPlanState: null, // Nullable stable placeholder for future active microcycle plan

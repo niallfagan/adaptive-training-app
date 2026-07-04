@@ -1,5 +1,6 @@
 import * as admin from 'firebase-admin';
 import { serializeDocument } from './serialization';
+import type { TrainingLocationContext } from './contracts';
 
 /**
  * Service to retrieve the Coaching Context data from Firestore
@@ -44,6 +45,117 @@ export class CoachingContextService {
       console.error(`Error fetching latest readiness for ${userId}:`, error);
       return null;
     }
+  }
+
+  /**
+   * Resolve the current actionable training location.
+   *
+   * Current-day readiness takes priority. Otherwise the active default location
+   * is used. A stale readiness record never overrides the current default.
+   */
+  async getTrainingLocationContext(
+    userId: string,
+    latestReadiness: any | null,
+    isCurrentForToday: boolean
+  ): Promise<TrainingLocationContext> {
+    const none = this.emptyTrainingLocationContext();
+
+    try {
+      if (isCurrentForToday && latestReadiness?.trainingLocationId) {
+        const readinessLocation = await this.getTrainingLocationById(
+          userId,
+          latestReadiness.trainingLocationId
+        );
+
+        if (readinessLocation) {
+          return this.toTrainingLocationContext(readinessLocation, 'current_readiness');
+        }
+      }
+
+      const settingsSnap = await this.db
+        .collection('users')
+        .doc(userId)
+        .collection('settings')
+        .doc('training')
+        .get();
+
+      if (!settingsSnap.exists) return none;
+
+      const settings = settingsSnap.data();
+      const defaultLocationId = settings?.defaultTrainingLocationId;
+      if (typeof defaultLocationId !== 'string' || defaultLocationId.length === 0) {
+        return none;
+      }
+
+      const defaultLocation = await this.getTrainingLocationById(userId, defaultLocationId);
+      if (!defaultLocation || defaultLocation.isActive !== true) return none;
+
+      return this.toTrainingLocationContext(defaultLocation, 'default_location');
+    } catch (error) {
+      console.error(`Error resolving training location for ${userId}:`, error);
+      return none;
+    }
+  }
+
+  private async getTrainingLocationById(userId: string, locationId: string): Promise<any | null> {
+    const docSnap = await this.db
+      .collection('users')
+      .doc(userId)
+      .collection('trainingLocations')
+      .doc(locationId)
+      .get();
+
+    if (!docSnap.exists) return null;
+    return serializeDocument(docSnap.data());
+  }
+
+  private toTrainingLocationContext(
+    location: any,
+    selectionSource: 'current_readiness' | 'default_location'
+  ): TrainingLocationContext {
+    const equipmentIds = Array.isArray(location.equipmentIds)
+      ? location.equipmentIds.filter((value: unknown): value is string => typeof value === 'string')
+      : [];
+
+    const dumbbells = location.loadCapabilities?.dumbbells ?? {};
+    const kettlebells = location.loadCapabilities?.kettlebells ?? {};
+    const weightPlates = location.loadCapabilities?.weightPlates ?? {};
+
+    return {
+      selectionSource,
+      locationId: typeof location.locationId === 'string' ? location.locationId : null,
+      name: typeof location.name === 'string' ? location.name : null,
+      isActive: typeof location.isActive === 'boolean' ? location.isActive : null,
+      equipmentIds,
+      loadCapabilities: {
+        dumbbells: {
+          minLb: typeof dumbbells.minLb === 'number' ? dumbbells.minLb : null,
+          maxLb: typeof dumbbells.maxLb === 'number' ? dumbbells.maxLb : null,
+          incrementLb: typeof dumbbells.incrementLb === 'number' ? dumbbells.incrementLb : null,
+        },
+        kettlebells: {
+          weightsKg: Array.isArray(kettlebells.weightsKg)
+            ? kettlebells.weightsKg.filter((value: unknown): value is number => typeof value === 'number')
+            : [],
+        },
+        weightPlates: {
+          maxTotalLoadLb: typeof weightPlates.maxTotalLoadLb === 'number'
+            ? weightPlates.maxTotalLoadLb
+            : null,
+        },
+      },
+    };
+  }
+
+  private emptyTrainingLocationContext(): TrainingLocationContext {
+    return {
+      selectionSource: 'none',
+      locationId: null,
+      name: null,
+      isActive: null,
+      equipmentIds: [],
+      loadCapabilities: null,
+    };
   }
 
   /**

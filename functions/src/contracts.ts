@@ -32,6 +32,30 @@ export interface TrainingPlanStatePlaceholder {
 }
 
 /**
+ * Current training-location context used to constrain session design.
+ */
+export interface TrainingLocationContext {
+  selectionSource: 'current_readiness' | 'default_location' | 'none';
+  locationId: string | null;
+  name: string | null;
+  isActive: boolean | null;
+  equipmentIds: string[];
+  loadCapabilities: {
+    dumbbells: {
+      minLb: number | null;
+      maxLb: number | null;
+      incrementLb: number | null;
+    };
+    kettlebells: {
+      weightsKg: number[];
+    };
+    weightPlates: {
+      maxTotalLoadLb: number | null;
+    };
+  } | null;
+}
+
+/**
  * Versioned Coaching Context response structure
  */
 export interface CoachingContextResponse {
@@ -43,6 +67,7 @@ export interface CoachingContextResponse {
     latest: any | null;
     isCurrentForToday: boolean;
   };
+  trainingLocation: TrainingLocationContext;
   programState: any | null;
   coachingContext: CoachingContextPlaceholder | null;
   trainingPlanState: TrainingPlanStatePlaceholder | null;
