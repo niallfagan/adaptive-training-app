@@ -14,60 +14,28 @@ import {
   TrainingLocationLoadCapabilities
 } from '../types';
 
-export interface ImportSetPayload {
-  setNumber: number;
-  completionStatus: CompletionStatus;
-  actualLoadValue: number | null;
-  actualLoadUnit: string | null;
-  actualLoadType: string | null;
-  actualReps: number | null;
-  actualDurationSec: number | null;
-  actualRPE: number | null;
-  substitutionNotes?: string;
-  notes?: string;
-}
+export type {
+  ImportSetPayload,
+  ImportExercisePayload,
+  ImportWorkoutPayload
+} from '../../shared/workoutImportCore';
 
-export interface ImportExercisePayload {
-  exerciseId: string;
-  exerciseNameSnapshot: string;
-  exerciseOrder: number;
-  targetSets?: number | null;
-  targetReps?: string | null;
-  targetDurationSec?: number | null;
-  recommendedRestSec?: number | null;
-  restBetweenExercisesSec?: number | null;
-  restBetweenRoundsSec?: number | null;
-  restAfterExerciseSec?: number | null;
-  targetLoadValue?: number | null;
-  targetLoadUnit?: string | null;
-  targetLoadType?: string | null;
-  targetRPE?: number | null;
-  displayedTechniqueCue?: string | null;
-  sessionCoaching?: string | null;
-  blockLabel?: string | null;
-  blockType?: BlockType | null;
-  blockOrder?: number | null;
-  exerciseOrderInBlock?: number | null;
-  nextSessionAdjustment?: string | null;
-  substitutedFromExerciseId?: string | null;
-  substitutionReason?: string | null;
-  legacyCoachNotes?: string | null;
-  sets: ImportSetPayload[];
-}
+import {
+  computeSha256,
+  sanitizeAndSerializePayload
+} from '../../shared/workoutImportCore';
 
-export interface ImportWorkoutPayload {
-  importRequestId: string;
-  workoutName: string;
-  workoutDate: string; // YYYY-MM-DD
-  workoutType: WorkoutType;
-  coachSummary: string;
-  warmupPlan?: string | null;
-  cooldownPlan?: string | null;
-  readinessId?: string | null;
-  source?: 'Custom GPT' | 'Manual' | 'Imported' | 'Other' | null;
-  exercises: ImportExercisePayload[];
-}
+import type {
+  ImportExercisePayload,
+  ImportSetPayload,
+  ImportWorkoutPayload
+} from '../../shared/workoutImportCore';
 
+export {
+  computeSha256,
+  sanitizeAndSerializePayload,
+  stableSerialize
+} from '../../shared/workoutImportCore';
 
 interface WorkoutLocationSnapshot {
   trainingLocationId: string;
@@ -83,41 +51,79 @@ async function resolveWorkoutLocationSnapshot(
   let locationId: string | null = null;
 
   if (readinessId) {
-    const readinessRef = doc(db, 'users', userId, 'readiness', readinessId);
+    const readinessRef = doc(
+      db,
+      'users',
+      userId,
+      'readiness',
+      readinessId
+    );
     const readinessSnap = await getDoc(readinessRef);
+
     if (readinessSnap.exists()) {
       const readinessData = readinessSnap.data();
-      locationId = normalizeString(readinessData.trainingLocationId);
+      locationId = normalizeString(
+        readinessData.trainingLocationId
+      );
     }
   }
 
   if (!locationId) {
-    const settingsRef = doc(db, 'users', userId, 'settings', 'training');
+    const settingsRef = doc(
+      db,
+      'users',
+      userId,
+      'settings',
+      'training'
+    );
     const settingsSnap = await getDoc(settingsRef);
+
     if (settingsSnap.exists()) {
-      locationId = normalizeString(settingsSnap.data().defaultTrainingLocationId);
+      locationId = normalizeString(
+        settingsSnap.data().defaultTrainingLocationId
+      );
     }
   }
 
   if (!locationId) {
-    throw new Error('No training location is available. Select a location in Readiness or configure a default location in Settings.');
+    throw new Error(
+      'No training location is available. Select a location in Readiness or configure a default location in Settings.'
+    );
   }
 
-  const locationRef = doc(db, 'users', userId, 'trainingLocations', locationId);
+  const locationRef = doc(
+    db,
+    'users',
+    userId,
+    'trainingLocations',
+    locationId
+  );
   const locationSnap = await getDoc(locationRef);
+
   if (!locationSnap.exists()) {
-    throw new Error('The selected training location no longer exists. Update Readiness or choose a valid default location.');
+    throw new Error(
+      'The selected training location no longer exists. Update Readiness or choose a valid default location.'
+    );
   }
 
   const location = locationSnap.data() as TrainingLocation;
+
   return {
     trainingLocationId: location.locationId,
     trainingLocationNameSnapshot: location.name,
     equipmentIdsSnapshot: [...location.equipmentIds],
     loadCapabilitiesSnapshot: {
-      dumbbells: { ...location.loadCapabilities.dumbbells },
-      kettlebells: { weightsKg: [...location.loadCapabilities.kettlebells.weightsKg] },
-      weightPlates: { ...location.loadCapabilities.weightPlates }
+      dumbbells: {
+        ...location.loadCapabilities.dumbbells
+      },
+      kettlebells: {
+        weightsKg: [
+          ...location.loadCapabilities.kettlebells.weightsKg
+        ]
+      },
+      weightPlates: {
+        ...location.loadCapabilities.weightPlates
+      }
     }
   };
 }
@@ -132,193 +138,30 @@ export interface ImportResult {
   errorMessage?: string;
 }
 
-/**
- * Environment-agnostic SHA-256 hashing function.
- * Supports standard browser SubtleCrypto and Node.js fallback.
- */
-export async function computeSha256(text: string): Promise<string> {
-  const cryptoObj = typeof window !== 'undefined' ? window.crypto : (globalThis.crypto || null);
-  if (cryptoObj && cryptoObj.subtle) {
-    const msgBuffer = new TextEncoder().encode(text);
-    const hashBuffer = await cryptoObj.subtle.digest('SHA-256', msgBuffer);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-  } else {
-    try {
-      const crypto = await import('crypto');
-      return crypto.createHash('sha256').update(text).digest('hex');
-    } catch (e) {
-      throw new Error('SHA-256 hashing is not supported in this runtime environment: ' + String(e));
-    }
-  }
-}
-
-function normalizeString(val: unknown): string | null {
-  if (val === null || val === undefined) return null;
-  const str = String(val).trim();
-  return str === '' ? null : str;
-}
-
-function normalizeNumber(val: unknown): number | null {
-  if (val === null || val === undefined) return null;
-  if (typeof val === 'number') {
-    return isNaN(val) ? null : val;
-  }
-  const parsed = Number(val);
-  return isNaN(parsed) ? null : parsed;
-}
-
-function normalizeSource(source: unknown): 'Custom GPT' | 'Manual' | 'Imported' | 'Other' {
-  const s = normalizeString(source);
-  if (s === 'Custom GPT' || s === 'Manual' || s === 'Imported' || s === 'Other') {
-    return s;
-  }
-  return 'Imported';
-}
-
-/**
- * Stable, typed serializer accepting unknown.
- * Explicitly handles null, string, number, boolean, arrays, and objects with sorted keys.
- */
-export function stableSerialize(value: unknown): string {
+function normalizeString(value: unknown): string | null {
   if (value === null || value === undefined) {
-    return 'null';
+    return null;
   }
-  if (typeof value === 'string') {
-    return JSON.stringify(value);
-  }
-  if (typeof value === 'number') {
-    return JSON.stringify(value);
-  }
-  if (typeof value === 'boolean') {
-    return JSON.stringify(value);
-  }
-  if (Array.isArray(value)) {
-    const items = value.map(item => stableSerialize(item));
-    return '[' + items.join(',') + ']';
-  }
-  if (typeof value === 'object') {
-    const obj = value as Record<string, unknown>;
-    const sortedKeys = Object.keys(obj).sort();
-    const parts = sortedKeys.map(key => {
-      return JSON.stringify(key) + ':' + stableSerialize(obj[key]);
-    });
-    return '{' + parts.join(',') + '}';
-  }
-  return JSON.stringify(String(value));
+
+  const normalized = String(value).trim();
+  return normalized === '' ? null : normalized;
 }
 
-/**
- * Sanitizes and serializes the workout payload deterministically to produce a stable hash.
- * 
- * Rules:
- * - Sort blocks by blockOrder.
- * - Sort exercises inside each block by exerciseOrderInBlock.
- * - Exclude importRequestId, generated document IDs, timestamps, and UI state.
- */
-export function sanitizeAndSerializePayload(payload: ImportWorkoutPayload): string {
-  const blockMap = new Map<string, {
-    blockType: string | null;
-    blockOrder: number | null;
-    blockLabel: string | null;
-    restBetweenExercisesSec: number | null;
-    restBetweenRoundsSec: number | null;
-    exercises: {
-      exerciseId: string | null;
-      exerciseNameSnapshot: string | null;
-      exerciseOrderInBlock: number | null;
-      targetSets: number | null;
-      targetReps: string | null;
-      targetDurationSec: number | null;
-      targetLoadValue: number | null;
-      targetLoadUnit: string | null;
-      targetLoadType: string | null;
-      targetRPE: number | null;
-      recommendedRestSec: number | null;
-      restAfterExerciseSec: number | null;
-      displayedTechniqueCue: string | null;
-      sessionCoaching: string | null;
-    }[];
-  }>();
+function normalizeSource(
+  source: unknown
+): 'Custom GPT' | 'Manual' | 'Imported' | 'Other' {
+  const normalized = normalizeString(source);
 
-  // 1. Group exercises into blocks
-  const exercisesToProcess = payload.exercises || [];
-  exercisesToProcess.forEach(ex => {
-    const bOrder = normalizeNumber(ex.blockOrder);
-    const bLabel = normalizeString(ex.blockLabel);
-    // Unique key for block grouping
-    const key = `${bOrder ?? 0}_${bLabel ?? ''}`;
+  if (
+    normalized === 'Custom GPT' ||
+    normalized === 'Manual' ||
+    normalized === 'Imported' ||
+    normalized === 'Other'
+  ) {
+    return normalized;
+  }
 
-    let block = blockMap.get(key);
-    if (!block) {
-      block = {
-        blockType: normalizeString(ex.blockType),
-        blockOrder: bOrder,
-        blockLabel: bLabel,
-        restBetweenExercisesSec: normalizeNumber(ex.restBetweenExercisesSec),
-        restBetweenRoundsSec: normalizeNumber(ex.restBetweenRoundsSec),
-        exercises: []
-      };
-      blockMap.set(key, block);
-    }
-
-    // Map exercise to only its requested canonical fields
-    const canonicalEx = {
-      exerciseId: normalizeString(ex.exerciseId),
-      exerciseNameSnapshot: normalizeString(ex.exerciseNameSnapshot),
-      exerciseOrderInBlock: normalizeNumber(ex.exerciseOrderInBlock),
-      targetSets: normalizeNumber(ex.targetSets),
-      targetReps: normalizeString(ex.targetReps),
-      targetDurationSec: normalizeNumber(ex.targetDurationSec),
-      targetLoadValue: normalizeNumber(ex.targetLoadValue),
-      targetLoadUnit: normalizeString(ex.targetLoadUnit),
-      targetLoadType: normalizeString(ex.targetLoadType),
-      targetRPE: normalizeNumber(ex.targetRPE),
-      recommendedRestSec: normalizeNumber(ex.recommendedRestSec),
-      restAfterExerciseSec: normalizeNumber(ex.restAfterExerciseSec),
-      displayedTechniqueCue: normalizeString(ex.displayedTechniqueCue),
-      sessionCoaching: normalizeString(ex.sessionCoaching)
-    };
-
-    block.exercises.push(canonicalEx);
-  });
-
-  // 2. Sort blocks by blockOrder
-  const sortedBlocks = Array.from(blockMap.values()).sort((a, b) => {
-    const orderA = a.blockOrder ?? 0;
-    const orderB = b.blockOrder ?? 0;
-    if (orderA !== orderB) {
-      return orderA - orderB;
-    }
-    const labelA = a.blockLabel ?? '';
-    const labelB = b.blockLabel ?? '';
-    return labelA.localeCompare(labelB);
-  });
-
-  // 3. Sort exercises within each block by exerciseOrderInBlock
-  sortedBlocks.forEach(block => {
-    block.exercises.sort((a, b) => {
-      const orderInBlockA = a.exerciseOrderInBlock ?? 0;
-      const orderInBlockB = b.exerciseOrderInBlock ?? 0;
-      return orderInBlockA - orderInBlockB;
-    });
-  });
-
-  // 4. Build canonical top-level structure
-  const canonicalPayload = {
-    workoutName: normalizeString(payload.workoutName),
-    workoutDate: normalizeString(payload.workoutDate),
-    workoutType: normalizeString(payload.workoutType),
-    coachSummary: normalizeString(payload.coachSummary),
-    warmupPlan: normalizeString(payload.warmupPlan),
-    cooldownPlan: normalizeString(payload.cooldownPlan),
-    readinessId: normalizeString(payload.readinessId),
-    source: normalizeSource(payload.source),
-    blocks: sortedBlocks
-  };
-
-  // 5. Stable-serialize
-  return stableSerialize(canonicalPayload);
+  return 'Imported';
 }
 
 /**
