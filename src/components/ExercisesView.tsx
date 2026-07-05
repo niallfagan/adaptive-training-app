@@ -7,7 +7,18 @@ import { useState, useEffect } from 'react';
 import { collection, getDocs } from 'firebase/firestore';
 import { db, auth } from '../firebase';
 import { Exercise } from '../types';
+import { EQUIPMENT_BY_ID } from '../data/equipmentCatalog';
 import { Search, Info, Loader2, AlertCircle, RefreshCw, Layers, Dumbbell, Move } from 'lucide-react';
+
+function formatEquipmentRequirements(equipmentIds: string[]): string {
+  if (!equipmentIds || equipmentIds.length === 0) {
+    return 'No hard equipment requirement';
+  }
+
+  return equipmentIds
+    .map((equipmentId) => EQUIPMENT_BY_ID.get(equipmentId)?.label ?? equipmentId)
+    .join(', ');
+}
 
 export default function ExercisesView() {
   const [exercises, setExercises] = useState<Exercise[]>([]);
@@ -83,7 +94,7 @@ export default function ExercisesView() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Exercise Library</h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-            Browse and search the V7 canonical exercise library fetched live from Cloud Firestore.
+            Browse and search the canonical Catalog v1.1 exercise library fetched live from Cloud Firestore.
           </p>
         </div>
         <button
@@ -126,7 +137,7 @@ export default function ExercisesView() {
           <div>
             <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">Empty Exercise Library</h3>
             <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-md mt-1">
-              No exercise records found in Firestore. Go to <strong className="font-semibold text-amber-600 dark:text-amber-500">Settings</strong> to run the V7 idempotent library importer.
+              No canonical exercise records were found in Firestore.
             </p>
           </div>
         </div>
@@ -197,7 +208,7 @@ export default function ExercisesView() {
                         <td className="px-5 py-4">
                           <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-100 dark:border-blue-900/30">
                             <Dumbbell className="w-3 h-3 mr-1" />
-                            {ex.equipment || 'N/A'}
+                            {formatEquipmentRequirements(ex.requiredEquipmentIds)}
                           </span>
                         </td>
                         <td className="px-5 py-4">

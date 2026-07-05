@@ -16,29 +16,74 @@ export interface UserProfile {
   updatedAt: any; // Firestore Timestamp
 }
 
-export interface Exercise {
-  // V7 CSV fields
-  exerciseId: string; // Document ID (e.g., EX0001)
-  exerciseName: string;
-  exerciseTier: string;
-  exerciseCategory: string;
-  equipment: string;
-  movementPattern: string;
-  unilateral: boolean;
-  exercisePurpose: string;
-  techniqueCues: string[]; // Evergreen execution cues
-  programmingIntent: string; // Durable programming role
-  defaultRepRange: string;
-  fatigueCost: string; // Text classification (e.g., High, Very High, Low-Moderate)
-  progressionType: string;
-  defaultLoadUnit: string;
-  defaultLoadType: string;
-  notes: string; // Miscellaneous durable notes
+export type ExerciseCategory =
+  | 'Strength'
+  | 'Conditioning'
+  | 'Warm-Up'
+  | 'Mobility'
+  | 'Stretch'
+  | 'Prehab'
+  | 'Recovery';
 
-  // Application metadata
+export interface Exercise {
+  exerciseId: string;
+  exerciseName: string;
+  exerciseCategory: ExerciseCategory;
+  movementPattern: string;
+  exercisePurpose: string;
+  unilateral: boolean;
+  requiredEquipmentIds: string[];
   active: boolean;
+  catalogVersion: string;
+
+  // Optional runtime enrichment. Omitted when no trusted value exists.
+  defaultRepRange?: string;
+  fatigueCost?: string;
+  progressionType?: string;
+  defaultLoadUnit?: string;
+  defaultLoadType?: string;
+  techniqueCues?: string[];
+  programmingIntent?: string;
+  notes?: string;
+
   createdAt?: any;
   updatedAt?: any;
+}
+
+export type ExerciseAliasType =
+  | 'Exact Alias'
+  | 'Legacy Name'
+  | 'Abbreviation'
+  | 'Common Name'
+  | 'Search Term';
+
+export interface ExerciseAlias {
+  aliasId: string;
+  aliasText: string;
+  normalizedAlias: string;
+  aliasType: ExerciseAliasType;
+  targetExerciseId: string;
+  targetCanonicalName: string;
+  autoResolve: boolean;
+  active: boolean;
+  catalogVersion: string;
+  source?: string;
+  notes?: string;
+  createdAt?: any;
+  updatedAt?: any;
+}
+
+export interface CatalogState {
+  exerciseCatalogVersion: string;
+  equipmentCatalogVersion: string;
+  aliasCatalogVersion: string;
+  migrationId: string;
+  releaseChecksum: string;
+  activeExerciseCount: number;
+  equipmentCount: number;
+  aliasRecordCount: number;
+  releasedAt: any;
+  releasedBy: string;
 }
 
 export interface ExerciseAlternative {
