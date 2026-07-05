@@ -1,0 +1,4745 @@
+[
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0204",
+    "exerciseName": "45-Degree Back Extension",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "back_extension_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0205",
+    "exerciseName": "45-Degree Leg Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "machine_leg_press_45_degree"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0206",
+    "exerciseName": "90/90 Breathing",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Breathing",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0146",
+    "exerciseName": "90/90 Hip Flow",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Hip Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0207",
+    "exerciseName": "90/90 Hip Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0147",
+    "exerciseName": "90/90 Hold",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0208",
+    "exerciseName": "A-March",
+    "exercisePurpose": "Movement Preparation",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0209",
+    "exerciseName": "A-Skip",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0140",
+    "exerciseName": "Ab Wheel Rollout",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "ab_wheel"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0102",
+    "exerciseName": "Active Hang",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0151",
+    "exerciseName": "Adductor Rock Back",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Hip Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0210",
+    "exerciseName": "Air Bike",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "air_bike"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0197",
+    "exerciseName": "Ankle CARs",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Ankle Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0211",
+    "exerciseName": "Arm Circle",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0212",
+    "exerciseName": "Arnold Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0213",
+    "exerciseName": "Assisted Dip",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "machine_assisted_pullup_dip"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0214",
+    "exerciseName": "Assisted Nordic Hamstring Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0215",
+    "exerciseName": "Assisted Pistol Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0216",
+    "exerciseName": "Assisted Pull-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "machine_assisted_pullup_dip"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0217",
+    "exerciseName": "Backward Sled Drag",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Sled",
+    "requiredEquipmentIds": [
+      "sled",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0218",
+    "exerciseName": "Band Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0184",
+    "exerciseName": "Band External Rotation",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0182",
+    "exerciseName": "Band Face Pull",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0219",
+    "exerciseName": "Band Hip Adduction",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Hip",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0185",
+    "exerciseName": "Band Internal Rotation",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0181",
+    "exerciseName": "Band Lat Pulldown",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0220",
+    "exerciseName": "Band Pallof Press",
+    "exercisePurpose": "Anti-Rotation",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0163",
+    "exerciseName": "Band Pull-Apart",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0180",
+    "exerciseName": "Band Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0162",
+    "exerciseName": "Band Shoulder Dislocate",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0183",
+    "exerciseName": "Band Triceps Pushdown",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0153",
+    "exerciseName": "Band-Assisted Hamstring Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0221",
+    "exerciseName": "Band-Assisted Pull-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "pullup_bar",
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0222",
+    "exerciseName": "Band-Resisted Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0001",
+    "exerciseName": "Barbell Back Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0008",
+    "exerciseName": "Barbell Bench Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0223",
+    "exerciseName": "Barbell Box Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack",
+      "box"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0224",
+    "exerciseName": "Barbell Close-Grip Bench Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0005",
+    "exerciseName": "Barbell Conventional Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0225",
+    "exerciseName": "Barbell Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0226",
+    "exerciseName": "Barbell Deficit Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0227",
+    "exerciseName": "Barbell Floor Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0002",
+    "exerciseName": "Barbell Front Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0228",
+    "exerciseName": "Barbell Good Morning",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0229",
+    "exerciseName": "Barbell Hack Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0007",
+    "exerciseName": "Barbell Hip Thrust",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0009",
+    "exerciseName": "Barbell Incline Bench Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack",
+      "bench_adjustable"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0010",
+    "exerciseName": "Barbell Overhead Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0230",
+    "exerciseName": "Barbell Overhead Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0231",
+    "exerciseName": "Barbell Push Press",
+    "exercisePurpose": "Power",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0232",
+    "exerciseName": "Barbell Rack Pull",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0233",
+    "exerciseName": "Barbell Rear-Foot-Elevated Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack",
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0234",
+    "exerciseName": "Barbell Reverse Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0006",
+    "exerciseName": "Barbell Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0011",
+    "exerciseName": "Barbell Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0235",
+    "exerciseName": "Barbell Shrug",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0236",
+    "exerciseName": "Barbell Skull Crusher",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0237",
+    "exerciseName": "Barbell Step-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0238",
+    "exerciseName": "Barbell Stiff-Leg Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0239",
+    "exerciseName": "Barbell Sumo Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0240",
+    "exerciseName": "Barbell Walking Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0241",
+    "exerciseName": "Battle-Rope Alternating Waves",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Conditioning",
+    "requiredEquipmentIds": [
+      "battle_ropes"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0242",
+    "exerciseName": "Battle-Rope Double Waves",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Conditioning",
+    "requiredEquipmentIds": [
+      "battle_ropes"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0243",
+    "exerciseName": "Battle-Rope Slams",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Conditioning",
+    "requiredEquipmentIds": [
+      "battle_ropes"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0085",
+    "exerciseName": "Bear Crawl",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0244",
+    "exerciseName": "Bear Sit Hip Switch",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Hip Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0245",
+    "exerciseName": "Belt Squat Machine",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "machine_belt_squat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0246",
+    "exerciseName": "Bench Dip",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0095",
+    "exerciseName": "Bird Dog",
+    "exercisePurpose": "Motor Control",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0247",
+    "exerciseName": "Body Saw",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0096",
+    "exerciseName": "Bodyweight Glute Bridge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0248",
+    "exerciseName": "Bodyweight Hip Hinge",
+    "exercisePurpose": "Motor Control",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0173",
+    "exerciseName": "Bodyweight Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0174",
+    "exerciseName": "Bodyweight Squat Hold",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Squat Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0249",
+    "exerciseName": "Bodyweight Squat-to-Stand",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0200",
+    "exerciseName": "Box Breathing",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Breathing",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0082",
+    "exerciseName": "Box Jump",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0250",
+    "exerciseName": "Box Squat to Bench",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0081",
+    "exerciseName": "Broad Jump",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0083",
+    "exerciseName": "Burpee",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Conditioning",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0251",
+    "exerciseName": "Butt-Kick March",
+    "exercisePurpose": "Movement Preparation",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0252",
+    "exerciseName": "Butterfly Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0038",
+    "exerciseName": "Cable Chest Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0053",
+    "exerciseName": "Cable Chop",
+    "exercisePurpose": "Rotation",
+    "movementPattern": "Rotation",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0055",
+    "exerciseName": "Cable Crunch",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0253",
+    "exerciseName": "Cable Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0108",
+    "exerciseName": "Cable External Rotation",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0046",
+    "exerciseName": "Cable Face Pull",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0039",
+    "exerciseName": "Cable Fly",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0049",
+    "exerciseName": "Cable Front Raise",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0254",
+    "exerciseName": "Cable Glute Kickback",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hip Extension",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0255",
+    "exerciseName": "Cable High Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0109",
+    "exerciseName": "Cable Internal Rotation",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0048",
+    "exerciseName": "Cable Lateral Raise",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0054",
+    "exerciseName": "Cable Lift",
+    "exercisePurpose": "Rotation",
+    "movementPattern": "Rotation",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0051",
+    "exerciseName": "Cable Pull-Through",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0107",
+    "exerciseName": "Cable Pullover",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0050",
+    "exerciseName": "Cable Rear-Delt Fly",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0041",
+    "exerciseName": "Cable Triceps Pushdown",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0110",
+    "exerciseName": "Cable Upright Row",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0256",
+    "exerciseName": "Calf Foam Rolling",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Self-Myofascial Release",
+    "requiredEquipmentIds": [
+      "foam_roller"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0257",
+    "exerciseName": "Calf Raise Isometric",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Ankle",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0258",
+    "exerciseName": "Captain's Chair Knee Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "captains_chair"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0259",
+    "exerciseName": "Carioca",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0160",
+    "exerciseName": "Cat-Cow",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Spine Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0260",
+    "exerciseName": "Chair Sit-to-Stand",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0017",
+    "exerciseName": "Chest-Supported Dumbbell Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_adjustable"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0261",
+    "exerciseName": "Child's Pose",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0194",
+    "exerciseName": "Child's-Pose Lat Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0066",
+    "exerciseName": "Chin-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0142",
+    "exerciseName": "Clamshell",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Hip",
+    "requiredEquipmentIds": [
+      "mini_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0262",
+    "exerciseName": "Close-Grip Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0098",
+    "exerciseName": "Copenhagen Plank",
+    "exercisePurpose": "Anti-Lateral Flexion",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0263",
+    "exerciseName": "Copenhagen Plank Regression",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Hip",
+    "requiredEquipmentIds": [
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0264",
+    "exerciseName": "Cossack Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0149",
+    "exerciseName": "Couch Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0265",
+    "exerciseName": "Countermovement Jump",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0086",
+    "exerciseName": "Crab Walk",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0201",
+    "exerciseName": "Crocodile Breathing",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Breathing",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0266",
+    "exerciseName": "Cross-Body Shoulder Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0267",
+    "exerciseName": "Crush-Grip Trainer Close",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Grip",
+    "requiredEquipmentIds": [
+      "grip_trainer"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0164",
+    "exerciseName": "Cuban Press",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0268",
+    "exerciseName": "Cyclist Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0089",
+    "exerciseName": "Dead Bug",
+    "exercisePurpose": "Motor Control",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0101",
+    "exerciseName": "Dead Hang",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0069",
+    "exerciseName": "Decline Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0269",
+    "exerciseName": "Deep Squat Hold with Reach",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Squat Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0191",
+    "exerciseName": "Deep Squat Pry",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Squat Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0071",
+    "exerciseName": "Dip",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "dip_bars"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0193",
+    "exerciseName": "Doorway Pec Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0025",
+    "exerciseName": "Double-Kettlebell Clean",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0027",
+    "exerciseName": "Double-Kettlebell Clean and Press",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0116",
+    "exerciseName": "Double-Kettlebell Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0029",
+    "exerciseName": "Double-Kettlebell Front Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0270",
+    "exerciseName": "Double-Kettlebell Front-Rack Carry",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0271",
+    "exerciseName": "Double-Kettlebell Overhead Carry",
+    "exercisePurpose": "Shoulder Stability",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0112",
+    "exerciseName": "Double-Kettlebell Push Press",
+    "exercisePurpose": "Power",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0115",
+    "exerciseName": "Double-Kettlebell Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0114",
+    "exerciseName": "Double-Kettlebell Strict Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0023",
+    "exerciseName": "Double-Kettlebell Swing",
+    "exercisePurpose": "Power",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0195",
+    "exerciseName": "Downward-Dog Calf Pedal",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Ankle Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0272",
+    "exerciseName": "Duck Walk",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0013",
+    "exerciseName": "Dumbbell Bench Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0273",
+    "exerciseName": "Dumbbell Biceps Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0178",
+    "exerciseName": "Dumbbell Farmer Carry",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0274",
+    "exerciseName": "Dumbbell Floor Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0275",
+    "exerciseName": "Dumbbell Fly",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0276",
+    "exerciseName": "Dumbbell Front Raise",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0277",
+    "exerciseName": "Dumbbell Front Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0278",
+    "exerciseName": "Dumbbell Front-Rack Carry",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0279",
+    "exerciseName": "Dumbbell Goblet Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0280",
+    "exerciseName": "Dumbbell Hammer Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0281",
+    "exerciseName": "Dumbbell Hip Thrust",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0014",
+    "exerciseName": "Dumbbell Incline Bench Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_adjustable"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0282",
+    "exerciseName": "Dumbbell Jump Squat",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0283",
+    "exerciseName": "Dumbbell Lateral Raise",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0284",
+    "exerciseName": "Dumbbell Overhead Triceps Extension",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0285",
+    "exerciseName": "Dumbbell Pullover",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0286",
+    "exerciseName": "Dumbbell Rear-Delt Fly",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0020",
+    "exerciseName": "Dumbbell Rear-Foot-Elevated Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0019",
+    "exerciseName": "Dumbbell Reverse Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0287",
+    "exerciseName": "Dumbbell Reverse Wrist Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Grip",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0018",
+    "exerciseName": "Dumbbell Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0016",
+    "exerciseName": "Dumbbell Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0288",
+    "exerciseName": "Dumbbell Shrug",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0289",
+    "exerciseName": "Dumbbell Single-Leg Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0290",
+    "exerciseName": "Dumbbell Skull Crusher",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0291",
+    "exerciseName": "Dumbbell Standing Calf Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Calf Raise",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0021",
+    "exerciseName": "Dumbbell Step-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0179",
+    "exerciseName": "Dumbbell Suitcase Carry",
+    "exercisePurpose": "Anti-Lateral Flexion",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0292",
+    "exerciseName": "Dumbbell Walking Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0293",
+    "exerciseName": "Dumbbell Wrist Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Grip",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0203",
+    "exerciseName": "Easy Mobility Flow",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Down-Regulation",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0187",
+    "exerciseName": "Eccentric Pull-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0294",
+    "exerciseName": "Elliptical Trainer",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "elliptical"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0295",
+    "exerciseName": "Fast Feet",
+    "exercisePurpose": "Coordination",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0296",
+    "exerciseName": "Figure-Four Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0297",
+    "exerciseName": "Forward Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0298",
+    "exerciseName": "Forward Sled Drag",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Sled",
+    "requiredEquipmentIds": [
+      "sled",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0299",
+    "exerciseName": "Frog Pump",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0150",
+    "exerciseName": "Frog Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0300",
+    "exerciseName": "Front-Foot-Elevated Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0171",
+    "exerciseName": "General Foam Rolling",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Self-Myofascial Release",
+    "requiredEquipmentIds": [
+      "foam_roller"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0301",
+    "exerciseName": "GHD Glute-Ham Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "ghd"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0302",
+    "exerciseName": "GHD Hip Extension",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "ghd"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0303",
+    "exerciseName": "Glute Bridge March",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0304",
+    "exerciseName": "Glute Foam Rolling",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Self-Myofascial Release",
+    "requiredEquipmentIds": [
+      "foam_roller"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0305",
+    "exerciseName": "Glute Kickback Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hip Extension",
+    "requiredEquipmentIds": [
+      "machine_glute_kickback"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0175",
+    "exerciseName": "Goblet Squat Hold",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Squat Mobility",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0306",
+    "exerciseName": "Goblet Squat Pry",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Squat Mobility",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0307",
+    "exerciseName": "Hack Squat Machine",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "machine_hack_squat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0308",
+    "exerciseName": "Half-Kneeling Hip Flexor Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0309",
+    "exerciseName": "Half-Kneeling Kettlebell Windmill",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Rotation",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0057",
+    "exerciseName": "Half-Kneeling Landmine Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0310",
+    "exerciseName": "Half-Kneeling Thoracic Rotation",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Thoracic Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0311",
+    "exerciseName": "Hamstring Foam Rolling",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Self-Myofascial Release",
+    "requiredEquipmentIds": [
+      "foam_roller"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0076",
+    "exerciseName": "Handstand Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0092",
+    "exerciseName": "Hanging Knee Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0093",
+    "exerciseName": "Hanging Leg Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0312",
+    "exerciseName": "Heel-to-Toe Walk",
+    "exercisePurpose": "Balance",
+    "movementPattern": "Balance",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0313",
+    "exerciseName": "High Knees",
+    "exercisePurpose": "Movement Preparation",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0314",
+    "exerciseName": "High-Knee March",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0315",
+    "exerciseName": "Hip Abduction Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hip Abduction",
+    "requiredEquipmentIds": [
+      "machine_hip_abduction"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0316",
+    "exerciseName": "Hip Adduction Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hip Adduction",
+    "requiredEquipmentIds": [
+      "machine_hip_adduction"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0145",
+    "exerciseName": "Hip Airplane",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Hip Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0317",
+    "exerciseName": "Hip CARs",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Hip Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0190",
+    "exerciseName": "Hip Flexor Rock Back",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Hip Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0090",
+    "exerciseName": "Hollow Hold",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0091",
+    "exerciseName": "Hollow Rock",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0318",
+    "exerciseName": "Horizontal Leg Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "machine_leg_press_horizontal"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0319",
+    "exerciseName": "Inchworm",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0186",
+    "exerciseName": "Incline Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0320",
+    "exerciseName": "Indoor Cycling Trainer",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "cycling_trainer"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0073",
+    "exerciseName": "Inverted Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "barbell",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0080",
+    "exerciseName": "Jump Squat",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0321",
+    "exerciseName": "Jumping Jack",
+    "exercisePurpose": "Movement Preparation",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0024",
+    "exerciseName": "Kettlebell Clean",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0026",
+    "exerciseName": "Kettlebell Clean and Press",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0176",
+    "exerciseName": "Kettlebell Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0036",
+    "exerciseName": "Kettlebell Farmer Carry",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0322",
+    "exerciseName": "Kettlebell Floor Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0030",
+    "exerciseName": "Kettlebell Goblet Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0034",
+    "exerciseName": "Kettlebell Halo",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Shoulder Mobility",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0111",
+    "exerciseName": "Kettlebell Push Press",
+    "exercisePurpose": "Power",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0323",
+    "exerciseName": "Kettlebell Rear-Foot-Elevated Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "kettlebells",
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0324",
+    "exerciseName": "Kettlebell Reverse Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0325",
+    "exerciseName": "Kettlebell Single-Leg Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0031",
+    "exerciseName": "Kettlebell Snatch",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0326",
+    "exerciseName": "Kettlebell Step-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "kettlebells",
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0113",
+    "exerciseName": "Kettlebell Strict Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0035",
+    "exerciseName": "Kettlebell Suitcase Carry",
+    "exercisePurpose": "Anti-Lateral Flexion",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0022",
+    "exerciseName": "Kettlebell Swing",
+    "exercisePurpose": "Power",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0327",
+    "exerciseName": "Kettlebell Swing Interval",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0032",
+    "exerciseName": "Kettlebell Turkish Get-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Full Body",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0117",
+    "exerciseName": "Kettlebell Walking Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0033",
+    "exerciseName": "Kettlebell Windmill",
+    "exercisePurpose": "Strength / Mobility",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0328",
+    "exerciseName": "Knee Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0154",
+    "exerciseName": "Knee-to-Wall Ankle Mobilization",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Ankle Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0329",
+    "exerciseName": "Landmine Floor Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0330",
+    "exerciseName": "Landmine Hack Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0061",
+    "exerciseName": "Landmine Reverse Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0062",
+    "exerciseName": "Landmine Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0063",
+    "exerciseName": "Landmine Rotation",
+    "exercisePurpose": "Rotation",
+    "movementPattern": "Rotation",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0058",
+    "exerciseName": "Landmine Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0331",
+    "exerciseName": "Landmine Single-Leg Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0103",
+    "exerciseName": "Landmine Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0060",
+    "exerciseName": "Landmine Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0064",
+    "exerciseName": "Landmine Thruster",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Conditioning",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0043",
+    "exerciseName": "Lat Pulldown",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "lat_pulldown_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0192",
+    "exerciseName": "Lat Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0332",
+    "exerciseName": "Lateral Bear Crawl",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0333",
+    "exerciseName": "Lateral Bound",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0334",
+    "exerciseName": "Lateral Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0335",
+    "exerciseName": "Lateral Raise Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "machine_lateral_raise"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0336",
+    "exerciseName": "Lateral Shuffle",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0337",
+    "exerciseName": "Lateral Sled Drag",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Sled",
+    "requiredEquipmentIds": [
+      "sled",
+      "weight_plates"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0338",
+    "exerciseName": "Lateral Step-Over",
+    "exercisePurpose": "Balance",
+    "movementPattern": "Balance",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0126",
+    "exerciseName": "Lateral Step-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0339",
+    "exerciseName": "Leg Extension Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Knee Extension",
+    "requiredEquipmentIds": [
+      "machine_leg_extension"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0340",
+    "exerciseName": "Leg Swing Front-to-Back",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0341",
+    "exerciseName": "Leg Swing Side-to-Side",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0342",
+    "exerciseName": "Leg-Press Calf Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Calf Raise",
+    "requiredEquipmentIds": [
+      "machine_leg_press_45_degree"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0202",
+    "exerciseName": "Legs Up the Wall",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Down-Regulation",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0343",
+    "exerciseName": "Levator-Scapulae Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0344",
+    "exerciseName": "Lying Leg Curl Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "machine_leg_curl_lying"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0345",
+    "exerciseName": "Machine Ab Crunch",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "machine_ab_crunch"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0346",
+    "exerciseName": "Machine Hip Thrust",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "machine_hip_thrust"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0347",
+    "exerciseName": "Machine Pullover",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "machine_pullover"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0348",
+    "exerciseName": "Machine Triceps Dip",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "machine_triceps_dip"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0139",
+    "exerciseName": "McGill Curl-Up",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0059",
+    "exerciseName": "Meadows Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0349",
+    "exerciseName": "Medicine-Ball Chest Pass",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0350",
+    "exerciseName": "Medicine-Ball Overhead Throw",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0351",
+    "exerciseName": "Medicine-Ball Rotational Throw",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0352",
+    "exerciseName": "Medicine-Ball Russian Twist",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Rotation",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0353",
+    "exerciseName": "Medicine-Ball Scoop Toss",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0354",
+    "exerciseName": "Medicine-Ball Shot-Put Throw",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0355",
+    "exerciseName": "Medicine-Ball Slam",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0356",
+    "exerciseName": "Mini-Band Glute Bridge",
+    "exercisePurpose": "Activation",
+    "movementPattern": "Hip",
+    "requiredEquipmentIds": [
+      "mini_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0144",
+    "exerciseName": "Mini-Band Lateral Walk",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [
+      "mini_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0143",
+    "exerciseName": "Monster Walk",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [
+      "mini_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0084",
+    "exerciseName": "Mountain Climber",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Conditioning",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0357",
+    "exerciseName": "Neck CARs",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Neck Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0166",
+    "exerciseName": "Neck Extension",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Neck",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0165",
+    "exerciseName": "Neck Flexion",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Neck",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0167",
+    "exerciseName": "Neck Lateral Flexion",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Neck",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0168",
+    "exerciseName": "Neck Rotation Isometric",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Neck",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0358",
+    "exerciseName": "Nordic Hamstring Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0157",
+    "exerciseName": "Open Book",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Thoracic Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0359",
+    "exerciseName": "Outdoor Run",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0042",
+    "exerciseName": "Overhead Cable Triceps Extension",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0360",
+    "exerciseName": "Overhead Triceps Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0052",
+    "exerciseName": "Pallof Press",
+    "exercisePurpose": "Anti-Rotation",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0003",
+    "exerciseName": "Paused Back Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0361",
+    "exerciseName": "Pec Fly Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "machine_pec_fly"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0012",
+    "exerciseName": "Pendlay Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0131",
+    "exerciseName": "Peterson Step-Up",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0148",
+    "exerciseName": "Pigeon Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0075",
+    "exerciseName": "Pike Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0362",
+    "exerciseName": "Pistol Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0363",
+    "exerciseName": "Pistol Squat to Box",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0087",
+    "exerciseName": "Plank",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0364",
+    "exerciseName": "Plate Pinch Hold",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Grip",
+    "requiredEquipmentIds": [
+      "weight_plates"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0365",
+    "exerciseName": "Plate-Loaded Chest Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "machine_chest_press_plate_loaded"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0366",
+    "exerciseName": "Plate-Loaded Row Machine",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "machine_row_plate_loaded"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0367",
+    "exerciseName": "Plate-Loaded Shoulder Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "machine_shoulder_press_plate_loaded"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0368",
+    "exerciseName": "Plyometric Push-Up",
+    "exercisePurpose": "Power",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0369",
+    "exerciseName": "Pogo Jump",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0370",
+    "exerciseName": "Pogo March",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0371",
+    "exerciseName": "Preacher Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "preacher_curl_bench"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0372",
+    "exerciseName": "Prone T Raise",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_adjustable"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0373",
+    "exerciseName": "Prone Y Raise",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_adjustable"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0065",
+    "exerciseName": "Pull-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0068",
+    "exerciseName": "Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0374",
+    "exerciseName": "Push-Up Plus",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0375",
+    "exerciseName": "Quadriceps Foam Rolling",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Self-Myofascial Release",
+    "requiredEquipmentIds": [
+      "foam_roller"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0376",
+    "exerciseName": "Quadruped Thoracic Rotation",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Thoracic Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0127",
+    "exerciseName": "Rear-Foot-Elevated Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0377",
+    "exerciseName": "Reverse Crunch",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0378",
+    "exerciseName": "Reverse Fly Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "machine_reverse_fly"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0078",
+    "exerciseName": "Reverse Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0072",
+    "exerciseName": "Ring Dip",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "rings"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0070",
+    "exerciseName": "Ring Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "rings"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0074",
+    "exerciseName": "Ring Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "rings"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0379",
+    "exerciseName": "RKC Plank",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0380",
+    "exerciseName": "Rowing Ergometer",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "rowing_machine"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0141",
+    "exerciseName": "Russian Twist",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Rotation",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0381",
+    "exerciseName": "Safety-Bar Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "safety_squat_bar",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0382",
+    "exerciseName": "Sandbag Bear-Hug Carry",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "sandbag"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0383",
+    "exerciseName": "Sandbag Front-Rack Carry",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "sandbag"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0188",
+    "exerciseName": "Scapular Pull-Up",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0099",
+    "exerciseName": "Scapular Push-Up",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0384",
+    "exerciseName": "Seal Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0044",
+    "exerciseName": "Seated Cable Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "low_row_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0385",
+    "exerciseName": "Seated Calf Raise Machine",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Calf Raise",
+    "requiredEquipmentIds": [
+      "machine_calf_raise_seated"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0136",
+    "exerciseName": "Seated Dumbbell Calf Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Calf Raise",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0386",
+    "exerciseName": "Seated Dumbbell Shoulder Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_adjustable"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0387",
+    "exerciseName": "Seated Good Morning",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0388",
+    "exerciseName": "Seated Leg Curl Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "machine_leg_curl_seated"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0389",
+    "exerciseName": "Selectorized Chest Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "machine_chest_press_selectorized"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0390",
+    "exerciseName": "Selectorized Row Machine",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "machine_row_selectorized"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0391",
+    "exerciseName": "Selectorized Shoulder Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "machine_shoulder_press_selectorized"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0392",
+    "exerciseName": "Serratus Wall Slide",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0393",
+    "exerciseName": "Shin Box Get-Up",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Hip Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0138",
+    "exerciseName": "Short-Foot Exercise",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Foot",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0161",
+    "exerciseName": "Shoulder CARs",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Shoulder Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0198",
+    "exerciseName": "Shoulder Extension Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0394",
+    "exerciseName": "Shuttle Run",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0088",
+    "exerciseName": "Side Plank",
+    "exercisePurpose": "Anti-Lateral Flexion",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0395",
+    "exerciseName": "Side-Lying External Rotation",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0396",
+    "exerciseName": "Side-Lying Hip Abduction",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Hip",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0397",
+    "exerciseName": "Single-Arm Cable Chest Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0045",
+    "exerciseName": "Single-Arm Cable Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0398",
+    "exerciseName": "Single-Arm Dumbbell Bench Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0399",
+    "exerciseName": "Single-Arm Dumbbell Overhead Carry",
+    "exercisePurpose": "Shoulder Stability",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0400",
+    "exerciseName": "Single-Arm Dumbbell Overhead Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0401",
+    "exerciseName": "Single-Arm Kettlebell Floor Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0402",
+    "exerciseName": "Single-Arm Kettlebell Front-Rack Carry",
+    "exercisePurpose": "Anti-Lateral Flexion",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0118",
+    "exerciseName": "Single-Arm Kettlebell Overhead Carry",
+    "exercisePurpose": "Shoulder Stability",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0177",
+    "exerciseName": "Single-Arm Kettlebell Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0104",
+    "exerciseName": "Single-Arm Landmine Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0403",
+    "exerciseName": "Single-Arm Lat Pulldown",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0028",
+    "exerciseName": "Single-Kettlebell Front Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0404",
+    "exerciseName": "Single-Kettlebell Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0405",
+    "exerciseName": "Single-Leg 45-Degree Leg Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "machine_leg_press_45_degree"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0137",
+    "exerciseName": "Single-Leg Balance",
+    "exercisePurpose": "Balance",
+    "movementPattern": "Balance",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0406",
+    "exerciseName": "Single-Leg Balance with Head Turn",
+    "exercisePurpose": "Balance",
+    "movementPattern": "Balance",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0407",
+    "exerciseName": "Single-Leg Calf Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Calf Raise",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0408",
+    "exerciseName": "Single-Leg Clock Reach",
+    "exercisePurpose": "Balance",
+    "movementPattern": "Balance",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0097",
+    "exerciseName": "Single-Leg Glute Bridge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0409",
+    "exerciseName": "Single-Leg Hip Thrust",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0410",
+    "exerciseName": "Single-Leg Hop",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0411",
+    "exerciseName": "Single-Leg Horizontal Leg Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "machine_leg_press_horizontal"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0412",
+    "exerciseName": "Single-Leg Leg Extension Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Knee Extension",
+    "requiredEquipmentIds": [
+      "machine_leg_extension"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0128",
+    "exerciseName": "Single-Leg Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0413",
+    "exerciseName": "Sit-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0414",
+    "exerciseName": "Skater Jump",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0415",
+    "exerciseName": "Ski Ergometer",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "ski_erg"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0416",
+    "exerciseName": "Slam-Ball Overhead Slam",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "slam_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0417",
+    "exerciseName": "Slam-Ball Repeated Slam",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Conditioning",
+    "requiredEquipmentIds": [
+      "slam_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0418",
+    "exerciseName": "Sled Push",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Sled",
+    "requiredEquipmentIds": [
+      "sled",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0419",
+    "exerciseName": "Sliding Leg Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0420",
+    "exerciseName": "Smith-Machine Back Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "smith_machine"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0421",
+    "exerciseName": "Smith-Machine Front Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "smith_machine"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0422",
+    "exerciseName": "Smith-Machine Hip Thrust",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "smith_machine",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0423",
+    "exerciseName": "Smith-Machine Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "smith_machine"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0424",
+    "exerciseName": "Smith-Machine Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "smith_machine"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0156",
+    "exerciseName": "Soleus Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0129",
+    "exerciseName": "Spanish Squat Isometric",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Knee",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0079",
+    "exerciseName": "Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0425",
+    "exerciseName": "Stability-Ball Leg Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "stability_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0426",
+    "exerciseName": "Stability-Ball Rollout",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "stability_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0427",
+    "exerciseName": "Stair Climber",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "stair_climber"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0428",
+    "exerciseName": "Standing Band Hip Abduction",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Hip",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0135",
+    "exerciseName": "Standing Calf Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Calf Raise",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0429",
+    "exerciseName": "Standing Calf Raise Machine",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Calf Raise",
+    "requiredEquipmentIds": [
+      "machine_calf_raise_standing"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0015",
+    "exerciseName": "Standing Dumbbell Shoulder Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0155",
+    "exerciseName": "Standing Gastrocnemius Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0152",
+    "exerciseName": "Standing Hamstring Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0056",
+    "exerciseName": "Standing Landmine Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0430",
+    "exerciseName": "Standing Leg Curl Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "machine_leg_curl_standing"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0170",
+    "exerciseName": "Stationary Bike",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "stationary_bike"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0125",
+    "exerciseName": "Step-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0047",
+    "exerciseName": "Straight-Arm Pulldown",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0431",
+    "exerciseName": "Suitcase March",
+    "exercisePurpose": "Anti-Lateral Flexion",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0432",
+    "exerciseName": "Supine Hamstring Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0433",
+    "exerciseName": "Supine Spinal Twist",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0434",
+    "exerciseName": "Supported Single-Leg Balance",
+    "exercisePurpose": "Balance",
+    "movementPattern": "Balance",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0435",
+    "exerciseName": "Supported Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0436",
+    "exerciseName": "Suspension-Trainer Fall-Out",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0437",
+    "exerciseName": "Suspension-Trainer Hamstring Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0438",
+    "exerciseName": "Suspension-Trainer Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0439",
+    "exerciseName": "Suspension-Trainer Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0004",
+    "exerciseName": "Tempo Back Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0130",
+    "exerciseName": "Terminal Knee Extension",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Knee",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0158",
+    "exerciseName": "Thoracic Rotation",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Thoracic Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0440",
+    "exerciseName": "Thoracic Spine Foam Rolling",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Self-Myofascial Release",
+    "requiredEquipmentIds": [
+      "foam_roller"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0159",
+    "exerciseName": "Thread the Needle",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Thoracic Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0133",
+    "exerciseName": "Tibialis Raise",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Ankle Dorsiflexion",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0441",
+    "exerciseName": "Tibialis Raise Isometric",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Ankle",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0442",
+    "exerciseName": "Toe Yoga",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Foot",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0094",
+    "exerciseName": "Toes-to-Bar",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0443",
+    "exerciseName": "Towel Hang",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Grip",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0444",
+    "exerciseName": "Trap-Bar Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "trap_bar",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0445",
+    "exerciseName": "Trap-Bar Farmer Carry",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "trap_bar",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0446",
+    "exerciseName": "Trap-Bar Shrug",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "trap_bar",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0447",
+    "exerciseName": "Treadmill Run",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "treadmill"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0448",
+    "exerciseName": "Treadmill Walk",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "treadmill"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0449",
+    "exerciseName": "Upper-Trapezius Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0450",
+    "exerciseName": "V-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0169",
+    "exerciseName": "Walk",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0451",
+    "exerciseName": "Walking Knee Hug",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0077",
+    "exerciseName": "Walking Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0452",
+    "exerciseName": "Walking Lunge with Rotation",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0453",
+    "exerciseName": "Walking Quad Pull",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0454",
+    "exerciseName": "Wall Sit",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Knee",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0100",
+    "exerciseName": "Wall Slide",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Shoulder Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0455",
+    "exerciseName": "Weighted Chin-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "pullup_bar",
+      "weighted_vest"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0456",
+    "exerciseName": "Weighted Pull-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "pullup_bar",
+      "weighted_vest"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0457",
+    "exerciseName": "Weighted Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "weighted_vest"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0458",
+    "exerciseName": "Weighted Vest Walk",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "weighted_vest"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0189",
+    "exerciseName": "World's Greatest Stretch Flow",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0196",
+    "exerciseName": "Wrist CARs",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Wrist Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0459",
+    "exerciseName": "Wrist Roller",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Grip",
+    "requiredEquipmentIds": [
+      "wrist_roller",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0460",
+    "exerciseName": "Yates Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0461",
+    "exerciseName": "Zercher Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  }
+]

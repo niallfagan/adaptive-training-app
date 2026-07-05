@@ -1,0 +1,79 @@
+{
+  "aliasTypeCounts": {
+    "Abbreviation": 75,
+    "Common Name": 143,
+    "Legacy Name": 92,
+    "Search Term": 484
+  },
+  "autoAliasConflicts": {},
+  "autoResolveCounts": {
+    "false": 485,
+    "true": 309
+  },
+  "catalogVersion": "1.1",
+  "categoryCounts": {
+    "Conditioning": 29,
+    "Mobility": 27,
+    "Prehab": 34,
+    "Recovery": 11,
+    "Strength": 297,
+    "Stretch": 23,
+    "Warm-Up": 25
+  },
+  "counts": {
+    "activeExercises": 446,
+    "aliasRecords": 794,
+    "equipmentTypes": 71,
+    "migrationRows": 205
+  },
+  "duplicateAliasIds": [],
+  "duplicateCanonicalNames": [],
+  "duplicateExerciseIds": [],
+  "duplicateMigrationSourceIds": [],
+  "equipmentCategoryCounts": {
+    "Balance Tool": 1,
+    "Band": 2,
+    "Barbell Accessory": 1,
+    "Bench / Station": 3,
+    "Bodyweight Station": 3,
+    "Cable / Pulley": 3,
+    "Cardio Machine": 8,
+    "Conditioning Tool": 2,
+    "Free Weight": 3,
+    "Grip Tool": 2,
+    "Load": 2,
+    "Lower-Body Machine": 14,
+    "Odd Object": 1,
+    "Platform": 1,
+    "Portable": 1,
+    "Power Tool": 2,
+    "Recovery Tool": 1,
+    "Specialty Bar": 2,
+    "Strength Machine": 1,
+    "Strength Station": 3,
+    "Suspension": 2,
+    "Trunk Machine": 1,
+    "Upper-Body Machine": 12
+  },
+  "idAllocation": {
+    "existingExerciseCount": 188,
+    "firstNewExerciseId": "EX0204",
+    "highestExistingExerciseId": "EX0203",
+    "lastNewExerciseId": "EX0461",
+    "newExerciseCount": 258
+  },
+  "missingRuntimeEnrichmentFields": [
+    "defaultRepRange",
+    "defaultLoadUnit",
+    "defaultLoadType",
+    "fatigueCost",
+    "progressionType",
+    "techniqueCues",
+    "programmingIntent",
+    "notes"
+  ],
+  "releaseChecksum": "df6a95ef4808fe95e34ba067ffa09ee275240f9398c6d048c23c8148cce561f6",
+  "runtimeEnrichmentComplete": false,
+  "status": "PASS",
+  "unknownEquipmentReferences": []
+}

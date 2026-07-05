@@ -1,0 +1,712 @@
+[
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Portable",
+    "equipmentId": "ab_wheel",
+    "equipmentName": "Ab Wheel",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Rolling wheel with handles for rollout exercises.",
+    "sortOrder": 1
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Cardio Machine",
+    "equipmentId": "air_bike",
+    "equipmentName": "Air Bike",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Fan bike with moving handles.",
+    "sortOrder": 2
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Strength Station",
+    "equipmentId": "back_extension_station",
+    "equipmentName": "45-Degree Back Extension Station",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Angled hip-support station.",
+    "sortOrder": 3
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Free Weight",
+    "equipmentId": "barbell",
+    "equipmentName": "Barbell",
+    "isActive": true,
+    "referenceIllustrationPriority": "",
+    "shortIdentificationDescription": "Standard straight loading bar.",
+    "sortOrder": 4
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Conditioning Tool",
+    "equipmentId": "battle_ropes",
+    "equipmentName": "Battle Ropes",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Long anchored heavy ropes.",
+    "sortOrder": 5
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Bench / Station",
+    "equipmentId": "bench_adjustable",
+    "equipmentName": "Adjustable Bench",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Bench with selectable back angles.",
+    "sortOrder": 6
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Bench / Station",
+    "equipmentId": "bench_flat",
+    "equipmentName": "Flat Bench",
+    "isActive": true,
+    "referenceIllustrationPriority": "Optional",
+    "shortIdentificationDescription": "Stable horizontal bench.",
+    "sortOrder": 7
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Platform",
+    "equipmentId": "box",
+    "equipmentName": "Plyometric Box",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Stable elevated box used for jumps, step-ups, box squats, and support.",
+    "sortOrder": 8
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Cable / Pulley",
+    "equipmentId": "cable_station",
+    "equipmentName": "Adjustable Cable Station",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Cable resistance with adjustable pulley height.",
+    "sortOrder": 9
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Bodyweight Station",
+    "equipmentId": "captains_chair",
+    "equipmentName": "Captain's Chair",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Vertical knee-raise station with forearm pads.",
+    "sortOrder": 10
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Cardio Machine",
+    "equipmentId": "cycling_trainer",
+    "equipmentName": "Indoor Cycling Trainer",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Device supporting a bicycle indoors.",
+    "sortOrder": 11
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Bodyweight Station",
+    "equipmentId": "dip_bars",
+    "equipmentName": "Dip Bars",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Parallel bars for dips and support holds.",
+    "sortOrder": 12
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Free Weight",
+    "equipmentId": "dumbbells",
+    "equipmentName": "Dumbbells",
+    "isActive": true,
+    "referenceIllustrationPriority": "",
+    "shortIdentificationDescription": "Handheld fixed or adjustable weights.",
+    "sortOrder": 13
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Cardio Machine",
+    "equipmentId": "elliptical",
+    "equipmentName": "Elliptical Trainer",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Low-impact elliptical stride machine.",
+    "sortOrder": 14
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Recovery Tool",
+    "equipmentId": "foam_roller",
+    "equipmentName": "Foam Roller",
+    "isActive": true,
+    "referenceIllustrationPriority": "Optional",
+    "shortIdentificationDescription": "Cylindrical self-massage roller.",
+    "sortOrder": 15
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Strength Station",
+    "equipmentId": "ghd",
+    "equipmentName": "Glute-Ham Developer",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Padded station with footplate.",
+    "sortOrder": 16
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Grip Tool",
+    "equipmentId": "grip_trainer",
+    "equipmentName": "Grip Trainer",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Dedicated crush-grip device.",
+    "sortOrder": 17
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Free Weight",
+    "equipmentId": "kettlebells",
+    "equipmentName": "Kettlebells",
+    "isActive": true,
+    "referenceIllustrationPriority": "",
+    "shortIdentificationDescription": "Ball-shaped handled weights.",
+    "sortOrder": 18
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Barbell Accessory",
+    "equipmentId": "landmine_attachment",
+    "equipmentName": "Landmine Attachment",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Pivoting barbell anchor.",
+    "sortOrder": 19
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Cable / Pulley",
+    "equipmentId": "lat_pulldown_station",
+    "equipmentName": "Lat Pulldown Station",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Fixed high-pulley seated station.",
+    "sortOrder": 20
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Cable / Pulley",
+    "equipmentId": "low_row_station",
+    "equipmentName": "Low Row Station",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Fixed low-pulley seated row station.",
+    "sortOrder": 21
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Trunk Machine",
+    "equipmentId": "machine_ab_crunch",
+    "equipmentName": "Ab Crunch Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Guided seated trunk-flexion machine.",
+    "sortOrder": 22
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Upper-Body Machine",
+    "equipmentId": "machine_assisted_pullup_dip",
+    "equipmentName": "Assisted Pull-Up / Dip Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Counterweighted platform machine.",
+    "sortOrder": 23
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_belt_squat",
+    "equipmentName": "Belt Squat Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Machine loading hips through a belt.",
+    "sortOrder": 24
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_calf_raise_seated",
+    "equipmentName": "Seated Calf Raise Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Seated calf machine loading knees.",
+    "sortOrder": 25
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_calf_raise_standing",
+    "equipmentName": "Standing Calf Raise Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Standing calf machine loading shoulders.",
+    "sortOrder": 26
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Upper-Body Machine",
+    "equipmentId": "machine_chest_press_plate_loaded",
+    "equipmentName": "Plate-Loaded Chest Press",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Plate-loaded seated chest press.",
+    "sortOrder": 27
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Upper-Body Machine",
+    "equipmentId": "machine_chest_press_selectorized",
+    "equipmentName": "Selectorized Chest Press",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Pin-loaded seated chest press.",
+    "sortOrder": 28
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_glute_kickback",
+    "equipmentName": "Glute Kickback Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Guided unilateral hip-extension machine.",
+    "sortOrder": 29
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_hack_squat",
+    "equipmentName": "Hack Squat Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Guided sled squat machine.",
+    "sortOrder": 30
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_hip_abduction",
+    "equipmentName": "Hip Abduction Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Seated machine moving knees outward.",
+    "sortOrder": 31
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_hip_adduction",
+    "equipmentName": "Hip Adduction Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Seated machine moving knees inward.",
+    "sortOrder": 32
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_hip_thrust",
+    "equipmentName": "Hip Thrust / Glute Drive Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Dedicated guided hip-thrust machine.",
+    "sortOrder": 33
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Upper-Body Machine",
+    "equipmentId": "machine_lateral_raise",
+    "equipmentName": "Lateral Raise Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Guided shoulder-abduction machine.",
+    "sortOrder": 34
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_leg_curl_lying",
+    "equipmentName": "Lying Leg Curl Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Prone knee-flexion machine.",
+    "sortOrder": 35
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_leg_curl_seated",
+    "equipmentName": "Seated Leg Curl Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Seated knee-flexion machine.",
+    "sortOrder": 36
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_leg_curl_standing",
+    "equipmentName": "Standing Leg Curl Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Standing unilateral knee-flexion machine.",
+    "sortOrder": 37
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_leg_extension",
+    "equipmentName": "Leg Extension Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Seated knee-extension machine.",
+    "sortOrder": 38
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_leg_press_45_degree",
+    "equipmentName": "45-Degree Leg Press",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Inclined sled leg press.",
+    "sortOrder": 39
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Lower-Body Machine",
+    "equipmentId": "machine_leg_press_horizontal",
+    "equipmentName": "Horizontal Leg Press",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Horizontal-path seated leg press.",
+    "sortOrder": 40
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Upper-Body Machine",
+    "equipmentId": "machine_pec_fly",
+    "equipmentName": "Pec Fly / Pec Deck Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Guided horizontal shoulder-adduction machine.",
+    "sortOrder": 41
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Upper-Body Machine",
+    "equipmentId": "machine_pullover",
+    "equipmentName": "Pullover Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Guided shoulder-extension pullover machine.",
+    "sortOrder": 42
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Upper-Body Machine",
+    "equipmentId": "machine_reverse_fly",
+    "equipmentName": "Reverse Fly Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Guided horizontal shoulder-abduction machine.",
+    "sortOrder": 43
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Upper-Body Machine",
+    "equipmentId": "machine_row_plate_loaded",
+    "equipmentName": "Plate-Loaded Row Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Plate-loaded seated row.",
+    "sortOrder": 44
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Upper-Body Machine",
+    "equipmentId": "machine_row_selectorized",
+    "equipmentName": "Selectorized Row Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Pin-loaded seated row.",
+    "sortOrder": 45
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Upper-Body Machine",
+    "equipmentId": "machine_shoulder_press_plate_loaded",
+    "equipmentName": "Plate-Loaded Shoulder Press",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Plate-loaded guided overhead press.",
+    "sortOrder": 46
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Upper-Body Machine",
+    "equipmentId": "machine_shoulder_press_selectorized",
+    "equipmentName": "Selectorized Shoulder Press",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Pin-loaded guided overhead press.",
+    "sortOrder": 47
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Upper-Body Machine",
+    "equipmentId": "machine_triceps_dip",
+    "equipmentName": "Triceps Dip Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Guided seated dip machine.",
+    "sortOrder": 48
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Power Tool",
+    "equipmentId": "medicine_ball",
+    "equipmentName": "Medicine Ball",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Bounce-capable weighted ball.",
+    "sortOrder": 49
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Band",
+    "equipmentId": "mini_bands",
+    "equipmentName": "Mini Loop Bands",
+    "isActive": true,
+    "referenceIllustrationPriority": "Optional",
+    "shortIdentificationDescription": "Small closed-loop bands.",
+    "sortOrder": 50
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Bodyweight Station",
+    "equipmentId": "pullup_bar",
+    "equipmentName": "Pull-Up Bar",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Fixed overhead bar.",
+    "sortOrder": 51
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Strength Station",
+    "equipmentId": "rack",
+    "equipmentName": "Power Rack / Squat Rack",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Uprights with bar supports.",
+    "sortOrder": 52
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Band",
+    "equipmentId": "resistance_bands",
+    "equipmentName": "Resistance Bands",
+    "isActive": true,
+    "referenceIllustrationPriority": "Optional",
+    "shortIdentificationDescription": "Long elastic bands.",
+    "sortOrder": 53
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Suspension",
+    "equipmentId": "rings",
+    "equipmentName": "Gymnastic Rings",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Pair of freely suspended rings.",
+    "sortOrder": 54
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Cardio Machine",
+    "equipmentId": "rowing_machine",
+    "equipmentName": "Rowing Ergometer",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Indoor rowing machine.",
+    "sortOrder": 55
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Specialty Bar",
+    "equipmentId": "safety_squat_bar",
+    "equipmentName": "Safety Squat Bar",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Cambered padded bar with handles.",
+    "sortOrder": 56
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Odd Object",
+    "equipmentId": "sandbag",
+    "equipmentName": "Sandbag",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Loadable soft shifting bag.",
+    "sortOrder": 57
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Cardio Machine",
+    "equipmentId": "ski_erg",
+    "equipmentName": "Ski Ergometer",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Standing double-pole ergometer.",
+    "sortOrder": 58
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Power Tool",
+    "equipmentId": "slam_ball",
+    "equipmentName": "Slam Ball",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Non-bouncing weighted ball.",
+    "sortOrder": 59
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Conditioning Tool",
+    "equipmentId": "sled",
+    "equipmentName": "Push / Drag Sled",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Weighted horizontal sled.",
+    "sortOrder": 60
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Strength Machine",
+    "equipmentId": "smith_machine",
+    "equipmentName": "Smith Machine",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Bar fixed to guide rails.",
+    "sortOrder": 61
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Balance Tool",
+    "equipmentId": "stability_ball",
+    "equipmentName": "Stability Ball",
+    "isActive": true,
+    "referenceIllustrationPriority": "Optional",
+    "shortIdentificationDescription": "Large inflatable exercise ball.",
+    "sortOrder": 62
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Cardio Machine",
+    "equipmentId": "stair_climber",
+    "equipmentName": "Stair Climber",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Continuous-step cardio machine.",
+    "sortOrder": 63
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Cardio Machine",
+    "equipmentId": "stationary_bike",
+    "equipmentName": "Stationary Bike",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Standalone exercise bicycle.",
+    "sortOrder": 64
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Suspension",
+    "equipmentId": "suspension_trainer",
+    "equipmentName": "Suspension Trainer",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Adjustable anchored straps with handles.",
+    "sortOrder": 65
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Specialty Bar",
+    "equipmentId": "trap_bar",
+    "equipmentName": "Trap Bar",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Hexagonal bar surrounding the lifter.",
+    "sortOrder": 66
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Cardio Machine",
+    "equipmentId": "treadmill",
+    "equipmentName": "Treadmill",
+    "isActive": true,
+    "referenceIllustrationPriority": "Required",
+    "shortIdentificationDescription": "Motorized walking/running belt.",
+    "sortOrder": 67
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Load",
+    "equipmentId": "weight_plates",
+    "equipmentName": "Weight Plates",
+    "isActive": true,
+    "referenceIllustrationPriority": "",
+    "shortIdentificationDescription": "Removable plates for bars and machines.",
+    "sortOrder": 68
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Load",
+    "equipmentId": "weighted_vest",
+    "equipmentName": "Weighted Vest",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Wearable distributed torso load.",
+    "sortOrder": 69
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Grip Tool",
+    "equipmentId": "wrist_roller",
+    "equipmentName": "Wrist Roller",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Handle and cord used to wind a suspended load.",
+    "sortOrder": 70
+  },
+  {
+    "catalogVersion": "1.1",
+    "equipmentCategory": "Bench / Station",
+    "equipmentId": "preacher_curl_bench",
+    "equipmentName": "Preacher Curl Bench",
+    "isActive": true,
+    "referenceIllustrationPriority": "Helpful",
+    "shortIdentificationDescription": "Angled upper-arm support used for preacher curls.",
+    "sortOrder": 71
+  }
+]
