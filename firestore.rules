@@ -85,24 +85,61 @@ service cloud.firestore {
     }
 
     function isValidExercise(data) {
-      return data.keys().hasAll(['exerciseId', 'exerciseName']) &&
-             data.keys().hasOnly(['exerciseId', 'exerciseName', 'exerciseTier', 'exerciseCategory', 'equipment', 'movementPattern', 'unilateral', 'exercisePurpose', 'techniqueCues', 'programmingIntent', 'defaultRepRange', 'fatigueCost', 'progressionType', 'defaultLoadUnit', 'defaultLoadType', 'notes', 'active']) &&
+      return data.keys().hasAll([
+               'exerciseId',
+               'exerciseName',
+               'exerciseCategory',
+               'movementPattern',
+               'exercisePurpose',
+               'unilateral',
+               'requiredEquipmentIds',
+               'active',
+               'catalogVersion'
+             ]) &&
+             data.keys().hasOnly([
+               'exerciseId',
+               'exerciseName',
+               'exerciseCategory',
+               'movementPattern',
+               'exercisePurpose',
+               'unilateral',
+               'requiredEquipmentIds',
+               'active',
+               'catalogVersion',
+               'defaultRepRange',
+               'fatigueCost',
+               'progressionType',
+               'defaultLoadUnit',
+               'defaultLoadType',
+               'techniqueCues',
+               'programmingIntent',
+               'notes'
+             ]) &&
              data.exerciseId is string && data.exerciseId.size() <= 128 &&
              data.exerciseName is string && data.exerciseName.size() <= 256 &&
-             (!('active' in data) || data.active is bool) &&
-             (!('exerciseTier' in data) || (data.exerciseTier is string && data.exerciseTier.size() <= 128)) &&
-             (!('exerciseCategory' in data) || (data.exerciseCategory is string && data.exerciseCategory.size() <= 128)) &&
-             (!('equipment' in data) || (data.equipment is string && data.equipment.size() <= 128)) &&
-             (!('movementPattern' in data) || (data.movementPattern is string && data.movementPattern.size() <= 128)) &&
-             (!('unilateral' in data) || (data.unilateral is bool)) &&
-             (!('exercisePurpose' in data) || (data.exercisePurpose is string && data.exercisePurpose.size() <= 256)) &&
-             (!('techniqueCues' in data) || (data.techniqueCues is list && data.techniqueCues.size() <= 50)) &&
-             (!('programmingIntent' in data) || (data.programmingIntent is string && data.programmingIntent.size() <= 512)) &&
+             data.exerciseCategory in [
+               'Strength',
+               'Conditioning',
+               'Warm-Up',
+               'Mobility',
+               'Stretch',
+               'Prehab',
+               'Recovery'
+             ] &&
+             data.movementPattern is string && data.movementPattern.size() <= 128 &&
+             data.exercisePurpose is string && data.exercisePurpose.size() <= 256 &&
+             data.unilateral is bool &&
+             data.requiredEquipmentIds is list &&
+             data.requiredEquipmentIds.size() <= 20 &&
+             data.active is bool &&
+             data.catalogVersion is string && data.catalogVersion.size() <= 32 &&
              (!('defaultRepRange' in data) || (data.defaultRepRange is string && data.defaultRepRange.size() <= 128)) &&
              (!('fatigueCost' in data) || (data.fatigueCost is string && data.fatigueCost.size() <= 128)) &&
              (!('progressionType' in data) || (data.progressionType is string && data.progressionType.size() <= 128)) &&
              (!('defaultLoadUnit' in data) || (data.defaultLoadUnit is string && data.defaultLoadUnit.size() <= 32)) &&
              (!('defaultLoadType' in data) || (data.defaultLoadType is string && data.defaultLoadType.size() <= 128)) &&
+             (!('techniqueCues' in data) || (data.techniqueCues is list && data.techniqueCues.size() <= 50)) &&
+             (!('programmingIntent' in data) || (data.programmingIntent is string && data.programmingIntent.size() <= 512)) &&
              (!('notes' in data) || (data.notes is string && data.notes.size() <= 2048));
     }
 

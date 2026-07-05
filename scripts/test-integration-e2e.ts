@@ -449,7 +449,15 @@ async function runE2ETests() {
     mockDbStore['users/user-123-uid/exercises/EX001'] = {
       exerciseId: 'EX001',
       exerciseName: 'Back Squat',
-      active: true
+      exerciseCategory: 'Strength',
+      movementPattern: 'Squat',
+      exercisePurpose: 'Strength',
+      unilateral: false,
+      requiredEquipmentIds: ['barbell', 'weight_plates', 'rack'],
+      active: true,
+      catalogVersion: '1.1',
+      defaultRepRange: '3-8',
+      exerciseTier: 'SHOULD_NOT_LEAK'
     };
     mockDbStore['exerciseAlternatives/ALT001'] = {
       alternativeId: 'ALT001',
@@ -515,8 +523,18 @@ async function runE2ETests() {
     // Verify Exercise Library and Alternatives in the new endpoint
     assert(libData.exercises.length === 1 && libData.exercises[0].exerciseId === 'EX001', 'Active exercise library mapped correctly in separate endpoint');
     assert(libData.exerciseAlternatives.length === 1 && libData.exerciseAlternatives[0].alternativeId === 'ALT001', 'Active exercise alternatives mapped correctly in separate endpoint');
+    assert(libData.schemaVersion === '1.1', 'Exercise-library schemaVersion is 1.1');
+    assert(libData.metadata.catalogVersion === '1.1', 'Exercise catalog version is exposed in metadata');
     assert(libData.metadata.totalExercises === 1, 'Total exercise count in metadata is correct');
     assert(libData.metadata.totalAlternatives === 1, 'Total alternative count in metadata is correct');
+    assert(
+      libData.exercises[0].requiredEquipmentIds.length === 3,
+      'Structured equipment requirements are returned'
+    );
+    assert(
+      !('exerciseTier' in libData.exercises[0]),
+      'Unapproved legacy fields are excluded from the API response'
+    );
 
     // Verify Placeholders are null
     assert(data.coachingContext === null, 'coachingContext placeholder is set to null');
@@ -582,6 +600,7 @@ async function runE2ETests() {
     const emptyLibData = JSON.parse(resLibEmpty.body);
     assert(emptyLibData.exercises.length === 0, 'Handles absent exercise library safely returning empty array');
     assert(emptyLibData.exerciseAlternatives.length === 0, 'Handles absent alternatives safely returning empty array');
+    assert(emptyLibData.metadata.catalogVersion === null, 'Empty library reports null catalog version');
 
     // Test a workout with no exercises and exercise with no sets
     mockDbStore['users/user-123-uid'] = { timezone: 'America/Los_Angeles' };
@@ -686,7 +705,17 @@ async function runE2ETests() {
     };
 
     // Seed Library
-    mockDbStore['users/user-123-uid/exercises/EX1'] = { exerciseId: 'EX1', exerciseName: 'Back Squat', active: true };
+    mockDbStore['users/user-123-uid/exercises/EX1'] = {
+      exerciseId: 'EX1',
+      exerciseName: 'Back Squat',
+      exerciseCategory: 'Strength',
+      movementPattern: 'Squat',
+      exercisePurpose: 'Strength',
+      unilateral: false,
+      requiredEquipmentIds: ['barbell', 'weight_plates', 'rack'],
+      active: true,
+      catalogVersion: '1.1'
+    };
     mockDbStore['exerciseAlternatives/ALT1'] = { alternativeId: 'ALT1', exerciseId: 'EX1', alternativeExerciseId: 'EX2', active: true };
 
     dbReadCounter = 0;

@@ -75,18 +75,51 @@ export interface CoachingContextResponse {
   recentWorkouts: any[];
 }
 
+export type ExerciseCategory =
+  | 'Strength'
+  | 'Conditioning'
+  | 'Warm-Up'
+  | 'Mobility'
+  | 'Stretch'
+  | 'Prehab'
+  | 'Recovery';
+
+/**
+ * Approved public runtime shape for one canonical exercise.
+ */
+export interface ExerciseLibraryItem {
+  exerciseId: string;
+  exerciseName: string;
+  exerciseCategory: ExerciseCategory;
+  movementPattern: string;
+  exercisePurpose: string;
+  unilateral: boolean;
+  requiredEquipmentIds: string[];
+  active: boolean;
+  catalogVersion: string;
+  defaultRepRange?: string;
+  fatigueCost?: string;
+  progressionType?: string;
+  defaultLoadUnit?: string;
+  defaultLoadType?: string;
+  techniqueCues?: string[];
+  programmingIntent?: string;
+  notes?: string;
+}
+
 /**
  * Exercise Library response structure
  */
 export interface ExerciseLibraryResponse {
-  schemaVersion: string;
+  schemaVersion: '1.1';
   generatedAt: string;
-  exercises: any[];
+  exercises: ExerciseLibraryItem[];
   exerciseAlternatives: any[];
   metadata: {
+    catalogVersion: string | null;
     totalExercises: number;
     totalAlternatives: number;
-    activeOnly: boolean;
+    activeOnly: true;
   };
 }
 

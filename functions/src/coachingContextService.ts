@@ -1,6 +1,6 @@
 import * as admin from 'firebase-admin';
 import { serializeDocument } from './serialization';
-import type { TrainingLocationContext } from './contracts';
+import type { ExerciseLibraryItem, TrainingLocationContext } from './contracts';
 
 /**
  * Service to retrieve the Coaching Context data from Firestore
@@ -276,9 +276,12 @@ export class CoachingContextService {
   }
 
   /**
-   * Get active canonical exercise library sorted by exerciseName ascending (user-scoped)
+   * Get active canonical exercise library sorted by exerciseName ascending.
+   *
+   * The mapper is intentionally explicit: only approved Catalog v1.1 runtime
+   * fields can leave the API, even if a Firestore document contains extra data.
    */
-  async getExerciseLibrary(userId: string): Promise<any[]> {
+  async getExerciseLibrary(userId: string): Promise<ExerciseLibraryItem[]> {
     try {
       const snap = await this.db
         .collection('users')
@@ -288,13 +291,129 @@ export class CoachingContextService {
         .get();
 
       if (snap.empty) return [];
-      const data = snap.docs.map(doc => doc.data());
-      data.sort((a, b) => (a.exerciseName || '').localeCompare(b.exerciseName || ''));
-      return serializeDocument(data);
+
+      const exercises = snap.docs.map(doc =>
+        this.toExerciseLibraryItem(doc.id, doc.data())
+      );
+
+      exercises.sort((a, b) =>
+        a.exerciseName.localeCompare(b.exerciseName)
+      );
+
+      return exercises;
     } catch (error) {
       console.error(`Error fetching exercise library for user ${userId}:`, error);
-      return [];
+      throw error;
     }
+  }
+
+  private toExerciseLibraryItem(
+    documentId: string,
+    data: admin.firestore.DocumentData
+  ): ExerciseLibraryItem {
+    const requiredString = (field: string): string => {
+      const value = data[field];
+      if (typeof value !== 'string' || value.trim() === '') {
+        throw new Error(
+          `Exercise ${documentId} has invalid required field ${field}.`
+        );
+      }
+      return value;
+    };
+
+    if (typeof data.unilateral !== 'boolean') {
+      throw new Error(
+        `Exercise ${documentId} has invalid required field unilateral.`
+      );
+    }
+
+    if (data.active !== true) {
+      throw new Error(
+        `Exercise ${documentId} is not an active canonical exercise.`
+      );
+    }
+
+    if (
+      !Array.isArray(data.requiredEquipmentIds) ||
+      !data.requiredEquipmentIds.every(
+        (value: unknown) =>
+          typeof value === 'string' && value.trim() !== ''
+      )
+    ) {
+      throw new Error(
+        `Exercise ${documentId} has invalid requiredEquipmentIds.`
+      );
+    }
+
+    const category = requiredString('exerciseCategory');
+    const allowedCategories = new Set([
+      'Strength',
+      'Conditioning',
+      'Warm-Up',
+      'Mobility',
+      'Stretch',
+      'Prehab',
+      'Recovery'
+    ]);
+
+    if (!allowedCategories.has(category)) {
+      throw new Error(
+        `Exercise ${documentId} has invalid exerciseCategory.`
+      );
+    }
+
+    const exercise: ExerciseLibraryItem = {
+      exerciseId: requiredString('exerciseId'),
+      exerciseName: requiredString('exerciseName'),
+      exerciseCategory:
+        category as ExerciseLibraryItem['exerciseCategory'],
+      movementPattern: requiredString('movementPattern'),
+      exercisePurpose: requiredString('exercisePurpose'),
+      unilateral: data.unilateral,
+      requiredEquipmentIds: [...data.requiredEquipmentIds],
+      active: true,
+      catalogVersion: requiredString('catalogVersion')
+    };
+
+    const optionalStrings: Array<
+      keyof Pick<
+        ExerciseLibraryItem,
+        | 'defaultRepRange'
+        | 'fatigueCost'
+        | 'progressionType'
+        | 'defaultLoadUnit'
+        | 'defaultLoadType'
+        | 'programmingIntent'
+        | 'notes'
+      >
+    > = [
+      'defaultRepRange',
+      'fatigueCost',
+      'progressionType',
+      'defaultLoadUnit',
+      'defaultLoadType',
+      'programmingIntent',
+      'notes'
+    ];
+
+    for (const field of optionalStrings) {
+      const value = data[field];
+      if (typeof value === 'string' && value.trim() !== '') {
+        exercise[field] = value;
+      }
+    }
+
+    if (
+      Array.isArray(data.techniqueCues) &&
+      data.techniqueCues.every(
+        (value: unknown) => typeof value === 'string'
+      ) &&
+      data.techniqueCues.length > 0
+    ) {
+      exercise.techniqueCues = [...data.techniqueCues];
+    }
+
+    return exercise;
   }
 
   /**

@@ -161,13 +161,22 @@ app.get('/api/v1/exercise-library', auth_1.authenticateApiKey, async (req, res) 
         const exercises = await service.getExerciseLibrary(userId);
         // Fetch active exercise alternatives (returns empty array for now)
         const exerciseAlternatives = await service.getExerciseAlternatives();
+        const catalogVersions = [
+            ...new Set(exercises.map(exercise => exercise.catalogVersion))
+        ];
+        if (catalogVersions.length > 1) {
+            throw new Error(`Exercise library contains mixed catalog versions: ${catalogVersions.join(', ')}`);
+        }
         // Compose response payload
         const response = {
-            schemaVersion: '1.0',
+            schemaVersion: '1.1',
             generatedAt: new Date().toISOString(),
             exercises,
             exerciseAlternatives,
             metadata: {
+                catalogVersion: catalogVersions.length === 1
+                    ? catalogVersions[0]
+                    : null,
                 totalExercises: exercises.length,
                 totalAlternatives: exerciseAlternatives.length,
                 activeOnly: true,
