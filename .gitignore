@@ -17,3 +17,7 @@ functions/lib/shared/
 # Python cache
 __pycache__/
 *.py[cod]
+
+# Python cache
+__pycache__/
+*.py[cod]
