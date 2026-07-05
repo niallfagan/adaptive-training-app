@@ -1,0 +1,21 @@
+{
+  "active_exercises": 446,
+  "equipment_types": 71,
+  "alias_search_records": 794,
+  "migration_rows": 205,
+  "category_counts": {
+    "Strength": 297,
+    "Recovery": 11,
+    "Mobility": 27,
+    "Stretch": 23,
+    "Warm-Up": 25,
+    "Prehab": 34,
+    "Conditioning": 29
+  },
+  "duplicate_names": [],
+  "unknown_equipment_refs": [],
+  "auto_alias_conflicts": {},
+  "bad_alias_targets": 0,
+  "bad_migration_targets": 0,
+  "all_live_ids_unique": true
+}

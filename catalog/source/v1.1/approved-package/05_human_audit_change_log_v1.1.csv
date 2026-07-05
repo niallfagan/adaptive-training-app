@@ -1,0 +1,37 @@
+ItemType,OriginalIdentity,Decision,FinalIdentity,Rationale
+Exercise,Dead Hang for Time,Merge,Dead Hang,"Duration is a prescription variable, not a separate exercise identity."
+Exercise,Half-Kneeling Pallof Press,Merge,Pallof Press,Kneeling position is a stance modifier.
+Exercise,Tall-Kneeling Pallof Press,Merge,Pallof Press,Kneeling position is a stance modifier.
+Exercise,Farmer Carry Shuttle,Merge,Dumbbell Farmer Carry,"Shuttle format is route prescription, not identity."
+Exercise,Kettlebell Walking Lunge,Replace draft duplicate,Kettlebell Walking Lunge (surviving EX0117),Live double-kettlebell identity becomes the broader kettlebell identity.
+Exercise,Double-Kettlebell Walking Lunge,Rename/Reclassify,Kettlebell Walking Lunge,Single versus double kettlebell count does not require separate histories.
+Exercise,Poliquin Step-Up,Merge,Peterson Step-Up,Names are used inconsistently for substantially overlapping VMO-focused step-up patterns.
+Exercise,Goblet Squat,Rename,Kettlebell Goblet Squat,Resolve ambiguous generic identity.
+Exercise,Half-Kneeling Windmill,Merge,Half-Kneeling Kettlebell Windmill,The approved canonical identity is the loaded kettlebell movement.
+Exercise,Neutral-Grip Pull-Up,Merge,Pull-Up,Grip is a prescription modifier rather than a separate canonical identity.
+Exercise,Vertical Jump,Merge,Countermovement Jump,The terms substantially overlap in this non-specialist catalog.
+Exercise,Cossack Squat Mobility,Merge,Cossack Squat,Mobility intent does not create a separate movement identity.
+Exercise,Stationary Bike,Replace draft duplicate,Stationary Bike (surviving EX0170),The live recovery identity becomes the modality-wide canonical record.
+Exercise,Easy Stationary Bike Spin,Rename/Reclassify,Stationary Bike,"Intensity and cooldown intent belong in prescription, not canonical identity."
+Exercise,Stationary Bike Cooldown,Merge,Stationary Bike,Cooldown intent is a prescription variable.
+Exercise,Outdoor Walk,Replace draft duplicate,Walk (surviving EX0169),Environment and intensity are prescription context.
+Exercise,Easy Walk,Rename/Reclassify,Walk,Easy and cooldown intent do not define separate exercise identities.
+Exercise,Cooldown Walk,Merge,Walk,Cooldown intent is a prescription variable.
+Exercise,Feet-Elevated Push-Up,Rename/Reclassify,Decline Push-Up,Use the approved familiar canonical name.
+Exercise,Dumbbell Overhead Press,Rename/Reclassify,Standing Dumbbell Shoulder Press,Separate standing and seated dumbbell shoulder-press identities.
+Exercise,Seated Dumbbell Overhead Press,Rename/Reclassify,Seated Dumbbell Shoulder Press,Use consistent shoulder-press naming.
+Exercise,Kettlebell Turkish Get-Up,Reclassify,Kettlebell Turkish Get-Up,Progressively loadable integrated kettlebell movement.
+Exercise,Kettlebell Windmill,Reclassify,Kettlebell Windmill,Progressively loadable integrated kettlebell movement.
+Exercise,,Add,Close-Grip Push-Up,Recognized pressing variation with materially different triceps emphasis and progression.
+Exercise,,Add,Knee Push-Up,Distinct scalable bodyweight pressing regression.
+Exercise,,Add,Arnold Press,Widely recognized dumbbell press with a distinct rotational movement path.
+Exercise,,Add,Cyclist Squat,"Recognized narrow-stance heel-elevated squat with distinct knee-dominant mechanics; safe heel support is a setup requirement, not a dedicated catalog equipment type."
+Exercise,,Add,A-March,"Foundational marching drill for posture, rhythm, and running mechanics."
+Exercise,,Add,Fast Feet,Recognized cadence and coordination drill.
+Exercise,,Add,High Knees,Recognized dynamic locomotion drill distinct from marching.
+Exercise,,Add,Butt-Kick March,Low-impact dynamic locomotion drill emphasizing hamstring cycle.
+Exercise,,Add,Shuttle Run,Distinct change-of-direction conditioning format.
+Exercise,,Add,Jumping Jack,Widely recognized low-skill whole-body warm-up and conditioning drill.
+Exercise,,Add,Medicine-Ball Slam,Distinct medicine-ball power movement; equipment is not interchangeable with a slam ball.
+Equipment,Plyometric Box / Step,Rename display name,Plyometric Box,Do not imply a separate aerobic-step category.
+Equipment,Pec Fly Machine,Rename display name,Pec Fly / Pec Deck Machine,Preserve functional name and common user recognition.

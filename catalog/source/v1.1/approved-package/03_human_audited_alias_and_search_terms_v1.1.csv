@@ -1,0 +1,795 @@
+AliasText,AliasType,TargetExerciseId,TargetCanonicalName,AutoResolve,Source,Notes,ReviewFlag
+90/90,Search Term,EX0146,90/90 Hip Flow,No,First-principles reconstruction,,No Review
+A March,Common Name,,A-March,Yes,Human audit v1.1,,No Review
+adductor,Search Term,EX0098,Copenhagen Plank,No,First-principles reconstruction,,No Review
+adductor,Search Term,,Copenhagen Plank Regression,No,First-principles reconstruction,,No Review
+adductor mobility,Search Term,EX0151,Adductor Rock Back,No,First-principles reconstruction,,No Review
+adductor stretch,Search Term,,Butterfly Stretch,No,First-principles reconstruction,,No Review
+adductor stretch,Search Term,EX0150,Frog Stretch,No,First-principles reconstruction,,No Review
+Air Squat,Common Name,EX0173,Bodyweight Squat,Yes,First-principles reconstruction,,No Review
+Air Squat,Legacy Name,EX0173,Bodyweight Squat,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+ankle,Search Term,,Tibialis Raise Isometric,No,First-principles reconstruction,,No Review
+ankle mobility,Search Term,EX0154,Knee-to-Wall Ankle Mobilization,No,First-principles reconstruction,,No Review
+anti-rotation,Search Term,,Band Pallof Press,No,First-principles reconstruction,,No Review
+anti-rotation,Search Term,EX0052,Pallof Press,No,Human audit v1.1,Reconciled from Half-Kneeling Pallof Press.,No Review
+arm circle,Search Term,,Arm Circle,No,First-principles reconstruction,,No Review
+Arnold Dumbbell Press,Common Name,,Arnold Press,Yes,Human audit v1.1,,No Review
+Assisted Split Squat,Common Name,,Supported Split Squat,Yes,First-principles reconstruction,,No Review
+Back Extension,Common Name,,45-Degree Back Extension,Yes,First-principles reconstruction,,No Review
+Back Squat,Common Name,EX0001,Barbell Back Squat,Yes,First-principles reconstruction,,No Review
+Back Squat,Legacy Name,EX0001,Barbell Back Squat,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+back stretch,Search Term,,Child's Pose,No,First-principles reconstruction,,No Review
+balance,Search Term,EX0145,Hip Airplane,No,First-principles reconstruction,,No Review
+balance,Search Term,,Lateral Step-Over,No,First-principles reconstruction,,No Review
+balance,Search Term,EX0137,Single-Leg Balance,No,First-principles reconstruction,,No Review
+balance,Search Term,,Single-Leg Balance with Head Turn,No,First-principles reconstruction,,No Review
+balance,Search Term,,Supported Single-Leg Balance,No,First-principles reconstruction,,No Review
+Balance Clock,Common Name,,Single-Leg Clock Reach,Yes,First-principles reconstruction,,No Review
+balance reach,Search Term,,Single-Leg Clock Reach,No,First-principles reconstruction,,No Review
+balance walk,Search Term,,Heel-to-Toe Walk,No,First-principles reconstruction,,No Review
+band,Search Term,EX0163,Band Pull-Apart,No,First-principles reconstruction,,No Review
+Band Hamstring Stretch,Common Name,EX0153,Band-Assisted Hamstring Stretch,Yes,First-principles reconstruction,,No Review
+Band Hamstring Stretch,Legacy Name,EX0153,Band-Assisted Hamstring Stretch,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Band Shoulder Dislocates,Common Name,EX0162,Band Shoulder Dislocate,Yes,First-principles reconstruction,,No Review
+Band Shoulder Dislocates,Legacy Name,EX0162,Band Shoulder Dislocate,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Band Spanish Squat,Common Name,EX0129,Spanish Squat Isometric,Yes,First-principles reconstruction,,No Review
+Band Tricep Pushdown,Legacy Name,EX0183,Band Triceps Pushdown,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+band walk,Search Term,EX0144,Mini-Band Lateral Walk,No,First-principles reconstruction,,No Review
+band walk,Search Term,EX0143,Monster Walk,No,First-principles reconstruction,,No Review
+Barbell RDL,Common Name,EX0006,Barbell Romanian Deadlift,Yes,First-principles reconstruction,,No Review
+Barbell Zercher Squat,Common Name,,Zercher Squat,Yes,First-principles reconstruction,,No Review
+Bear-Hug Carry,Common Name,,Sandbag Bear-Hug Carry,Yes,First-principles reconstruction,,No Review
+Bench Press,Common Name,EX0008,Barbell Bench Press,Yes,First-principles reconstruction,,No Review
+Bench Press,Legacy Name,EX0008,Barbell Bench Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+bench press,Search Term,,Barbell Close-Grip Bench Press,No,First-principles reconstruction,,No Review
+bench press,Search Term,,Barbell Floor Press,No,First-principles reconstruction,,No Review
+bike,Search Term,,Air Bike,No,First-principles reconstruction,,No Review
+bike,Search Term,,Indoor Cycling Trainer,No,First-principles reconstruction,,No Review
+bike,Search Term,EX0170,Stationary Bike,No,Human audit v1.1,Reconciled from Easy Stationary Bike Spin.,No Review
+Bike Trainer Ride,Common Name,,Indoor Cycling Trainer,Yes,First-principles reconstruction,,No Review
+Bodyweight Standing Calf Raise,Common Name,EX0135,Standing Calf Raise,Yes,First-principles reconstruction,,No Review
+Bodyweight Step-Up,Common Name,EX0125,Step-Up,Yes,First-principles reconstruction,,No Review
+Box Squat,Common Name,,Barbell Box Squat,Yes,First-principles reconstruction,,No Review
+breathing,Search Term,,90/90 Breathing,No,First-principles reconstruction,,No Review
+breathing,Search Term,EX0200,Box Breathing,No,First-principles reconstruction,,No Review
+breathing,Search Term,EX0201,Crocodile Breathing,No,First-principles reconstruction,,No Review
+bridge,Search Term,EX0096,Bodyweight Glute Bridge,No,First-principles reconstruction,,No Review
+bridge,Search Term,,Glute Bridge March,No,First-principles reconstruction,,No Review
+bridge,Search Term,EX0097,Single-Leg Glute Bridge,No,First-principles reconstruction,,No Review
+Bulgarian Split Squat,Common Name,EX0127,Rear-Foot-Elevated Split Squat,Yes,First-principles reconstruction,,No Review
+burpee,Search Term,EX0083,Burpee,No,First-principles reconstruction,,No Review
+Butt Kicks,Search Term,,Butt-Kick March,No,Human audit v1.1,,No Review
+Cable Lat Pulldown,Common Name,EX0043,Lat Pulldown,Yes,First-principles reconstruction,,No Review
+Cable Pallof Press,Common Name,EX0052,Pallof Press,Yes,First-principles reconstruction,,No Review
+Cable Pallof Press,Legacy Name,EX0052,Pallof Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Cable Pushdown,Common Name,EX0041,Cable Triceps Pushdown,Yes,First-principles reconstruction,,No Review
+Cable Pushdown,Legacy Name,EX0041,Cable Triceps Pushdown,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Cable Rear Delt Fly,Legacy Name,EX0050,Cable Rear-Delt Fly,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Cable Wood Chop,Common Name,EX0053,Cable Chop,Yes,First-principles reconstruction,,No Review
+Cable Wood Chop,Legacy Name,EX0053,Cable Chop,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+calf,Search Term,,Calf Raise Isometric,No,First-principles reconstruction,,No Review
+calf mobility,Search Term,EX0195,Downward-Dog Calf Pedal,No,First-principles reconstruction,,No Review
+calf raise,Search Term,,Dumbbell Standing Calf Raise,No,First-principles reconstruction,,No Review
+calf raise,Search Term,,Leg-Press Calf Raise,No,First-principles reconstruction,,No Review
+calf raise,Search Term,,Seated Calf Raise Machine,No,First-principles reconstruction,,No Review
+calf raise,Search Term,EX0136,Seated Dumbbell Calf Raise,No,First-principles reconstruction,,No Review
+calf raise,Search Term,,Single-Leg Calf Raise,No,First-principles reconstruction,,No Review
+calf raise,Search Term,EX0135,Standing Calf Raise,No,First-principles reconstruction,,No Review
+calf raise,Search Term,,Standing Calf Raise Machine,No,First-principles reconstruction,,No Review
+calf stretch,Search Term,EX0156,Soleus Stretch,No,First-principles reconstruction,,No Review
+Calf Stretch,Common Name,EX0155,Standing Gastrocnemius Stretch,Yes,First-principles reconstruction,,No Review
+calf stretch,Search Term,EX0155,Standing Gastrocnemius Stretch,No,First-principles reconstruction,,No Review
+Calf Stretch,Legacy Name,EX0155,Standing Gastrocnemius Stretch,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+carry,Search Term,,Double-Kettlebell Front-Rack Carry,No,First-principles reconstruction,,No Review
+carry,Search Term,,Double-Kettlebell Overhead Carry,No,First-principles reconstruction,,No Review
+carry,Search Term,EX0178,Dumbbell Farmer Carry,No,First-principles reconstruction,,No Review
+carry,Search Term,,Dumbbell Front-Rack Carry,No,First-principles reconstruction,,No Review
+carry,Search Term,EX0179,Dumbbell Suitcase Carry,No,First-principles reconstruction,,No Review
+carry,Search Term,EX0036,Kettlebell Farmer Carry,No,First-principles reconstruction,,No Review
+carry,Search Term,EX0035,Kettlebell Suitcase Carry,No,First-principles reconstruction,,No Review
+carry,Search Term,,Sandbag Bear-Hug Carry,No,First-principles reconstruction,,No Review
+carry,Search Term,,Sandbag Front-Rack Carry,No,First-principles reconstruction,,No Review
+carry,Search Term,,Single-Arm Dumbbell Overhead Carry,No,First-principles reconstruction,,No Review
+carry,Search Term,,Single-Arm Kettlebell Front-Rack Carry,No,First-principles reconstruction,,No Review
+carry,Search Term,EX0118,Single-Arm Kettlebell Overhead Carry,No,First-principles reconstruction,,No Review
+carry,Search Term,,Trap-Bar Farmer Carry,No,First-principles reconstruction,,No Review
+CARs,Search Term,EX0197,Ankle CARs,No,First-principles reconstruction,,No Review
+CARs,Search Term,,Hip CARs,No,First-principles reconstruction,,No Review
+CARs,Search Term,,Neck CARs,No,First-principles reconstruction,,No Review
+CARs,Search Term,EX0161,Shoulder CARs,No,First-principles reconstruction,,No Review
+CARs,Search Term,EX0196,Wrist CARs,No,First-principles reconstruction,,No Review
+Cat Cow,Common Name,EX0160,Cat-Cow,Yes,First-principles reconstruction,,No Review
+Cat Cow,Legacy Name,EX0160,Cat-Cow,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+chair squat,Search Term,,Chair Sit-to-Stand,No,First-principles reconstruction,,No Review
+chest press,Search Term,EX0008,Barbell Bench Press,No,First-principles reconstruction,,No Review
+chest press,Search Term,EX0009,Barbell Incline Bench Press,No,First-principles reconstruction,,No Review
+chest press,Search Term,EX0038,Cable Chest Press,No,First-principles reconstruction,,No Review
+chest press,Search Term,EX0013,Dumbbell Bench Press,No,First-principles reconstruction,,No Review
+chest press,Search Term,,Dumbbell Floor Press,No,First-principles reconstruction,,No Review
+chest press,Search Term,EX0014,Dumbbell Incline Bench Press,No,First-principles reconstruction,,No Review
+chest press,Search Term,,Kettlebell Floor Press,No,First-principles reconstruction,,No Review
+chest press,Search Term,,Landmine Floor Press,No,First-principles reconstruction,,No Review
+chest press,Search Term,,Plate-Loaded Chest Press,No,First-principles reconstruction,,No Review
+chest press,Search Term,,Selectorized Chest Press,No,First-principles reconstruction,,No Review
+chest press,Search Term,,Single-Arm Cable Chest Press,No,First-principles reconstruction,,No Review
+chest press,Search Term,,Single-Arm Dumbbell Bench Press,No,First-principles reconstruction,,No Review
+chest press,Search Term,,Single-Arm Kettlebell Floor Press,No,First-principles reconstruction,,No Review
+chest stretch,Search Term,EX0193,Doorway Pec Stretch,No,First-principles reconstruction,,No Review
+Chest-Supported DB Row,Legacy Name,EX0017,Chest-Supported Dumbbell Row,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Chest-Supported DB Row,Abbreviation,EX0017,Chest-Supported Dumbbell Row,Yes,Naming convention,,No Review
+Child's Pose Lat Reach,Common Name,EX0194,Child's-Pose Lat Stretch,Yes,First-principles reconstruction,,No Review
+Child's Pose Lat Reach,Legacy Name,EX0194,Child's-Pose Lat Stretch,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Chinup,Common Name,EX0066,Chin-Up,Yes,First-principles reconstruction,,No Review
+Chinup,Legacy Name,EX0066,Chin-Up,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+clean,Search Term,EX0025,Double-Kettlebell Clean,No,First-principles reconstruction,,No Review
+clean,Search Term,EX0027,Double-Kettlebell Clean and Press,No,First-principles reconstruction,,No Review
+clean,Search Term,EX0024,Kettlebell Clean,No,First-principles reconstruction,,No Review
+clean,Search Term,EX0026,Kettlebell Clean and Press,No,First-principles reconstruction,,No Review
+climber,Search Term,EX0084,Mountain Climber,No,First-principles reconstruction,,No Review
+Close Grip Push-Up,Common Name,,Close-Grip Push-Up,Yes,Human audit v1.1,,No Review
+Conventional Deadlift,Common Name,EX0005,Barbell Conventional Deadlift,Yes,First-principles reconstruction,,No Review
+Cooldown Spin,Common Name,EX0170,Stationary Bike,Yes,Human audit v1.1,Reconciled from Stationary Bike Cooldown.,No Review
+Cooldown Spin,Legacy Name,EX0170,Stationary Bike,Yes,Human audit v1.1,Preserves historical/user lookup after canonical rename. Reconciled from Stationary Bike Cooldown.,Naming
+Cooldown Walk,Legacy Name,EX0169,Walk,Yes,Human audit v1.1,,No Review
+core,Search Term,EX0140,Ab Wheel Rollout,No,First-principles reconstruction,,No Review
+core,Search Term,EX0095,Bird Dog,No,First-principles reconstruction,,No Review
+core,Search Term,,Body Saw,No,First-principles reconstruction,,No Review
+core,Search Term,EX0055,Cable Crunch,No,First-principles reconstruction,,No Review
+core,Search Term,,Captain's Chair Knee Raise,No,First-principles reconstruction,,No Review
+core,Search Term,EX0098,Copenhagen Plank,No,First-principles reconstruction,,No Review
+core,Search Term,EX0089,Dead Bug,No,First-principles reconstruction,,No Review
+core,Search Term,EX0092,Hanging Knee Raise,No,First-principles reconstruction,,No Review
+core,Search Term,EX0093,Hanging Leg Raise,No,First-principles reconstruction,,No Review
+core,Search Term,EX0090,Hollow Hold,No,First-principles reconstruction,,No Review
+core,Search Term,EX0091,Hollow Rock,No,First-principles reconstruction,,No Review
+core,Search Term,,Machine Ab Crunch,No,First-principles reconstruction,,No Review
+core,Search Term,EX0139,McGill Curl-Up,No,First-principles reconstruction,,No Review
+core,Search Term,EX0087,Plank,No,First-principles reconstruction,,No Review
+core,Search Term,,Reverse Crunch,No,First-principles reconstruction,,No Review
+core,Search Term,,RKC Plank,No,First-principles reconstruction,,No Review
+core,Search Term,EX0088,Side Plank,No,First-principles reconstruction,,No Review
+core,Search Term,,Sit-Up,No,First-principles reconstruction,,No Review
+core,Search Term,,Stability-Ball Rollout,No,First-principles reconstruction,,No Review
+core,Search Term,,Suitcase March,No,First-principles reconstruction,,No Review
+core,Search Term,,Suspension-Trainer Fall-Out,No,First-principles reconstruction,,No Review
+core,Search Term,EX0094,Toes-to-Bar,No,First-principles reconstruction,,No Review
+core,Search Term,,V-Up,No,First-principles reconstruction,,No Review
+cossack,Search Term,,Cossack Squat,No,Human audit v1.1,Reconciled from Cossack Squat Mobility.,No Review
+Cossack Squat Mobility,Search Term,,Cossack Squat,No,Human audit v1.1,,No Review
+crawl,Search Term,EX0085,Bear Crawl,No,First-principles reconstruction,,No Review
+crawl,Search Term,EX0086,Crab Walk,No,First-principles reconstruction,,No Review
+crawl,Search Term,,Lateral Bear Crawl,No,First-principles reconstruction,,No Review
+curl,Search Term,,Band Curl,No,First-principles reconstruction,,No Review
+curl,Search Term,,Barbell Curl,No,First-principles reconstruction,,No Review
+curl,Search Term,,Cable Curl,No,First-principles reconstruction,,No Review
+curl,Search Term,,Dumbbell Biceps Curl,No,First-principles reconstruction,,No Review
+curl,Search Term,,Dumbbell Hammer Curl,No,First-principles reconstruction,,No Review
+curl,Search Term,,Preacher Curl,No,First-principles reconstruction,,No Review
+DB Bench Press,Legacy Name,EX0013,Dumbbell Bench Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+DB Bench Press,Abbreviation,EX0013,Dumbbell Bench Press,Yes,Naming convention,,No Review
+DB Biceps Curl,Abbreviation,,Dumbbell Biceps Curl,Yes,Naming convention,,No Review
+DB Bulgarian Split Squat,Common Name,EX0020,Dumbbell Rear-Foot-Elevated Split Squat,Yes,First-principles reconstruction,,No Review
+DB Bulgarian Split Squat,Legacy Name,EX0020,Dumbbell Rear-Foot-Elevated Split Squat,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+DB Farmer Carry,Legacy Name,EX0178,Dumbbell Farmer Carry,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+DB Farmer Carry,Abbreviation,EX0178,Dumbbell Farmer Carry,Yes,Naming convention,,No Review
+DB Floor Press,Abbreviation,,Dumbbell Floor Press,Yes,Naming convention,,No Review
+DB Fly,Abbreviation,,Dumbbell Fly,Yes,Naming convention,,No Review
+DB Front Raise,Abbreviation,,Dumbbell Front Raise,Yes,Naming convention,,No Review
+DB Front Squat,Abbreviation,,Dumbbell Front Squat,Yes,Naming convention,,No Review
+DB Front-Rack Carry,Abbreviation,,Dumbbell Front-Rack Carry,Yes,Naming convention,,No Review
+DB Goblet Squat,Abbreviation,,Dumbbell Goblet Squat,Yes,Naming convention,,No Review
+DB Hammer Curl,Abbreviation,,Dumbbell Hammer Curl,Yes,Naming convention,,No Review
+DB Hip Thrust,Abbreviation,,Dumbbell Hip Thrust,Yes,Naming convention,,No Review
+DB Incline Bench Press,Legacy Name,EX0014,Dumbbell Incline Bench Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+DB Incline Bench Press,Abbreviation,EX0014,Dumbbell Incline Bench Press,Yes,Naming convention,,No Review
+DB Jump Squat,Abbreviation,,Dumbbell Jump Squat,Yes,Naming convention,,No Review
+DB Lateral Raise,Abbreviation,,Dumbbell Lateral Raise,Yes,Naming convention,,No Review
+DB Overhead Carry,Common Name,,Single-Arm Dumbbell Overhead Carry,Yes,First-principles reconstruction,,No Review
+DB Overhead Press,Legacy Name,EX0015,Standing Dumbbell Shoulder Press,Yes,Human audit v1.1,Preserves historical/user lookup after canonical rename. Reconciled from Dumbbell Overhead Press.,Naming
+DB Overhead Press,Abbreviation,EX0015,Standing Dumbbell Shoulder Press,Yes,Human audit v1.1,Reconciled from Dumbbell Overhead Press.,No Review
+DB Overhead Triceps Extension,Abbreviation,,Dumbbell Overhead Triceps Extension,Yes,Naming convention,,No Review
+DB Pullover,Abbreviation,,Dumbbell Pullover,Yes,Naming convention,,No Review
+DB Rear-Delt Fly,Abbreviation,,Dumbbell Rear-Delt Fly,Yes,Naming convention,,No Review
+DB Rear-Foot-Elevated Split Squat,Abbreviation,EX0020,Dumbbell Rear-Foot-Elevated Split Squat,Yes,Naming convention,,No Review
+DB Reverse Lunge,Legacy Name,EX0019,Dumbbell Reverse Lunge,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+DB Reverse Lunge,Abbreviation,EX0019,Dumbbell Reverse Lunge,Yes,Naming convention,,No Review
+DB Reverse Wrist Curl,Abbreviation,,Dumbbell Reverse Wrist Curl,Yes,Naming convention,,No Review
+DB Romanian Deadlift,Legacy Name,EX0018,Dumbbell Romanian Deadlift,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+DB Romanian Deadlift,Abbreviation,EX0018,Dumbbell Romanian Deadlift,Yes,Naming convention,,No Review
+DB Row,Legacy Name,EX0016,Dumbbell Row,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+DB Row,Abbreviation,EX0016,Dumbbell Row,Yes,Naming convention,,No Review
+DB Shrug,Abbreviation,,Dumbbell Shrug,Yes,Naming convention,,No Review
+DB Single-Leg RDL,Common Name,,Dumbbell Single-Leg Romanian Deadlift,Yes,First-principles reconstruction,,No Review
+DB Single-Leg Romanian Deadlift,Abbreviation,,Dumbbell Single-Leg Romanian Deadlift,Yes,Naming convention,,No Review
+DB Skull Crusher,Abbreviation,,Dumbbell Skull Crusher,Yes,Naming convention,,No Review
+DB Standing Calf Raise,Abbreviation,,Dumbbell Standing Calf Raise,Yes,Naming convention,,No Review
+DB Step-Up,Legacy Name,EX0021,Dumbbell Step-Up,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+DB Step-Up,Abbreviation,EX0021,Dumbbell Step-Up,Yes,Naming convention,,No Review
+DB Suitcase Carry,Legacy Name,EX0179,Dumbbell Suitcase Carry,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+DB Suitcase Carry,Abbreviation,EX0179,Dumbbell Suitcase Carry,Yes,Naming convention,,No Review
+DB Walking Lunge,Abbreviation,,Dumbbell Walking Lunge,Yes,Naming convention,,No Review
+DB Wrist Curl,Abbreviation,,Dumbbell Wrist Curl,Yes,Naming convention,,No Review
+Dead Hang for Time,Search Term,EX0101,Dead Hang,No,Human audit v1.1,,No Review
+deadlift,Search Term,EX0005,Barbell Conventional Deadlift,No,First-principles reconstruction,,No Review
+deadlift,Search Term,,Barbell Deficit Deadlift,No,First-principles reconstruction,,No Review
+deadlift,Search Term,,Barbell Rack Pull,No,First-principles reconstruction,,No Review
+deadlift,Search Term,EX0006,Barbell Romanian Deadlift,No,First-principles reconstruction,,No Review
+deadlift,Search Term,,Barbell Stiff-Leg Deadlift,No,First-principles reconstruction,,No Review
+deadlift,Search Term,,Barbell Sumo Deadlift,No,First-principles reconstruction,,No Review
+deadlift,Search Term,EX0116,Double-Kettlebell Deadlift,No,First-principles reconstruction,,No Review
+deadlift,Search Term,EX0115,Double-Kettlebell Romanian Deadlift,No,First-principles reconstruction,,No Review
+deadlift,Search Term,EX0018,Dumbbell Romanian Deadlift,No,First-principles reconstruction,,No Review
+deadlift,Search Term,EX0176,Kettlebell Deadlift,No,First-principles reconstruction,,No Review
+deadlift,Search Term,EX0062,Landmine Romanian Deadlift,No,First-principles reconstruction,,No Review
+deadlift,Search Term,,Single-Kettlebell Romanian Deadlift,No,First-principles reconstruction,,No Review
+deadlift,Search Term,,Smith-Machine Romanian Deadlift,No,First-principles reconstruction,,No Review
+deadlift,Search Term,,Trap-Bar Deadlift,No,First-principles reconstruction,,No Review
+Decline Pushup,Common Name,EX0069,Decline Push-Up,Yes,Human audit v1.1,Reconciled from Feet-Elevated Push-Up.,No Review
+Deep Squat Hold,Common Name,EX0174,Bodyweight Squat Hold,Yes,First-principles reconstruction,,No Review
+dip,Search Term,,Assisted Dip,No,First-principles reconstruction,,No Review
+dip,Search Term,,Bench Dip,No,First-principles reconstruction,,No Review
+dip,Search Term,EX0071,Dip,No,First-principles reconstruction,,No Review
+dip,Search Term,,Machine Triceps Dip,No,First-principles reconstruction,,No Review
+dip,Search Term,EX0072,Ring Dip,No,First-principles reconstruction,,No Review
+Double KB Clean,Legacy Name,EX0025,Double-Kettlebell Clean,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Double KB Clean & Press,Legacy Name,EX0027,Double-Kettlebell Clean and Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Double KB Deadlift,Legacy Name,EX0116,Double-Kettlebell Deadlift,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Double KB Front Squat,Legacy Name,EX0029,Double-Kettlebell Front Squat,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Double KB Push Press,Legacy Name,EX0112,Double-Kettlebell Push Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Double KB Romanian Deadlift,Legacy Name,EX0115,Double-Kettlebell Romanian Deadlift,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Double KB Strict Press,Legacy Name,EX0114,Double-Kettlebell Strict Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Double KB Swing,Legacy Name,EX0023,Double-Kettlebell Swing,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Double KB Walking Lunge,Legacy Name,EX0117,Kettlebell Walking Lunge,Yes,Human audit v1.1,Preserves historical/user lookup after canonical rename. Reconciled from Double-Kettlebell Walking Lunge.,Naming
+Double Kettlebell Front Squat,Common Name,EX0029,Double-Kettlebell Front Squat,Yes,First-principles reconstruction,,No Review
+Double Kettlebell RDL,Common Name,EX0115,Double-Kettlebell Romanian Deadlift,Yes,First-principles reconstruction,,No Review
+Double-KB Clean,Abbreviation,EX0025,Double-Kettlebell Clean,Yes,Naming convention,,No Review
+Double-KB Clean and Press,Abbreviation,EX0027,Double-Kettlebell Clean and Press,Yes,Naming convention,,No Review
+Double-KB Deadlift,Abbreviation,EX0116,Double-Kettlebell Deadlift,Yes,Naming convention,,No Review
+Double-KB Front Squat,Abbreviation,EX0029,Double-Kettlebell Front Squat,Yes,Naming convention,,No Review
+Double-KB Front-Rack Carry,Abbreviation,,Double-Kettlebell Front-Rack Carry,Yes,Naming convention,,No Review
+Double-KB Overhead Carry,Abbreviation,,Double-Kettlebell Overhead Carry,Yes,Naming convention,,No Review
+Double-KB Push Press,Abbreviation,EX0112,Double-Kettlebell Push Press,Yes,Naming convention,,No Review
+Double-KB Romanian Deadlift,Abbreviation,EX0115,Double-Kettlebell Romanian Deadlift,Yes,Naming convention,,No Review
+Double-KB Strict Press,Abbreviation,EX0114,Double-Kettlebell Strict Press,Yes,Naming convention,,No Review
+Double-KB Swing,Abbreviation,EX0023,Double-Kettlebell Swing,Yes,Naming convention,,No Review
+Double-KB Walking Lunge,Abbreviation,EX0117,Kettlebell Walking Lunge,Yes,Human audit v1.1,Reconciled from Double-Kettlebell Walking Lunge.,No Review
+Double-Kettlebell Walking Lunge,Legacy Name,EX0117,Kettlebell Walking Lunge,Yes,Human audit v1.1,,No Review
+Downward Dog Calf Pedal,Legacy Name,EX0195,Downward-Dog Calf Pedal,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Dumbbell Bench Press,Common Name,EX0013,Dumbbell Bench Press,Yes,First-principles reconstruction,,No Review
+Dumbbell Curl,Common Name,,Dumbbell Biceps Curl,Yes,First-principles reconstruction,,No Review
+Dumbbell Fly,Common Name,,Dumbbell Fly,Yes,First-principles reconstruction,,No Review
+Dumbbell Front Squat,Common Name,,Dumbbell Front Squat,Yes,First-principles reconstruction,,No Review
+Dumbbell Goblet Squat,Common Name,,Dumbbell Goblet Squat,Yes,First-principles reconstruction,,No Review
+Dumbbell Incline Press,Common Name,EX0014,Dumbbell Incline Bench Press,Yes,First-principles reconstruction,,No Review
+Dumbbell Lateral Raise,Common Name,,Dumbbell Lateral Raise,Yes,First-principles reconstruction,,No Review
+Dumbbell Overhead Press,Common Name,EX0015,Standing Dumbbell Shoulder Press,Yes,Human audit v1.1,,No Review
+Dumbbell Pullover,Common Name,,Dumbbell Pullover,Yes,First-principles reconstruction,,No Review
+Dumbbell RDL,Common Name,EX0018,Dumbbell Romanian Deadlift,Yes,First-principles reconstruction,,No Review
+Dumbbell Shoulder Press,Common Name,EX0015,Standing Dumbbell Shoulder Press,Yes,Human audit v1.1,Reconciled from Dumbbell Overhead Press.,No Review
+Dumbbell Step-Up,Common Name,EX0021,Dumbbell Step-Up,Yes,First-principles reconstruction,,No Review
+Easy Stationary Bike Spin,Common Name,EX0170,Stationary Bike,Yes,Human audit v1.1,,No Review
+Easy Walk,Legacy Name,EX0169,Walk,Yes,Human audit v1.1,,No Review
+Eccentric Pullup,Legacy Name,EX0187,Eccentric Pull-Up,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+elliptical,Search Term,,Elliptical Trainer,No,First-principles reconstruction,,No Review
+erg,Search Term,,Ski Ergometer,No,First-principles reconstruction,,No Review
+Exercise Bike,Common Name,,Stationary Bike,Yes,First-principles reconstruction,,No Review
+face pull,Search Term,EX0182,Band Face Pull,No,First-principles reconstruction,,No Review
+Face Pull,Common Name,EX0046,Cable Face Pull,Yes,First-principles reconstruction,,No Review
+face pull,Search Term,EX0046,Cable Face Pull,No,First-principles reconstruction,,No Review
+Face Pull,Legacy Name,EX0046,Cable Face Pull,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Fan Bike,Common Name,,Air Bike,Yes,First-principles reconstruction,,No Review
+Farmer Carry Shuttle,Search Term,EX0178,Dumbbell Farmer Carry,No,Human audit v1.1,,No Review
+Feet-Elevated Push-Up,Common Name,EX0069,Decline Push-Up,Yes,Human audit v1.1,,No Review
+Feet-Elevated Pushup,Legacy Name,EX0069,Decline Push-Up,Yes,Human audit v1.1,Preserves historical/user lookup after canonical rename. Reconciled from Feet-Elevated Push-Up.,Naming
+Fixed-Bar Inverted Row,Common Name,EX0073,Inverted Row,Yes,First-principles reconstruction,,No Review
+fly,Search Term,EX0039,Cable Fly,No,First-principles reconstruction,,No Review
+fly,Search Term,,Dumbbell Fly,No,First-principles reconstruction,,No Review
+fly,Search Term,,Pec Fly Machine,No,First-principles reconstruction,,No Review
+foam rolling,Search Term,,Calf Foam Rolling,No,First-principles reconstruction,,No Review
+Foam Rolling,Common Name,EX0171,General Foam Rolling,Yes,First-principles reconstruction,,No Review
+foam rolling,Search Term,EX0171,General Foam Rolling,No,First-principles reconstruction,,No Review
+Foam Rolling,Legacy Name,EX0171,General Foam Rolling,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+foam rolling,Search Term,,Glute Foam Rolling,No,First-principles reconstruction,,No Review
+foam rolling,Search Term,,Hamstring Foam Rolling,No,First-principles reconstruction,,No Review
+foam rolling,Search Term,,Quadriceps Foam Rolling,No,First-principles reconstruction,,No Review
+foam rolling,Search Term,,Thoracic Spine Foam Rolling,No,First-principles reconstruction,,No Review
+foot,Search Term,EX0138,Short-Foot Exercise,No,First-principles reconstruction,,No Review
+foot,Search Term,,Toe Yoga,No,First-principles reconstruction,,No Review
+forearm,Search Term,,Dumbbell Reverse Wrist Curl,No,First-principles reconstruction,,No Review
+forearm,Search Term,,Dumbbell Wrist Curl,No,First-principles reconstruction,,No Review
+forearm,Search Term,,Wrist Roller,No,First-principles reconstruction,,No Review
+front raise,Search Term,EX0049,Cable Front Raise,No,First-principles reconstruction,,No Review
+front raise,Search Term,,Dumbbell Front Raise,No,First-principles reconstruction,,No Review
+Front Squat,Common Name,EX0002,Barbell Front Squat,Yes,First-principles reconstruction,,No Review
+Front Squat,Legacy Name,EX0002,Barbell Front Squat,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+get-up,Search Term,EX0032,Kettlebell Turkish Get-Up,No,First-principles reconstruction,,No Review
+glute,Search Term,,Mini-Band Glute Bridge,No,First-principles reconstruction,,No Review
+Glute Bridge,Common Name,EX0096,Bodyweight Glute Bridge,Yes,First-principles reconstruction,,No Review
+Glute Bridge,Legacy Name,EX0096,Bodyweight Glute Bridge,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+glute bridge,Search Term,,Frog Pump,No,First-principles reconstruction,,No Review
+Glute Drive Machine,Common Name,,Machine Hip Thrust,Yes,First-principles reconstruction,,No Review
+glute stretch,Search Term,,Figure-Four Stretch,No,First-principles reconstruction,,No Review
+glute stretch,Search Term,EX0148,Pigeon Stretch,No,First-principles reconstruction,,No Review
+Glute-Ham Raise,Common Name,,GHD Glute-Ham Raise,Yes,First-principles reconstruction,,No Review
+Goblet Squat,Search Term,,Dumbbell Goblet Squat,No,Human audit v1.1,,No Review
+Goblet Squat,Search Term,EX0030,Kettlebell Goblet Squat,No,Human audit v1.1,,No Review
+Good Morning,Common Name,,Barbell Good Morning,Yes,First-principles reconstruction,,No Review
+grapevine,Search Term,,Carioca,No,First-principles reconstruction,,No Review
+grip,Search Term,,Crush-Grip Trainer Close,No,First-principles reconstruction,,No Review
+grip,Search Term,EX0101,Dead Hang,No,Human audit v1.1,Reconciled from Dead Hang for Time.,No Review
+grip,Search Term,,Plate Pinch Hold,No,First-principles reconstruction,,No Review
+grip,Search Term,,Towel Hang,No,First-principles reconstruction,,No Review
+grip,Search Term,,Wrist Roller,No,First-principles reconstruction,,No Review
+Hack Squat,Common Name,,Hack Squat Machine,Yes,First-principles reconstruction,,No Review
+Half-Kneeling KB Windmill,Abbreviation,,Half-Kneeling Kettlebell Windmill,Yes,Naming convention,,No Review
+Half-Kneeling Kettlebell Windmill,Common Name,,Half-Kneeling Kettlebell Windmill,Yes,First-principles reconstruction,,No Review
+Half-Kneeling Pallof Press,Search Term,EX0052,Pallof Press,No,Human audit v1.1,,No Review
+Half-Kneeling Windmill,Common Name,,Half-Kneeling Kettlebell Windmill,Yes,Human audit v1.1,,No Review
+halo,Search Term,EX0034,Kettlebell Halo,No,First-principles reconstruction,,No Review
+hamstring curl,Search Term,,Assisted Nordic Hamstring Curl,No,First-principles reconstruction,,No Review
+hamstring curl,Search Term,,GHD Glute-Ham Raise,No,First-principles reconstruction,,No Review
+hamstring curl,Search Term,,Nordic Hamstring Curl,No,First-principles reconstruction,,No Review
+hamstring curl,Search Term,,Sliding Leg Curl,No,First-principles reconstruction,,No Review
+hamstring curl,Search Term,,Stability-Ball Leg Curl,No,First-principles reconstruction,,No Review
+hamstring curl,Search Term,,Suspension-Trainer Hamstring Curl,No,First-principles reconstruction,,No Review
+hamstring stretch,Search Term,EX0153,Band-Assisted Hamstring Stretch,No,First-principles reconstruction,,No Review
+hamstring stretch,Search Term,EX0152,Standing Hamstring Stretch,No,First-principles reconstruction,,No Review
+hamstring stretch,Search Term,,Supine Hamstring Stretch,No,First-principles reconstruction,,No Review
+Hand Gripper Close,Common Name,,Crush-Grip Trainer Close,Yes,First-principles reconstruction,,No Review
+Handstand Push-Up,Common Name,EX0076,Handstand Push-Up,Yes,First-principles reconstruction,,No Review
+Handstand Pushup,Legacy Name,EX0076,Handstand Push-Up,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+hang,Search Term,EX0102,Active Hang,No,First-principles reconstruction,,No Review
+hang,Search Term,EX0101,Dead Hang,No,First-principles reconstruction,,No Review
+hang,Search Term,,Towel Hang,No,First-principles reconstruction,,No Review
+Heel-Elevated Narrow Squat,Search Term,,Cyclist Squat,No,Human audit v1.1,,No Review
+Hex-Bar Deadlift,Common Name,,Trap-Bar Deadlift,Yes,First-principles reconstruction,,No Review
+hinge,Search Term,,Barbell Good Morning,No,First-principles reconstruction,,No Review
+hinge,Search Term,,Bodyweight Hip Hinge,No,First-principles reconstruction,,No Review
+hinge,Search Term,EX0051,Cable Pull-Through,No,First-principles reconstruction,,No Review
+hinge,Search Term,,Seated Good Morning,No,First-principles reconstruction,,No Review
+hinge,Search Term,EX0128,Single-Leg Romanian Deadlift,No,First-principles reconstruction,,No Review
+hip,Search Term,,Band Hip Adduction,No,First-principles reconstruction,,No Review
+hip,Search Term,EX0142,Clamshell,No,First-principles reconstruction,,No Review
+hip,Search Term,,Side-Lying Hip Abduction,No,First-principles reconstruction,,No Review
+hip,Search Term,,Standing Band Hip Abduction,No,First-principles reconstruction,,No Review
+hip abduction,Search Term,,Hip Abduction Machine,No,First-principles reconstruction,,No Review
+hip adduction,Search Term,,Hip Adduction Machine,No,First-principles reconstruction,,No Review
+hip extension,Search Term,,45-Degree Back Extension,No,First-principles reconstruction,,No Review
+hip extension,Search Term,,GHD Hip Extension,No,First-principles reconstruction,,No Review
+hip flexor stretch,Search Term,EX0149,Couch Stretch,No,First-principles reconstruction,,No Review
+hip flexor stretch,Search Term,,Half-Kneeling Hip Flexor Stretch,No,First-principles reconstruction,,No Review
+hip mobility,Search Term,EX0145,Hip Airplane,No,First-principles reconstruction,,No Review
+hip mobility,Search Term,EX0190,Hip Flexor Rock Back,No,First-principles reconstruction,,No Review
+hip stretch,Search Term,,90/90 Hip Stretch,No,First-principles reconstruction,,No Review
+hip stretch,Search Term,EX0147,90/90 Hold,No,First-principles reconstruction,,No Review
+hip switch,Search Term,,Bear Sit Hip Switch,No,First-principles reconstruction,,No Review
+hip thrust,Search Term,EX0007,Barbell Hip Thrust,No,First-principles reconstruction,,No Review
+hip thrust,Search Term,,Dumbbell Hip Thrust,No,First-principles reconstruction,,No Review
+hip thrust,Search Term,,Machine Hip Thrust,No,First-principles reconstruction,,No Review
+hip thrust,Search Term,,Single-Leg Hip Thrust,No,First-principles reconstruction,,No Review
+hip thrust,Search Term,,Smith-Machine Hip Thrust,No,First-principles reconstruction,,No Review
+Incline Bench Press,Common Name,EX0009,Barbell Incline Bench Press,Yes,First-principles reconstruction,,No Review
+Incline Bench Press,Legacy Name,EX0009,Barbell Incline Bench Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Incline Push-Up,Common Name,EX0186,Incline Push-Up,Yes,First-principles reconstruction,,No Review
+Incline Pushup,Legacy Name,EX0186,Incline Push-Up,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Indoor Row,Common Name,,Rowing Ergometer,Yes,First-principles reconstruction,,No Review
+jump,Search Term,EX0082,Box Jump,No,First-principles reconstruction,,No Review
+jump,Search Term,EX0081,Broad Jump,No,First-principles reconstruction,,No Review
+jump,Search Term,,Countermovement Jump,No,First-principles reconstruction,,No Review
+jump,Search Term,,Dumbbell Jump Squat,No,First-principles reconstruction,,No Review
+jump,Search Term,EX0080,Jump Squat,No,First-principles reconstruction,,No Review
+jump,Search Term,,Lateral Bound,No,First-principles reconstruction,,No Review
+jump,Search Term,,Pogo Jump,No,First-principles reconstruction,,No Review
+jump,Search Term,,Single-Leg Hop,No,First-principles reconstruction,,No Review
+jump,Search Term,,Skater Jump,No,First-principles reconstruction,,No Review
+KB Clean,Legacy Name,EX0024,Kettlebell Clean,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Clean,Abbreviation,EX0024,Kettlebell Clean,Yes,Naming convention,,No Review
+KB Clean & Press,Legacy Name,EX0026,Kettlebell Clean and Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Clean and Press,Abbreviation,EX0026,Kettlebell Clean and Press,Yes,Naming convention,,No Review
+KB Deadlift,Common Name,EX0176,Kettlebell Deadlift,Yes,First-principles reconstruction,,No Review
+KB Deadlift,Legacy Name,EX0176,Kettlebell Deadlift,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Deadlift,Abbreviation,EX0176,Kettlebell Deadlift,Yes,Naming convention,,No Review
+KB Farmer Carry,Legacy Name,EX0036,Kettlebell Farmer Carry,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Farmer Carry,Abbreviation,EX0036,Kettlebell Farmer Carry,Yes,Naming convention,,No Review
+KB Floor Press,Abbreviation,,Kettlebell Floor Press,Yes,Naming convention,,No Review
+KB Front Squat,Common Name,EX0028,Single-Kettlebell Front Squat,Yes,First-principles reconstruction,,No Review
+KB Front Squat,Legacy Name,EX0028,Single-Kettlebell Front Squat,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Goblet Squat,Common Name,EX0030,Kettlebell Goblet Squat,Yes,Human audit v1.1,Reconciled from Goblet Squat.,No Review
+KB Goblet Squat,Legacy Name,EX0030,Kettlebell Goblet Squat,Yes,Human audit v1.1,Preserves historical/user lookup after canonical rename. Reconciled from Goblet Squat.,Naming
+KB Halo,Legacy Name,EX0034,Kettlebell Halo,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Halo,Abbreviation,EX0034,Kettlebell Halo,Yes,Naming convention,,No Review
+KB Overhead Carry,Common Name,EX0118,Single-Arm Kettlebell Overhead Carry,Yes,First-principles reconstruction,,No Review
+KB Overhead Carry,Legacy Name,EX0118,Single-Arm Kettlebell Overhead Carry,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Push Press,Legacy Name,EX0111,Kettlebell Push Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Push Press,Abbreviation,EX0111,Kettlebell Push Press,Yes,Naming convention,,No Review
+KB Rack Carry,Legacy Name,,Double-Kettlebell Front-Rack Carry,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Rack Carry,Abbreviation,,Double-Kettlebell Front-Rack Carry,Yes,Naming convention,,No Review
+KB Rear-Foot-Elevated Split Squat,Abbreviation,,Kettlebell Rear-Foot-Elevated Split Squat,Yes,Naming convention,,No Review
+KB Reverse Lunge,Abbreviation,,Kettlebell Reverse Lunge,Yes,Naming convention,,No Review
+KB Romanian Deadlift,Common Name,,Single-Kettlebell Romanian Deadlift,Yes,First-principles reconstruction,,No Review
+KB Single-Leg Romanian Deadlift,Abbreviation,,Kettlebell Single-Leg Romanian Deadlift,Yes,Naming convention,,No Review
+KB Snatch,Legacy Name,EX0031,Kettlebell Snatch,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Snatch,Abbreviation,EX0031,Kettlebell Snatch,Yes,Naming convention,,No Review
+KB Step-Up,Abbreviation,,Kettlebell Step-Up,Yes,Naming convention,,No Review
+KB Strict Press,Legacy Name,EX0113,Kettlebell Strict Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Strict Press,Abbreviation,EX0113,Kettlebell Strict Press,Yes,Naming convention,,No Review
+KB Suitcase Carry,Legacy Name,EX0035,Kettlebell Suitcase Carry,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Suitcase Carry,Abbreviation,EX0035,Kettlebell Suitcase Carry,Yes,Naming convention,,No Review
+KB Swing,Legacy Name,EX0022,Kettlebell Swing,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Swing,Abbreviation,EX0022,Kettlebell Swing,Yes,Naming convention,,No Review
+KB Swing Interval,Abbreviation,,Kettlebell Swing Interval,Yes,Naming convention,,No Review
+KB Turkish Get-Up,Legacy Name,EX0032,Kettlebell Turkish Get-Up,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Turkish Get-Up,Abbreviation,EX0032,Kettlebell Turkish Get-Up,Yes,Naming convention,,No Review
+KB Walking Lunge,Abbreviation,,Kettlebell Walking Lunge,Yes,Naming convention,,No Review
+KB Windmill,Legacy Name,EX0033,Kettlebell Windmill,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+KB Windmill,Abbreviation,EX0033,Kettlebell Windmill,Yes,Naming convention,,No Review
+Kettlebell Clean,Common Name,EX0024,Kettlebell Clean,Yes,First-principles reconstruction,,No Review
+Kettlebell Clean and Press,Common Name,EX0026,Kettlebell Clean and Press,Yes,First-principles reconstruction,,No Review
+Kettlebell Halo,Common Name,EX0034,Kettlebell Halo,Yes,First-principles reconstruction,,No Review
+Kettlebell Single-Leg RDL,Common Name,,Kettlebell Single-Leg Romanian Deadlift,Yes,First-principles reconstruction,,No Review
+Kettlebell Snatch,Common Name,EX0031,Kettlebell Snatch,Yes,First-principles reconstruction,,No Review
+Kettlebell Swing,Common Name,EX0022,Kettlebell Swing,Yes,First-principles reconstruction,,No Review
+Kettlebell Turkish Get-Up,Common Name,EX0032,Kettlebell Turkish Get-Up,Yes,First-principles reconstruction,,No Review
+Kettlebell Windmill,Common Name,EX0033,Kettlebell Windmill,Yes,First-principles reconstruction,,No Review
+kickback,Search Term,,Cable Glute Kickback,No,First-principles reconstruction,,No Review
+kickback,Search Term,,Glute Kickback Machine,No,First-principles reconstruction,,No Review
+knee,Search Term,EX0131,Peterson Step-Up,No,First-principles reconstruction,,No Review
+knee,Search Term,EX0129,Spanish Squat Isometric,No,First-principles reconstruction,,No Review
+knee,Search Term,EX0130,Terminal Knee Extension,No,First-principles reconstruction,,No Review
+knee,Search Term,,Wall Sit,No,First-principles reconstruction,,No Review
+knee extension,Search Term,,Leg Extension Machine,No,First-principles reconstruction,,No Review
+Knee Over Toe Ankle Mobilization,Common Name,EX0154,Knee-to-Wall Ankle Mobilization,Yes,First-principles reconstruction,,No Review
+Knee Over Toe Ankle Mobilization,Legacy Name,EX0154,Knee-to-Wall Ankle Mobilization,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+landmine press,Search Term,EX0057,Half-Kneeling Landmine Press,No,First-principles reconstruction,,No Review
+Landmine Press,Common Name,EX0056,Standing Landmine Press,Yes,First-principles reconstruction,,No Review
+landmine press,Search Term,EX0056,Standing Landmine Press,No,First-principles reconstruction,,No Review
+Landmine Press,Legacy Name,EX0056,Standing Landmine Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Landmine RDL,Common Name,EX0062,Landmine Romanian Deadlift,Yes,First-principles reconstruction,,No Review
+lat stretch,Search Term,EX0194,Child's-Pose Lat Stretch,No,First-principles reconstruction,,No Review
+lat stretch,Search Term,EX0192,Lat Stretch,No,First-principles reconstruction,,No Review
+Lateral Band Walk,Common Name,EX0144,Mini-Band Lateral Walk,Yes,First-principles reconstruction,,No Review
+Lateral Band Walk,Legacy Name,EX0144,Mini-Band Lateral Walk,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+lateral raise,Search Term,EX0048,Cable Lateral Raise,No,First-principles reconstruction,,No Review
+lateral raise,Search Term,,Dumbbell Lateral Raise,No,First-principles reconstruction,,No Review
+lateral raise,Search Term,,Lateral Raise Machine,No,First-principles reconstruction,,No Review
+leg curl,Search Term,,Lying Leg Curl Machine,No,First-principles reconstruction,,No Review
+leg curl,Search Term,,Seated Leg Curl Machine,No,First-principles reconstruction,,No Review
+leg curl,Search Term,,Standing Leg Curl Machine,No,First-principles reconstruction,,No Review
+Leg Extension,Common Name,,Leg Extension Machine,Yes,First-principles reconstruction,,No Review
+leg extension,Search Term,,Single-Leg Leg Extension Machine,No,First-principles reconstruction,,No Review
+leg press,Search Term,,45-Degree Leg Press,No,First-principles reconstruction,,No Review
+leg press,Search Term,,Horizontal Leg Press,No,First-principles reconstruction,,No Review
+leg press,Search Term,,Single-Leg 45-Degree Leg Press,No,First-principles reconstruction,,No Review
+leg press,Search Term,,Single-Leg Horizontal Leg Press,No,First-principles reconstruction,,No Review
+leg swing,Search Term,,Leg Swing Front-to-Back,No,First-principles reconstruction,,No Review
+leg swing,Search Term,,Leg Swing Side-to-Side,No,First-principles reconstruction,,No Review
+Legs Up Wall,Common Name,EX0202,Legs Up the Wall,Yes,First-principles reconstruction,,No Review
+Legs Up Wall,Legacy Name,EX0202,Legs Up the Wall,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Light Zone 1 Spin,Common Name,EX0170,Stationary Bike,Yes,Human audit v1.1,Reconciled from Easy Stationary Bike Spin.,No Review
+Light Zone 1 Spin,Legacy Name,EX0170,Stationary Bike,Yes,Human audit v1.1,Preserves historical/user lookup after canonical rename. Reconciled from Easy Stationary Bike Spin.,Naming
+Loaded Walk,Common Name,,Weighted Vest Walk,Yes,First-principles reconstruction,,No Review
+lunge,Search Term,,Barbell Rear-Foot-Elevated Split Squat,No,First-principles reconstruction,,No Review
+lunge,Search Term,,Barbell Reverse Lunge,No,First-principles reconstruction,,No Review
+lunge,Search Term,,Barbell Walking Lunge,No,First-principles reconstruction,,No Review
+lunge,Search Term,,Cossack Squat,No,First-principles reconstruction,,No Review
+lunge,Search Term,EX0020,Dumbbell Rear-Foot-Elevated Split Squat,No,First-principles reconstruction,,No Review
+lunge,Search Term,EX0019,Dumbbell Reverse Lunge,No,First-principles reconstruction,,No Review
+lunge,Search Term,,Dumbbell Walking Lunge,No,First-principles reconstruction,,No Review
+lunge,Search Term,,Forward Lunge,No,First-principles reconstruction,,No Review
+lunge,Search Term,,Front-Foot-Elevated Split Squat,No,First-principles reconstruction,,No Review
+lunge,Search Term,,Kettlebell Rear-Foot-Elevated Split Squat,No,First-principles reconstruction,,No Review
+lunge,Search Term,,Kettlebell Reverse Lunge,No,First-principles reconstruction,,No Review
+lunge,Search Term,EX0117,Kettlebell Walking Lunge,No,Human audit v1.1,Reconciled from Double-Kettlebell Walking Lunge.,No Review
+lunge,Search Term,EX0061,Landmine Reverse Lunge,No,First-principles reconstruction,,No Review
+lunge,Search Term,EX0103,Landmine Split Squat,No,First-principles reconstruction,,No Review
+lunge,Search Term,,Lateral Lunge,No,First-principles reconstruction,,No Review
+lunge,Search Term,EX0127,Rear-Foot-Elevated Split Squat,No,First-principles reconstruction,,No Review
+lunge,Search Term,EX0078,Reverse Lunge,No,First-principles reconstruction,,No Review
+lunge,Search Term,,Smith-Machine Split Squat,No,First-principles reconstruction,,No Review
+lunge,Search Term,EX0079,Split Squat,No,First-principles reconstruction,,No Review
+lunge,Search Term,,Supported Split Squat,No,First-principles reconstruction,,No Review
+lunge,Search Term,EX0077,Walking Lunge,No,First-principles reconstruction,,No Review
+Machine Belt Squat,Common Name,,Belt Squat Machine,Yes,First-principles reconstruction,,No Review
+Machine Chest Press,Common Name,,Selectorized Chest Press,Yes,First-principles reconstruction,,No Review
+Machine Row,Common Name,,Selectorized Row Machine,Yes,First-principles reconstruction,,No Review
+Machine Shoulder Press,Common Name,,Selectorized Shoulder Press,Yes,First-principles reconstruction,,No Review
+march,Search Term,,High-Knee March,No,First-principles reconstruction,,No Review
+march,Search Term,,Pogo March,No,First-principles reconstruction,,No Review
+march,Search Term,,Suitcase March,No,First-principles reconstruction,,No Review
+Medicine Ball Slam,Common Name,,Medicine-Ball Slam,Yes,Human audit v1.1,,No Review
+Military Press,Common Name,EX0010,Barbell Overhead Press,Yes,First-principles reconstruction,,No Review
+mobility flow,Search Term,EX0203,Easy Mobility Flow,No,First-principles reconstruction,,No Review
+mobility flow,Search Term,EX0189,World's Greatest Stretch Flow,No,First-principles reconstruction,,No Review
+Modified Push-Up,Common Name,,Knee Push-Up,Yes,Human audit v1.1,,No Review
+neck,Search Term,EX0166,Neck Extension,No,First-principles reconstruction,,No Review
+neck,Search Term,EX0165,Neck Flexion,No,First-principles reconstruction,,No Review
+neck,Search Term,EX0167,Neck Lateral Flexion,No,First-principles reconstruction,,No Review
+neck,Search Term,EX0168,Neck Rotation Isometric,No,First-principles reconstruction,,No Review
+Neck Rotation,Legacy Name,EX0168,Neck Rotation Isometric,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+neck stretch,Search Term,,Levator-Scapulae Stretch,No,First-principles reconstruction,,No Review
+neck stretch,Search Term,,Upper-Trapezius Stretch,No,First-principles reconstruction,,No Review
+Negative Pull-Up,Common Name,EX0187,Eccentric Pull-Up,Yes,First-principles reconstruction,,No Review
+Neutral-Grip Pullup,Search Term,EX0065,Pull-Up,No,Human audit v1.1,Reconciled from Neutral-Grip Pull-Up.,No Review
+Neutral-Grip Pullup,Legacy Name,EX0065,Pull-Up,No,Human audit v1.1,,No Review
+Nordic Curl,Common Name,,Nordic Hamstring Curl,Yes,First-principles reconstruction,,No Review
+One-Arm Dumbbell Row,Common Name,EX0016,Dumbbell Row,Yes,First-principles reconstruction,,No Review
+Outdoor Walk,Common Name,EX0169,Walk,Yes,Human audit v1.1,,No Review
+Overhead Cable Tricep Extension,Legacy Name,EX0042,Overhead Cable Triceps Extension,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Overhead Press,Common Name,EX0010,Barbell Overhead Press,Yes,First-principles reconstruction,,No Review
+Overhead Press,Legacy Name,EX0010,Barbell Overhead Press,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Overhead Squat,Common Name,,Barbell Overhead Squat,Yes,First-principles reconstruction,,No Review
+Parallel-Bar Dip,Common Name,EX0071,Dip,Yes,First-principles reconstruction,,No Review
+Pause Squat,Common Name,EX0003,Paused Back Squat,Yes,First-principles reconstruction,,No Review
+Pause Squat,Legacy Name,EX0003,Paused Back Squat,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Pec Deck,Common Name,,Pec Fly Machine,Yes,First-principles reconstruction,,No Review
+Pec Stretch,Common Name,EX0193,Doorway Pec Stretch,Yes,First-principles reconstruction,,No Review
+Pec Stretch,Legacy Name,EX0193,Doorway Pec Stretch,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Pike Push-Up,Common Name,EX0075,Pike Push-Up,Yes,First-principles reconstruction,,No Review
+Pike Pushup,Legacy Name,EX0075,Pike Push-Up,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Poliquin Step-Up,Common Name,EX0131,Peterson Step-Up,Yes,Human audit v1.1,,No Review
+power,Search Term,,Plyometric Push-Up,No,First-principles reconstruction,,No Review
+press,Search Term,EX0027,Double-Kettlebell Clean and Press,No,First-principles reconstruction,,No Review
+press,Search Term,EX0026,Kettlebell Clean and Press,No,First-principles reconstruction,,No Review
+Prone Leg Curl,Common Name,,Lying Leg Curl Machine,Yes,First-principles reconstruction,,No Review
+pull-up,Search Term,,Assisted Pull-Up,No,First-principles reconstruction,,No Review
+pull-up,Search Term,,Band-Assisted Pull-Up,No,First-principles reconstruction,,No Review
+pull-up,Search Term,EX0066,Chin-Up,No,First-principles reconstruction,,No Review
+pull-up,Search Term,EX0187,Eccentric Pull-Up,No,First-principles reconstruction,,No Review
+pull-up,Search Term,EX0065,Pull-Up,No,Human audit v1.1,Reconciled from Neutral-Grip Pull-Up.,No Review
+pull-up,Search Term,,Weighted Chin-Up,No,First-principles reconstruction,,No Review
+pull-up,Search Term,,Weighted Pull-Up,No,First-principles reconstruction,,No Review
+pulldown,Search Term,EX0181,Band Lat Pulldown,No,First-principles reconstruction,,No Review
+pulldown,Search Term,EX0043,Lat Pulldown,No,First-principles reconstruction,,No Review
+pulldown,Search Term,,Single-Arm Lat Pulldown,No,First-principles reconstruction,,No Review
+pulldown,Search Term,EX0047,Straight-Arm Pulldown,No,First-principles reconstruction,,No Review
+pullover,Search Term,EX0107,Cable Pullover,No,First-principles reconstruction,,No Review
+pullover,Search Term,,Dumbbell Pullover,No,First-principles reconstruction,,No Review
+pullover,Search Term,,Machine Pullover,No,First-principles reconstruction,,No Review
+Pullup,Common Name,EX0065,Pull-Up,Yes,First-principles reconstruction,,No Review
+Pullup,Legacy Name,EX0065,Pull-Up,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Push Press,Common Name,,Barbell Push Press,Yes,First-principles reconstruction,,No Review
+Push-Up,Common Name,EX0068,Push-Up,Yes,First-principles reconstruction,,No Review
+pushup,Search Term,,Band-Resisted Push-Up,No,First-principles reconstruction,,No Review
+pushup,Search Term,EX0069,Decline Push-Up,No,Human audit v1.1,Reconciled from Feet-Elevated Push-Up.,No Review
+pushup,Search Term,EX0076,Handstand Push-Up,No,First-principles reconstruction,,No Review
+pushup,Search Term,EX0186,Incline Push-Up,No,First-principles reconstruction,,No Review
+pushup,Search Term,EX0075,Pike Push-Up,No,First-principles reconstruction,,No Review
+pushup,Search Term,,Plyometric Push-Up,No,First-principles reconstruction,,No Review
+pushup,Search Term,EX0068,Push-Up,No,First-principles reconstruction,,No Review
+Pushup,Legacy Name,EX0068,Push-Up,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+pushup,Search Term,EX0070,Ring Push-Up,No,First-principles reconstruction,,No Review
+pushup,Search Term,,Suspension-Trainer Push-Up,No,First-principles reconstruction,,No Review
+pushup,Search Term,,Weighted Push-Up,No,First-principles reconstruction,,No Review
+RDL,Search Term,EX0006,Barbell Romanian Deadlift,No,First-principles reconstruction,,No Review
+RDL,Search Term,EX0115,Double-Kettlebell Romanian Deadlift,No,First-principles reconstruction,,No Review
+RDL,Search Term,EX0018,Dumbbell Romanian Deadlift,No,First-principles reconstruction,,No Review
+RDL,Search Term,EX0062,Landmine Romanian Deadlift,No,First-principles reconstruction,,No Review
+RDL,Search Term,,Single-Kettlebell Romanian Deadlift,No,First-principles reconstruction,,No Review
+RDL,Search Term,,Smith-Machine Romanian Deadlift,No,First-principles reconstruction,,No Review
+rear delt fly,Search Term,EX0050,Cable Rear-Delt Fly,No,First-principles reconstruction,,No Review
+rear delt fly,Search Term,,Dumbbell Rear-Delt Fly,No,First-principles reconstruction,,No Review
+rear delt fly,Search Term,,Reverse Fly Machine,No,First-principles reconstruction,,No Review
+Rear Foot Elevated Split Squat,Legacy Name,EX0127,Rear-Foot-Elevated Split Squat,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+recovery,Search Term,EX0202,Legs Up the Wall,No,First-principles reconstruction,,No Review
+Reverse Pec Deck,Common Name,,Reverse Fly Machine,Yes,First-principles reconstruction,,No Review
+Ring Pushup,Legacy Name,EX0070,Ring Push-Up,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+rollout,Search Term,EX0140,Ab Wheel Rollout,No,First-principles reconstruction,,No Review
+rollout,Search Term,,Stability-Ball Rollout,No,First-principles reconstruction,,No Review
+rollout,Search Term,,Suspension-Trainer Fall-Out,No,First-principles reconstruction,,No Review
+Romanian Deadlift,Common Name,EX0006,Barbell Romanian Deadlift,Yes,First-principles reconstruction,,No Review
+Romanian Deadlift,Legacy Name,EX0006,Barbell Romanian Deadlift,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+ropes,Search Term,,Battle-Rope Alternating Waves,No,First-principles reconstruction,,No Review
+ropes,Search Term,,Battle-Rope Double Waves,No,First-principles reconstruction,,No Review
+ropes,Search Term,,Battle-Rope Slams,No,First-principles reconstruction,,No Review
+rotation,Search Term,EX0053,Cable Chop,No,First-principles reconstruction,,No Review
+rotation,Search Term,EX0054,Cable Lift,No,First-principles reconstruction,,No Review
+rotation,Search Term,,Half-Kneeling Kettlebell Windmill,No,First-principles reconstruction,,No Review
+rotation,Search Term,EX0063,Landmine Rotation,No,First-principles reconstruction,,No Review
+rotation,Search Term,,Medicine-Ball Russian Twist,No,First-principles reconstruction,,No Review
+rotation,Search Term,EX0141,Russian Twist,No,First-principles reconstruction,,No Review
+row,Search Term,EX0180,Band Row,No,First-principles reconstruction,,No Review
+row,Search Term,EX0011,Barbell Row,No,First-principles reconstruction,,No Review
+row,Search Term,,Cable High Row,No,First-principles reconstruction,,No Review
+row,Search Term,EX0017,Chest-Supported Dumbbell Row,No,First-principles reconstruction,,No Review
+row,Search Term,EX0016,Dumbbell Row,No,First-principles reconstruction,,No Review
+row,Search Term,EX0073,Inverted Row,No,First-principles reconstruction,,No Review
+row,Search Term,EX0058,Landmine Row,No,First-principles reconstruction,,No Review
+row,Search Term,EX0059,Meadows Row,No,First-principles reconstruction,,No Review
+row,Search Term,EX0012,Pendlay Row,No,First-principles reconstruction,,No Review
+row,Search Term,,Plate-Loaded Row Machine,No,First-principles reconstruction,,No Review
+row,Search Term,EX0074,Ring Row,No,First-principles reconstruction,,No Review
+row,Search Term,,Seal Row,No,First-principles reconstruction,,No Review
+row,Search Term,EX0044,Seated Cable Row,No,First-principles reconstruction,,No Review
+row,Search Term,,Selectorized Row Machine,No,First-principles reconstruction,,No Review
+row,Search Term,EX0045,Single-Arm Cable Row,No,First-principles reconstruction,,No Review
+row,Search Term,EX0177,Single-Arm Kettlebell Row,No,First-principles reconstruction,,No Review
+row,Search Term,EX0104,Single-Arm Landmine Row,No,First-principles reconstruction,,No Review
+row,Search Term,,Suspension-Trainer Row,No,First-principles reconstruction,,No Review
+row,Search Term,,Yates Row,No,First-principles reconstruction,,No Review
+rower,Search Term,,Rowing Ergometer,No,First-principles reconstruction,,No Review
+ruck,Search Term,,Weighted Vest Walk,No,First-principles reconstruction,,No Review
+Run,Common Name,,Outdoor Run,Yes,First-principles reconstruction,,No Review
+run,Search Term,,Outdoor Run,No,First-principles reconstruction,,No Review
+run,Search Term,,Treadmill Run,No,First-principles reconstruction,,No Review
+Scap Pullup,Common Name,EX0188,Scapular Pull-Up,Yes,First-principles reconstruction,,No Review
+scap pullup,Search Term,EX0188,Scapular Pull-Up,No,First-principles reconstruction,,No Review
+Scap Pullup,Legacy Name,EX0188,Scapular Pull-Up,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+scap pushup,Search Term,EX0099,Scapular Push-Up,No,First-principles reconstruction,,No Review
+Scap Pushup,Legacy Name,EX0099,Scapular Push-Up,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Seated Calf Raise,Legacy Name,EX0136,Seated Dumbbell Calf Raise,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Seated DB Calf Raise,Abbreviation,EX0136,Seated Dumbbell Calf Raise,Yes,Naming convention,,No Review
+Seated DB Overhead Press,Abbreviation,,Seated Dumbbell Shoulder Press,Yes,Human audit v1.1,Reconciled from Seated Dumbbell Overhead Press.,No Review
+Seated Dumbbell Overhead Press,Common Name,,Seated Dumbbell Shoulder Press,Yes,Human audit v1.1,,No Review
+Seated Hamstring Curl,Common Name,,Seated Leg Curl Machine,Yes,First-principles reconstruction,,No Review
+Seated Hip Abduction,Common Name,,Hip Abduction Machine,Yes,First-principles reconstruction,,No Review
+Seated Hip Adduction,Common Name,,Hip Adduction Machine,Yes,First-principles reconstruction,,No Review
+Seated Leg Press,Common Name,,Horizontal Leg Press,Yes,First-principles reconstruction,,No Review
+shin box,Search Term,,Shin Box Get-Up,No,First-principles reconstruction,,No Review
+Short Foot Exercise,Common Name,EX0138,Short-Foot Exercise,Yes,First-principles reconstruction,,No Review
+Short Foot Exercise,Legacy Name,EX0138,Short-Foot Exercise,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+shoulder,Search Term,EX0164,Cuban Press,No,First-principles reconstruction,,No Review
+shoulder,Search Term,,Prone T Raise,No,First-principles reconstruction,,No Review
+shoulder,Search Term,,Prone Y Raise,No,First-principles reconstruction,,No Review
+shoulder,Search Term,,Push-Up Plus,No,First-principles reconstruction,,No Review
+shoulder,Search Term,,Serratus Wall Slide,No,First-principles reconstruction,,No Review
+shoulder mobility,Search Term,EX0100,Wall Slide,No,First-principles reconstruction,,No Review
+shoulder press,Search Term,EX0010,Barbell Overhead Press,No,First-principles reconstruction,,No Review
+shoulder press,Search Term,,Barbell Push Press,No,First-principles reconstruction,,No Review
+shoulder press,Search Term,EX0112,Double-Kettlebell Push Press,No,First-principles reconstruction,,No Review
+shoulder press,Search Term,EX0114,Double-Kettlebell Strict Press,No,First-principles reconstruction,,No Review
+shoulder press,Search Term,EX0111,Kettlebell Push Press,No,First-principles reconstruction,,No Review
+shoulder press,Search Term,EX0113,Kettlebell Strict Press,No,First-principles reconstruction,,No Review
+shoulder press,Search Term,,Plate-Loaded Shoulder Press,No,First-principles reconstruction,,No Review
+shoulder press,Search Term,,Seated Dumbbell Shoulder Press,No,Human audit v1.1,Reconciled from Seated Dumbbell Overhead Press.,No Review
+shoulder press,Search Term,,Selectorized Shoulder Press,No,First-principles reconstruction,,No Review
+shoulder press,Search Term,,Single-Arm Dumbbell Overhead Press,No,First-principles reconstruction,,No Review
+shoulder press,Search Term,EX0015,Standing Dumbbell Shoulder Press,No,Human audit v1.1,Reconciled from Dumbbell Overhead Press.,No Review
+shoulder rotation,Search Term,EX0184,Band External Rotation,No,First-principles reconstruction,,No Review
+shoulder rotation,Search Term,EX0185,Band Internal Rotation,No,First-principles reconstruction,,No Review
+shoulder rotation,Search Term,EX0108,Cable External Rotation,No,First-principles reconstruction,,No Review
+shoulder rotation,Search Term,EX0109,Cable Internal Rotation,No,First-principles reconstruction,,No Review
+shoulder rotation,Search Term,,Side-Lying External Rotation,No,First-principles reconstruction,,No Review
+shoulder stretch,Search Term,,Cross-Body Shoulder Stretch,No,First-principles reconstruction,,No Review
+shoulder stretch,Search Term,EX0198,Shoulder Extension Stretch,No,First-principles reconstruction,,No Review
+shoulder warm-up,Search Term,EX0162,Band Shoulder Dislocate,No,First-principles reconstruction,,No Review
+shrug,Search Term,,Barbell Shrug,No,First-principles reconstruction,,No Review
+shrug,Search Term,,Dumbbell Shrug,No,First-principles reconstruction,,No Review
+shrug,Search Term,,Trap-Bar Shrug,No,First-principles reconstruction,,No Review
+shuffle,Search Term,,Lateral Shuffle,No,First-principles reconstruction,,No Review
+Shuttle Sprint,Search Term,,Shuttle Run,No,Human audit v1.1,,No Review
+Side Lunge,Common Name,,Lateral Lunge,Yes,First-principles reconstruction,,No Review
+Single Leg Balance,Legacy Name,EX0137,Single-Leg Balance,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Single-Arm DB Bench Press,Abbreviation,,Single-Arm Dumbbell Bench Press,Yes,Naming convention,,No Review
+Single-Arm DB Overhead Carry,Abbreviation,,Single-Arm Dumbbell Overhead Carry,Yes,Naming convention,,No Review
+Single-Arm DB Overhead Press,Abbreviation,,Single-Arm Dumbbell Overhead Press,Yes,Naming convention,,No Review
+Single-Arm KB Floor Press,Abbreviation,,Single-Arm Kettlebell Floor Press,Yes,Naming convention,,No Review
+Single-Arm KB Front-Rack Carry,Abbreviation,,Single-Arm Kettlebell Front-Rack Carry,Yes,Naming convention,,No Review
+Single-Arm KB Overhead Carry,Abbreviation,EX0118,Single-Arm Kettlebell Overhead Carry,Yes,Naming convention,,No Review
+Single-Arm KB Row,Legacy Name,EX0177,Single-Arm Kettlebell Row,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+Single-Arm KB Row,Abbreviation,EX0177,Single-Arm Kettlebell Row,Yes,Naming convention,,No Review
+Single-KB Front Squat,Abbreviation,EX0028,Single-Kettlebell Front Squat,Yes,Naming convention,,No Review
+Single-KB Romanian Deadlift,Abbreviation,,Single-Kettlebell Romanian Deadlift,Yes,Naming convention,,No Review
+Single-Leg Balance Clock,Common Name,,Single-Leg Clock Reach,Yes,First-principles reconstruction,,No Review
+Single-Leg Leg Press,Common Name,,Single-Leg 45-Degree Leg Press,Yes,First-principles reconstruction,,No Review
+single-leg RDL,Search Term,,Dumbbell Single-Leg Romanian Deadlift,No,First-principles reconstruction,,No Review
+single-leg RDL,Search Term,,Kettlebell Single-Leg Romanian Deadlift,No,First-principles reconstruction,,No Review
+single-leg RDL,Search Term,,Landmine Single-Leg Romanian Deadlift,No,First-principles reconstruction,,No Review
+single-leg RDL,Search Term,EX0128,Single-Leg Romanian Deadlift,No,First-principles reconstruction,,No Review
+Single-Leg RDL,Legacy Name,EX0128,Single-Leg Romanian Deadlift,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+single-leg squat,Search Term,,Assisted Pistol Squat,No,First-principles reconstruction,,No Review
+single-leg squat,Search Term,,Pistol Squat,No,First-principles reconstruction,,No Review
+single-leg squat,Search Term,,Pistol Squat to Box,No,First-principles reconstruction,,No Review
+Sit-to-Stand,Common Name,,Chair Sit-to-Stand,Yes,First-principles reconstruction,,No Review
+Skater Bound,Common Name,,Lateral Bound,Yes,First-principles reconstruction,,No Review
+SkiErg,Common Name,,Ski Ergometer,Yes,First-principles reconstruction,,No Review
+skip,Search Term,,A-Skip,No,First-principles reconstruction,,No Review
+slam,Search Term,,Slam-Ball Overhead Slam,No,First-principles reconstruction,,No Review
+slam,Search Term,,Slam-Ball Repeated Slam,No,First-principles reconstruction,,No Review
+sled,Search Term,,Backward Sled Drag,No,First-principles reconstruction,,No Review
+sled,Search Term,,Forward Sled Drag,No,First-principles reconstruction,,No Review
+sled,Search Term,,Lateral Sled Drag,No,First-principles reconstruction,,No Review
+sled,Search Term,,Sled Push,No,First-principles reconstruction,,No Review
+Sled Leg Press,Common Name,,45-Degree Leg Press,Yes,First-principles reconstruction,,No Review
+Smith RDL,Common Name,,Smith-Machine Romanian Deadlift,Yes,First-principles reconstruction,,No Review
+smith squat,Search Term,,Smith-Machine Back Squat,No,First-principles reconstruction,,No Review
+snatch,Search Term,EX0031,Kettlebell Snatch,No,First-principles reconstruction,,No Review
+Spanish Squat,Legacy Name,EX0129,Spanish Squat Isometric,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+spinal stretch,Search Term,,Supine Spinal Twist,No,First-principles reconstruction,,No Review
+spine mobility,Search Term,EX0160,Cat-Cow,No,First-principles reconstruction,,No Review
+split squat,Search Term,,Barbell Rear-Foot-Elevated Split Squat,No,First-principles reconstruction,,No Review
+split squat,Search Term,EX0020,Dumbbell Rear-Foot-Elevated Split Squat,No,First-principles reconstruction,,No Review
+split squat,Search Term,,Front-Foot-Elevated Split Squat,No,First-principles reconstruction,,No Review
+split squat,Search Term,,Kettlebell Rear-Foot-Elevated Split Squat,No,First-principles reconstruction,,No Review
+split squat,Search Term,EX0103,Landmine Split Squat,No,First-principles reconstruction,,No Review
+split squat,Search Term,EX0127,Rear-Foot-Elevated Split Squat,No,First-principles reconstruction,,No Review
+split squat,Search Term,,Smith-Machine Split Squat,No,First-principles reconstruction,,No Review
+split squat,Search Term,,Supported Split Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,EX0001,Barbell Back Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,,Barbell Box Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,EX0002,Barbell Front Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,,Barbell Hack Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,,Barbell Overhead Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,,Belt Squat Machine,No,First-principles reconstruction,,No Review
+squat,Search Term,EX0173,Bodyweight Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,,Cossack Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,EX0029,Double-Kettlebell Front Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,,Dumbbell Front Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,,Dumbbell Goblet Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,,Hack Squat Machine,No,First-principles reconstruction,,No Review
+squat,Search Term,EX0030,Kettlebell Goblet Squat,No,Human audit v1.1,Reconciled from Goblet Squat.,No Review
+squat,Search Term,,Landmine Hack Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,EX0060,Landmine Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,EX0003,Paused Back Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,,Safety-Bar Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,EX0028,Single-Kettlebell Front Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,,Smith-Machine Back Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,,Smith-Machine Front Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,EX0004,Tempo Back Squat,No,First-principles reconstruction,,No Review
+squat,Search Term,,Zercher Squat,No,First-principles reconstruction,,No Review
+squat mobility,Search Term,EX0174,Bodyweight Squat Hold,No,First-principles reconstruction,,No Review
+squat mobility,Search Term,,Deep Squat Hold with Reach,No,First-principles reconstruction,,No Review
+squat mobility,Search Term,EX0191,Deep Squat Pry,No,First-principles reconstruction,,No Review
+squat mobility,Search Term,EX0175,Goblet Squat Hold,No,First-principles reconstruction,,No Review
+squat mobility,Search Term,,Goblet Squat Pry,No,First-principles reconstruction,,No Review
+SSB Squat,Common Name,,Safety-Bar Squat,Yes,First-principles reconstruction,,No Review
+stairs,Search Term,,Stair Climber,No,First-principles reconstruction,,No Review
+Standing Hamstring Curl,Common Name,,Standing Leg Curl Machine,Yes,First-principles reconstruction,,No Review
+step over,Search Term,,Lateral Step-Over,No,First-principles reconstruction,,No Review
+step up,Search Term,,Barbell Step-Up,No,First-principles reconstruction,,No Review
+step up,Search Term,EX0021,Dumbbell Step-Up,No,First-principles reconstruction,,No Review
+step up,Search Term,,Kettlebell Step-Up,No,First-principles reconstruction,,No Review
+step up,Search Term,EX0126,Lateral Step-Up,No,First-principles reconstruction,,No Review
+step up,Search Term,EX0131,Peterson Step-Up,No,First-principles reconstruction,,No Review
+step up,Search Term,EX0125,Step-Up,No,First-principles reconstruction,,No Review
+Sumo Deadlift,Common Name,,Barbell Sumo Deadlift,Yes,First-principles reconstruction,,No Review
+supported squat,Search Term,,Box Squat to Bench,No,First-principles reconstruction,,No Review
+Suspension Row,Common Name,,Suspension-Trainer Row,Yes,First-principles reconstruction,,No Review
+swing,Search Term,EX0023,Double-Kettlebell Swing,No,First-principles reconstruction,,No Review
+swing,Search Term,EX0022,Kettlebell Swing,No,First-principles reconstruction,,No Review
+swing,Search Term,,Kettlebell Swing Interval,No,First-principles reconstruction,,No Review
+Swiss-Ball Leg Curl,Common Name,,Stability-Ball Leg Curl,Yes,First-principles reconstruction,,No Review
+T-Bar Landmine Row,Common Name,EX0058,Landmine Row,Yes,First-principles reconstruction,,No Review
+Tall-Kneeling Pallof Press,Search Term,EX0052,Pallof Press,No,Human audit v1.1,,No Review
+Tandem Walk,Common Name,,Heel-to-Toe Walk,Yes,First-principles reconstruction,,No Review
+Tempo Squat,Common Name,EX0004,Tempo Back Squat,Yes,First-principles reconstruction,,No Review
+Tempo Squat,Legacy Name,EX0004,Tempo Back Squat,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+thoracic rotation,Search Term,,Half-Kneeling Thoracic Rotation,No,First-principles reconstruction,,No Review
+thoracic rotation,Search Term,EX0157,Open Book,No,First-principles reconstruction,,No Review
+thoracic rotation,Search Term,,Quadruped Thoracic Rotation,No,First-principles reconstruction,,No Review
+thoracic rotation,Search Term,EX0158,Thoracic Rotation,No,First-principles reconstruction,,No Review
+thoracic rotation,Search Term,EX0159,Thread the Needle,No,First-principles reconstruction,,No Review
+Thread The Needle,Legacy Name,EX0159,Thread the Needle,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+throw,Search Term,,Medicine-Ball Chest Pass,No,First-principles reconstruction,,No Review
+throw,Search Term,,Medicine-Ball Overhead Throw,No,First-principles reconstruction,,No Review
+throw,Search Term,,Medicine-Ball Rotational Throw,No,First-principles reconstruction,,No Review
+throw,Search Term,,Medicine-Ball Scoop Toss,No,First-principles reconstruction,,No Review
+throw,Search Term,,Medicine-Ball Shot-Put Throw,No,First-principles reconstruction,,No Review
+thruster,Search Term,EX0064,Landmine Thruster,No,First-principles reconstruction,,No Review
+Timed Dead Hang,Common Name,EX0101,Dead Hang,Yes,Human audit v1.1,Reconciled from Dead Hang for Time.,No Review
+Timed Dead Hang,Search Term,EX0101,Dead Hang,No,Human audit v1.1,,No Review
+toe raise,Search Term,EX0133,Tibialis Raise,No,First-principles reconstruction,,No Review
+triceps,Search Term,EX0183,Band Triceps Pushdown,No,First-principles reconstruction,,No Review
+triceps,Search Term,,Barbell Close-Grip Bench Press,No,First-principles reconstruction,,No Review
+triceps,Search Term,,Barbell Skull Crusher,No,First-principles reconstruction,,No Review
+triceps,Search Term,EX0041,Cable Triceps Pushdown,No,First-principles reconstruction,,No Review
+triceps,Search Term,,Dumbbell Overhead Triceps Extension,No,First-principles reconstruction,,No Review
+triceps,Search Term,,Dumbbell Skull Crusher,No,First-principles reconstruction,,No Review
+triceps,Search Term,EX0042,Overhead Cable Triceps Extension,No,First-principles reconstruction,,No Review
+triceps stretch,Search Term,,Overhead Triceps Stretch,No,First-principles reconstruction,,No Review
+upright row,Search Term,EX0110,Cable Upright Row,No,First-principles reconstruction,,No Review
+Vertical Jump,Common Name,,Countermovement Jump,Yes,Human audit v1.1,,No Review
+walk,Search Term,,Duck Walk,No,First-principles reconstruction,,No Review
+walk,Search Term,,Treadmill Walk,No,First-principles reconstruction,,No Review
+walk,Search Term,EX0169,Walk,No,Human audit v1.1,Reconciled from Cooldown Walk.,No Review
+Walk,Common Name,EX0169,Walk,Yes,Human audit v1.1,Reconciled from Outdoor Walk.,No Review
+walk,Search Term,,Weighted Vest Walk,No,First-principles reconstruction,,No Review
+warm-up,Search Term,,Bodyweight Squat-to-Stand,No,First-principles reconstruction,,No Review
+warm-up,Search Term,,Inchworm,No,First-principles reconstruction,,No Review
+warm-up,Search Term,,Walking Knee Hug,No,First-principles reconstruction,,No Review
+warm-up,Search Term,,Walking Lunge with Rotation,No,First-principles reconstruction,,No Review
+warm-up,Search Term,,Walking Quad Pull,No,First-principles reconstruction,,No Review
+windmill,Search Term,,Half-Kneeling Kettlebell Windmill,No,First-principles reconstruction,,No Review
+windmill,Search Term,EX0033,Kettlebell Windmill,No,First-principles reconstruction,,No Review
+World's Greatest Stretch,Legacy Name,EX0189,World's Greatest Stretch Flow,Yes,Live library migration,Preserves historical/user lookup after canonical rename.,Naming
+wrist,Search Term,,Dumbbell Reverse Wrist Curl,No,First-principles reconstruction,,No Review
+wrist,Search Term,,Dumbbell Wrist Curl,No,First-principles reconstruction,,No Review
