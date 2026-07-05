@@ -13,3 +13,7 @@ coverage/
 # Generated from root shared/ before Functions build
 functions/src/shared/
 functions/lib/shared/
+
+# Python cache
+__pycache__/
+*.py[cod]
