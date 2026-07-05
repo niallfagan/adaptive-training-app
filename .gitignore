@@ -17,3 +17,7 @@ functions/lib/shared/
 # Python cache
 __pycache__/
 *.py[cod]
+
+# Local production migration artifacts
+catalog/backups/
+catalog/reports/
