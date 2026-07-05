@@ -119,8 +119,42 @@ export interface ExerciseLibraryResponse {
     catalogVersion: string | null;
     totalExercises: number;
     totalAlternatives: number;
+    returnedExercises: number;
+    limit: number;
+    hasMore: boolean;
+    nextCursor: string | null;
     activeOnly: true;
   };
+}
+
+export interface ExerciseLibraryStatusResponse {
+  schemaVersion: '1.1';
+  generatedAt: string;
+  metadata: {
+    catalogVersion: string | null;
+    totalExercises: number;
+    totalAlternatives: number;
+    activeOnly: true;
+  };
+  validation: {
+    requiredEquipmentIdsStructured: boolean;
+    legacyFieldsPresent: boolean;
+  };
+  sampleExercises: Array<{
+    exerciseId: string;
+    exerciseName: string;
+  }>;
+  dataState: {
+    workouts: number;
+    readiness: number;
+    workoutImports: number;
+  };
+  trainingLocations: Array<{
+    locationId: string;
+    name: string;
+    isActive: boolean;
+    isDefault: boolean;
+  }>;
 }
 
 /**

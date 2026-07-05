@@ -4,7 +4,11 @@ import * as admin from 'firebase-admin';
 import express from 'express';
 import { authenticateApiKey } from './auth';
 import { CoachingContextService } from './coachingContextService';
-import { CoachingContextResponse, ExerciseLibraryResponse } from './contracts';
+import {
+  CoachingContextResponse,
+  ExerciseLibraryResponse,
+  ExerciseLibraryStatusResponse
+} from './contracts';
 import { WorkoutImportValidationService } from './workoutImportValidationService';
 import { WorkoutCreateService } from './workoutCreateService';
 import { WorkoutRevisionService } from './workoutRevisionService';
@@ -128,8 +132,9 @@ app.all('/api/v1/coaching-context', (req, res) => {
   });
 });
 
-// 2. GET /api/v1/exercise-library
-app.get('/api/v1/exercise-library', authenticateApiKey, async (req, res) => {
+// 2. GET /api/v1/exercise-library/status
+// Compact read-only acceptance endpoint for GPT Actions.
+app.get('/api/v1/exercise-library/status', authenticateApiKey, async (req, res) => {
   try {
     const userId = res.locals.authorizedUid;
     if (!userId) {
@@ -143,11 +148,7 @@ app.get('/api/v1/exercise-library', authenticateApiKey, async (req, res) => {
     }
 
     const service = new CoachingContextService(db);
-
-    // Fetch active canonical exercise library scoped to the authorized user
     const exercises = await service.getExerciseLibrary(userId);
-
-    // Fetch active exercise alternatives (returns empty array for now)
     const exerciseAlternatives = await service.getExerciseAlternatives();
 
     const catalogVersions = [
@@ -160,7 +161,230 @@ app.get('/api/v1/exercise-library', authenticateApiKey, async (req, res) => {
       );
     }
 
-    // Compose response payload
+    const userRef = db.collection('users').doc(userId);
+    const [
+      workoutsSnap,
+      readinessSnap,
+      workoutImportsSnap,
+      trainingLocationsSnap,
+      settingsSnap
+    ] = await Promise.all([
+      userRef.collection('workouts').get(),
+      userRef.collection('readiness').get(),
+      userRef.collection('workoutImports').get(),
+      userRef.collection('trainingLocations').get(),
+      userRef.collection('settings').get()
+    ]);
+
+    const settingsData =
+      settingsSnap.docs.length > 0
+        ? settingsSnap.docs[0].data()
+        : {};
+
+    const defaultLocationId =
+      typeof settingsData.defaultTrainingLocationId === 'string'
+        ? settingsData.defaultTrainingLocationId
+        : null;
+
+    const trainingLocations = trainingLocationsSnap.docs
+      .map(doc => {
+        const data = doc.data();
+        return {
+          locationId:
+            typeof data.locationId === 'string' && data.locationId.trim() !== ''
+              ? data.locationId
+              : doc.id,
+          name:
+            typeof data.name === 'string' && data.name.trim() !== ''
+              ? data.name
+              : doc.id,
+          isActive: data.isActive === true,
+          isDefault: doc.id === defaultLocationId
+        };
+      })
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    const response: ExerciseLibraryStatusResponse = {
+      schemaVersion: '1.1',
+      generatedAt: new Date().toISOString(),
+      metadata: {
+        catalogVersion:
+          catalogVersions.length === 1
+            ? catalogVersions[0]
+            : null,
+        totalExercises: exercises.length,
+        totalAlternatives: exerciseAlternatives.length,
+        activeOnly: true
+      },
+      validation: {
+        requiredEquipmentIdsStructured: exercises.every(
+          exercise =>
+            Array.isArray(exercise.requiredEquipmentIds) &&
+            exercise.requiredEquipmentIds.every(
+              equipmentId =>
+                typeof equipmentId === 'string' &&
+                equipmentId.trim() !== ''
+            )
+        ),
+        legacyFieldsPresent: exercises.some(
+          exercise =>
+            Object.prototype.hasOwnProperty.call(exercise, 'exerciseTier') ||
+            Object.prototype.hasOwnProperty.call(exercise, 'equipment')
+        )
+      },
+      sampleExercises: exercises.slice(0, 5).map(exercise => ({
+        exerciseId: exercise.exerciseId,
+        exerciseName: exercise.exerciseName
+      })),
+      dataState: {
+        workouts: workoutsSnap.size,
+        readiness: readinessSnap.size,
+        workoutImports: workoutImportsSnap.size
+      },
+      trainingLocations
+    };
+
+    res.json(response);
+  } catch (error) {
+    console.error(
+      'API Error in GET /api/v1/exercise-library/status:',
+      error
+    );
+    res.status(500).json({
+      error: {
+        code: 'INTERNAL_ERROR',
+        message: 'An internal error occurred while fetching integration status.'
+      }
+    });
+  }
+});
+
+// Enforce GET method only for exercise-library status.
+app.all('/api/v1/exercise-library/status', (req, res) => {
+  res.status(405).json({
+    error: {
+      code: 'METHOD_NOT_ALLOWED',
+      message: 'Method not allowed. Use GET.'
+    }
+  });
+});
+
+// 3. GET /api/v1/exercise-library
+// Bounded response for GPT Actions. Defaults to 50 records and never returns
+// more than 50 exercises in one response.
+app.get('/api/v1/exercise-library', authenticateApiKey, async (req, res) => {
+  try {
+    const userId = res.locals.authorizedUid;
+    if (!userId) {
+      res.status(403).json({
+        error: {
+          code: 'UNAUTHORIZED',
+          message: 'Not authorized for this operation.'
+        }
+      });
+      return;
+    }
+
+    const rawLimit = Array.isArray(req.query.limit)
+      ? req.query.limit[0]
+      : req.query.limit;
+    const parsedLimit =
+      typeof rawLimit === 'string'
+        ? Number.parseInt(rawLimit, 10)
+        : 50;
+
+    if (
+      !Number.isInteger(parsedLimit) ||
+      parsedLimit < 1 ||
+      parsedLimit > 50
+    ) {
+      res.status(400).json({
+        error: {
+          code: 'INVALID_REQUEST',
+          message: 'limit must be an integer from 1 through 50.'
+        }
+      });
+      return;
+    }
+
+    const cursor =
+      typeof req.query.cursor === 'string'
+        ? req.query.cursor.trim()
+        : '';
+
+    const exerciseIdsParam =
+      typeof req.query.exerciseIds === 'string'
+        ? req.query.exerciseIds
+        : '';
+
+    const requestedExerciseIds = exerciseIdsParam
+      .split(',')
+      .map(value => value.trim())
+      .filter(Boolean);
+
+    if (requestedExerciseIds.length > 50) {
+      res.status(400).json({
+        error: {
+          code: 'INVALID_REQUEST',
+          message: 'exerciseIds may contain at most 50 IDs.'
+        }
+      });
+      return;
+    }
+
+    const service = new CoachingContextService(db);
+    const allExercises = await service.getExerciseLibrary(userId);
+    const exerciseAlternatives = await service.getExerciseAlternatives();
+
+    const catalogVersions = [
+      ...new Set(allExercises.map(exercise => exercise.catalogVersion))
+    ];
+
+    if (catalogVersions.length > 1) {
+      throw new Error(
+        `Exercise library contains mixed catalog versions: ${catalogVersions.join(', ')}`
+      );
+    }
+
+    let candidateExercises = allExercises;
+
+    if (requestedExerciseIds.length > 0) {
+      const byId = new Map(
+        allExercises.map(exercise => [exercise.exerciseId, exercise])
+      );
+      candidateExercises = requestedExerciseIds
+        .map(exerciseId => byId.get(exerciseId))
+        .filter(
+          (exercise): exercise is NonNullable<typeof exercise> =>
+            exercise !== undefined
+        );
+    } else if (cursor !== '') {
+      const cursorIndex = allExercises.findIndex(
+        exercise => exercise.exerciseId === cursor
+      );
+
+      if (cursorIndex < 0) {
+        res.status(400).json({
+          error: {
+            code: 'INVALID_REQUEST',
+            message: 'cursor must match a current exerciseId.'
+          }
+        });
+        return;
+      }
+
+      candidateExercises = allExercises.slice(cursorIndex + 1);
+    }
+
+    const exercises = candidateExercises.slice(0, parsedLimit);
+    const hasMore =
+      requestedExerciseIds.length === 0 &&
+      candidateExercises.length > exercises.length;
+    const nextCursor =
+      hasMore && exercises.length > 0
+        ? exercises[exercises.length - 1].exerciseId
+        : null;
+
     const response: ExerciseLibraryResponse = {
       schemaVersion: '1.1',
       generatedAt: new Date().toISOString(),
@@ -171,9 +395,13 @@ app.get('/api/v1/exercise-library', authenticateApiKey, async (req, res) => {
           catalogVersions.length === 1
             ? catalogVersions[0]
             : null,
-        totalExercises: exercises.length,
+        totalExercises: allExercises.length,
         totalAlternatives: exerciseAlternatives.length,
-        activeOnly: true,
+        returnedExercises: exercises.length,
+        limit: parsedLimit,
+        hasMore,
+        nextCursor,
+        activeOnly: true
       }
     };
 

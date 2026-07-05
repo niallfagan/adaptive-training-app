@@ -535,6 +535,52 @@ async function runE2ETests() {
       !('exerciseTier' in libData.exercises[0]),
       'Unapproved legacy fields are excluded from the API response'
     );
+    assert(
+      libData.metadata.returnedExercises === 1,
+      'Exercise-library reports returned exercise count'
+    );
+    assert(
+      libData.metadata.limit === 50,
+      'Exercise-library default page limit is 50'
+    );
+    assert(
+      libData.metadata.hasMore === false &&
+        libData.metadata.nextCursor === null,
+      'Single-record exercise library reports no next page'
+    );
+
+    const resLibStatus = await makeRequest(
+      'GET',
+      '/api/v1/exercise-library/status',
+      { 'Authorization': 'Bearer test-coaching-secret-key' }
+    );
+    assert(
+      resLibStatus.status === 200,
+      'Successfully fetched compact exercise-library status endpoint'
+    );
+    const libStatusData = JSON.parse(resLibStatus.body);
+    assert(
+      libStatusData.schemaVersion === '1.1',
+      'Exercise-library status schemaVersion is 1.1'
+    );
+    assert(
+      libStatusData.metadata.catalogVersion === '1.1' &&
+        libStatusData.metadata.totalExercises === 1,
+      'Exercise-library status reports catalog version and total'
+    );
+    assert(
+      libStatusData.validation.requiredEquipmentIdsStructured === true,
+      'Exercise-library status validates structured equipment arrays'
+    );
+    assert(
+      libStatusData.validation.legacyFieldsPresent === false,
+      'Exercise-library status confirms legacy fields are absent'
+    );
+    assert(
+      libStatusData.sampleExercises.length === 1 &&
+        libStatusData.sampleExercises[0].exerciseId === 'EX001',
+      'Exercise-library status returns compact exercise samples'
+    );
 
     // Verify Placeholders are null
     assert(data.coachingContext === null, 'coachingContext placeholder is set to null');
@@ -601,6 +647,24 @@ async function runE2ETests() {
     assert(emptyLibData.exercises.length === 0, 'Handles absent exercise library safely returning empty array');
     assert(emptyLibData.exerciseAlternatives.length === 0, 'Handles absent alternatives safely returning empty array');
     assert(emptyLibData.metadata.catalogVersion === null, 'Empty library reports null catalog version');
+    assert(emptyLibData.metadata.returnedExercises === 0, 'Empty library reports zero returned exercises');
+    assert(emptyLibData.metadata.hasMore === false, 'Empty library reports no additional page');
+
+    const resLibStatusEmpty = await makeRequest(
+      'GET',
+      '/api/v1/exercise-library/status',
+      { 'Authorization': 'Bearer test-coaching-secret-key' }
+    );
+    assert(
+      resLibStatusEmpty.status === 200,
+      'Returns 200 OK for compact status when database is empty'
+    );
+    const emptyStatusData = JSON.parse(resLibStatusEmpty.body);
+    assert(
+      emptyStatusData.metadata.totalExercises === 0 &&
+        emptyStatusData.sampleExercises.length === 0,
+      'Compact status handles an empty catalog safely'
+    );
 
     // Test a workout with no exercises and exercise with no sets
     mockDbStore['users/user-123-uid'] = { timezone: 'America/Los_Angeles' };
