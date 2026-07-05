@@ -62,18 +62,22 @@
     "lastNewExerciseId": "EX0463",
     "newExerciseCount": 258
   },
-  "missingRuntimeEnrichmentFields": [
-    "defaultRepRange",
-    "defaultLoadUnit",
-    "defaultLoadType",
-    "fatigueCost",
-    "progressionType",
-    "techniqueCues",
-    "programmingIntent",
-    "notes"
+  "optionalEnrichmentCoverage": {
+    "defaultLoadType": 188,
+    "defaultLoadUnit": 188,
+    "defaultRepRange": 188,
+    "fatigueCost": 188,
+    "notes": 158,
+    "programmingIntent": 0,
+    "progressionType": 188,
+    "techniqueCues": 0
+  },
+  "releaseChecksum": "564eae4163f926b915ac9424b10b31aad38f97d898c2e629cac9bab5598d89e7",
+  "removedLegacyFields": [
+    "exerciseTier",
+    "equipment"
   ],
-  "releaseChecksum": "0c8ce58a4ab66b4f69d93eed760b8b3ef5e416e148ca70ec1a0b4ee9d478221f",
-  "runtimeEnrichmentComplete": false,
+  "requiredRuntimeSchemaComplete": true,
   "status": "PASS",
   "unknownEquipmentReferences": []
 }

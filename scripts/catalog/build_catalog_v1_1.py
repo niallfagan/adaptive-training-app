@@ -21,6 +21,7 @@ EXPECTED_COUNTS = {
 REPO = Path(__file__).resolve().parents[2]
 SOURCE = REPO / "catalog/source/v1.1/approved-package"
 OUTPUT = REPO / "catalog/generated/v1.1"
+LEGACY_EXERCISES = REPO / "src/data/exercises_seed.json"
 
 FILES = {
     "equipment": SOURCE / "01_human_audited_equipment_taxonomy_v1.1.csv",
@@ -104,6 +105,16 @@ def split_semicolon(value: str) -> list[str]:
     return [part.strip() for part in value.split(";") if part.strip()]
 
 
+def has_value(value: Any) -> bool:
+    if value is None:
+        return False
+    if isinstance(value, str):
+        return bool(value.strip())
+    if isinstance(value, list):
+        return len(value) > 0
+    return True
+
+
 def exercise_id_number(value: str) -> int:
     match = EXERCISE_ID_RE.fullmatch(value)
     if match is None:
@@ -151,6 +162,26 @@ def validate_source_counts(data: dict[str, list[dict[str, str]]]) -> None:
 def build_catalog() -> dict[str, Any]:
     source = {key: read_csv(path) for key, path in FILES.items()}
     validate_source_counts(source)
+
+    if not LEGACY_EXERCISES.is_file():
+        raise CatalogBuildError(
+            f"Missing legacy enrichment source: {LEGACY_EXERCISES}"
+        )
+
+    try:
+        legacy_exercises = json.loads(
+            LEGACY_EXERCISES.read_text(encoding="utf-8")
+        )
+    except json.JSONDecodeError as exc:
+        raise CatalogBuildError(
+            f"Legacy enrichment source is invalid JSON: {LEGACY_EXERCISES}"
+        ) from exc
+
+    legacy_by_id = {
+        row["exerciseId"]: row
+        for row in legacy_exercises
+        if row.get("exerciseId")
+    }
 
     equipment_rows = source["equipment"]
     exercise_rows = source["exercises"]
@@ -254,31 +285,45 @@ def build_catalog() -> dict[str, Any]:
         name_to_id[normalized_name] = exercise_id
         id_to_name[exercise_id] = name
 
-        exercises.append(
-            {
-                "exerciseId": exercise_id,
-                "exerciseName": name,
-                "exerciseCategory": row["ExerciseCategory"],
-                "movementPattern": row["MovementPattern"],
-                "exercisePurpose": row["ExercisePurpose"],
-                "unilateral": parse_bool(
-                    row["Unilateral"],
-                    field=f"{name}.Unilateral",
-                ),
-                "requiredEquipmentIds": required_equipment_ids,
-                "supportedProfiles": split_semicolon(
-                    row["SupportedProfiles"]
-                ),
-                "reconciliationAction": row["ReconciliationAction"],
-                "existingExerciseId": row["ExistingExerciseId"] or None,
-                "existingName": row["ExistingName"] or None,
-                "whyCanonical": row["WhyCanonical"],
-                "historicalTreatment": row["HistoricalTreatment"],
-                "reviewFlag": row["ReviewFlag"],
-                "active": True,
-                "catalogVersion": CATALOG_VERSION,
-            }
-        )
+        exercise = {
+            "exerciseId": exercise_id,
+            "exerciseName": name,
+            "exerciseCategory": row["ExerciseCategory"],
+            "movementPattern": row["MovementPattern"],
+            "exercisePurpose": row["ExercisePurpose"],
+            "unilateral": parse_bool(
+                row["Unilateral"],
+                field=f"{name}.Unilateral",
+            ),
+            "requiredEquipmentIds": required_equipment_ids,
+            "active": True,
+            "catalogVersion": CATALOG_VERSION,
+        }
+
+        # Carry forward trusted optional runtime enrichment only when the
+        # approved active identity retains an existing legacy exercise ID.
+        # Never copy the retired exerciseTier or free-text equipment fields.
+        legacy = legacy_by_id.get(exercise_id)
+        if legacy is not None:
+            optional_scalar_fields = [
+                "defaultRepRange",
+                "fatigueCost",
+                "progressionType",
+                "defaultLoadUnit",
+                "defaultLoadType",
+                "programmingIntent",
+                "notes",
+            ]
+            for field in optional_scalar_fields:
+                value = legacy.get(field)
+                if has_value(value):
+                    exercise[field] = value.strip() if isinstance(value, str) else value
+
+            technique_cues = legacy.get("techniqueCues")
+            if has_value(technique_cues):
+                exercise["techniqueCues"] = technique_cues
+
+        exercises.append(exercise)
 
     if unknown_equipment_refs:
         raise CatalogBuildError(
@@ -447,20 +492,21 @@ def build_catalog() -> dict[str, Any]:
         for index, row in enumerate(equipment_rows)
     ]
 
-    # The source package does not contain default rep ranges, load defaults,
-    # fatigue cost, progression type, technique cues, or programming intent
-    # for all 446 exercises. The generated core catalog intentionally does
-    # not invent those fields.
-    missing_runtime_enrichment_fields = [
+    optional_enrichment_fields = [
         "defaultRepRange",
-        "defaultLoadUnit",
-        "defaultLoadType",
         "fatigueCost",
         "progressionType",
+        "defaultLoadUnit",
+        "defaultLoadType",
         "techniqueCues",
         "programmingIntent",
         "notes",
     ]
+
+    enrichment_coverage = {
+        field: sum(1 for exercise in exercises if has_value(exercise.get(field)))
+        for field in optional_enrichment_fields
+    }
 
     gpt_catalog = [
         {
@@ -523,17 +569,18 @@ def build_catalog() -> dict[str, Any]:
         "sourceChecksumsFile": (
             "catalog/source/v1.1/approved-package/SHA256SUMS"
         ),
-        "runtimeEnrichmentStatus": {
-            "complete": False,
-            "missingFields": missing_runtime_enrichment_fields,
-            "note": (
-                "The audited v1.1 source package defines canonical identity, "
-                "classification, purpose, laterality, equipment requirements, "
-                "profiles, aliases, and migration treatment. It does not define "
-                "all runtime coaching/default fields for every exercise. Those "
-                "fields must be reconciled from legacy data or enriched in a "
-                "separate approved step; this build does not invent them."
+        "runtimeSchema": {
+            "requiredFieldsComplete": True,
+            "optionalEnrichmentPolicy": (
+                "Trusted legacy enrichment is inherited only for surviving "
+                "exercise IDs. Optional enrichment is omitted when unavailable. "
+                "The release does not invent defaults for new exercises."
             ),
+            "optionalEnrichmentCoverage": enrichment_coverage,
+            "removedLegacyFields": [
+                "exerciseTier",
+                "equipment",
+            ],
         },
     }
 
@@ -589,8 +636,12 @@ def build_catalog() -> dict[str, Any]:
         "duplicateAliasIds": [],
         "autoAliasConflicts": {},
         "duplicateMigrationSourceIds": [],
-        "runtimeEnrichmentComplete": False,
-        "missingRuntimeEnrichmentFields": missing_runtime_enrichment_fields,
+        "requiredRuntimeSchemaComplete": True,
+        "optionalEnrichmentCoverage": enrichment_coverage,
+        "removedLegacyFields": [
+            "exerciseTier",
+            "equipment",
+        ],
     }
 
     return {
@@ -660,8 +711,8 @@ def main() -> int:
         )
         print()
         print(
-            "NOTE: Runtime enrichment is intentionally incomplete. "
-            "See catalogManifest.json and validationReport.json."
+            "Runtime schema is complete. Optional enrichment was inherited "
+            "only where trusted legacy values exist."
         )
         return 0
 

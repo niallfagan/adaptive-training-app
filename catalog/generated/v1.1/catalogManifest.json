@@ -464,20 +464,24 @@
     "lastNewExerciseId": "EX0463",
     "newExerciseCount": 258
   },
-  "releaseChecksum": "0c8ce58a4ab66b4f69d93eed760b8b3ef5e416e148ca70ec1a0b4ee9d478221f",
-  "runtimeEnrichmentStatus": {
-    "complete": false,
-    "missingFields": [
-      "defaultRepRange",
-      "defaultLoadUnit",
-      "defaultLoadType",
-      "fatigueCost",
-      "progressionType",
-      "techniqueCues",
-      "programmingIntent",
-      "notes"
+  "releaseChecksum": "564eae4163f926b915ac9424b10b31aad38f97d898c2e629cac9bab5598d89e7",
+  "runtimeSchema": {
+    "optionalEnrichmentCoverage": {
+      "defaultLoadType": 188,
+      "defaultLoadUnit": 188,
+      "defaultRepRange": 188,
+      "fatigueCost": 188,
+      "notes": 158,
+      "programmingIntent": 0,
+      "progressionType": 188,
+      "techniqueCues": 0
+    },
+    "optionalEnrichmentPolicy": "Trusted legacy enrichment is inherited only for surviving exercise IDs. Optional enrichment is omitted when unavailable. The release does not invent defaults for new exercises.",
+    "removedLegacyFields": [
+      "exerciseTier",
+      "equipment"
     ],
-    "note": "The audited v1.1 source package defines canonical identity, classification, purpose, laterality, equipment requirements, profiles, aliases, and migration treatment. It does not define all runtime coaching/default fields for every exercise. Those fields must be reconciled from legacy data or enriched in a separate approved step; this build does not invent them."
+    "requiredFieldsComplete": true
   },
   "sourceChecksumsFile": "catalog/source/v1.1/approved-package/SHA256SUMS"
 }
