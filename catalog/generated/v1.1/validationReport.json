@@ -57,9 +57,9 @@
   },
   "idAllocation": {
     "existingExerciseCount": 188,
-    "firstNewExerciseId": "EX0204",
-    "highestExistingExerciseId": "EX0203",
-    "lastNewExerciseId": "EX0461",
+    "firstNewExerciseId": "EX0206",
+    "highestReservedLegacyExerciseId": "EX0205",
+    "lastNewExerciseId": "EX0463",
     "newExerciseCount": 258
   },
   "missingRuntimeEnrichmentFields": [
@@ -72,7 +72,7 @@
     "programmingIntent",
     "notes"
   ],
-  "releaseChecksum": "df6a95ef4808fe95e34ba067ffa09ee275240f9398c6d048c23c8148cce561f6",
+  "releaseChecksum": "0c8ce58a4ab66b4f69d93eed760b8b3ef5e416e148ca70ec1a0b4ee9d478221f",
   "runtimeEnrichmentComplete": false,
   "status": "PASS",
   "unknownEquipmentReferences": []

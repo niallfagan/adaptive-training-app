@@ -15,7 +15,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A8F7D39CEEC1FBEC",
+    "aliasId": "ALIAS_82CCA82E499C66BE",
     "aliasText": "A March",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -25,7 +25,7 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "A-March",
-    "targetExerciseId": "EX0208"
+    "targetExerciseId": "EX0210"
   },
   {
     "active": true,
@@ -43,7 +43,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_0A8332C67EEE58FC",
+    "aliasId": "ALIAS_12321DCBBDB7852A",
     "aliasText": "adductor",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -53,7 +53,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Copenhagen Plank Regression",
-    "targetExerciseId": "EX0263"
+    "targetExerciseId": "EX0265"
   },
   {
     "active": true,
@@ -71,7 +71,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_ADFC17BF55CFF29B",
+    "aliasId": "ALIAS_155E93038DAC5171",
     "aliasText": "adductor stretch",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -81,7 +81,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Butterfly Stretch",
-    "targetExerciseId": "EX0252"
+    "targetExerciseId": "EX0254"
   },
   {
     "active": true,
@@ -127,7 +127,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C924C4905DF1BF5F",
+    "aliasId": "ALIAS_7E1A851947434D89",
     "aliasText": "ankle",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -137,7 +137,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Tibialis Raise Isometric",
-    "targetExerciseId": "EX0441"
+    "targetExerciseId": "EX0443"
   },
   {
     "active": true,
@@ -155,7 +155,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_AABA754530B31C4A",
+    "aliasId": "ALIAS_5EFD513BE6FD6397",
     "aliasText": "anti-rotation",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -165,7 +165,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Band Pallof Press",
-    "targetExerciseId": "EX0220"
+    "targetExerciseId": "EX0222"
   },
   {
     "active": true,
@@ -183,7 +183,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_33DE4C62E66A8B8E",
+    "aliasId": "ALIAS_C4347E981F388A0E",
     "aliasText": "arm circle",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -193,11 +193,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Arm Circle",
-    "targetExerciseId": "EX0211"
+    "targetExerciseId": "EX0213"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A1FA6580A50C10C2",
+    "aliasId": "ALIAS_03BC5CD06750B385",
     "aliasText": "Arnold Dumbbell Press",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -207,11 +207,11 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Arnold Press",
-    "targetExerciseId": "EX0212"
+    "targetExerciseId": "EX0214"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_1C9E76EC9A278C96",
+    "aliasId": "ALIAS_6FA249DDAB919DF1",
     "aliasText": "Assisted Split Squat",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -221,11 +221,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Supported Split Squat",
-    "targetExerciseId": "EX0435"
+    "targetExerciseId": "EX0437"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_34B368697899512D",
+    "aliasId": "ALIAS_3AE500A26E116FE9",
     "aliasText": "Back Extension",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -235,7 +235,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "45-Degree Back Extension",
-    "targetExerciseId": "EX0204"
+    "targetExerciseId": "EX0206"
   },
   {
     "active": true,
@@ -267,7 +267,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_707790F93AE0BE19",
+    "aliasId": "ALIAS_FC9049452E39EFB9",
     "aliasText": "back stretch",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -277,7 +277,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Child's Pose",
-    "targetExerciseId": "EX0261"
+    "targetExerciseId": "EX0263"
   },
   {
     "active": true,
@@ -295,7 +295,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_6772FA7122E5E5D6",
+    "aliasId": "ALIAS_20B431A944EBCC41",
     "aliasText": "balance",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -305,7 +305,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Lateral Step-Over",
-    "targetExerciseId": "EX0338"
+    "targetExerciseId": "EX0340"
   },
   {
     "active": true,
@@ -323,7 +323,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_260A93529775D4E4",
+    "aliasId": "ALIAS_890A653215C2652B",
     "aliasText": "balance",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -333,11 +333,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Leg Balance with Head Turn",
-    "targetExerciseId": "EX0406"
+    "targetExerciseId": "EX0408"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_B40B15F3309BFBCF",
+    "aliasId": "ALIAS_69170D9D8791FB4F",
     "aliasText": "balance",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -347,11 +347,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Supported Single-Leg Balance",
-    "targetExerciseId": "EX0434"
+    "targetExerciseId": "EX0436"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_52EEB58AA411EDFC",
+    "aliasId": "ALIAS_9F4C38671606B76A",
     "aliasText": "Balance Clock",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -361,11 +361,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Leg Clock Reach",
-    "targetExerciseId": "EX0408"
+    "targetExerciseId": "EX0410"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D918EBBE64D12E3F",
+    "aliasId": "ALIAS_BDD91F999355434E",
     "aliasText": "balance reach",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -375,11 +375,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Leg Clock Reach",
-    "targetExerciseId": "EX0408"
+    "targetExerciseId": "EX0410"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_CC004DD9BE5CF270",
+    "aliasId": "ALIAS_3CCDED153193BB4F",
     "aliasText": "balance walk",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -389,7 +389,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Heel-to-Toe Walk",
-    "targetExerciseId": "EX0312"
+    "targetExerciseId": "EX0314"
   },
   {
     "active": true,
@@ -533,7 +533,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E210219258B0C524",
+    "aliasId": "ALIAS_C41CF505F162E4CD",
     "aliasText": "Barbell Zercher Squat",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -543,11 +543,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Zercher Squat",
-    "targetExerciseId": "EX0461"
+    "targetExerciseId": "EX0463"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7A29BBBBF5D689D9",
+    "aliasId": "ALIAS_3CF932910BFC5FD3",
     "aliasText": "Bear-Hug Carry",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -557,7 +557,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Sandbag Bear-Hug Carry",
-    "targetExerciseId": "EX0382"
+    "targetExerciseId": "EX0384"
   },
   {
     "active": true,
@@ -589,7 +589,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_9FF8F852C64E1BC6",
+    "aliasId": "ALIAS_600BC5BC3E5A5199",
     "aliasText": "bench press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -599,11 +599,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Close-Grip Bench Press",
-    "targetExerciseId": "EX0224"
+    "targetExerciseId": "EX0226"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_6AF9317D6E12C325",
+    "aliasId": "ALIAS_F8FB3520CF7D52AE",
     "aliasText": "bench press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -613,11 +613,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Floor Press",
-    "targetExerciseId": "EX0227"
+    "targetExerciseId": "EX0229"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7BBDB38D093348FD",
+    "aliasId": "ALIAS_2011E25F03A5CBBC",
     "aliasText": "bike",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -627,11 +627,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Air Bike",
-    "targetExerciseId": "EX0210"
+    "targetExerciseId": "EX0212"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D821A8542B90E5E3",
+    "aliasId": "ALIAS_0DA2007BFA04C286",
     "aliasText": "bike",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -641,7 +641,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Indoor Cycling Trainer",
-    "targetExerciseId": "EX0320"
+    "targetExerciseId": "EX0322"
   },
   {
     "active": true,
@@ -659,7 +659,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_33E7205A04773BA5",
+    "aliasId": "ALIAS_69F0D5DD1593EB78",
     "aliasText": "Bike Trainer Ride",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -669,7 +669,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Indoor Cycling Trainer",
-    "targetExerciseId": "EX0320"
+    "targetExerciseId": "EX0322"
   },
   {
     "active": true,
@@ -701,7 +701,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2F548946F34058C5",
+    "aliasId": "ALIAS_1BA5C8A93B4363DA",
     "aliasText": "Box Squat",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -711,11 +711,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Box Squat",
-    "targetExerciseId": "EX0223"
+    "targetExerciseId": "EX0225"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_28B4FD84712C1EC1",
+    "aliasId": "ALIAS_A66CA1168C876439",
     "aliasText": "breathing",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -725,7 +725,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "90/90 Breathing",
-    "targetExerciseId": "EX0206"
+    "targetExerciseId": "EX0208"
   },
   {
     "active": true,
@@ -771,7 +771,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_51413D198A880A6C",
+    "aliasId": "ALIAS_6506CE14F3FFE3FC",
     "aliasText": "bridge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -781,7 +781,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Glute Bridge March",
-    "targetExerciseId": "EX0303"
+    "targetExerciseId": "EX0305"
   },
   {
     "active": true,
@@ -827,7 +827,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_B52BEE2148F22921",
+    "aliasId": "ALIAS_1A68AFDA50AE28EB",
     "aliasText": "Butt Kicks",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -837,7 +837,7 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Butt-Kick March",
-    "targetExerciseId": "EX0251"
+    "targetExerciseId": "EX0253"
   },
   {
     "active": true,
@@ -953,7 +953,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E8885AFC16C16268",
+    "aliasId": "ALIAS_AE7D8611831E8F8B",
     "aliasText": "calf",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -963,7 +963,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Calf Raise Isometric",
-    "targetExerciseId": "EX0257"
+    "targetExerciseId": "EX0259"
   },
   {
     "active": true,
@@ -981,7 +981,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_4D907F00F36BF98E",
+    "aliasId": "ALIAS_93935656D2ABDD28",
     "aliasText": "calf raise",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -991,11 +991,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Standing Calf Raise",
-    "targetExerciseId": "EX0291"
+    "targetExerciseId": "EX0293"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E3D8F65B01D19788",
+    "aliasId": "ALIAS_7FC3D499BEABF55F",
     "aliasText": "calf raise",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1005,11 +1005,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Leg-Press Calf Raise",
-    "targetExerciseId": "EX0342"
+    "targetExerciseId": "EX0344"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_22DCF150CBB6AFA6",
+    "aliasId": "ALIAS_E04C7BFACA78DC0D",
     "aliasText": "calf raise",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1019,7 +1019,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Seated Calf Raise Machine",
-    "targetExerciseId": "EX0385"
+    "targetExerciseId": "EX0387"
   },
   {
     "active": true,
@@ -1037,7 +1037,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2582129A0258700F",
+    "aliasId": "ALIAS_4803296B2726E197",
     "aliasText": "calf raise",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1047,7 +1047,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Leg Calf Raise",
-    "targetExerciseId": "EX0407"
+    "targetExerciseId": "EX0409"
   },
   {
     "active": true,
@@ -1065,7 +1065,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A04214E26617E901",
+    "aliasId": "ALIAS_A331707E5AA9FF52",
     "aliasText": "calf raise",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1075,7 +1075,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Standing Calf Raise Machine",
-    "targetExerciseId": "EX0429"
+    "targetExerciseId": "EX0431"
   },
   {
     "active": true,
@@ -1135,7 +1135,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D7D9481EDE7CA92A",
+    "aliasId": "ALIAS_5DAFE25F5F941273",
     "aliasText": "carry",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1145,11 +1145,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Double-Kettlebell Front-Rack Carry",
-    "targetExerciseId": "EX0270"
+    "targetExerciseId": "EX0272"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_6CA058B3BD29CD27",
+    "aliasId": "ALIAS_F222CB33703D2B70",
     "aliasText": "carry",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1159,7 +1159,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Double-Kettlebell Overhead Carry",
-    "targetExerciseId": "EX0271"
+    "targetExerciseId": "EX0273"
   },
   {
     "active": true,
@@ -1177,7 +1177,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5DAE72B737BB39C4",
+    "aliasId": "ALIAS_C46737DEE58574CF",
     "aliasText": "carry",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1187,7 +1187,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Front-Rack Carry",
-    "targetExerciseId": "EX0278"
+    "targetExerciseId": "EX0280"
   },
   {
     "active": true,
@@ -1233,7 +1233,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2E4BCA5E52921A7E",
+    "aliasId": "ALIAS_61550CE1B3BBFDB8",
     "aliasText": "carry",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1243,11 +1243,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Sandbag Bear-Hug Carry",
-    "targetExerciseId": "EX0382"
+    "targetExerciseId": "EX0384"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_DC2C5BD340164AE5",
+    "aliasId": "ALIAS_29D2B80EA1B02DD2",
     "aliasText": "carry",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1257,11 +1257,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Sandbag Front-Rack Carry",
-    "targetExerciseId": "EX0383"
+    "targetExerciseId": "EX0385"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D2658BCC5858C7EE",
+    "aliasId": "ALIAS_2B7DA7DFB8A3694F",
     "aliasText": "carry",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1271,11 +1271,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Arm Dumbbell Overhead Carry",
-    "targetExerciseId": "EX0399"
+    "targetExerciseId": "EX0401"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_8C1CB7274D80DA9F",
+    "aliasId": "ALIAS_52C59F5051A227CC",
     "aliasText": "carry",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1285,7 +1285,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Arm Kettlebell Front-Rack Carry",
-    "targetExerciseId": "EX0402"
+    "targetExerciseId": "EX0404"
   },
   {
     "active": true,
@@ -1303,7 +1303,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_950D65E862D9E40B",
+    "aliasId": "ALIAS_6A5FDFDF00F10E6E",
     "aliasText": "carry",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1313,7 +1313,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Trap-Bar Farmer Carry",
-    "targetExerciseId": "EX0445"
+    "targetExerciseId": "EX0447"
   },
   {
     "active": true,
@@ -1331,7 +1331,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_DA695284153F0B81",
+    "aliasId": "ALIAS_F4B9BDA4FC831DF7",
     "aliasText": "CARs",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1341,11 +1341,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Hip CARs",
-    "targetExerciseId": "EX0317"
+    "targetExerciseId": "EX0319"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_BE6F8E8023D62654",
+    "aliasId": "ALIAS_68F8533353DB3567",
     "aliasText": "CARs",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1355,7 +1355,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Neck CARs",
-    "targetExerciseId": "EX0357"
+    "targetExerciseId": "EX0359"
   },
   {
     "active": true,
@@ -1415,7 +1415,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_22EA6378935C86DD",
+    "aliasId": "ALIAS_B4912C7024A27A0F",
     "aliasText": "chair squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1425,7 +1425,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Chair Sit-to-Stand",
-    "targetExerciseId": "EX0260"
+    "targetExerciseId": "EX0262"
   },
   {
     "active": true,
@@ -1485,7 +1485,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D3BA00317309B233",
+    "aliasId": "ALIAS_3D82708576E739DB",
     "aliasText": "chest press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1495,7 +1495,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Floor Press",
-    "targetExerciseId": "EX0274"
+    "targetExerciseId": "EX0276"
   },
   {
     "active": true,
@@ -1513,7 +1513,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_9C91BFC2FEEF18F1",
+    "aliasId": "ALIAS_637B50B0780BAC1A",
     "aliasText": "chest press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1523,11 +1523,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Kettlebell Floor Press",
-    "targetExerciseId": "EX0322"
+    "targetExerciseId": "EX0324"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_8574656C2CEAEB74",
+    "aliasId": "ALIAS_A6BE86FEB5C9BDD3",
     "aliasText": "chest press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1537,11 +1537,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Landmine Floor Press",
-    "targetExerciseId": "EX0329"
+    "targetExerciseId": "EX0331"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_B59BD315034D9683",
+    "aliasId": "ALIAS_9DDCDFA711495EE2",
     "aliasText": "chest press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1551,11 +1551,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Plate-Loaded Chest Press",
-    "targetExerciseId": "EX0365"
+    "targetExerciseId": "EX0367"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_EB2B563C9D99544A",
+    "aliasId": "ALIAS_429A491316E32C75",
     "aliasText": "chest press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1565,11 +1565,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Selectorized Chest Press",
-    "targetExerciseId": "EX0389"
+    "targetExerciseId": "EX0391"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_12CC7BAC1E8BF7B1",
+    "aliasId": "ALIAS_8AFF41BA50A09BE2",
     "aliasText": "chest press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1579,11 +1579,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Arm Cable Chest Press",
-    "targetExerciseId": "EX0397"
+    "targetExerciseId": "EX0399"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_ABE105C76AC9C630",
+    "aliasId": "ALIAS_0F957CBE23CF007A",
     "aliasText": "chest press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1593,11 +1593,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Arm Dumbbell Bench Press",
-    "targetExerciseId": "EX0398"
+    "targetExerciseId": "EX0400"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_96CC846F728CE143",
+    "aliasId": "ALIAS_06E113D6EF309AC0",
     "aliasText": "chest press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1607,7 +1607,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Arm Kettlebell Floor Press",
-    "targetExerciseId": "EX0401"
+    "targetExerciseId": "EX0403"
   },
   {
     "active": true,
@@ -1779,7 +1779,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C29C2FAAB8CB88FA",
+    "aliasId": "ALIAS_861A4C461A75614C",
     "aliasText": "Close Grip Push-Up",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -1789,7 +1789,7 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Close-Grip Push-Up",
-    "targetExerciseId": "EX0262"
+    "targetExerciseId": "EX0264"
   },
   {
     "active": true,
@@ -1877,7 +1877,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_6AEBEE088237B07F",
+    "aliasId": "ALIAS_6B55C05A52AFB85E",
     "aliasText": "core",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1887,7 +1887,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Body Saw",
-    "targetExerciseId": "EX0247"
+    "targetExerciseId": "EX0249"
   },
   {
     "active": true,
@@ -1905,7 +1905,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_186CDE86BDF4974A",
+    "aliasId": "ALIAS_71CE70F01505C4C9",
     "aliasText": "core",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -1915,7 +1915,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Captain's Chair Knee Raise",
-    "targetExerciseId": "EX0258"
+    "targetExerciseId": "EX0260"
   },
   {
     "active": true,
@@ -2003,7 +2003,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_6F1102E44EE72EA3",
+    "aliasId": "ALIAS_3B3B1CF1C1C9E9FA",
     "aliasText": "core",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2013,7 +2013,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Machine Ab Crunch",
-    "targetExerciseId": "EX0345"
+    "targetExerciseId": "EX0347"
   },
   {
     "active": true,
@@ -2045,20 +2045,6 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_4D8E38A72618A44E",
-    "aliasText": "core",
-    "aliasType": "Search Term",
-    "autoResolve": false,
-    "catalogVersion": "1.1",
-    "normalizedAlias": "core",
-    "notes": "",
-    "reviewFlag": "No Review",
-    "source": "First-principles reconstruction",
-    "targetCanonicalName": "Reverse Crunch",
-    "targetExerciseId": "EX0377"
-  },
-  {
-    "active": true,
     "aliasId": "ALIAS_74C62173214C21F1",
     "aliasText": "core",
     "aliasType": "Search Term",
@@ -2068,8 +2054,22 @@
     "notes": "",
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
-    "targetCanonicalName": "RKC Plank",
+    "targetCanonicalName": "Reverse Crunch",
     "targetExerciseId": "EX0379"
+  },
+  {
+    "active": true,
+    "aliasId": "ALIAS_B4775A1632EF8B06",
+    "aliasText": "core",
+    "aliasType": "Search Term",
+    "autoResolve": false,
+    "catalogVersion": "1.1",
+    "normalizedAlias": "core",
+    "notes": "",
+    "reviewFlag": "No Review",
+    "source": "First-principles reconstruction",
+    "targetCanonicalName": "RKC Plank",
+    "targetExerciseId": "EX0381"
   },
   {
     "active": true,
@@ -2087,7 +2087,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_EFFB0A3A8A6A4D9F",
+    "aliasId": "ALIAS_D8F9542B2DFA8E67",
     "aliasText": "core",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2097,11 +2097,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Sit-Up",
-    "targetExerciseId": "EX0413"
+    "targetExerciseId": "EX0415"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FAB234FA20BE2CE3",
+    "aliasId": "ALIAS_F998200788E44544",
     "aliasText": "core",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2111,11 +2111,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Stability-Ball Rollout",
-    "targetExerciseId": "EX0426"
+    "targetExerciseId": "EX0428"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2A7CD17DBE796C75",
+    "aliasId": "ALIAS_31F66CA026F2849A",
     "aliasText": "core",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2125,11 +2125,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Suitcase March",
-    "targetExerciseId": "EX0431"
+    "targetExerciseId": "EX0433"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_8E68F47D8D0F080F",
+    "aliasId": "ALIAS_2CE34F81D06670D3",
     "aliasText": "core",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2139,7 +2139,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Suspension-Trainer Fall-Out",
-    "targetExerciseId": "EX0436"
+    "targetExerciseId": "EX0438"
   },
   {
     "active": true,
@@ -2157,7 +2157,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D5A025DF30645C07",
+    "aliasId": "ALIAS_32E1C36B69C2420E",
     "aliasText": "core",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2167,11 +2167,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "V-Up",
-    "targetExerciseId": "EX0450"
+    "targetExerciseId": "EX0452"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FB1F7AEDDD825263",
+    "aliasId": "ALIAS_8D94A5D104333F6F",
     "aliasText": "cossack",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2181,11 +2181,11 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Cossack Squat",
-    "targetExerciseId": "EX0264"
+    "targetExerciseId": "EX0266"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2E44175CC2AD9F93",
+    "aliasId": "ALIAS_3C5E19A5C646787C",
     "aliasText": "Cossack Squat Mobility",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2195,7 +2195,7 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Cossack Squat",
-    "targetExerciseId": "EX0264"
+    "targetExerciseId": "EX0266"
   },
   {
     "active": true,
@@ -2227,7 +2227,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_F1A3066DAB9C1828",
+    "aliasId": "ALIAS_E225A6A575D961F7",
     "aliasText": "crawl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2237,11 +2237,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Lateral Bear Crawl",
-    "targetExerciseId": "EX0332"
+    "targetExerciseId": "EX0334"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_57B1D269CB646AC1",
+    "aliasId": "ALIAS_6248A1600D3D78C8",
     "aliasText": "curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2251,11 +2251,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Band Curl",
-    "targetExerciseId": "EX0218"
+    "targetExerciseId": "EX0220"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_B904E97F326AA039",
+    "aliasId": "ALIAS_FAA43028F90E0ADA",
     "aliasText": "curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2265,11 +2265,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Curl",
-    "targetExerciseId": "EX0225"
+    "targetExerciseId": "EX0227"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_1965D86E776E06A3",
+    "aliasId": "ALIAS_8ABDB7982C20CA03",
     "aliasText": "curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2279,11 +2279,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Cable Curl",
-    "targetExerciseId": "EX0253"
+    "targetExerciseId": "EX0255"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_1AABB9CB77EE1251",
+    "aliasId": "ALIAS_AD4D49F22AB0BC3A",
     "aliasText": "curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2293,11 +2293,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Biceps Curl",
-    "targetExerciseId": "EX0273"
+    "targetExerciseId": "EX0275"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_B6EA469C4F4366C1",
+    "aliasId": "ALIAS_300FCEA45CF882B3",
     "aliasText": "curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2307,11 +2307,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Hammer Curl",
-    "targetExerciseId": "EX0280"
+    "targetExerciseId": "EX0282"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7CDB5ABB0F3DA45F",
+    "aliasId": "ALIAS_2D8716484B2EB618",
     "aliasText": "curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2321,7 +2321,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Preacher Curl",
-    "targetExerciseId": "EX0371"
+    "targetExerciseId": "EX0373"
   },
   {
     "active": true,
@@ -2353,7 +2353,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E0F65F3DAF2FDECC",
+    "aliasId": "ALIAS_D58FE02B981A953C",
     "aliasText": "DB Biceps Curl",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2363,7 +2363,7 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Biceps Curl",
-    "targetExerciseId": "EX0273"
+    "targetExerciseId": "EX0275"
   },
   {
     "active": true,
@@ -2423,7 +2423,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A58D390DC7F74B5F",
+    "aliasId": "ALIAS_D47B033E6FA389E4",
     "aliasText": "DB Floor Press",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2433,11 +2433,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Floor Press",
-    "targetExerciseId": "EX0274"
+    "targetExerciseId": "EX0276"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_0786429FF7D5F12A",
+    "aliasId": "ALIAS_3C4D8F72A8A35879",
     "aliasText": "DB Fly",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2447,11 +2447,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Fly",
-    "targetExerciseId": "EX0275"
+    "targetExerciseId": "EX0277"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C81EFD61F768AD9C",
+    "aliasId": "ALIAS_6443D67F9CCC6EDF",
     "aliasText": "DB Front Raise",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2461,11 +2461,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Front Raise",
-    "targetExerciseId": "EX0276"
+    "targetExerciseId": "EX0278"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E32FCA2D60029036",
+    "aliasId": "ALIAS_12B59E707E730AB9",
     "aliasText": "DB Front Squat",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2475,11 +2475,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Front Squat",
-    "targetExerciseId": "EX0277"
+    "targetExerciseId": "EX0279"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_AC488B6C48FD97BF",
+    "aliasId": "ALIAS_31BEBED0B714ED2D",
     "aliasText": "DB Front-Rack Carry",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2489,11 +2489,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Front-Rack Carry",
-    "targetExerciseId": "EX0278"
+    "targetExerciseId": "EX0280"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C2BB9869964AC809",
+    "aliasId": "ALIAS_7D940B585E05EA23",
     "aliasText": "DB Goblet Squat",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2503,11 +2503,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Goblet Squat",
-    "targetExerciseId": "EX0279"
+    "targetExerciseId": "EX0281"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_57C25E5DE68FA1BA",
+    "aliasId": "ALIAS_DEF06C3FC89C2B5D",
     "aliasText": "DB Hammer Curl",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2517,11 +2517,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Hammer Curl",
-    "targetExerciseId": "EX0280"
+    "targetExerciseId": "EX0282"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_1152B9970AA44E9B",
+    "aliasId": "ALIAS_220311AA3AF1B699",
     "aliasText": "DB Hip Thrust",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2531,7 +2531,7 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Hip Thrust",
-    "targetExerciseId": "EX0281"
+    "targetExerciseId": "EX0283"
   },
   {
     "active": true,
@@ -2563,7 +2563,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FA903A14C0A1AB81",
+    "aliasId": "ALIAS_705E1168FE0DE50E",
     "aliasText": "DB Jump Squat",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2573,11 +2573,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Jump Squat",
-    "targetExerciseId": "EX0282"
+    "targetExerciseId": "EX0284"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_19FDDBCB8A17E357",
+    "aliasId": "ALIAS_80DF47E25DE926CF",
     "aliasText": "DB Lateral Raise",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2587,11 +2587,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Lateral Raise",
-    "targetExerciseId": "EX0283"
+    "targetExerciseId": "EX0285"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E4037491223F1777",
+    "aliasId": "ALIAS_4152093B6047BABF",
     "aliasText": "DB Overhead Carry",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -2601,7 +2601,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Arm Dumbbell Overhead Carry",
-    "targetExerciseId": "EX0399"
+    "targetExerciseId": "EX0401"
   },
   {
     "active": true,
@@ -2633,7 +2633,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E9C1CCD96A027B2D",
+    "aliasId": "ALIAS_A602D4611A5C76E3",
     "aliasText": "DB Overhead Triceps Extension",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2643,11 +2643,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Overhead Triceps Extension",
-    "targetExerciseId": "EX0284"
+    "targetExerciseId": "EX0286"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_69FDB7E460A0AA09",
+    "aliasId": "ALIAS_DD8018A7BEC6FEDF",
     "aliasText": "DB Pullover",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2657,11 +2657,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Pullover",
-    "targetExerciseId": "EX0285"
+    "targetExerciseId": "EX0287"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_579E5E820A18795E",
+    "aliasId": "ALIAS_432AD10B22E786B4",
     "aliasText": "DB Rear-Delt Fly",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2671,7 +2671,7 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Rear-Delt Fly",
-    "targetExerciseId": "EX0286"
+    "targetExerciseId": "EX0288"
   },
   {
     "active": true,
@@ -2717,7 +2717,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A1A10FE9F82A2E5E",
+    "aliasId": "ALIAS_C77E0DF0E7191DA9",
     "aliasText": "DB Reverse Wrist Curl",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2727,7 +2727,7 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Reverse Wrist Curl",
-    "targetExerciseId": "EX0287"
+    "targetExerciseId": "EX0289"
   },
   {
     "active": true,
@@ -2787,7 +2787,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_305E5B7EDED8F227",
+    "aliasId": "ALIAS_09F9C62B5ACBF389",
     "aliasText": "DB Shrug",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2797,11 +2797,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Shrug",
-    "targetExerciseId": "EX0288"
+    "targetExerciseId": "EX0290"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C41454002C0FECA5",
+    "aliasId": "ALIAS_E484489C0C9B60C3",
     "aliasText": "DB Single-Leg RDL",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -2811,11 +2811,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Single-Leg Romanian Deadlift",
-    "targetExerciseId": "EX0289"
+    "targetExerciseId": "EX0291"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_1516629E7706945C",
+    "aliasId": "ALIAS_5073A4B39CC9D043",
     "aliasText": "DB Single-Leg Romanian Deadlift",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2825,11 +2825,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Single-Leg Romanian Deadlift",
-    "targetExerciseId": "EX0289"
+    "targetExerciseId": "EX0291"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_63A79E30CE2F82B4",
+    "aliasId": "ALIAS_159084E1535B080E",
     "aliasText": "DB Skull Crusher",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2839,11 +2839,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Skull Crusher",
-    "targetExerciseId": "EX0290"
+    "targetExerciseId": "EX0292"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FF748D7FEA16FB28",
+    "aliasId": "ALIAS_7B730CC283C5A206",
     "aliasText": "DB Standing Calf Raise",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2853,7 +2853,7 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Standing Calf Raise",
-    "targetExerciseId": "EX0291"
+    "targetExerciseId": "EX0293"
   },
   {
     "active": true,
@@ -2913,7 +2913,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_33199A4A8A4FFCF7",
+    "aliasId": "ALIAS_989F10C394974870",
     "aliasText": "DB Walking Lunge",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2923,11 +2923,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Walking Lunge",
-    "targetExerciseId": "EX0292"
+    "targetExerciseId": "EX0294"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_1A85BDEDFA52CD37",
+    "aliasId": "ALIAS_D79D9BD2835AA9EB",
     "aliasText": "DB Wrist Curl",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -2937,7 +2937,7 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Dumbbell Wrist Curl",
-    "targetExerciseId": "EX0293"
+    "targetExerciseId": "EX0295"
   },
   {
     "active": true,
@@ -2969,7 +2969,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_58D13BD23C601F21",
+    "aliasId": "ALIAS_46CAA0B07454B17A",
     "aliasText": "deadlift",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2979,11 +2979,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Deficit Deadlift",
-    "targetExerciseId": "EX0226"
+    "targetExerciseId": "EX0228"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_71A0B5BD56F24396",
+    "aliasId": "ALIAS_C2FE4A88BD093E85",
     "aliasText": "deadlift",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -2993,7 +2993,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Rack Pull",
-    "targetExerciseId": "EX0232"
+    "targetExerciseId": "EX0234"
   },
   {
     "active": true,
@@ -3011,7 +3011,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5176CC4F6CEFEE45",
+    "aliasId": "ALIAS_B3E25312315D1F52",
     "aliasText": "deadlift",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -3021,11 +3021,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Stiff-Leg Deadlift",
-    "targetExerciseId": "EX0238"
+    "targetExerciseId": "EX0240"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_969E4EB4FCC46B81",
+    "aliasId": "ALIAS_EFACE2F0DC2A388B",
     "aliasText": "deadlift",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -3035,7 +3035,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Sumo Deadlift",
-    "targetExerciseId": "EX0239"
+    "targetExerciseId": "EX0241"
   },
   {
     "active": true,
@@ -3109,7 +3109,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A4A1346A87E70EB8",
+    "aliasId": "ALIAS_10AB9380204DA790",
     "aliasText": "deadlift",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -3119,11 +3119,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Kettlebell Romanian Deadlift",
-    "targetExerciseId": "EX0404"
+    "targetExerciseId": "EX0406"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_DE64B3EE24A0FB40",
+    "aliasId": "ALIAS_B0651F7C2EC811AE",
     "aliasText": "deadlift",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -3133,11 +3133,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Smith-Machine Romanian Deadlift",
-    "targetExerciseId": "EX0423"
+    "targetExerciseId": "EX0425"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_3F8402CC3BECF887",
+    "aliasId": "ALIAS_2DE7B528BF33A451",
     "aliasText": "deadlift",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -3147,7 +3147,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Trap-Bar Deadlift",
-    "targetExerciseId": "EX0444"
+    "targetExerciseId": "EX0446"
   },
   {
     "active": true,
@@ -3179,7 +3179,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_3C41EAD30126934C",
+    "aliasId": "ALIAS_B1AAD99BB6A1AEC3",
     "aliasText": "dip",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -3189,11 +3189,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Assisted Dip",
-    "targetExerciseId": "EX0213"
+    "targetExerciseId": "EX0215"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_1A0FC8F91295C71C",
+    "aliasId": "ALIAS_13ED90E1715526BB",
     "aliasText": "dip",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -3203,7 +3203,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Bench Dip",
-    "targetExerciseId": "EX0246"
+    "targetExerciseId": "EX0248"
   },
   {
     "active": true,
@@ -3221,7 +3221,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_CF3C0903FB4A17F9",
+    "aliasId": "ALIAS_D6FE4725C3EDEE31",
     "aliasText": "dip",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -3231,7 +3231,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Machine Triceps Dip",
-    "targetExerciseId": "EX0348"
+    "targetExerciseId": "EX0350"
   },
   {
     "active": true,
@@ -3459,7 +3459,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_44130436CE411A03",
+    "aliasId": "ALIAS_B7AE2109BA910CB8",
     "aliasText": "Double-KB Front-Rack Carry",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -3469,11 +3469,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Double-Kettlebell Front-Rack Carry",
-    "targetExerciseId": "EX0270"
+    "targetExerciseId": "EX0272"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_9FA6A18FCB72F62A",
+    "aliasId": "ALIAS_0B145DE8C7727BB5",
     "aliasText": "Double-KB Overhead Carry",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -3483,7 +3483,7 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Double-Kettlebell Overhead Carry",
-    "targetExerciseId": "EX0271"
+    "targetExerciseId": "EX0273"
   },
   {
     "active": true,
@@ -3599,7 +3599,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_55485925FADC80C0",
+    "aliasId": "ALIAS_88A2005E1AC163EC",
     "aliasText": "Dumbbell Curl",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -3609,11 +3609,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Biceps Curl",
-    "targetExerciseId": "EX0273"
+    "targetExerciseId": "EX0275"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_F7DBEB02F7AF07AC",
+    "aliasId": "ALIAS_A2A682D813CA051F",
     "aliasText": "Dumbbell Fly",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -3623,11 +3623,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Fly",
-    "targetExerciseId": "EX0275"
+    "targetExerciseId": "EX0277"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7CF2CFBA40C02135",
+    "aliasId": "ALIAS_19CA52474B1FD66E",
     "aliasText": "Dumbbell Front Squat",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -3637,11 +3637,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Front Squat",
-    "targetExerciseId": "EX0277"
+    "targetExerciseId": "EX0279"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_0611206A9F03D979",
+    "aliasId": "ALIAS_E0CBF4F48737C31B",
     "aliasText": "Dumbbell Goblet Squat",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -3651,7 +3651,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Goblet Squat",
-    "targetExerciseId": "EX0279"
+    "targetExerciseId": "EX0281"
   },
   {
     "active": true,
@@ -3669,7 +3669,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_868ADCD33279A5AA",
+    "aliasId": "ALIAS_3F9E6C25EF361839",
     "aliasText": "Dumbbell Lateral Raise",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -3679,7 +3679,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Lateral Raise",
-    "targetExerciseId": "EX0283"
+    "targetExerciseId": "EX0285"
   },
   {
     "active": true,
@@ -3697,7 +3697,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_712DC705A7832A2F",
+    "aliasId": "ALIAS_8027DA11CEDC9756",
     "aliasText": "Dumbbell Pullover",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -3707,7 +3707,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Pullover",
-    "targetExerciseId": "EX0285"
+    "targetExerciseId": "EX0287"
   },
   {
     "active": true,
@@ -3795,7 +3795,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_38D8807ECF545FA0",
+    "aliasId": "ALIAS_C0121C17A2F7955E",
     "aliasText": "elliptical",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -3805,11 +3805,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Elliptical Trainer",
-    "targetExerciseId": "EX0294"
+    "targetExerciseId": "EX0296"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_F2E2A1F287539198",
+    "aliasId": "ALIAS_D468622240CBC11C",
     "aliasText": "erg",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -3819,7 +3819,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Ski Ergometer",
-    "targetExerciseId": "EX0415"
+    "targetExerciseId": "EX0417"
   },
   {
     "active": true,
@@ -3893,7 +3893,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E1A2AC9564AC0FFA",
+    "aliasId": "ALIAS_C20D10ADAFD1A727",
     "aliasText": "Fan Bike",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -3903,7 +3903,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Air Bike",
-    "targetExerciseId": "EX0210"
+    "targetExerciseId": "EX0212"
   },
   {
     "active": true,
@@ -3977,7 +3977,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_718DC278AF00502F",
+    "aliasId": "ALIAS_2808311432156D65",
     "aliasText": "fly",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -3987,11 +3987,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Fly",
-    "targetExerciseId": "EX0275"
+    "targetExerciseId": "EX0277"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_B21BE6C36D7DA6F8",
+    "aliasId": "ALIAS_99D145E58685275A",
     "aliasText": "fly",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4001,11 +4001,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Pec Fly Machine",
-    "targetExerciseId": "EX0361"
+    "targetExerciseId": "EX0363"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A9654BD6CED8C4C1",
+    "aliasId": "ALIAS_2DAE4C8C6C8066F4",
     "aliasText": "foam rolling",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4015,7 +4015,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Calf Foam Rolling",
-    "targetExerciseId": "EX0256"
+    "targetExerciseId": "EX0258"
   },
   {
     "active": true,
@@ -4061,7 +4061,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C4EB53B4B0D82108",
+    "aliasId": "ALIAS_E2F104914E8AEDB0",
     "aliasText": "foam rolling",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4071,11 +4071,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Glute Foam Rolling",
-    "targetExerciseId": "EX0304"
+    "targetExerciseId": "EX0306"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D3511C656E918A06",
+    "aliasId": "ALIAS_200C200247CE78FF",
     "aliasText": "foam rolling",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4085,11 +4085,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Hamstring Foam Rolling",
-    "targetExerciseId": "EX0311"
+    "targetExerciseId": "EX0313"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_6CD04F15AC64AF32",
+    "aliasId": "ALIAS_307B045BD9A1C56C",
     "aliasText": "foam rolling",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4099,11 +4099,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Quadriceps Foam Rolling",
-    "targetExerciseId": "EX0375"
+    "targetExerciseId": "EX0377"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_63806DAA102B0144",
+    "aliasId": "ALIAS_9FC637190DF6E492",
     "aliasText": "foam rolling",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4113,7 +4113,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Thoracic Spine Foam Rolling",
-    "targetExerciseId": "EX0440"
+    "targetExerciseId": "EX0442"
   },
   {
     "active": true,
@@ -4131,7 +4131,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D22A33C88F92C574",
+    "aliasId": "ALIAS_63217EE0241A48AB",
     "aliasText": "foot",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4141,11 +4141,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Toe Yoga",
-    "targetExerciseId": "EX0442"
+    "targetExerciseId": "EX0444"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A12CA966A7CB9A61",
+    "aliasId": "ALIAS_0CA466D7B4B22988",
     "aliasText": "forearm",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4155,11 +4155,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Reverse Wrist Curl",
-    "targetExerciseId": "EX0287"
+    "targetExerciseId": "EX0289"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_79D5F80B30F6F368",
+    "aliasId": "ALIAS_98C18CFFD0CED0CD",
     "aliasText": "forearm",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4169,11 +4169,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Wrist Curl",
-    "targetExerciseId": "EX0293"
+    "targetExerciseId": "EX0295"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_64202D96055711E7",
+    "aliasId": "ALIAS_0449BEE914E4245F",
     "aliasText": "forearm",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4183,7 +4183,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Wrist Roller",
-    "targetExerciseId": "EX0459"
+    "targetExerciseId": "EX0461"
   },
   {
     "active": true,
@@ -4201,7 +4201,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_45F64A481AEF428F",
+    "aliasId": "ALIAS_8C2A5E7A7E0A2F46",
     "aliasText": "front raise",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4211,7 +4211,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Front Raise",
-    "targetExerciseId": "EX0276"
+    "targetExerciseId": "EX0278"
   },
   {
     "active": true,
@@ -4257,7 +4257,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_BF951C6C895E603D",
+    "aliasId": "ALIAS_5ABCE74E8E67A57B",
     "aliasText": "glute",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4267,7 +4267,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Mini-Band Glute Bridge",
-    "targetExerciseId": "EX0356"
+    "targetExerciseId": "EX0358"
   },
   {
     "active": true,
@@ -4299,7 +4299,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_DE0A6B25C7E061EB",
+    "aliasId": "ALIAS_D2FC247E0DB2D30F",
     "aliasText": "glute bridge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4309,11 +4309,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Frog Pump",
-    "targetExerciseId": "EX0299"
+    "targetExerciseId": "EX0301"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_9BAE228CD5017177",
+    "aliasId": "ALIAS_E6FBD11D6EFD7967",
     "aliasText": "Glute Drive Machine",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -4323,11 +4323,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Machine Hip Thrust",
-    "targetExerciseId": "EX0346"
+    "targetExerciseId": "EX0348"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_BA2CB43373287E32",
+    "aliasId": "ALIAS_73E633262C95DEB3",
     "aliasText": "glute stretch",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4337,7 +4337,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Figure-Four Stretch",
-    "targetExerciseId": "EX0296"
+    "targetExerciseId": "EX0298"
   },
   {
     "active": true,
@@ -4355,7 +4355,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7F611B6594FF0BBE",
+    "aliasId": "ALIAS_7BE556A6CEBC6C8A",
     "aliasText": "Glute-Ham Raise",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -4365,11 +4365,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "GHD Glute-Ham Raise",
-    "targetExerciseId": "EX0301"
+    "targetExerciseId": "EX0303"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D892C279891D2364",
+    "aliasId": "ALIAS_5623E64F1C8564A2",
     "aliasText": "Goblet Squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4379,7 +4379,7 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Dumbbell Goblet Squat",
-    "targetExerciseId": "EX0279"
+    "targetExerciseId": "EX0281"
   },
   {
     "active": true,
@@ -4397,7 +4397,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5C5D82F4E7D31060",
+    "aliasId": "ALIAS_FF3D43CE336C3D4A",
     "aliasText": "Good Morning",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -4407,11 +4407,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Good Morning",
-    "targetExerciseId": "EX0228"
+    "targetExerciseId": "EX0230"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_56CFE3E86049D3AF",
+    "aliasId": "ALIAS_54064DE3ADEE8265",
     "aliasText": "grapevine",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4421,11 +4421,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Carioca",
-    "targetExerciseId": "EX0259"
+    "targetExerciseId": "EX0261"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5CB9FE29C0F6E7CA",
+    "aliasId": "ALIAS_E7995A32406C93B4",
     "aliasText": "grip",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4435,7 +4435,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Crush-Grip Trainer Close",
-    "targetExerciseId": "EX0267"
+    "targetExerciseId": "EX0269"
   },
   {
     "active": true,
@@ -4453,7 +4453,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C5B3C841CBB02DEA",
+    "aliasId": "ALIAS_FC03CF7DB284B3F0",
     "aliasText": "grip",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4463,11 +4463,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Plate Pinch Hold",
-    "targetExerciseId": "EX0364"
+    "targetExerciseId": "EX0366"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_BA77E4809D258B0C",
+    "aliasId": "ALIAS_F741E8203BF84916",
     "aliasText": "grip",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4477,11 +4477,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Towel Hang",
-    "targetExerciseId": "EX0443"
+    "targetExerciseId": "EX0445"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_DD42EF4CC1B867F1",
+    "aliasId": "ALIAS_27D9393C59412866",
     "aliasText": "grip",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4491,11 +4491,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Wrist Roller",
-    "targetExerciseId": "EX0459"
+    "targetExerciseId": "EX0461"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E0065B0B1EFC6F7B",
+    "aliasId": "ALIAS_323B3CBD6FF10D16",
     "aliasText": "Hack Squat",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -4505,11 +4505,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Hack Squat Machine",
-    "targetExerciseId": "EX0307"
+    "targetExerciseId": "EX0309"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_BA6882438BF566E5",
+    "aliasId": "ALIAS_8750FC6F15F28A58",
     "aliasText": "Half-Kneeling KB Windmill",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -4519,11 +4519,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Half-Kneeling Kettlebell Windmill",
-    "targetExerciseId": "EX0309"
+    "targetExerciseId": "EX0311"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_8984CFE262805F34",
+    "aliasId": "ALIAS_3F60FA2537365537",
     "aliasText": "Half-Kneeling Kettlebell Windmill",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -4533,7 +4533,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Half-Kneeling Kettlebell Windmill",
-    "targetExerciseId": "EX0309"
+    "targetExerciseId": "EX0311"
   },
   {
     "active": true,
@@ -4551,7 +4551,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D2B55C2464AD54E3",
+    "aliasId": "ALIAS_2B32E6A9C08E2D4F",
     "aliasText": "Half-Kneeling Windmill",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -4561,7 +4561,7 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Half-Kneeling Kettlebell Windmill",
-    "targetExerciseId": "EX0309"
+    "targetExerciseId": "EX0311"
   },
   {
     "active": true,
@@ -4579,7 +4579,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_88B2DC6E36000F09",
+    "aliasId": "ALIAS_84877042EBB24136",
     "aliasText": "hamstring curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4589,11 +4589,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Assisted Nordic Hamstring Curl",
-    "targetExerciseId": "EX0214"
+    "targetExerciseId": "EX0216"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C442890194485AB4",
+    "aliasId": "ALIAS_0372D073360528EC",
     "aliasText": "hamstring curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4603,11 +4603,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "GHD Glute-Ham Raise",
-    "targetExerciseId": "EX0301"
+    "targetExerciseId": "EX0303"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_4ABB0BCB9794C462",
+    "aliasId": "ALIAS_6C3F3D2BA8C8F6CE",
     "aliasText": "hamstring curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4617,11 +4617,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Nordic Hamstring Curl",
-    "targetExerciseId": "EX0358"
+    "targetExerciseId": "EX0360"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_BA32DB4F60FEED26",
+    "aliasId": "ALIAS_BDA276D6C2345724",
     "aliasText": "hamstring curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4631,11 +4631,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Sliding Leg Curl",
-    "targetExerciseId": "EX0419"
+    "targetExerciseId": "EX0421"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2DF147E22AC492C9",
+    "aliasId": "ALIAS_BE69942A8FD11AFF",
     "aliasText": "hamstring curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4645,11 +4645,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Stability-Ball Leg Curl",
-    "targetExerciseId": "EX0425"
+    "targetExerciseId": "EX0427"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_133B3F086A4207C1",
+    "aliasId": "ALIAS_0DEDDBF5DF3A4B93",
     "aliasText": "hamstring curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4659,7 +4659,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Suspension-Trainer Hamstring Curl",
-    "targetExerciseId": "EX0437"
+    "targetExerciseId": "EX0439"
   },
   {
     "active": true,
@@ -4691,7 +4691,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_CEEF796340FF2BC9",
+    "aliasId": "ALIAS_E9D46A24D8CAAB90",
     "aliasText": "hamstring stretch",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4701,11 +4701,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Supine Hamstring Stretch",
-    "targetExerciseId": "EX0432"
+    "targetExerciseId": "EX0434"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A6F909522F40F88B",
+    "aliasId": "ALIAS_0A5A53881E05F819",
     "aliasText": "Hand Gripper Close",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -4715,7 +4715,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Crush-Grip Trainer Close",
-    "targetExerciseId": "EX0267"
+    "targetExerciseId": "EX0269"
   },
   {
     "active": true,
@@ -4775,7 +4775,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_727ADD75099156EF",
+    "aliasId": "ALIAS_86B2A992E008E9D3",
     "aliasText": "hang",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4785,11 +4785,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Towel Hang",
-    "targetExerciseId": "EX0443"
+    "targetExerciseId": "EX0445"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D4DE0DF00723B43E",
+    "aliasId": "ALIAS_6130D79936EFBF96",
     "aliasText": "Heel-Elevated Narrow Squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4799,11 +4799,11 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Cyclist Squat",
-    "targetExerciseId": "EX0268"
+    "targetExerciseId": "EX0270"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A25C9697C3EBDA61",
+    "aliasId": "ALIAS_9D905E3143501782",
     "aliasText": "Hex-Bar Deadlift",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -4813,11 +4813,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Trap-Bar Deadlift",
-    "targetExerciseId": "EX0444"
+    "targetExerciseId": "EX0446"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_15EB0D07E8B1EFA0",
+    "aliasId": "ALIAS_EFC973B8BB8BA7B3",
     "aliasText": "hinge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4827,11 +4827,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Good Morning",
-    "targetExerciseId": "EX0228"
+    "targetExerciseId": "EX0230"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_8F5454CB25920ECC",
+    "aliasId": "ALIAS_54921AD1F9880A0A",
     "aliasText": "hinge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4841,7 +4841,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Bodyweight Hip Hinge",
-    "targetExerciseId": "EX0248"
+    "targetExerciseId": "EX0250"
   },
   {
     "active": true,
@@ -4859,7 +4859,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_184552ACAD75A39F",
+    "aliasId": "ALIAS_BB345AEDA8A7EE75",
     "aliasText": "hinge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4869,7 +4869,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Seated Good Morning",
-    "targetExerciseId": "EX0387"
+    "targetExerciseId": "EX0389"
   },
   {
     "active": true,
@@ -4887,7 +4887,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_B31F52319212D9E0",
+    "aliasId": "ALIAS_BAB214EA452EB518",
     "aliasText": "hip",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4897,7 +4897,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Band Hip Adduction",
-    "targetExerciseId": "EX0219"
+    "targetExerciseId": "EX0221"
   },
   {
     "active": true,
@@ -4915,7 +4915,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7053F30169FC4A43",
+    "aliasId": "ALIAS_555342425D4474CC",
     "aliasText": "hip",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4925,11 +4925,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Side-Lying Hip Abduction",
-    "targetExerciseId": "EX0396"
+    "targetExerciseId": "EX0398"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_1AC3EBF6F5EA241A",
+    "aliasId": "ALIAS_4924B05781407699",
     "aliasText": "hip",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4939,11 +4939,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Standing Band Hip Abduction",
-    "targetExerciseId": "EX0428"
+    "targetExerciseId": "EX0430"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_9C046ABBF5983839",
+    "aliasId": "ALIAS_899436C3B272BFC2",
     "aliasText": "hip abduction",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4953,11 +4953,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Hip Abduction Machine",
-    "targetExerciseId": "EX0315"
+    "targetExerciseId": "EX0317"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_71A32CDDE7FF4365",
+    "aliasId": "ALIAS_604D8BA1ED3BA498",
     "aliasText": "hip adduction",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4967,11 +4967,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Hip Adduction Machine",
-    "targetExerciseId": "EX0316"
+    "targetExerciseId": "EX0318"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_8410975E21D87064",
+    "aliasId": "ALIAS_B1E63D82E0819CAB",
     "aliasText": "hip extension",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4981,11 +4981,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "45-Degree Back Extension",
-    "targetExerciseId": "EX0204"
+    "targetExerciseId": "EX0206"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_9FFF3E07AC500978",
+    "aliasId": "ALIAS_CA80197F1D22A1E4",
     "aliasText": "hip extension",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -4995,7 +4995,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "GHD Hip Extension",
-    "targetExerciseId": "EX0302"
+    "targetExerciseId": "EX0304"
   },
   {
     "active": true,
@@ -5013,7 +5013,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C0DDE955D3D35A10",
+    "aliasId": "ALIAS_247D7F4DD9D5B18B",
     "aliasText": "hip flexor stretch",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5023,7 +5023,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Half-Kneeling Hip Flexor Stretch",
-    "targetExerciseId": "EX0308"
+    "targetExerciseId": "EX0310"
   },
   {
     "active": true,
@@ -5055,7 +5055,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_EFBCA516F285EC56",
+    "aliasId": "ALIAS_EE0A02E04958D9D2",
     "aliasText": "hip stretch",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5065,7 +5065,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "90/90 Hip Stretch",
-    "targetExerciseId": "EX0207"
+    "targetExerciseId": "EX0209"
   },
   {
     "active": true,
@@ -5083,7 +5083,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7CC0AF6A0DCFABBE",
+    "aliasId": "ALIAS_D201FA1F82E8F6FD",
     "aliasText": "hip switch",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5093,7 +5093,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Bear Sit Hip Switch",
-    "targetExerciseId": "EX0244"
+    "targetExerciseId": "EX0246"
   },
   {
     "active": true,
@@ -5111,7 +5111,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FB7FC31545E9C58D",
+    "aliasId": "ALIAS_A7E79A89DC7DBFF9",
     "aliasText": "hip thrust",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5121,11 +5121,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Hip Thrust",
-    "targetExerciseId": "EX0281"
+    "targetExerciseId": "EX0283"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5EDE2D3AC925BC9F",
+    "aliasId": "ALIAS_502845B9D6F27194",
     "aliasText": "hip thrust",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5135,11 +5135,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Machine Hip Thrust",
-    "targetExerciseId": "EX0346"
+    "targetExerciseId": "EX0348"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A8AE079B13C13F34",
+    "aliasId": "ALIAS_83316D863F890446",
     "aliasText": "hip thrust",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5149,11 +5149,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Leg Hip Thrust",
-    "targetExerciseId": "EX0409"
+    "targetExerciseId": "EX0411"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FDDCF239E65B95E5",
+    "aliasId": "ALIAS_BB2440ADF1C4987D",
     "aliasText": "hip thrust",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5163,7 +5163,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Smith-Machine Hip Thrust",
-    "targetExerciseId": "EX0422"
+    "targetExerciseId": "EX0424"
   },
   {
     "active": true,
@@ -5223,7 +5223,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_238C1874C31EF863",
+    "aliasId": "ALIAS_20C14B4FB1F815A0",
     "aliasText": "Indoor Row",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -5233,7 +5233,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Rowing Ergometer",
-    "targetExerciseId": "EX0380"
+    "targetExerciseId": "EX0382"
   },
   {
     "active": true,
@@ -5265,7 +5265,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_BD6049E47E97F05F",
+    "aliasId": "ALIAS_3FE5175832F432B5",
     "aliasText": "jump",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5275,11 +5275,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Countermovement Jump",
-    "targetExerciseId": "EX0265"
+    "targetExerciseId": "EX0267"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FE2B880E15170F05",
+    "aliasId": "ALIAS_9FA732172036C83E",
     "aliasText": "jump",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5289,7 +5289,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Jump Squat",
-    "targetExerciseId": "EX0282"
+    "targetExerciseId": "EX0284"
   },
   {
     "active": true,
@@ -5307,7 +5307,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_EC96C44A50709A3B",
+    "aliasId": "ALIAS_355372FC64E6E073",
     "aliasText": "jump",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5317,11 +5317,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Lateral Bound",
-    "targetExerciseId": "EX0333"
+    "targetExerciseId": "EX0335"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FBBC52BC2B02B5DB",
+    "aliasId": "ALIAS_7CBB22AF51AFDD40",
     "aliasText": "jump",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5331,11 +5331,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Pogo Jump",
-    "targetExerciseId": "EX0369"
+    "targetExerciseId": "EX0371"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E27152E904A58BE0",
+    "aliasId": "ALIAS_F3E4A19B9DFF4697",
     "aliasText": "jump",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5345,11 +5345,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Leg Hop",
-    "targetExerciseId": "EX0410"
+    "targetExerciseId": "EX0412"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D4CB08F34ABD198E",
+    "aliasId": "ALIAS_7E056134701FD56D",
     "aliasText": "jump",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -5359,7 +5359,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Skater Jump",
-    "targetExerciseId": "EX0414"
+    "targetExerciseId": "EX0416"
   },
   {
     "active": true,
@@ -5489,7 +5489,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_69A507845BA67177",
+    "aliasId": "ALIAS_3A732B8778371F4F",
     "aliasText": "KB Floor Press",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -5499,7 +5499,7 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Kettlebell Floor Press",
-    "targetExerciseId": "EX0322"
+    "targetExerciseId": "EX0324"
   },
   {
     "active": true,
@@ -5643,7 +5643,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_559723EB999F903C",
+    "aliasId": "ALIAS_A98DF32ABC766AA4",
     "aliasText": "KB Rack Carry",
     "aliasType": "Legacy Name",
     "autoResolve": true,
@@ -5653,11 +5653,11 @@
     "reviewFlag": "Naming",
     "source": "Live library migration",
     "targetCanonicalName": "Double-Kettlebell Front-Rack Carry",
-    "targetExerciseId": "EX0270"
+    "targetExerciseId": "EX0272"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2D033BFBB150061C",
+    "aliasId": "ALIAS_A78AB3A85A1907F1",
     "aliasText": "KB Rack Carry",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -5667,11 +5667,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Double-Kettlebell Front-Rack Carry",
-    "targetExerciseId": "EX0270"
+    "targetExerciseId": "EX0272"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E09317BB5BEFF8A1",
+    "aliasId": "ALIAS_E3FD9BDEBF28FEC7",
     "aliasText": "KB Rear-Foot-Elevated Split Squat",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -5681,11 +5681,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Kettlebell Rear-Foot-Elevated Split Squat",
-    "targetExerciseId": "EX0323"
+    "targetExerciseId": "EX0325"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5AF179331696845A",
+    "aliasId": "ALIAS_29399AC450C341AD",
     "aliasText": "KB Reverse Lunge",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -5695,11 +5695,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Kettlebell Reverse Lunge",
-    "targetExerciseId": "EX0324"
+    "targetExerciseId": "EX0326"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_05A5D6FB4B7A0483",
+    "aliasId": "ALIAS_43397FA053CC6F94",
     "aliasText": "KB Romanian Deadlift",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -5709,11 +5709,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Kettlebell Romanian Deadlift",
-    "targetExerciseId": "EX0404"
+    "targetExerciseId": "EX0406"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_CD488282C368F353",
+    "aliasId": "ALIAS_72560B4A86115739",
     "aliasText": "KB Single-Leg Romanian Deadlift",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -5723,7 +5723,7 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Kettlebell Single-Leg Romanian Deadlift",
-    "targetExerciseId": "EX0325"
+    "targetExerciseId": "EX0327"
   },
   {
     "active": true,
@@ -5755,7 +5755,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2BFA1F7CBF40DC16",
+    "aliasId": "ALIAS_B2E80C449A58493C",
     "aliasText": "KB Step-Up",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -5765,7 +5765,7 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Kettlebell Step-Up",
-    "targetExerciseId": "EX0326"
+    "targetExerciseId": "EX0328"
   },
   {
     "active": true,
@@ -5853,7 +5853,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_488A611C056D1661",
+    "aliasId": "ALIAS_ACB6E52A1A26D5C2",
     "aliasText": "KB Swing Interval",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -5863,7 +5863,7 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Kettlebell Swing Interval",
-    "targetExerciseId": "EX0327"
+    "targetExerciseId": "EX0329"
   },
   {
     "active": true,
@@ -5979,7 +5979,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FFEF482AD68F0CFB",
+    "aliasId": "ALIAS_1DE98868EC7B4C03",
     "aliasText": "Kettlebell Single-Leg RDL",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -5989,7 +5989,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Kettlebell Single-Leg Romanian Deadlift",
-    "targetExerciseId": "EX0325"
+    "targetExerciseId": "EX0327"
   },
   {
     "active": true,
@@ -6049,7 +6049,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2F990F434912AC1C",
+    "aliasId": "ALIAS_3A0710C8420EE4FA",
     "aliasText": "kickback",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6059,11 +6059,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Cable Glute Kickback",
-    "targetExerciseId": "EX0254"
+    "targetExerciseId": "EX0256"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_DD6CA1993E8FB074",
+    "aliasId": "ALIAS_E1CC99B9E934CE0C",
     "aliasText": "kickback",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6073,7 +6073,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Glute Kickback Machine",
-    "targetExerciseId": "EX0305"
+    "targetExerciseId": "EX0307"
   },
   {
     "active": true,
@@ -6119,7 +6119,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_86C6DD7344A850CD",
+    "aliasId": "ALIAS_96177AD0EBF9C314",
     "aliasText": "knee",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6129,11 +6129,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Wall Sit",
-    "targetExerciseId": "EX0454"
+    "targetExerciseId": "EX0456"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7E8036CE115BFEF3",
+    "aliasId": "ALIAS_6718E9C963E73735",
     "aliasText": "knee extension",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6143,7 +6143,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Leg Extension Machine",
-    "targetExerciseId": "EX0339"
+    "targetExerciseId": "EX0341"
   },
   {
     "active": true,
@@ -6315,7 +6315,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D9C88B40FE6ABB54",
+    "aliasId": "ALIAS_589CFDB22382B692",
     "aliasText": "lateral raise",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6325,11 +6325,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Lateral Raise",
-    "targetExerciseId": "EX0283"
+    "targetExerciseId": "EX0285"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FEC759F7CE6D766E",
+    "aliasId": "ALIAS_7BD5A0319B1D2677",
     "aliasText": "lateral raise",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6339,11 +6339,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Lateral Raise Machine",
-    "targetExerciseId": "EX0335"
+    "targetExerciseId": "EX0337"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_64A9D8CC9D0F85F7",
+    "aliasId": "ALIAS_20693081C03E907A",
     "aliasText": "leg curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6353,11 +6353,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Lying Leg Curl Machine",
-    "targetExerciseId": "EX0344"
+    "targetExerciseId": "EX0346"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_AF636EC78459A48C",
+    "aliasId": "ALIAS_8AC0E17224038A79",
     "aliasText": "leg curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6367,11 +6367,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Seated Leg Curl Machine",
-    "targetExerciseId": "EX0388"
+    "targetExerciseId": "EX0390"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_54407818327EA4F9",
+    "aliasId": "ALIAS_58A08F8CBDA96747",
     "aliasText": "leg curl",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6381,11 +6381,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Standing Leg Curl Machine",
-    "targetExerciseId": "EX0430"
+    "targetExerciseId": "EX0432"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2221115B025C86E9",
+    "aliasId": "ALIAS_A6C47198CDA754EC",
     "aliasText": "Leg Extension",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -6395,11 +6395,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Leg Extension Machine",
-    "targetExerciseId": "EX0339"
+    "targetExerciseId": "EX0341"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_74FEE0811B337A16",
+    "aliasId": "ALIAS_8FABB44C03B0DED8",
     "aliasText": "leg extension",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6409,11 +6409,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Leg Leg Extension Machine",
-    "targetExerciseId": "EX0412"
+    "targetExerciseId": "EX0414"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_06035201CB9D29C8",
+    "aliasId": "ALIAS_4279057A94CE6BE2",
     "aliasText": "leg press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6423,11 +6423,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "45-Degree Leg Press",
-    "targetExerciseId": "EX0205"
+    "targetExerciseId": "EX0207"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_852A9B8251320C13",
+    "aliasId": "ALIAS_01057A3C64AEAD45",
     "aliasText": "leg press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6437,11 +6437,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Horizontal Leg Press",
-    "targetExerciseId": "EX0318"
+    "targetExerciseId": "EX0320"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_07ACD1043AC291F0",
+    "aliasId": "ALIAS_2EE7F3FF34EEF01D",
     "aliasText": "leg press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6451,11 +6451,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Leg 45-Degree Leg Press",
-    "targetExerciseId": "EX0405"
+    "targetExerciseId": "EX0407"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_1C714BABBF703646",
+    "aliasId": "ALIAS_26E7E733A477E7C0",
     "aliasText": "leg press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6465,11 +6465,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Leg Horizontal Leg Press",
-    "targetExerciseId": "EX0411"
+    "targetExerciseId": "EX0413"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_3BCAAFEEAD5A2A0B",
+    "aliasId": "ALIAS_7F833540D9D76A54",
     "aliasText": "leg swing",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6479,11 +6479,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Leg Swing Front-to-Back",
-    "targetExerciseId": "EX0340"
+    "targetExerciseId": "EX0342"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2567FB82A3E78DF7",
+    "aliasId": "ALIAS_9CF7979E79B18223",
     "aliasText": "leg swing",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6493,7 +6493,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Leg Swing Side-to-Side",
-    "targetExerciseId": "EX0341"
+    "targetExerciseId": "EX0343"
   },
   {
     "active": true,
@@ -6553,7 +6553,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_10D7154CCAA95D72",
+    "aliasId": "ALIAS_666AF3B41DD41141",
     "aliasText": "Loaded Walk",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -6563,11 +6563,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Weighted Vest Walk",
-    "targetExerciseId": "EX0458"
+    "targetExerciseId": "EX0460"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_93BA550AD3B15901",
+    "aliasId": "ALIAS_FC22944314780C97",
     "aliasText": "lunge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6577,11 +6577,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Rear-Foot-Elevated Split Squat",
-    "targetExerciseId": "EX0233"
+    "targetExerciseId": "EX0235"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_54AB62870F7C89F1",
+    "aliasId": "ALIAS_1D4DBED613BB7083",
     "aliasText": "lunge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6591,11 +6591,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Reverse Lunge",
-    "targetExerciseId": "EX0234"
+    "targetExerciseId": "EX0236"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5824C49E1B87E794",
+    "aliasId": "ALIAS_38878B2778F347E0",
     "aliasText": "lunge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6605,11 +6605,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Walking Lunge",
-    "targetExerciseId": "EX0240"
+    "targetExerciseId": "EX0242"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_0BE8CDCA1014A8D3",
+    "aliasId": "ALIAS_1BBED1EFC1427176",
     "aliasText": "lunge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6619,7 +6619,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Cossack Squat",
-    "targetExerciseId": "EX0264"
+    "targetExerciseId": "EX0266"
   },
   {
     "active": true,
@@ -6651,7 +6651,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_0E67A35D104BC9EA",
+    "aliasId": "ALIAS_CA2D38DC06908069",
     "aliasText": "lunge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6661,11 +6661,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Walking Lunge",
-    "targetExerciseId": "EX0292"
+    "targetExerciseId": "EX0294"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_B3473A7C74AAC7CB",
+    "aliasId": "ALIAS_B03F9748FBEA3B6A",
     "aliasText": "lunge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6675,11 +6675,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Forward Lunge",
-    "targetExerciseId": "EX0297"
+    "targetExerciseId": "EX0299"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_54366DACF74E6913",
+    "aliasId": "ALIAS_7A0341785CB06D17",
     "aliasText": "lunge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6689,11 +6689,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Front-Foot-Elevated Split Squat",
-    "targetExerciseId": "EX0300"
+    "targetExerciseId": "EX0302"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_05CA6B507B727323",
+    "aliasId": "ALIAS_6C70D9BB61A17933",
     "aliasText": "lunge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6703,11 +6703,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Kettlebell Rear-Foot-Elevated Split Squat",
-    "targetExerciseId": "EX0323"
+    "targetExerciseId": "EX0325"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_9B334A0A7D5445DC",
+    "aliasId": "ALIAS_4A041B6758F6864E",
     "aliasText": "lunge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6717,7 +6717,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Kettlebell Reverse Lunge",
-    "targetExerciseId": "EX0324"
+    "targetExerciseId": "EX0326"
   },
   {
     "active": true,
@@ -6763,7 +6763,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_EA5851BE2796D043",
+    "aliasId": "ALIAS_2ED78D1A5AE7A118",
     "aliasText": "lunge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6773,7 +6773,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Lateral Lunge",
-    "targetExerciseId": "EX0334"
+    "targetExerciseId": "EX0336"
   },
   {
     "active": true,
@@ -6805,7 +6805,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2784AD27159AB2B3",
+    "aliasId": "ALIAS_793752FE86A77BF2",
     "aliasText": "lunge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6815,7 +6815,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Smith-Machine Split Squat",
-    "targetExerciseId": "EX0424"
+    "targetExerciseId": "EX0426"
   },
   {
     "active": true,
@@ -6833,7 +6833,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_142867BA9D67B4CB",
+    "aliasId": "ALIAS_98F37886181D8192",
     "aliasText": "lunge",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6843,7 +6843,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Supported Split Squat",
-    "targetExerciseId": "EX0435"
+    "targetExerciseId": "EX0437"
   },
   {
     "active": true,
@@ -6861,7 +6861,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5A16EEC139E662A1",
+    "aliasId": "ALIAS_385D9D2BA1DC935E",
     "aliasText": "Machine Belt Squat",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -6871,11 +6871,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Belt Squat Machine",
-    "targetExerciseId": "EX0245"
+    "targetExerciseId": "EX0247"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_50EAAC16F2082C59",
+    "aliasId": "ALIAS_81685E6E15971C57",
     "aliasText": "Machine Chest Press",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -6885,11 +6885,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Selectorized Chest Press",
-    "targetExerciseId": "EX0389"
+    "targetExerciseId": "EX0391"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_4C481BF2C4A8822B",
+    "aliasId": "ALIAS_0E3E8F39345E0E86",
     "aliasText": "Machine Row",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -6899,11 +6899,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Selectorized Row Machine",
-    "targetExerciseId": "EX0390"
+    "targetExerciseId": "EX0392"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_334527F41A87C38E",
+    "aliasId": "ALIAS_3CCBF4074BBF4DA2",
     "aliasText": "Machine Shoulder Press",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -6913,11 +6913,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Selectorized Shoulder Press",
-    "targetExerciseId": "EX0391"
+    "targetExerciseId": "EX0393"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_019DDBF923EA63FE",
+    "aliasId": "ALIAS_07C4D3D1EFD90801",
     "aliasText": "march",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6927,11 +6927,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "High-Knee March",
-    "targetExerciseId": "EX0314"
+    "targetExerciseId": "EX0316"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7617AE4DD05BE614",
+    "aliasId": "ALIAS_3307F3CC4F8069A1",
     "aliasText": "march",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6941,11 +6941,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Pogo March",
-    "targetExerciseId": "EX0370"
+    "targetExerciseId": "EX0372"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2182508AE219926A",
+    "aliasId": "ALIAS_F64BC8DFF9C99E66",
     "aliasText": "march",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -6955,11 +6955,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Suitcase March",
-    "targetExerciseId": "EX0431"
+    "targetExerciseId": "EX0433"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_B03C8D378DDA635D",
+    "aliasId": "ALIAS_F49F62B03D23180B",
     "aliasText": "Medicine Ball Slam",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -6969,7 +6969,7 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Medicine-Ball Slam",
-    "targetExerciseId": "EX0355"
+    "targetExerciseId": "EX0357"
   },
   {
     "active": true,
@@ -7015,7 +7015,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A02ADA52E7A0B6FF",
+    "aliasId": "ALIAS_9DC6FA4C205B2ACF",
     "aliasText": "Modified Push-Up",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -7025,7 +7025,7 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Knee Push-Up",
-    "targetExerciseId": "EX0328"
+    "targetExerciseId": "EX0330"
   },
   {
     "active": true,
@@ -7099,7 +7099,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_CD5E0A59D4D01EA7",
+    "aliasId": "ALIAS_8E55D63064C31C14",
     "aliasText": "neck stretch",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7109,11 +7109,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Levator-Scapulae Stretch",
-    "targetExerciseId": "EX0343"
+    "targetExerciseId": "EX0345"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_06097D994AB8B2F5",
+    "aliasId": "ALIAS_32738DCF63D2BAF5",
     "aliasText": "neck stretch",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7123,7 +7123,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Upper-Trapezius Stretch",
-    "targetExerciseId": "EX0449"
+    "targetExerciseId": "EX0451"
   },
   {
     "active": true,
@@ -7169,7 +7169,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_37713DA3ECB28BD6",
+    "aliasId": "ALIAS_22C4055F52D3A7EB",
     "aliasText": "Nordic Curl",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -7179,7 +7179,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Nordic Hamstring Curl",
-    "targetExerciseId": "EX0358"
+    "targetExerciseId": "EX0360"
   },
   {
     "active": true,
@@ -7253,7 +7253,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_0DCE2F114C2BABB7",
+    "aliasId": "ALIAS_D2EEA122BCB0A32F",
     "aliasText": "Overhead Squat",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -7263,7 +7263,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Overhead Squat",
-    "targetExerciseId": "EX0230"
+    "targetExerciseId": "EX0232"
   },
   {
     "active": true,
@@ -7309,7 +7309,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_234637D6FB237BAE",
+    "aliasId": "ALIAS_9A54C26C03CEF44B",
     "aliasText": "Pec Deck",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -7319,7 +7319,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Pec Fly Machine",
-    "targetExerciseId": "EX0361"
+    "targetExerciseId": "EX0363"
   },
   {
     "active": true,
@@ -7393,7 +7393,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_02574867E751FA3C",
+    "aliasId": "ALIAS_B36FA176BD07F23C",
     "aliasText": "power",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7403,7 +7403,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Plyometric Push-Up",
-    "targetExerciseId": "EX0368"
+    "targetExerciseId": "EX0370"
   },
   {
     "active": true,
@@ -7435,7 +7435,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A364E8CC3A0D92D8",
+    "aliasId": "ALIAS_6E690A71AF2F77B6",
     "aliasText": "Prone Leg Curl",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -7445,11 +7445,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Lying Leg Curl Machine",
-    "targetExerciseId": "EX0344"
+    "targetExerciseId": "EX0346"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C7D45F19E2674B36",
+    "aliasId": "ALIAS_E2C2BDA9142EB2AA",
     "aliasText": "pull-up",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7459,11 +7459,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Assisted Pull-Up",
-    "targetExerciseId": "EX0216"
+    "targetExerciseId": "EX0218"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_0405036FA6FEA2AD",
+    "aliasId": "ALIAS_F13C45450EE0F3EE",
     "aliasText": "pull-up",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7473,7 +7473,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Band-Assisted Pull-Up",
-    "targetExerciseId": "EX0221"
+    "targetExerciseId": "EX0223"
   },
   {
     "active": true,
@@ -7519,7 +7519,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_55227BBC3960463E",
+    "aliasId": "ALIAS_70CEE45FD31E2594",
     "aliasText": "pull-up",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7529,11 +7529,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Weighted Chin-Up",
-    "targetExerciseId": "EX0455"
+    "targetExerciseId": "EX0457"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_F762BA7C35F73677",
+    "aliasId": "ALIAS_2885876C8AFE02A3",
     "aliasText": "pull-up",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7543,7 +7543,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Weighted Pull-Up",
-    "targetExerciseId": "EX0456"
+    "targetExerciseId": "EX0458"
   },
   {
     "active": true,
@@ -7575,7 +7575,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E865D193647DA1A8",
+    "aliasId": "ALIAS_2F1E8F7C9A12F757",
     "aliasText": "pulldown",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7585,7 +7585,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Arm Lat Pulldown",
-    "targetExerciseId": "EX0403"
+    "targetExerciseId": "EX0405"
   },
   {
     "active": true,
@@ -7617,7 +7617,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_EB2CDBD15CF03622",
+    "aliasId": "ALIAS_85B77479199B0977",
     "aliasText": "pullover",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7627,11 +7627,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Pullover",
-    "targetExerciseId": "EX0285"
+    "targetExerciseId": "EX0287"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_542B53D72FE39928",
+    "aliasId": "ALIAS_0F8225D57A054BE7",
     "aliasText": "pullover",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7641,7 +7641,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Machine Pullover",
-    "targetExerciseId": "EX0347"
+    "targetExerciseId": "EX0349"
   },
   {
     "active": true,
@@ -7673,7 +7673,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7271E7BC96FFDA9E",
+    "aliasId": "ALIAS_029C5A4C427013A1",
     "aliasText": "Push Press",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -7683,7 +7683,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Push Press",
-    "targetExerciseId": "EX0231"
+    "targetExerciseId": "EX0233"
   },
   {
     "active": true,
@@ -7701,7 +7701,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_EA8A07A97FDB98DD",
+    "aliasId": "ALIAS_E968853B06DD8EC9",
     "aliasText": "pushup",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7711,7 +7711,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Band-Resisted Push-Up",
-    "targetExerciseId": "EX0222"
+    "targetExerciseId": "EX0224"
   },
   {
     "active": true,
@@ -7771,7 +7771,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_CEB2FF4A5AF14126",
+    "aliasId": "ALIAS_F40A00696F5427B9",
     "aliasText": "pushup",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7781,7 +7781,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Plyometric Push-Up",
-    "targetExerciseId": "EX0368"
+    "targetExerciseId": "EX0370"
   },
   {
     "active": true,
@@ -7827,7 +7827,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_BE2618CCE4D2C658",
+    "aliasId": "ALIAS_EAC6D5705966DF57",
     "aliasText": "pushup",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7837,11 +7837,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Suspension-Trainer Push-Up",
-    "targetExerciseId": "EX0438"
+    "targetExerciseId": "EX0440"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_DE36A32CE9F8F707",
+    "aliasId": "ALIAS_ED3C2CBC95830A17",
     "aliasText": "pushup",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7851,7 +7851,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Weighted Push-Up",
-    "targetExerciseId": "EX0457"
+    "targetExerciseId": "EX0459"
   },
   {
     "active": true,
@@ -7911,7 +7911,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_76255C9A370555F1",
+    "aliasId": "ALIAS_61B46BA6A6D98EDB",
     "aliasText": "RDL",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7921,11 +7921,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Kettlebell Romanian Deadlift",
-    "targetExerciseId": "EX0404"
+    "targetExerciseId": "EX0406"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_8F5C19817099372E",
+    "aliasId": "ALIAS_E5CAE3EC7E64FBDC",
     "aliasText": "RDL",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7935,7 +7935,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Smith-Machine Romanian Deadlift",
-    "targetExerciseId": "EX0423"
+    "targetExerciseId": "EX0425"
   },
   {
     "active": true,
@@ -7953,7 +7953,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5D9390EAC2641D9C",
+    "aliasId": "ALIAS_49B49B15ED37D5C4",
     "aliasText": "rear delt fly",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7963,11 +7963,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Rear-Delt Fly",
-    "targetExerciseId": "EX0286"
+    "targetExerciseId": "EX0288"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D15CEDE81815CF8F",
+    "aliasId": "ALIAS_32F4DFD56C7D546E",
     "aliasText": "rear delt fly",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -7977,7 +7977,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Reverse Fly Machine",
-    "targetExerciseId": "EX0378"
+    "targetExerciseId": "EX0380"
   },
   {
     "active": true,
@@ -8009,7 +8009,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FDCC7EFE2FD6EC11",
+    "aliasId": "ALIAS_4843B698B0EE916D",
     "aliasText": "Reverse Pec Deck",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -8019,7 +8019,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Reverse Fly Machine",
-    "targetExerciseId": "EX0378"
+    "targetExerciseId": "EX0380"
   },
   {
     "active": true,
@@ -8051,7 +8051,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FC3BB5FA1D6C1817",
+    "aliasId": "ALIAS_7D7AC5634F1530BB",
     "aliasText": "rollout",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8061,11 +8061,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Stability-Ball Rollout",
-    "targetExerciseId": "EX0426"
+    "targetExerciseId": "EX0428"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D7DC14FC473BAF54",
+    "aliasId": "ALIAS_E46DAB06FE89803B",
     "aliasText": "rollout",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8075,7 +8075,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Suspension-Trainer Fall-Out",
-    "targetExerciseId": "EX0436"
+    "targetExerciseId": "EX0438"
   },
   {
     "active": true,
@@ -8107,34 +8107,6 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_6F89B0AE555BAB4C",
-    "aliasText": "ropes",
-    "aliasType": "Search Term",
-    "autoResolve": false,
-    "catalogVersion": "1.1",
-    "normalizedAlias": "ropes",
-    "notes": "",
-    "reviewFlag": "No Review",
-    "source": "First-principles reconstruction",
-    "targetCanonicalName": "Battle-Rope Alternating Waves",
-    "targetExerciseId": "EX0241"
-  },
-  {
-    "active": true,
-    "aliasId": "ALIAS_0938BD1AF404851E",
-    "aliasText": "ropes",
-    "aliasType": "Search Term",
-    "autoResolve": false,
-    "catalogVersion": "1.1",
-    "normalizedAlias": "ropes",
-    "notes": "",
-    "reviewFlag": "No Review",
-    "source": "First-principles reconstruction",
-    "targetCanonicalName": "Battle-Rope Double Waves",
-    "targetExerciseId": "EX0242"
-  },
-  {
-    "active": true,
     "aliasId": "ALIAS_6B07819987A5EFF9",
     "aliasText": "ropes",
     "aliasType": "Search Term",
@@ -8144,8 +8116,36 @@
     "notes": "",
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
-    "targetCanonicalName": "Battle-Rope Slams",
+    "targetCanonicalName": "Battle-Rope Alternating Waves",
     "targetExerciseId": "EX0243"
+  },
+  {
+    "active": true,
+    "aliasId": "ALIAS_54E480F0E8E9087C",
+    "aliasText": "ropes",
+    "aliasType": "Search Term",
+    "autoResolve": false,
+    "catalogVersion": "1.1",
+    "normalizedAlias": "ropes",
+    "notes": "",
+    "reviewFlag": "No Review",
+    "source": "First-principles reconstruction",
+    "targetCanonicalName": "Battle-Rope Double Waves",
+    "targetExerciseId": "EX0244"
+  },
+  {
+    "active": true,
+    "aliasId": "ALIAS_066BACDCFE530B7B",
+    "aliasText": "ropes",
+    "aliasType": "Search Term",
+    "autoResolve": false,
+    "catalogVersion": "1.1",
+    "normalizedAlias": "ropes",
+    "notes": "",
+    "reviewFlag": "No Review",
+    "source": "First-principles reconstruction",
+    "targetCanonicalName": "Battle-Rope Slams",
+    "targetExerciseId": "EX0245"
   },
   {
     "active": true,
@@ -8177,7 +8177,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_AE32538696676F05",
+    "aliasId": "ALIAS_AEE6BEAD56D56DCF",
     "aliasText": "rotation",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8187,7 +8187,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Half-Kneeling Kettlebell Windmill",
-    "targetExerciseId": "EX0309"
+    "targetExerciseId": "EX0311"
   },
   {
     "active": true,
@@ -8205,7 +8205,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_819D529692F631E6",
+    "aliasId": "ALIAS_6681093534294546",
     "aliasText": "rotation",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8215,7 +8215,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Medicine-Ball Russian Twist",
-    "targetExerciseId": "EX0352"
+    "targetExerciseId": "EX0354"
   },
   {
     "active": true,
@@ -8261,7 +8261,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D02362245D0DC9A0",
+    "aliasId": "ALIAS_3942AEB253DC24D9",
     "aliasText": "row",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8271,7 +8271,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Cable High Row",
-    "targetExerciseId": "EX0255"
+    "targetExerciseId": "EX0257"
   },
   {
     "active": true,
@@ -8359,7 +8359,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_8A9E88B0BD384B36",
+    "aliasId": "ALIAS_BC2DE1460912F8C6",
     "aliasText": "row",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8369,7 +8369,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Plate-Loaded Row Machine",
-    "targetExerciseId": "EX0366"
+    "targetExerciseId": "EX0368"
   },
   {
     "active": true,
@@ -8387,7 +8387,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A4090D96E4D552A8",
+    "aliasId": "ALIAS_1813CFF48165AF2F",
     "aliasText": "row",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8397,7 +8397,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Seal Row",
-    "targetExerciseId": "EX0384"
+    "targetExerciseId": "EX0386"
   },
   {
     "active": true,
@@ -8415,7 +8415,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7160359C18B40D70",
+    "aliasId": "ALIAS_C915BBEF121A579D",
     "aliasText": "row",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8425,7 +8425,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Selectorized Row Machine",
-    "targetExerciseId": "EX0390"
+    "targetExerciseId": "EX0392"
   },
   {
     "active": true,
@@ -8471,7 +8471,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_148A19A5352D582D",
+    "aliasId": "ALIAS_C28CC3EAA7FE98D1",
     "aliasText": "row",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8481,11 +8481,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Suspension-Trainer Row",
-    "targetExerciseId": "EX0439"
+    "targetExerciseId": "EX0441"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_63303A83B5FC2DEA",
+    "aliasId": "ALIAS_313B5AFA4D012845",
     "aliasText": "row",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8495,11 +8495,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Yates Row",
-    "targetExerciseId": "EX0460"
+    "targetExerciseId": "EX0462"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A8FB5A4974411AC1",
+    "aliasId": "ALIAS_95370CE06CA6E645",
     "aliasText": "rower",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8509,11 +8509,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Rowing Ergometer",
-    "targetExerciseId": "EX0380"
+    "targetExerciseId": "EX0382"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A8328A250753A4F9",
+    "aliasId": "ALIAS_C645FA81555BE588",
     "aliasText": "ruck",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8523,11 +8523,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Weighted Vest Walk",
-    "targetExerciseId": "EX0458"
+    "targetExerciseId": "EX0460"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_287FBD9A3CA91F14",
+    "aliasId": "ALIAS_CC8FC49803B8C30D",
     "aliasText": "Run",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -8537,11 +8537,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Outdoor Run",
-    "targetExerciseId": "EX0359"
+    "targetExerciseId": "EX0361"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_910849B96A7EB93F",
+    "aliasId": "ALIAS_E61E58AC3C99BFBD",
     "aliasText": "run",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8551,11 +8551,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Outdoor Run",
-    "targetExerciseId": "EX0359"
+    "targetExerciseId": "EX0361"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_BC940856B4F062A6",
+    "aliasId": "ALIAS_1D0F8B56B22A3490",
     "aliasText": "run",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8565,7 +8565,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Treadmill Run",
-    "targetExerciseId": "EX0447"
+    "targetExerciseId": "EX0449"
   },
   {
     "active": true,
@@ -8667,7 +8667,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_F1A95309FDC6CC98",
+    "aliasId": "ALIAS_258A8244C55415F2",
     "aliasText": "Seated DB Overhead Press",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -8677,11 +8677,11 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Seated Dumbbell Shoulder Press",
-    "targetExerciseId": "EX0386"
+    "targetExerciseId": "EX0388"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_9833C86E6C5508C2",
+    "aliasId": "ALIAS_B23CC91685A6D799",
     "aliasText": "Seated Dumbbell Overhead Press",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -8691,11 +8691,11 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Seated Dumbbell Shoulder Press",
-    "targetExerciseId": "EX0386"
+    "targetExerciseId": "EX0388"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_8B67E6E7F1269D0B",
+    "aliasId": "ALIAS_00B8708794636D09",
     "aliasText": "Seated Hamstring Curl",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -8705,11 +8705,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Seated Leg Curl Machine",
-    "targetExerciseId": "EX0388"
+    "targetExerciseId": "EX0390"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_090E701F62779FDB",
+    "aliasId": "ALIAS_EBCAA94583F84043",
     "aliasText": "Seated Hip Abduction",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -8719,11 +8719,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Hip Abduction Machine",
-    "targetExerciseId": "EX0315"
+    "targetExerciseId": "EX0317"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_DB9065F966B69B45",
+    "aliasId": "ALIAS_F0043A6C8C62138E",
     "aliasText": "Seated Hip Adduction",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -8733,11 +8733,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Hip Adduction Machine",
-    "targetExerciseId": "EX0316"
+    "targetExerciseId": "EX0318"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_588BD9A186723FBE",
+    "aliasId": "ALIAS_46FA04E0847AB7C8",
     "aliasText": "Seated Leg Press",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -8747,11 +8747,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Horizontal Leg Press",
-    "targetExerciseId": "EX0318"
+    "targetExerciseId": "EX0320"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C2829619B8804681",
+    "aliasId": "ALIAS_B6B49569FB6D4C81",
     "aliasText": "shin box",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8761,7 +8761,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Shin Box Get-Up",
-    "targetExerciseId": "EX0393"
+    "targetExerciseId": "EX0395"
   },
   {
     "active": true,
@@ -8807,34 +8807,6 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_ABA4C23D913F28C8",
-    "aliasText": "shoulder",
-    "aliasType": "Search Term",
-    "autoResolve": false,
-    "catalogVersion": "1.1",
-    "normalizedAlias": "shoulder",
-    "notes": "",
-    "reviewFlag": "No Review",
-    "source": "First-principles reconstruction",
-    "targetCanonicalName": "Prone T Raise",
-    "targetExerciseId": "EX0372"
-  },
-  {
-    "active": true,
-    "aliasId": "ALIAS_DC9CE17CF639DA2A",
-    "aliasText": "shoulder",
-    "aliasType": "Search Term",
-    "autoResolve": false,
-    "catalogVersion": "1.1",
-    "normalizedAlias": "shoulder",
-    "notes": "",
-    "reviewFlag": "No Review",
-    "source": "First-principles reconstruction",
-    "targetCanonicalName": "Prone Y Raise",
-    "targetExerciseId": "EX0373"
-  },
-  {
-    "active": true,
     "aliasId": "ALIAS_065B89659167847F",
     "aliasText": "shoulder",
     "aliasType": "Search Term",
@@ -8844,12 +8816,40 @@
     "notes": "",
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
-    "targetCanonicalName": "Push-Up Plus",
+    "targetCanonicalName": "Prone T Raise",
     "targetExerciseId": "EX0374"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_6AF20BA781FBC8D6",
+    "aliasId": "ALIAS_94658F45C31F7050",
+    "aliasText": "shoulder",
+    "aliasType": "Search Term",
+    "autoResolve": false,
+    "catalogVersion": "1.1",
+    "normalizedAlias": "shoulder",
+    "notes": "",
+    "reviewFlag": "No Review",
+    "source": "First-principles reconstruction",
+    "targetCanonicalName": "Prone Y Raise",
+    "targetExerciseId": "EX0375"
+  },
+  {
+    "active": true,
+    "aliasId": "ALIAS_F630F3E9311EC634",
+    "aliasText": "shoulder",
+    "aliasType": "Search Term",
+    "autoResolve": false,
+    "catalogVersion": "1.1",
+    "normalizedAlias": "shoulder",
+    "notes": "",
+    "reviewFlag": "No Review",
+    "source": "First-principles reconstruction",
+    "targetCanonicalName": "Push-Up Plus",
+    "targetExerciseId": "EX0376"
+  },
+  {
+    "active": true,
+    "aliasId": "ALIAS_02D1E1CF951EB3E3",
     "aliasText": "shoulder",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8859,7 +8859,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Serratus Wall Slide",
-    "targetExerciseId": "EX0392"
+    "targetExerciseId": "EX0394"
   },
   {
     "active": true,
@@ -8891,7 +8891,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_4E9B987A8F2BFD8F",
+    "aliasId": "ALIAS_5791F4AEE64B47EC",
     "aliasText": "shoulder press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8901,7 +8901,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Push Press",
-    "targetExerciseId": "EX0231"
+    "targetExerciseId": "EX0233"
   },
   {
     "active": true,
@@ -8961,7 +8961,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_4A0F308C4E3FE839",
+    "aliasId": "ALIAS_26FD274FCD57DFBA",
     "aliasText": "shoulder press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8971,11 +8971,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Plate-Loaded Shoulder Press",
-    "targetExerciseId": "EX0367"
+    "targetExerciseId": "EX0369"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_17CCEF53EF192CCD",
+    "aliasId": "ALIAS_68EE25AF707986C1",
     "aliasText": "shoulder press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8985,11 +8985,11 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Seated Dumbbell Shoulder Press",
-    "targetExerciseId": "EX0386"
+    "targetExerciseId": "EX0388"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_15D544C97B3BCA01",
+    "aliasId": "ALIAS_70FA75302A994399",
     "aliasText": "shoulder press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -8999,11 +8999,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Selectorized Shoulder Press",
-    "targetExerciseId": "EX0391"
+    "targetExerciseId": "EX0393"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_85EAF71966800348",
+    "aliasId": "ALIAS_5B140050D660CA4B",
     "aliasText": "shoulder press",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9013,7 +9013,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Arm Dumbbell Overhead Press",
-    "targetExerciseId": "EX0400"
+    "targetExerciseId": "EX0402"
   },
   {
     "active": true,
@@ -9087,7 +9087,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_95BBDA9CDF8CF410",
+    "aliasId": "ALIAS_936C7C0E745D4414",
     "aliasText": "shoulder rotation",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9097,11 +9097,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Side-Lying External Rotation",
-    "targetExerciseId": "EX0395"
+    "targetExerciseId": "EX0397"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_27A16AA06E435F4D",
+    "aliasId": "ALIAS_EFC3E87718D52B79",
     "aliasText": "shoulder stretch",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9111,7 +9111,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Cross-Body Shoulder Stretch",
-    "targetExerciseId": "EX0266"
+    "targetExerciseId": "EX0268"
   },
   {
     "active": true,
@@ -9143,7 +9143,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_810EF297568E7650",
+    "aliasId": "ALIAS_69B1F47F5C6BCA7D",
     "aliasText": "shrug",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9153,11 +9153,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Shrug",
-    "targetExerciseId": "EX0235"
+    "targetExerciseId": "EX0237"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_F4211773EEF0AB74",
+    "aliasId": "ALIAS_8F4BDCD86BDC4005",
     "aliasText": "shrug",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9167,11 +9167,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Shrug",
-    "targetExerciseId": "EX0288"
+    "targetExerciseId": "EX0290"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2FEC4CB655B0F807",
+    "aliasId": "ALIAS_3EF4E7357A90CAAD",
     "aliasText": "shrug",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9181,11 +9181,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Trap-Bar Shrug",
-    "targetExerciseId": "EX0446"
+    "targetExerciseId": "EX0448"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_9CA7308F870F505C",
+    "aliasId": "ALIAS_41B63A09D86DD40C",
     "aliasText": "shuffle",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9195,11 +9195,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Lateral Shuffle",
-    "targetExerciseId": "EX0336"
+    "targetExerciseId": "EX0338"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D84E0F4E06B61437",
+    "aliasId": "ALIAS_75441A72A72B955A",
     "aliasText": "Shuttle Sprint",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9209,11 +9209,11 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Shuttle Run",
-    "targetExerciseId": "EX0394"
+    "targetExerciseId": "EX0396"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_6362B4800CED31B4",
+    "aliasId": "ALIAS_7D86B84AB8BE52D6",
     "aliasText": "Side Lunge",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -9223,7 +9223,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Lateral Lunge",
-    "targetExerciseId": "EX0334"
+    "targetExerciseId": "EX0336"
   },
   {
     "active": true,
@@ -9241,7 +9241,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_67EC79462C2206E2",
+    "aliasId": "ALIAS_06EE6B5F5089B839",
     "aliasText": "Single-Arm DB Bench Press",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -9251,11 +9251,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Single-Arm Dumbbell Bench Press",
-    "targetExerciseId": "EX0398"
+    "targetExerciseId": "EX0400"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_9D6801A2AD2913E2",
+    "aliasId": "ALIAS_0D35168B3FD75379",
     "aliasText": "Single-Arm DB Overhead Carry",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -9265,11 +9265,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Single-Arm Dumbbell Overhead Carry",
-    "targetExerciseId": "EX0399"
+    "targetExerciseId": "EX0401"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D4E47BD39FE2F37A",
+    "aliasId": "ALIAS_930F1092A145315F",
     "aliasText": "Single-Arm DB Overhead Press",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -9279,11 +9279,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Single-Arm Dumbbell Overhead Press",
-    "targetExerciseId": "EX0400"
+    "targetExerciseId": "EX0402"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_8410ED0D5D541EEF",
+    "aliasId": "ALIAS_F9CCBDAC826F1105",
     "aliasText": "Single-Arm KB Floor Press",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -9293,11 +9293,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Single-Arm Kettlebell Floor Press",
-    "targetExerciseId": "EX0401"
+    "targetExerciseId": "EX0403"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D9607EFE5EB4FABB",
+    "aliasId": "ALIAS_1812D666F5207DAA",
     "aliasText": "Single-Arm KB Front-Rack Carry",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -9307,7 +9307,7 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Single-Arm Kettlebell Front-Rack Carry",
-    "targetExerciseId": "EX0402"
+    "targetExerciseId": "EX0404"
   },
   {
     "active": true,
@@ -9367,7 +9367,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_390363E29897E87B",
+    "aliasId": "ALIAS_3A67A5226C6EB8E8",
     "aliasText": "Single-KB Romanian Deadlift",
     "aliasType": "Abbreviation",
     "autoResolve": true,
@@ -9377,11 +9377,11 @@
     "reviewFlag": "No Review",
     "source": "Naming convention",
     "targetCanonicalName": "Single-Kettlebell Romanian Deadlift",
-    "targetExerciseId": "EX0404"
+    "targetExerciseId": "EX0406"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_53E13925D371857A",
+    "aliasId": "ALIAS_EE898AE5817061C3",
     "aliasText": "Single-Leg Balance Clock",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -9391,11 +9391,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Leg Clock Reach",
-    "targetExerciseId": "EX0408"
+    "targetExerciseId": "EX0410"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_F874A12113B425D1",
+    "aliasId": "ALIAS_99EE4E9A52C04BB6",
     "aliasText": "Single-Leg Leg Press",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -9405,11 +9405,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Single-Leg 45-Degree Leg Press",
-    "targetExerciseId": "EX0405"
+    "targetExerciseId": "EX0407"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_324CADAA90375E56",
+    "aliasId": "ALIAS_FC77E4742B1B2439",
     "aliasText": "single-leg RDL",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9419,11 +9419,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Single-Leg Romanian Deadlift",
-    "targetExerciseId": "EX0289"
+    "targetExerciseId": "EX0291"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_0F8ED3491A904151",
+    "aliasId": "ALIAS_E59B5B818064FD3D",
     "aliasText": "single-leg RDL",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9433,11 +9433,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Kettlebell Single-Leg Romanian Deadlift",
-    "targetExerciseId": "EX0325"
+    "targetExerciseId": "EX0327"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5E003C44EEBE7006",
+    "aliasId": "ALIAS_21336A693C692F8C",
     "aliasText": "single-leg RDL",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9447,7 +9447,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Landmine Single-Leg Romanian Deadlift",
-    "targetExerciseId": "EX0331"
+    "targetExerciseId": "EX0333"
   },
   {
     "active": true,
@@ -9479,7 +9479,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7E8C488A5BA0666F",
+    "aliasId": "ALIAS_4534B8C7261E6C5D",
     "aliasText": "single-leg squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9489,11 +9489,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Assisted Pistol Squat",
-    "targetExerciseId": "EX0215"
+    "targetExerciseId": "EX0217"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2337929F73D28684",
+    "aliasId": "ALIAS_ED8523A86822875A",
     "aliasText": "single-leg squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9503,11 +9503,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Pistol Squat",
-    "targetExerciseId": "EX0362"
+    "targetExerciseId": "EX0364"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_01FDA4D754C0AB69",
+    "aliasId": "ALIAS_414B4EB4E359553A",
     "aliasText": "single-leg squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9517,11 +9517,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Pistol Squat to Box",
-    "targetExerciseId": "EX0363"
+    "targetExerciseId": "EX0365"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_EE70D5C63910366D",
+    "aliasId": "ALIAS_DA9D79CDD26C6A1D",
     "aliasText": "Sit-to-Stand",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -9531,11 +9531,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Chair Sit-to-Stand",
-    "targetExerciseId": "EX0260"
+    "targetExerciseId": "EX0262"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_22F736A82FB0C78E",
+    "aliasId": "ALIAS_93BDBF629D27CD36",
     "aliasText": "Skater Bound",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -9545,11 +9545,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Lateral Bound",
-    "targetExerciseId": "EX0333"
+    "targetExerciseId": "EX0335"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_44B8D2AA49912481",
+    "aliasId": "ALIAS_7FE27422FA9B696A",
     "aliasText": "SkiErg",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -9559,11 +9559,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Ski Ergometer",
-    "targetExerciseId": "EX0415"
+    "targetExerciseId": "EX0417"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_92D98C68AC29B9C7",
+    "aliasId": "ALIAS_650FE977BE126387",
     "aliasText": "skip",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9573,11 +9573,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "A-Skip",
-    "targetExerciseId": "EX0209"
+    "targetExerciseId": "EX0211"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5CF26D7D0E185106",
+    "aliasId": "ALIAS_0AFEC189766744BA",
     "aliasText": "slam",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9587,11 +9587,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Slam-Ball Overhead Slam",
-    "targetExerciseId": "EX0416"
+    "targetExerciseId": "EX0418"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_BDB95A49F400A3DA",
+    "aliasId": "ALIAS_91EC00EFA797E173",
     "aliasText": "slam",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9601,11 +9601,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Slam-Ball Repeated Slam",
-    "targetExerciseId": "EX0417"
+    "targetExerciseId": "EX0419"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E9011C1F6672874B",
+    "aliasId": "ALIAS_D9CEC9D12AD20D99",
     "aliasText": "sled",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9615,11 +9615,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Backward Sled Drag",
-    "targetExerciseId": "EX0217"
+    "targetExerciseId": "EX0219"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_592A090427C13631",
+    "aliasId": "ALIAS_BF292EF4B5CCAE20",
     "aliasText": "sled",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9629,11 +9629,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Forward Sled Drag",
-    "targetExerciseId": "EX0298"
+    "targetExerciseId": "EX0300"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5795E6F580CD19B3",
+    "aliasId": "ALIAS_63250A7B0476DFC8",
     "aliasText": "sled",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9643,11 +9643,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Lateral Sled Drag",
-    "targetExerciseId": "EX0337"
+    "targetExerciseId": "EX0339"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_619C972E6C3728C3",
+    "aliasId": "ALIAS_D7E5F922E699CDCF",
     "aliasText": "sled",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9657,11 +9657,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Sled Push",
-    "targetExerciseId": "EX0418"
+    "targetExerciseId": "EX0420"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_6A361C43D325A2AD",
+    "aliasId": "ALIAS_D61FB0140DDA408A",
     "aliasText": "Sled Leg Press",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -9671,11 +9671,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "45-Degree Leg Press",
-    "targetExerciseId": "EX0205"
+    "targetExerciseId": "EX0207"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_38C032BBBA5F9D3F",
+    "aliasId": "ALIAS_600F8018E865749F",
     "aliasText": "Smith RDL",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -9685,11 +9685,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Smith-Machine Romanian Deadlift",
-    "targetExerciseId": "EX0423"
+    "targetExerciseId": "EX0425"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C14D512EFC7EAD2F",
+    "aliasId": "ALIAS_2C3174781D1F4C17",
     "aliasText": "smith squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9699,7 +9699,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Smith-Machine Back Squat",
-    "targetExerciseId": "EX0420"
+    "targetExerciseId": "EX0422"
   },
   {
     "active": true,
@@ -9731,7 +9731,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_527B54F8F1FE976D",
+    "aliasId": "ALIAS_0DBCA0D94ABB1765",
     "aliasText": "spinal stretch",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9741,7 +9741,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Supine Spinal Twist",
-    "targetExerciseId": "EX0433"
+    "targetExerciseId": "EX0435"
   },
   {
     "active": true,
@@ -9759,7 +9759,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_B4368F2C6C51358C",
+    "aliasId": "ALIAS_95509DEF08938356",
     "aliasText": "split squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9769,7 +9769,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Rear-Foot-Elevated Split Squat",
-    "targetExerciseId": "EX0233"
+    "targetExerciseId": "EX0235"
   },
   {
     "active": true,
@@ -9787,7 +9787,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_471F1B6AFE5CFE5A",
+    "aliasId": "ALIAS_8224B33DB577E664",
     "aliasText": "split squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9797,11 +9797,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Front-Foot-Elevated Split Squat",
-    "targetExerciseId": "EX0300"
+    "targetExerciseId": "EX0302"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_4F517CF9536AA72C",
+    "aliasId": "ALIAS_C9AE4A050BFD8808",
     "aliasText": "split squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9811,7 +9811,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Kettlebell Rear-Foot-Elevated Split Squat",
-    "targetExerciseId": "EX0323"
+    "targetExerciseId": "EX0325"
   },
   {
     "active": true,
@@ -9843,7 +9843,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5F5D365A2CFBF37E",
+    "aliasId": "ALIAS_BB6B7527E184E772",
     "aliasText": "split squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9853,11 +9853,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Smith-Machine Split Squat",
-    "targetExerciseId": "EX0424"
+    "targetExerciseId": "EX0426"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_A495C43F7A84A1E2",
+    "aliasId": "ALIAS_796AEA5DD740C0FE",
     "aliasText": "split squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9867,7 +9867,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Supported Split Squat",
-    "targetExerciseId": "EX0435"
+    "targetExerciseId": "EX0437"
   },
   {
     "active": true,
@@ -9885,7 +9885,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_475C91D79DEA6F67",
+    "aliasId": "ALIAS_5FF0412EC2F63BC2",
     "aliasText": "squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9895,7 +9895,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Box Squat",
-    "targetExerciseId": "EX0223"
+    "targetExerciseId": "EX0225"
   },
   {
     "active": true,
@@ -9913,7 +9913,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_06A683492D84180F",
+    "aliasId": "ALIAS_67538DEA9646C41A",
     "aliasText": "squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9923,11 +9923,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Hack Squat",
-    "targetExerciseId": "EX0229"
+    "targetExerciseId": "EX0231"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_8D8B60F42D264A2A",
+    "aliasId": "ALIAS_AAA6E3C420794029",
     "aliasText": "squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9937,11 +9937,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Overhead Squat",
-    "targetExerciseId": "EX0230"
+    "targetExerciseId": "EX0232"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2089F33C8C9E5F4A",
+    "aliasId": "ALIAS_1811C8AAF2088BC5",
     "aliasText": "squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9951,7 +9951,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Belt Squat Machine",
-    "targetExerciseId": "EX0245"
+    "targetExerciseId": "EX0247"
   },
   {
     "active": true,
@@ -9969,7 +9969,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7F784EC748486708",
+    "aliasId": "ALIAS_D16E2161094446DB",
     "aliasText": "squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -9979,7 +9979,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Cossack Squat",
-    "targetExerciseId": "EX0264"
+    "targetExerciseId": "EX0266"
   },
   {
     "active": true,
@@ -9997,20 +9997,6 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_EAFA548AD653A50B",
-    "aliasText": "squat",
-    "aliasType": "Search Term",
-    "autoResolve": false,
-    "catalogVersion": "1.1",
-    "normalizedAlias": "squat",
-    "notes": "",
-    "reviewFlag": "No Review",
-    "source": "First-principles reconstruction",
-    "targetCanonicalName": "Dumbbell Front Squat",
-    "targetExerciseId": "EX0277"
-  },
-  {
-    "active": true,
     "aliasId": "ALIAS_612C1265DC4AA80A",
     "aliasText": "squat",
     "aliasType": "Search Term",
@@ -10020,12 +10006,26 @@
     "notes": "",
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
-    "targetCanonicalName": "Dumbbell Goblet Squat",
+    "targetCanonicalName": "Dumbbell Front Squat",
     "targetExerciseId": "EX0279"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_6C5E4AE0059BCE57",
+    "aliasId": "ALIAS_4A1168B786368807",
+    "aliasText": "squat",
+    "aliasType": "Search Term",
+    "autoResolve": false,
+    "catalogVersion": "1.1",
+    "normalizedAlias": "squat",
+    "notes": "",
+    "reviewFlag": "No Review",
+    "source": "First-principles reconstruction",
+    "targetCanonicalName": "Dumbbell Goblet Squat",
+    "targetExerciseId": "EX0281"
+  },
+  {
+    "active": true,
+    "aliasId": "ALIAS_321C9958D55E105A",
     "aliasText": "squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10035,7 +10035,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Hack Squat Machine",
-    "targetExerciseId": "EX0307"
+    "targetExerciseId": "EX0309"
   },
   {
     "active": true,
@@ -10053,7 +10053,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5890C23137307AE1",
+    "aliasId": "ALIAS_DD9A3E7E971216D7",
     "aliasText": "squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10063,7 +10063,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Landmine Hack Squat",
-    "targetExerciseId": "EX0330"
+    "targetExerciseId": "EX0332"
   },
   {
     "active": true,
@@ -10095,7 +10095,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_4A6F8B9C5EA943D4",
+    "aliasId": "ALIAS_F6FFD8E0E45754B8",
     "aliasText": "squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10105,7 +10105,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Safety-Bar Squat",
-    "targetExerciseId": "EX0381"
+    "targetExerciseId": "EX0383"
   },
   {
     "active": true,
@@ -10123,7 +10123,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_BA40305691700AD1",
+    "aliasId": "ALIAS_146E4AEA562F9C80",
     "aliasText": "squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10133,11 +10133,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Smith-Machine Back Squat",
-    "targetExerciseId": "EX0420"
+    "targetExerciseId": "EX0422"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_AFCEFF0B968DC172",
+    "aliasId": "ALIAS_D458CDDE458C735B",
     "aliasText": "squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10147,7 +10147,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Smith-Machine Front Squat",
-    "targetExerciseId": "EX0421"
+    "targetExerciseId": "EX0423"
   },
   {
     "active": true,
@@ -10165,7 +10165,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_0E72DB9724F3F8B6",
+    "aliasId": "ALIAS_9B17A5D2AA7DD481",
     "aliasText": "squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10175,7 +10175,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Zercher Squat",
-    "targetExerciseId": "EX0461"
+    "targetExerciseId": "EX0463"
   },
   {
     "active": true,
@@ -10193,7 +10193,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_73F979EA34050903",
+    "aliasId": "ALIAS_7E0954186F2D6638",
     "aliasText": "squat mobility",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10203,7 +10203,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Deep Squat Hold with Reach",
-    "targetExerciseId": "EX0269"
+    "targetExerciseId": "EX0271"
   },
   {
     "active": true,
@@ -10235,7 +10235,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_2AC5DD477EF41BC2",
+    "aliasId": "ALIAS_E13FE659EC10827A",
     "aliasText": "squat mobility",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10245,11 +10245,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Goblet Squat Pry",
-    "targetExerciseId": "EX0306"
+    "targetExerciseId": "EX0308"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5F25DEAD7C48C193",
+    "aliasId": "ALIAS_4951842ACD0B59DD",
     "aliasText": "SSB Squat",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -10259,11 +10259,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Safety-Bar Squat",
-    "targetExerciseId": "EX0381"
+    "targetExerciseId": "EX0383"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_B75E39A02EDA5C74",
+    "aliasId": "ALIAS_6A446EE94F0FCB3C",
     "aliasText": "stairs",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10273,11 +10273,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Stair Climber",
-    "targetExerciseId": "EX0427"
+    "targetExerciseId": "EX0429"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_F461EFA94F31E249",
+    "aliasId": "ALIAS_DCC5ABF65DA46528",
     "aliasText": "Standing Hamstring Curl",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -10287,11 +10287,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Standing Leg Curl Machine",
-    "targetExerciseId": "EX0430"
+    "targetExerciseId": "EX0432"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_BE97D4B6A9E335FE",
+    "aliasId": "ALIAS_092293EEF944FAB1",
     "aliasText": "step over",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10301,11 +10301,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Lateral Step-Over",
-    "targetExerciseId": "EX0338"
+    "targetExerciseId": "EX0340"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E8B5A11D5F0FB43C",
+    "aliasId": "ALIAS_371F2760DFCD01CD",
     "aliasText": "step up",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10315,7 +10315,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Step-Up",
-    "targetExerciseId": "EX0237"
+    "targetExerciseId": "EX0239"
   },
   {
     "active": true,
@@ -10333,7 +10333,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_7ADA24A970F62E6D",
+    "aliasId": "ALIAS_1D7B3B1E5AB87F45",
     "aliasText": "step up",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10343,7 +10343,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Kettlebell Step-Up",
-    "targetExerciseId": "EX0326"
+    "targetExerciseId": "EX0328"
   },
   {
     "active": true,
@@ -10389,7 +10389,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_3A57B7CB0B276096",
+    "aliasId": "ALIAS_2560259EC491A612",
     "aliasText": "Sumo Deadlift",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -10399,11 +10399,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Sumo Deadlift",
-    "targetExerciseId": "EX0239"
+    "targetExerciseId": "EX0241"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_879C97989E8209D4",
+    "aliasId": "ALIAS_7E65ABC728D05715",
     "aliasText": "supported squat",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10413,11 +10413,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Box Squat to Bench",
-    "targetExerciseId": "EX0250"
+    "targetExerciseId": "EX0252"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C3C444CCD2EFD1E3",
+    "aliasId": "ALIAS_662D2917755443CF",
     "aliasText": "Suspension Row",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -10427,7 +10427,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Suspension-Trainer Row",
-    "targetExerciseId": "EX0439"
+    "targetExerciseId": "EX0441"
   },
   {
     "active": true,
@@ -10459,7 +10459,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5D89921BFA5B4458",
+    "aliasId": "ALIAS_792CED317C90E219",
     "aliasText": "swing",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10469,11 +10469,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Kettlebell Swing Interval",
-    "targetExerciseId": "EX0327"
+    "targetExerciseId": "EX0329"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_F86349FD4DCB632B",
+    "aliasId": "ALIAS_92236B35CD61F3D3",
     "aliasText": "Swiss-Ball Leg Curl",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -10483,7 +10483,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Stability-Ball Leg Curl",
-    "targetExerciseId": "EX0425"
+    "targetExerciseId": "EX0427"
   },
   {
     "active": true,
@@ -10515,7 +10515,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FE6F32B0B61A3CFE",
+    "aliasId": "ALIAS_C9CC25D1FA349995",
     "aliasText": "Tandem Walk",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -10525,7 +10525,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Heel-to-Toe Walk",
-    "targetExerciseId": "EX0312"
+    "targetExerciseId": "EX0314"
   },
   {
     "active": true,
@@ -10557,7 +10557,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_57AE943D1E802D4D",
+    "aliasId": "ALIAS_AA7A939987C4373C",
     "aliasText": "thoracic rotation",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10567,7 +10567,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Half-Kneeling Thoracic Rotation",
-    "targetExerciseId": "EX0310"
+    "targetExerciseId": "EX0312"
   },
   {
     "active": true,
@@ -10585,7 +10585,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_84A3C33082CE9445",
+    "aliasId": "ALIAS_7F3BB8FE77EFD468",
     "aliasText": "thoracic rotation",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10595,7 +10595,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Quadruped Thoracic Rotation",
-    "targetExerciseId": "EX0376"
+    "targetExerciseId": "EX0378"
   },
   {
     "active": true,
@@ -10641,34 +10641,6 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_3183077F4AB20CE2",
-    "aliasText": "throw",
-    "aliasType": "Search Term",
-    "autoResolve": false,
-    "catalogVersion": "1.1",
-    "normalizedAlias": "throw",
-    "notes": "",
-    "reviewFlag": "No Review",
-    "source": "First-principles reconstruction",
-    "targetCanonicalName": "Medicine-Ball Chest Pass",
-    "targetExerciseId": "EX0349"
-  },
-  {
-    "active": true,
-    "aliasId": "ALIAS_2F90310435EF037D",
-    "aliasText": "throw",
-    "aliasType": "Search Term",
-    "autoResolve": false,
-    "catalogVersion": "1.1",
-    "normalizedAlias": "throw",
-    "notes": "",
-    "reviewFlag": "No Review",
-    "source": "First-principles reconstruction",
-    "targetCanonicalName": "Medicine-Ball Overhead Throw",
-    "targetExerciseId": "EX0350"
-  },
-  {
-    "active": true,
     "aliasId": "ALIAS_9D34EA09767ADF15",
     "aliasText": "throw",
     "aliasType": "Search Term",
@@ -10678,8 +10650,22 @@
     "notes": "",
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
-    "targetCanonicalName": "Medicine-Ball Rotational Throw",
+    "targetCanonicalName": "Medicine-Ball Chest Pass",
     "targetExerciseId": "EX0351"
+  },
+  {
+    "active": true,
+    "aliasId": "ALIAS_E3EFC04891A3BE6C",
+    "aliasText": "throw",
+    "aliasType": "Search Term",
+    "autoResolve": false,
+    "catalogVersion": "1.1",
+    "normalizedAlias": "throw",
+    "notes": "",
+    "reviewFlag": "No Review",
+    "source": "First-principles reconstruction",
+    "targetCanonicalName": "Medicine-Ball Overhead Throw",
+    "targetExerciseId": "EX0352"
   },
   {
     "active": true,
@@ -10692,12 +10678,26 @@
     "notes": "",
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
-    "targetCanonicalName": "Medicine-Ball Scoop Toss",
+    "targetCanonicalName": "Medicine-Ball Rotational Throw",
     "targetExerciseId": "EX0353"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_FC4FEF26991A95E2",
+    "aliasId": "ALIAS_75FA1BFC247314A8",
+    "aliasText": "throw",
+    "aliasType": "Search Term",
+    "autoResolve": false,
+    "catalogVersion": "1.1",
+    "normalizedAlias": "throw",
+    "notes": "",
+    "reviewFlag": "No Review",
+    "source": "First-principles reconstruction",
+    "targetCanonicalName": "Medicine-Ball Scoop Toss",
+    "targetExerciseId": "EX0355"
+  },
+  {
+    "active": true,
+    "aliasId": "ALIAS_B30CFE1D8D351B1C",
     "aliasText": "throw",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10707,7 +10707,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Medicine-Ball Shot-Put Throw",
-    "targetExerciseId": "EX0354"
+    "targetExerciseId": "EX0356"
   },
   {
     "active": true,
@@ -10781,7 +10781,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_9B5B31D1143ACDA8",
+    "aliasId": "ALIAS_86C3C87ADC00FD68",
     "aliasText": "triceps",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10791,11 +10791,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Close-Grip Bench Press",
-    "targetExerciseId": "EX0224"
+    "targetExerciseId": "EX0226"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_46AABE7BCDD34DEC",
+    "aliasId": "ALIAS_55748EA9B7728256",
     "aliasText": "triceps",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10805,7 +10805,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Barbell Skull Crusher",
-    "targetExerciseId": "EX0236"
+    "targetExerciseId": "EX0238"
   },
   {
     "active": true,
@@ -10823,7 +10823,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5BDC83393AEBFEC5",
+    "aliasId": "ALIAS_93C6D7E5B0EAAFED",
     "aliasText": "triceps",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10833,11 +10833,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Overhead Triceps Extension",
-    "targetExerciseId": "EX0284"
+    "targetExerciseId": "EX0286"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_1C9456ACC6BBB93C",
+    "aliasId": "ALIAS_EAB4D2DA44502CF2",
     "aliasText": "triceps",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10847,7 +10847,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Skull Crusher",
-    "targetExerciseId": "EX0290"
+    "targetExerciseId": "EX0292"
   },
   {
     "active": true,
@@ -10865,7 +10865,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_C12ACFD00C8AE2B6",
+    "aliasId": "ALIAS_A12F3C523DDB84A1",
     "aliasText": "triceps stretch",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10875,7 +10875,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Overhead Triceps Stretch",
-    "targetExerciseId": "EX0360"
+    "targetExerciseId": "EX0362"
   },
   {
     "active": true,
@@ -10893,7 +10893,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_D978B5E7C02720E2",
+    "aliasId": "ALIAS_3CFB522B5B8B96AC",
     "aliasText": "Vertical Jump",
     "aliasType": "Common Name",
     "autoResolve": true,
@@ -10903,11 +10903,11 @@
     "reviewFlag": "No Review",
     "source": "Human audit v1.1",
     "targetCanonicalName": "Countermovement Jump",
-    "targetExerciseId": "EX0265"
+    "targetExerciseId": "EX0267"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5B9EAE5AEC67BE07",
+    "aliasId": "ALIAS_A407D532E505AB85",
     "aliasText": "walk",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10917,11 +10917,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Duck Walk",
-    "targetExerciseId": "EX0272"
+    "targetExerciseId": "EX0274"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_5CCA203A8EBDCD8B",
+    "aliasId": "ALIAS_81BA3A25220A2A36",
     "aliasText": "walk",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10931,7 +10931,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Treadmill Walk",
-    "targetExerciseId": "EX0448"
+    "targetExerciseId": "EX0450"
   },
   {
     "active": true,
@@ -10963,7 +10963,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_38DB29EB8B368379",
+    "aliasId": "ALIAS_8E607BB9973B9383",
     "aliasText": "walk",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10973,11 +10973,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Weighted Vest Walk",
-    "targetExerciseId": "EX0458"
+    "targetExerciseId": "EX0460"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_18C26261B7C4CC37",
+    "aliasId": "ALIAS_9077487B18D12BEE",
     "aliasText": "warm-up",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -10987,11 +10987,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Bodyweight Squat-to-Stand",
-    "targetExerciseId": "EX0249"
+    "targetExerciseId": "EX0251"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_82C5D22FE9CF79CD",
+    "aliasId": "ALIAS_C9DB2BA6BDDAA272",
     "aliasText": "warm-up",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -11001,35 +11001,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Inchworm",
-    "targetExerciseId": "EX0319"
-  },
-  {
-    "active": true,
-    "aliasId": "ALIAS_8E230A7FEB9C387E",
-    "aliasText": "warm-up",
-    "aliasType": "Search Term",
-    "autoResolve": false,
-    "catalogVersion": "1.1",
-    "normalizedAlias": "warm up",
-    "notes": "",
-    "reviewFlag": "No Review",
-    "source": "First-principles reconstruction",
-    "targetCanonicalName": "Walking Knee Hug",
-    "targetExerciseId": "EX0451"
-  },
-  {
-    "active": true,
-    "aliasId": "ALIAS_14C90B533863D7BD",
-    "aliasText": "warm-up",
-    "aliasType": "Search Term",
-    "autoResolve": false,
-    "catalogVersion": "1.1",
-    "normalizedAlias": "warm up",
-    "notes": "",
-    "reviewFlag": "No Review",
-    "source": "First-principles reconstruction",
-    "targetCanonicalName": "Walking Lunge with Rotation",
-    "targetExerciseId": "EX0452"
+    "targetExerciseId": "EX0321"
   },
   {
     "active": true,
@@ -11042,12 +11014,40 @@
     "notes": "",
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
-    "targetCanonicalName": "Walking Quad Pull",
+    "targetCanonicalName": "Walking Knee Hug",
     "targetExerciseId": "EX0453"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_E941B9E6EFC37ACB",
+    "aliasId": "ALIAS_7A7C0BE39A9DA5AB",
+    "aliasText": "warm-up",
+    "aliasType": "Search Term",
+    "autoResolve": false,
+    "catalogVersion": "1.1",
+    "normalizedAlias": "warm up",
+    "notes": "",
+    "reviewFlag": "No Review",
+    "source": "First-principles reconstruction",
+    "targetCanonicalName": "Walking Lunge with Rotation",
+    "targetExerciseId": "EX0454"
+  },
+  {
+    "active": true,
+    "aliasId": "ALIAS_C078C954F375C7C7",
+    "aliasText": "warm-up",
+    "aliasType": "Search Term",
+    "autoResolve": false,
+    "catalogVersion": "1.1",
+    "normalizedAlias": "warm up",
+    "notes": "",
+    "reviewFlag": "No Review",
+    "source": "First-principles reconstruction",
+    "targetCanonicalName": "Walking Quad Pull",
+    "targetExerciseId": "EX0455"
+  },
+  {
+    "active": true,
+    "aliasId": "ALIAS_03803D83C40A9D51",
     "aliasText": "windmill",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -11057,7 +11057,7 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Half-Kneeling Kettlebell Windmill",
-    "targetExerciseId": "EX0309"
+    "targetExerciseId": "EX0311"
   },
   {
     "active": true,
@@ -11089,7 +11089,7 @@
   },
   {
     "active": true,
-    "aliasId": "ALIAS_9DCCC89BFC24AD24",
+    "aliasId": "ALIAS_1A3107E4EF1AC16B",
     "aliasText": "wrist",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -11099,11 +11099,11 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Reverse Wrist Curl",
-    "targetExerciseId": "EX0287"
+    "targetExerciseId": "EX0289"
   },
   {
     "active": true,
-    "aliasId": "ALIAS_403374A63FD74642",
+    "aliasId": "ALIAS_789230F9D33E4AE8",
     "aliasText": "wrist",
     "aliasType": "Search Term",
     "autoResolve": false,
@@ -11113,6 +11113,6 @@
     "reviewFlag": "No Review",
     "source": "First-principles reconstruction",
     "targetCanonicalName": "Dumbbell Wrist Curl",
-    "targetExerciseId": "EX0293"
+    "targetExerciseId": "EX0295"
   }
 ]

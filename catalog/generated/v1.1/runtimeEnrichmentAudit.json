@@ -1,0 +1,327 @@
+{
+  "fieldCoverage": {
+    "defaultLoadType": {
+      "inheritedExercisesBlank": 0,
+      "inheritedExercisesWithValue": 188,
+      "newExercisesWithoutLegacySource": 258,
+      "totalExercisesNeedingDecisionOrEnrichment": 258
+    },
+    "defaultLoadUnit": {
+      "inheritedExercisesBlank": 0,
+      "inheritedExercisesWithValue": 188,
+      "newExercisesWithoutLegacySource": 258,
+      "totalExercisesNeedingDecisionOrEnrichment": 258
+    },
+    "defaultRepRange": {
+      "inheritedExercisesBlank": 0,
+      "inheritedExercisesWithValue": 188,
+      "newExercisesWithoutLegacySource": 258,
+      "totalExercisesNeedingDecisionOrEnrichment": 258
+    },
+    "exerciseTier": {
+      "inheritedExercisesBlank": 0,
+      "inheritedExercisesWithValue": 188,
+      "newExercisesWithoutLegacySource": 258,
+      "totalExercisesNeedingDecisionOrEnrichment": 258
+    },
+    "fatigueCost": {
+      "inheritedExercisesBlank": 0,
+      "inheritedExercisesWithValue": 188,
+      "newExercisesWithoutLegacySource": 258,
+      "totalExercisesNeedingDecisionOrEnrichment": 258
+    },
+    "notes": {
+      "inheritedExercisesBlank": 30,
+      "inheritedExercisesWithValue": 158,
+      "newExercisesWithoutLegacySource": 258,
+      "totalExercisesNeedingDecisionOrEnrichment": 288
+    },
+    "programmingIntent": {
+      "inheritedExercisesBlank": 188,
+      "inheritedExercisesWithValue": 0,
+      "newExercisesWithoutLegacySource": 258,
+      "totalExercisesNeedingDecisionOrEnrichment": 446
+    },
+    "progressionType": {
+      "inheritedExercisesBlank": 0,
+      "inheritedExercisesWithValue": 188,
+      "newExercisesWithoutLegacySource": 258,
+      "totalExercisesNeedingDecisionOrEnrichment": 258
+    },
+    "techniqueCues": {
+      "inheritedExercisesBlank": 188,
+      "inheritedExercisesWithValue": 0,
+      "newExercisesWithoutLegacySource": 258,
+      "totalExercisesNeedingDecisionOrEnrichment": 446
+    }
+  },
+  "generatedActiveCount": 446,
+  "legacyActiveCounts": {
+    "active": 205
+  },
+  "legacyIdsNotActiveInNewCatalog": 17,
+  "legacySeedCount": 205,
+  "missingLegacyExamples": {
+    "defaultLoadType": [],
+    "defaultLoadUnit": [],
+    "defaultRepRange": [],
+    "exerciseTier": [],
+    "fatigueCost": [],
+    "notes": [
+      {
+        "exerciseId": "EX0173",
+        "exerciseName": "Bodyweight Squat"
+      },
+      {
+        "exerciseId": "EX0174",
+        "exerciseName": "Bodyweight Squat Hold"
+      },
+      {
+        "exerciseId": "EX0175",
+        "exerciseName": "Goblet Squat Hold"
+      },
+      {
+        "exerciseId": "EX0176",
+        "exerciseName": "Kettlebell Deadlift"
+      },
+      {
+        "exerciseId": "EX0177",
+        "exerciseName": "Single-Arm Kettlebell Row"
+      },
+      {
+        "exerciseId": "EX0178",
+        "exerciseName": "Dumbbell Farmer Carry"
+      },
+      {
+        "exerciseId": "EX0179",
+        "exerciseName": "Dumbbell Suitcase Carry"
+      },
+      {
+        "exerciseId": "EX0180",
+        "exerciseName": "Band Row"
+      },
+      {
+        "exerciseId": "EX0181",
+        "exerciseName": "Band Lat Pulldown"
+      },
+      {
+        "exerciseId": "EX0182",
+        "exerciseName": "Band Face Pull"
+      },
+      {
+        "exerciseId": "EX0183",
+        "exerciseName": "Band Triceps Pushdown"
+      },
+      {
+        "exerciseId": "EX0184",
+        "exerciseName": "Band External Rotation"
+      },
+      {
+        "exerciseId": "EX0185",
+        "exerciseName": "Band Internal Rotation"
+      },
+      {
+        "exerciseId": "EX0186",
+        "exerciseName": "Incline Push-Up"
+      },
+      {
+        "exerciseId": "EX0187",
+        "exerciseName": "Eccentric Pull-Up"
+      }
+    ],
+    "programmingIntent": [
+      {
+        "exerciseId": "EX0001",
+        "exerciseName": "Barbell Back Squat"
+      },
+      {
+        "exerciseId": "EX0002",
+        "exerciseName": "Barbell Front Squat"
+      },
+      {
+        "exerciseId": "EX0003",
+        "exerciseName": "Paused Back Squat"
+      },
+      {
+        "exerciseId": "EX0004",
+        "exerciseName": "Tempo Back Squat"
+      },
+      {
+        "exerciseId": "EX0005",
+        "exerciseName": "Barbell Conventional Deadlift"
+      },
+      {
+        "exerciseId": "EX0006",
+        "exerciseName": "Barbell Romanian Deadlift"
+      },
+      {
+        "exerciseId": "EX0007",
+        "exerciseName": "Barbell Hip Thrust"
+      },
+      {
+        "exerciseId": "EX0008",
+        "exerciseName": "Barbell Bench Press"
+      },
+      {
+        "exerciseId": "EX0009",
+        "exerciseName": "Barbell Incline Bench Press"
+      },
+      {
+        "exerciseId": "EX0010",
+        "exerciseName": "Barbell Overhead Press"
+      },
+      {
+        "exerciseId": "EX0011",
+        "exerciseName": "Barbell Row"
+      },
+      {
+        "exerciseId": "EX0012",
+        "exerciseName": "Pendlay Row"
+      },
+      {
+        "exerciseId": "EX0013",
+        "exerciseName": "Dumbbell Bench Press"
+      },
+      {
+        "exerciseId": "EX0014",
+        "exerciseName": "Dumbbell Incline Bench Press"
+      },
+      {
+        "exerciseId": "EX0015",
+        "exerciseName": "Standing Dumbbell Shoulder Press"
+      }
+    ],
+    "progressionType": [],
+    "techniqueCues": [
+      {
+        "exerciseId": "EX0001",
+        "exerciseName": "Barbell Back Squat"
+      },
+      {
+        "exerciseId": "EX0002",
+        "exerciseName": "Barbell Front Squat"
+      },
+      {
+        "exerciseId": "EX0003",
+        "exerciseName": "Paused Back Squat"
+      },
+      {
+        "exerciseId": "EX0004",
+        "exerciseName": "Tempo Back Squat"
+      },
+      {
+        "exerciseId": "EX0005",
+        "exerciseName": "Barbell Conventional Deadlift"
+      },
+      {
+        "exerciseId": "EX0006",
+        "exerciseName": "Barbell Romanian Deadlift"
+      },
+      {
+        "exerciseId": "EX0007",
+        "exerciseName": "Barbell Hip Thrust"
+      },
+      {
+        "exerciseId": "EX0008",
+        "exerciseName": "Barbell Bench Press"
+      },
+      {
+        "exerciseId": "EX0009",
+        "exerciseName": "Barbell Incline Bench Press"
+      },
+      {
+        "exerciseId": "EX0010",
+        "exerciseName": "Barbell Overhead Press"
+      },
+      {
+        "exerciseId": "EX0011",
+        "exerciseName": "Barbell Row"
+      },
+      {
+        "exerciseId": "EX0012",
+        "exerciseName": "Pendlay Row"
+      },
+      {
+        "exerciseId": "EX0013",
+        "exerciseName": "Dumbbell Bench Press"
+      },
+      {
+        "exerciseId": "EX0014",
+        "exerciseName": "Dumbbell Incline Bench Press"
+      },
+      {
+        "exerciseId": "EX0015",
+        "exerciseName": "Standing Dumbbell Shoulder Press"
+      }
+    ]
+  },
+  "newCatalogCategoryCounts": {
+    "Conditioning": 29,
+    "Mobility": 27,
+    "Prehab": 34,
+    "Recovery": 11,
+    "Strength": 297,
+    "Stretch": 23,
+    "Warm-Up": 25
+  },
+  "newIdsWithoutLegacySource": 258,
+  "recommendations": {
+    "candidateForDeletion": [
+      "exerciseTier",
+      "equipment"
+    ],
+    "notRequiredToBlockCatalogRelease": [
+      "defaultRepRange",
+      "fatigueCost",
+      "progressionType",
+      "defaultLoadUnit",
+      "defaultLoadType",
+      "techniqueCues",
+      "programmingIntent",
+      "notes"
+    ],
+    "recommendedPolicy": "Use the audited catalog fields as the complete required canonical record. Inherit trusted legacy enrichment only for surviving IDs. Do not invent enrichment for new exercises. Make enrichment fields optional in the runtime type and UI, then improve them later through a separate controlled enrichment release.",
+    "requiredForCatalogIdentityAndSelection": [
+      "exerciseId",
+      "exerciseName",
+      "exerciseCategory",
+      "movementPattern",
+      "exercisePurpose",
+      "unilateral",
+      "requiredEquipmentIds",
+      "active",
+      "catalogVersion"
+    ],
+    "safeToRetainWhenTrustedLegacyValueExists": [
+      "defaultRepRange",
+      "fatigueCost",
+      "progressionType",
+      "defaultLoadUnit",
+      "defaultLoadType",
+      "techniqueCues",
+      "programmingIntent",
+      "notes"
+    ]
+  },
+  "retiredLegacyIds": [
+    "EX0037",
+    "EX0040",
+    "EX0067",
+    "EX0105",
+    "EX0106",
+    "EX0119",
+    "EX0120",
+    "EX0121",
+    "EX0122",
+    "EX0123",
+    "EX0124",
+    "EX0132",
+    "EX0134",
+    "EX0172",
+    "EX0199",
+    "EX0204",
+    "EX0205"
+  ],
+  "status": "PASS",
+  "survivingIdsWithLegacySource": 188
+}

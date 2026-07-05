@@ -1,7 +1,7 @@
 [
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0204",
+    "exerciseId": "EX0206",
     "exerciseName": "45-Degree Back Extension",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -12,7 +12,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0205",
+    "exerciseId": "EX0207",
     "exerciseName": "45-Degree Leg Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -23,7 +23,7 @@
   },
   {
     "exerciseCategory": "Recovery",
-    "exerciseId": "EX0206",
+    "exerciseId": "EX0208",
     "exerciseName": "90/90 Breathing",
     "exercisePurpose": "Recovery",
     "movementPattern": "Breathing",
@@ -41,7 +41,7 @@
   },
   {
     "exerciseCategory": "Stretch",
-    "exerciseId": "EX0207",
+    "exerciseId": "EX0209",
     "exerciseName": "90/90 Hip Stretch",
     "exercisePurpose": "Flexibility",
     "movementPattern": "Stretch",
@@ -59,7 +59,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0208",
+    "exerciseId": "EX0210",
     "exerciseName": "A-March",
     "exercisePurpose": "Movement Preparation",
     "movementPattern": "Locomotion",
@@ -68,7 +68,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0209",
+    "exerciseId": "EX0211",
     "exerciseName": "A-Skip",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -108,7 +108,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0210",
+    "exerciseId": "EX0212",
     "exerciseName": "Air Bike",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Cyclical Conditioning",
@@ -128,7 +128,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0211",
+    "exerciseId": "EX0213",
     "exerciseName": "Arm Circle",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -137,7 +137,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0212",
+    "exerciseId": "EX0214",
     "exerciseName": "Arnold Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Vertical Push",
@@ -148,7 +148,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0213",
+    "exerciseId": "EX0215",
     "exerciseName": "Assisted Dip",
     "exercisePurpose": "Strength",
     "movementPattern": "Vertical Push",
@@ -159,7 +159,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0214",
+    "exerciseId": "EX0216",
     "exerciseName": "Assisted Nordic Hamstring Curl",
     "exercisePurpose": "Strength",
     "movementPattern": "Knee Flexion",
@@ -170,7 +170,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0215",
+    "exerciseId": "EX0217",
     "exerciseName": "Assisted Pistol Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -181,7 +181,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0216",
+    "exerciseId": "EX0218",
     "exerciseName": "Assisted Pull-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Vertical Pull",
@@ -192,7 +192,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0217",
+    "exerciseId": "EX0219",
     "exerciseName": "Backward Sled Drag",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Sled",
@@ -204,7 +204,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0218",
+    "exerciseId": "EX0220",
     "exerciseName": "Band Curl",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Accessory",
@@ -237,7 +237,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0219",
+    "exerciseId": "EX0221",
     "exerciseName": "Band Hip Adduction",
     "exercisePurpose": "Resilience",
     "movementPattern": "Hip",
@@ -270,7 +270,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0220",
+    "exerciseId": "EX0222",
     "exerciseName": "Band Pallof Press",
     "exercisePurpose": "Anti-Rotation",
     "movementPattern": "Core",
@@ -336,7 +336,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0221",
+    "exerciseId": "EX0223",
     "exerciseName": "Band-Assisted Pull-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Vertical Pull",
@@ -348,7 +348,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0222",
+    "exerciseId": "EX0224",
     "exerciseName": "Band-Resisted Push-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -386,7 +386,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0223",
+    "exerciseId": "EX0225",
     "exerciseName": "Barbell Box Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -400,7 +400,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0224",
+    "exerciseId": "EX0226",
     "exerciseName": "Barbell Close-Grip Bench Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -426,7 +426,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0225",
+    "exerciseId": "EX0227",
     "exerciseName": "Barbell Curl",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Accessory",
@@ -438,7 +438,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0226",
+    "exerciseId": "EX0228",
     "exerciseName": "Barbell Deficit Deadlift",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -450,7 +450,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0227",
+    "exerciseId": "EX0229",
     "exerciseName": "Barbell Floor Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -475,7 +475,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0228",
+    "exerciseId": "EX0230",
     "exerciseName": "Barbell Good Morning",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -488,7 +488,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0229",
+    "exerciseId": "EX0231",
     "exerciseName": "Barbell Hack Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -540,7 +540,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0230",
+    "exerciseId": "EX0232",
     "exerciseName": "Barbell Overhead Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -552,7 +552,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0231",
+    "exerciseId": "EX0233",
     "exerciseName": "Barbell Push Press",
     "exercisePurpose": "Power",
     "movementPattern": "Vertical Push",
@@ -565,7 +565,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0232",
+    "exerciseId": "EX0234",
     "exerciseName": "Barbell Rack Pull",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -578,7 +578,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0233",
+    "exerciseId": "EX0235",
     "exerciseName": "Barbell Rear-Foot-Elevated Split Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -592,7 +592,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0234",
+    "exerciseId": "EX0236",
     "exerciseName": "Barbell Reverse Lunge",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -629,7 +629,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0235",
+    "exerciseId": "EX0237",
     "exerciseName": "Barbell Shrug",
     "exercisePurpose": "Strength",
     "movementPattern": "Accessory",
@@ -641,7 +641,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0236",
+    "exerciseId": "EX0238",
     "exerciseName": "Barbell Skull Crusher",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Accessory",
@@ -654,7 +654,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0237",
+    "exerciseId": "EX0239",
     "exerciseName": "Barbell Step-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -667,7 +667,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0238",
+    "exerciseId": "EX0240",
     "exerciseName": "Barbell Stiff-Leg Deadlift",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -679,7 +679,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0239",
+    "exerciseId": "EX0241",
     "exerciseName": "Barbell Sumo Deadlift",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -691,7 +691,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0240",
+    "exerciseId": "EX0242",
     "exerciseName": "Barbell Walking Lunge",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -703,7 +703,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0241",
+    "exerciseId": "EX0243",
     "exerciseName": "Battle-Rope Alternating Waves",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Conditioning",
@@ -714,7 +714,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0242",
+    "exerciseId": "EX0244",
     "exerciseName": "Battle-Rope Double Waves",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Conditioning",
@@ -725,7 +725,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0243",
+    "exerciseId": "EX0245",
     "exerciseName": "Battle-Rope Slams",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Conditioning",
@@ -745,7 +745,7 @@
   },
   {
     "exerciseCategory": "Mobility",
-    "exerciseId": "EX0244",
+    "exerciseId": "EX0246",
     "exerciseName": "Bear Sit Hip Switch",
     "exercisePurpose": "Mobility",
     "movementPattern": "Hip Mobility",
@@ -754,7 +754,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0245",
+    "exerciseId": "EX0247",
     "exerciseName": "Belt Squat Machine",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -765,7 +765,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0246",
+    "exerciseId": "EX0248",
     "exerciseName": "Bench Dip",
     "exercisePurpose": "Strength",
     "movementPattern": "Vertical Push",
@@ -785,7 +785,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0247",
+    "exerciseId": "EX0249",
     "exerciseName": "Body Saw",
     "exercisePurpose": "Strength",
     "movementPattern": "Core",
@@ -805,7 +805,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0248",
+    "exerciseId": "EX0250",
     "exerciseName": "Bodyweight Hip Hinge",
     "exercisePurpose": "Motor Control",
     "movementPattern": "Hinge",
@@ -832,7 +832,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0249",
+    "exerciseId": "EX0251",
     "exerciseName": "Bodyweight Squat-to-Stand",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -861,7 +861,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0250",
+    "exerciseId": "EX0252",
     "exerciseName": "Box Squat to Bench",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -890,7 +890,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0251",
+    "exerciseId": "EX0253",
     "exerciseName": "Butt-Kick March",
     "exercisePurpose": "Movement Preparation",
     "movementPattern": "Locomotion",
@@ -899,7 +899,7 @@
   },
   {
     "exerciseCategory": "Stretch",
-    "exerciseId": "EX0252",
+    "exerciseId": "EX0254",
     "exerciseName": "Butterfly Stretch",
     "exercisePurpose": "Flexibility",
     "movementPattern": "Stretch",
@@ -941,7 +941,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0253",
+    "exerciseId": "EX0255",
     "exerciseName": "Cable Curl",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Accessory",
@@ -996,7 +996,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0254",
+    "exerciseId": "EX0256",
     "exerciseName": "Cable Glute Kickback",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Hip Extension",
@@ -1007,7 +1007,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0255",
+    "exerciseId": "EX0257",
     "exerciseName": "Cable High Row",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Pull",
@@ -1106,7 +1106,7 @@
   },
   {
     "exerciseCategory": "Recovery",
-    "exerciseId": "EX0256",
+    "exerciseId": "EX0258",
     "exerciseName": "Calf Foam Rolling",
     "exercisePurpose": "Recovery",
     "movementPattern": "Self-Myofascial Release",
@@ -1117,7 +1117,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0257",
+    "exerciseId": "EX0259",
     "exerciseName": "Calf Raise Isometric",
     "exercisePurpose": "Resilience",
     "movementPattern": "Ankle",
@@ -1126,7 +1126,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0258",
+    "exerciseId": "EX0260",
     "exerciseName": "Captain's Chair Knee Raise",
     "exercisePurpose": "Strength",
     "movementPattern": "Core",
@@ -1137,7 +1137,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0259",
+    "exerciseId": "EX0261",
     "exerciseName": "Carioca",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -1155,7 +1155,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0260",
+    "exerciseId": "EX0262",
     "exerciseName": "Chair Sit-to-Stand",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -1178,7 +1178,7 @@
   },
   {
     "exerciseCategory": "Stretch",
-    "exerciseId": "EX0261",
+    "exerciseId": "EX0263",
     "exerciseName": "Child's Pose",
     "exercisePurpose": "Flexibility",
     "movementPattern": "Stretch",
@@ -1218,7 +1218,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0262",
+    "exerciseId": "EX0264",
     "exerciseName": "Close-Grip Push-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -1238,7 +1238,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0263",
+    "exerciseId": "EX0265",
     "exerciseName": "Copenhagen Plank Regression",
     "exercisePurpose": "Resilience",
     "movementPattern": "Hip",
@@ -1249,7 +1249,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0264",
+    "exerciseId": "EX0266",
     "exerciseName": "Cossack Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -1267,7 +1267,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0265",
+    "exerciseId": "EX0267",
     "exerciseName": "Countermovement Jump",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -1294,7 +1294,7 @@
   },
   {
     "exerciseCategory": "Stretch",
-    "exerciseId": "EX0266",
+    "exerciseId": "EX0268",
     "exerciseName": "Cross-Body Shoulder Stretch",
     "exercisePurpose": "Flexibility",
     "movementPattern": "Stretch",
@@ -1303,7 +1303,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0267",
+    "exerciseId": "EX0269",
     "exerciseName": "Crush-Grip Trainer Close",
     "exercisePurpose": "Strength",
     "movementPattern": "Grip",
@@ -1325,7 +1325,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0268",
+    "exerciseId": "EX0270",
     "exerciseName": "Cyclist Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -1365,7 +1365,7 @@
   },
   {
     "exerciseCategory": "Mobility",
-    "exerciseId": "EX0269",
+    "exerciseId": "EX0271",
     "exerciseName": "Deep Squat Hold with Reach",
     "exercisePurpose": "Mobility",
     "movementPattern": "Squat Mobility",
@@ -1447,7 +1447,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0270",
+    "exerciseId": "EX0272",
     "exerciseName": "Double-Kettlebell Front-Rack Carry",
     "exercisePurpose": "Strength",
     "movementPattern": "Carry",
@@ -1458,7 +1458,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0271",
+    "exerciseId": "EX0273",
     "exerciseName": "Double-Kettlebell Overhead Carry",
     "exercisePurpose": "Shoulder Stability",
     "movementPattern": "Carry",
@@ -1522,7 +1522,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0272",
+    "exerciseId": "EX0274",
     "exerciseName": "Duck Walk",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Locomotion",
@@ -1543,7 +1543,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0273",
+    "exerciseId": "EX0275",
     "exerciseName": "Dumbbell Biceps Curl",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Accessory",
@@ -1565,7 +1565,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0274",
+    "exerciseId": "EX0276",
     "exerciseName": "Dumbbell Floor Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -1576,7 +1576,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0275",
+    "exerciseId": "EX0277",
     "exerciseName": "Dumbbell Fly",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Horizontal Push",
@@ -1588,7 +1588,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0276",
+    "exerciseId": "EX0278",
     "exerciseName": "Dumbbell Front Raise",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Accessory",
@@ -1599,7 +1599,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0277",
+    "exerciseId": "EX0279",
     "exerciseName": "Dumbbell Front Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -1610,7 +1610,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0278",
+    "exerciseId": "EX0280",
     "exerciseName": "Dumbbell Front-Rack Carry",
     "exercisePurpose": "Strength",
     "movementPattern": "Carry",
@@ -1621,7 +1621,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0279",
+    "exerciseId": "EX0281",
     "exerciseName": "Dumbbell Goblet Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -1632,7 +1632,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0280",
+    "exerciseId": "EX0282",
     "exerciseName": "Dumbbell Hammer Curl",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Accessory",
@@ -1643,7 +1643,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0281",
+    "exerciseId": "EX0283",
     "exerciseName": "Dumbbell Hip Thrust",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -1667,7 +1667,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0282",
+    "exerciseId": "EX0284",
     "exerciseName": "Dumbbell Jump Squat",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -1678,7 +1678,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0283",
+    "exerciseId": "EX0285",
     "exerciseName": "Dumbbell Lateral Raise",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Accessory",
@@ -1689,7 +1689,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0284",
+    "exerciseId": "EX0286",
     "exerciseName": "Dumbbell Overhead Triceps Extension",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Accessory",
@@ -1700,7 +1700,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0285",
+    "exerciseId": "EX0287",
     "exerciseName": "Dumbbell Pullover",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Vertical Pull",
@@ -1712,7 +1712,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0286",
+    "exerciseId": "EX0288",
     "exerciseName": "Dumbbell Rear-Delt Fly",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Horizontal Pull",
@@ -1746,7 +1746,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0287",
+    "exerciseId": "EX0289",
     "exerciseName": "Dumbbell Reverse Wrist Curl",
     "exercisePurpose": "Strength",
     "movementPattern": "Grip",
@@ -1779,7 +1779,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0288",
+    "exerciseId": "EX0290",
     "exerciseName": "Dumbbell Shrug",
     "exercisePurpose": "Strength",
     "movementPattern": "Accessory",
@@ -1790,7 +1790,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0289",
+    "exerciseId": "EX0291",
     "exerciseName": "Dumbbell Single-Leg Romanian Deadlift",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -1801,7 +1801,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0290",
+    "exerciseId": "EX0292",
     "exerciseName": "Dumbbell Skull Crusher",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Accessory",
@@ -1813,7 +1813,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0291",
+    "exerciseId": "EX0293",
     "exerciseName": "Dumbbell Standing Calf Raise",
     "exercisePurpose": "Strength",
     "movementPattern": "Calf Raise",
@@ -1847,7 +1847,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0292",
+    "exerciseId": "EX0294",
     "exerciseName": "Dumbbell Walking Lunge",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -1858,7 +1858,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0293",
+    "exerciseId": "EX0295",
     "exerciseName": "Dumbbell Wrist Curl",
     "exercisePurpose": "Strength",
     "movementPattern": "Grip",
@@ -1889,7 +1889,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0294",
+    "exerciseId": "EX0296",
     "exerciseName": "Elliptical Trainer",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Cyclical Conditioning",
@@ -1900,7 +1900,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0295",
+    "exerciseId": "EX0297",
     "exerciseName": "Fast Feet",
     "exercisePurpose": "Coordination",
     "movementPattern": "Locomotion",
@@ -1909,7 +1909,7 @@
   },
   {
     "exerciseCategory": "Stretch",
-    "exerciseId": "EX0296",
+    "exerciseId": "EX0298",
     "exerciseName": "Figure-Four Stretch",
     "exercisePurpose": "Flexibility",
     "movementPattern": "Stretch",
@@ -1918,7 +1918,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0297",
+    "exerciseId": "EX0299",
     "exerciseName": "Forward Lunge",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -1927,7 +1927,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0298",
+    "exerciseId": "EX0300",
     "exerciseName": "Forward Sled Drag",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Sled",
@@ -1939,7 +1939,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0299",
+    "exerciseId": "EX0301",
     "exerciseName": "Frog Pump",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Hinge",
@@ -1957,7 +1957,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0300",
+    "exerciseId": "EX0302",
     "exerciseName": "Front-Foot-Elevated Split Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -1979,7 +1979,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0301",
+    "exerciseId": "EX0303",
     "exerciseName": "GHD Glute-Ham Raise",
     "exercisePurpose": "Strength",
     "movementPattern": "Knee Flexion",
@@ -1990,7 +1990,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0302",
+    "exerciseId": "EX0304",
     "exerciseName": "GHD Hip Extension",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -2001,7 +2001,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0303",
+    "exerciseId": "EX0305",
     "exerciseName": "Glute Bridge March",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -2010,7 +2010,7 @@
   },
   {
     "exerciseCategory": "Recovery",
-    "exerciseId": "EX0304",
+    "exerciseId": "EX0306",
     "exerciseName": "Glute Foam Rolling",
     "exercisePurpose": "Recovery",
     "movementPattern": "Self-Myofascial Release",
@@ -2021,7 +2021,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0305",
+    "exerciseId": "EX0307",
     "exerciseName": "Glute Kickback Machine",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Hip Extension",
@@ -2043,7 +2043,7 @@
   },
   {
     "exerciseCategory": "Mobility",
-    "exerciseId": "EX0306",
+    "exerciseId": "EX0308",
     "exerciseName": "Goblet Squat Pry",
     "exercisePurpose": "Mobility",
     "movementPattern": "Squat Mobility",
@@ -2054,7 +2054,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0307",
+    "exerciseId": "EX0309",
     "exerciseName": "Hack Squat Machine",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -2065,7 +2065,7 @@
   },
   {
     "exerciseCategory": "Stretch",
-    "exerciseId": "EX0308",
+    "exerciseId": "EX0310",
     "exerciseName": "Half-Kneeling Hip Flexor Stretch",
     "exercisePurpose": "Flexibility",
     "movementPattern": "Stretch",
@@ -2074,7 +2074,7 @@
   },
   {
     "exerciseCategory": "Mobility",
-    "exerciseId": "EX0309",
+    "exerciseId": "EX0311",
     "exerciseName": "Half-Kneeling Kettlebell Windmill",
     "exercisePurpose": "Mobility",
     "movementPattern": "Rotation",
@@ -2098,7 +2098,7 @@
   },
   {
     "exerciseCategory": "Mobility",
-    "exerciseId": "EX0310",
+    "exerciseId": "EX0312",
     "exerciseName": "Half-Kneeling Thoracic Rotation",
     "exercisePurpose": "Mobility",
     "movementPattern": "Thoracic Mobility",
@@ -2107,7 +2107,7 @@
   },
   {
     "exerciseCategory": "Recovery",
-    "exerciseId": "EX0311",
+    "exerciseId": "EX0313",
     "exerciseName": "Hamstring Foam Rolling",
     "exercisePurpose": "Recovery",
     "movementPattern": "Self-Myofascial Release",
@@ -2149,7 +2149,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0312",
+    "exerciseId": "EX0314",
     "exerciseName": "Heel-to-Toe Walk",
     "exercisePurpose": "Balance",
     "movementPattern": "Balance",
@@ -2158,7 +2158,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0313",
+    "exerciseId": "EX0315",
     "exerciseName": "High Knees",
     "exercisePurpose": "Movement Preparation",
     "movementPattern": "Locomotion",
@@ -2167,7 +2167,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0314",
+    "exerciseId": "EX0316",
     "exerciseName": "High-Knee March",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Locomotion",
@@ -2176,7 +2176,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0315",
+    "exerciseId": "EX0317",
     "exerciseName": "Hip Abduction Machine",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Hip Abduction",
@@ -2187,7 +2187,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0316",
+    "exerciseId": "EX0318",
     "exerciseName": "Hip Adduction Machine",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Hip Adduction",
@@ -2207,7 +2207,7 @@
   },
   {
     "exerciseCategory": "Mobility",
-    "exerciseId": "EX0317",
+    "exerciseId": "EX0319",
     "exerciseName": "Hip CARs",
     "exercisePurpose": "Mobility",
     "movementPattern": "Hip Mobility",
@@ -2243,7 +2243,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0318",
+    "exerciseId": "EX0320",
     "exerciseName": "Horizontal Leg Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -2254,7 +2254,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0319",
+    "exerciseId": "EX0321",
     "exerciseName": "Inchworm",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -2272,7 +2272,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0320",
+    "exerciseId": "EX0322",
     "exerciseName": "Indoor Cycling Trainer",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Cyclical Conditioning",
@@ -2304,7 +2304,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0321",
+    "exerciseId": "EX0323",
     "exerciseName": "Jumping Jack",
     "exercisePurpose": "Movement Preparation",
     "movementPattern": "Locomotion",
@@ -2357,7 +2357,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0322",
+    "exerciseId": "EX0324",
     "exerciseName": "Kettlebell Floor Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -2401,7 +2401,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0323",
+    "exerciseId": "EX0325",
     "exerciseName": "Kettlebell Rear-Foot-Elevated Split Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -2413,7 +2413,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0324",
+    "exerciseId": "EX0326",
     "exerciseName": "Kettlebell Reverse Lunge",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -2424,7 +2424,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0325",
+    "exerciseId": "EX0327",
     "exerciseName": "Kettlebell Single-Leg Romanian Deadlift",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -2446,7 +2446,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0326",
+    "exerciseId": "EX0328",
     "exerciseName": "Kettlebell Step-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -2491,7 +2491,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0327",
+    "exerciseId": "EX0329",
     "exerciseName": "Kettlebell Swing Interval",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Hinge",
@@ -2535,7 +2535,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0328",
+    "exerciseId": "EX0330",
     "exerciseName": "Knee Push-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -2553,7 +2553,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0329",
+    "exerciseId": "EX0331",
     "exerciseName": "Landmine Floor Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -2566,7 +2566,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0330",
+    "exerciseId": "EX0332",
     "exerciseName": "Landmine Hack Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -2631,7 +2631,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0331",
+    "exerciseId": "EX0333",
     "exerciseName": "Landmine Single-Leg Romanian Deadlift",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -2703,7 +2703,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0332",
+    "exerciseId": "EX0334",
     "exerciseName": "Lateral Bear Crawl",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Locomotion",
@@ -2712,7 +2712,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0333",
+    "exerciseId": "EX0335",
     "exerciseName": "Lateral Bound",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -2721,7 +2721,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0334",
+    "exerciseId": "EX0336",
     "exerciseName": "Lateral Lunge",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -2730,7 +2730,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0335",
+    "exerciseId": "EX0337",
     "exerciseName": "Lateral Raise Machine",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Accessory",
@@ -2741,7 +2741,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0336",
+    "exerciseId": "EX0338",
     "exerciseName": "Lateral Shuffle",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -2750,7 +2750,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0337",
+    "exerciseId": "EX0339",
     "exerciseName": "Lateral Sled Drag",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Sled",
@@ -2762,7 +2762,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0338",
+    "exerciseId": "EX0340",
     "exerciseName": "Lateral Step-Over",
     "exercisePurpose": "Balance",
     "movementPattern": "Balance",
@@ -2784,7 +2784,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0339",
+    "exerciseId": "EX0341",
     "exerciseName": "Leg Extension Machine",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Knee Extension",
@@ -2795,7 +2795,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0340",
+    "exerciseId": "EX0342",
     "exerciseName": "Leg Swing Front-to-Back",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -2804,7 +2804,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0341",
+    "exerciseId": "EX0343",
     "exerciseName": "Leg Swing Side-to-Side",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -2813,7 +2813,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0342",
+    "exerciseId": "EX0344",
     "exerciseName": "Leg-Press Calf Raise",
     "exercisePurpose": "Strength",
     "movementPattern": "Calf Raise",
@@ -2833,7 +2833,7 @@
   },
   {
     "exerciseCategory": "Stretch",
-    "exerciseId": "EX0343",
+    "exerciseId": "EX0345",
     "exerciseName": "Levator-Scapulae Stretch",
     "exercisePurpose": "Flexibility",
     "movementPattern": "Stretch",
@@ -2842,7 +2842,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0344",
+    "exerciseId": "EX0346",
     "exerciseName": "Lying Leg Curl Machine",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Knee Flexion",
@@ -2853,7 +2853,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0345",
+    "exerciseId": "EX0347",
     "exerciseName": "Machine Ab Crunch",
     "exercisePurpose": "Strength",
     "movementPattern": "Core",
@@ -2864,7 +2864,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0346",
+    "exerciseId": "EX0348",
     "exerciseName": "Machine Hip Thrust",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -2875,7 +2875,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0347",
+    "exerciseId": "EX0349",
     "exerciseName": "Machine Pullover",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Vertical Pull",
@@ -2886,7 +2886,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0348",
+    "exerciseId": "EX0350",
     "exerciseName": "Machine Triceps Dip",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Vertical Push",
@@ -2919,7 +2919,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0349",
+    "exerciseId": "EX0351",
     "exerciseName": "Medicine-Ball Chest Pass",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -2930,7 +2930,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0350",
+    "exerciseId": "EX0352",
     "exerciseName": "Medicine-Ball Overhead Throw",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -2941,7 +2941,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0351",
+    "exerciseId": "EX0353",
     "exerciseName": "Medicine-Ball Rotational Throw",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -2952,7 +2952,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0352",
+    "exerciseId": "EX0354",
     "exerciseName": "Medicine-Ball Russian Twist",
     "exercisePurpose": "Strength",
     "movementPattern": "Rotation",
@@ -2963,7 +2963,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0353",
+    "exerciseId": "EX0355",
     "exerciseName": "Medicine-Ball Scoop Toss",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -2974,7 +2974,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0354",
+    "exerciseId": "EX0356",
     "exerciseName": "Medicine-Ball Shot-Put Throw",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -2985,7 +2985,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0355",
+    "exerciseId": "EX0357",
     "exerciseName": "Medicine-Ball Slam",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -2996,7 +2996,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0356",
+    "exerciseId": "EX0358",
     "exerciseName": "Mini-Band Glute Bridge",
     "exercisePurpose": "Activation",
     "movementPattern": "Hip",
@@ -3038,7 +3038,7 @@
   },
   {
     "exerciseCategory": "Mobility",
-    "exerciseId": "EX0357",
+    "exerciseId": "EX0359",
     "exerciseName": "Neck CARs",
     "exercisePurpose": "Mobility",
     "movementPattern": "Neck Mobility",
@@ -3083,7 +3083,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0358",
+    "exerciseId": "EX0360",
     "exerciseName": "Nordic Hamstring Curl",
     "exercisePurpose": "Strength",
     "movementPattern": "Knee Flexion",
@@ -3101,7 +3101,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0359",
+    "exerciseId": "EX0361",
     "exerciseName": "Outdoor Run",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Cyclical Conditioning",
@@ -3121,7 +3121,7 @@
   },
   {
     "exerciseCategory": "Stretch",
-    "exerciseId": "EX0360",
+    "exerciseId": "EX0362",
     "exerciseName": "Overhead Triceps Stretch",
     "exercisePurpose": "Flexibility",
     "movementPattern": "Stretch",
@@ -3154,7 +3154,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0361",
+    "exerciseId": "EX0363",
     "exerciseName": "Pec Fly Machine",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Horizontal Push",
@@ -3206,7 +3206,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0362",
+    "exerciseId": "EX0364",
     "exerciseName": "Pistol Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -3215,7 +3215,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0363",
+    "exerciseId": "EX0365",
     "exerciseName": "Pistol Squat to Box",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -3235,7 +3235,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0364",
+    "exerciseId": "EX0366",
     "exerciseName": "Plate Pinch Hold",
     "exercisePurpose": "Strength",
     "movementPattern": "Grip",
@@ -3246,7 +3246,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0365",
+    "exerciseId": "EX0367",
     "exerciseName": "Plate-Loaded Chest Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -3257,7 +3257,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0366",
+    "exerciseId": "EX0368",
     "exerciseName": "Plate-Loaded Row Machine",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Pull",
@@ -3268,7 +3268,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0367",
+    "exerciseId": "EX0369",
     "exerciseName": "Plate-Loaded Shoulder Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Vertical Push",
@@ -3279,7 +3279,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0368",
+    "exerciseId": "EX0370",
     "exerciseName": "Plyometric Push-Up",
     "exercisePurpose": "Power",
     "movementPattern": "Horizontal Push",
@@ -3288,7 +3288,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0369",
+    "exerciseId": "EX0371",
     "exerciseName": "Pogo Jump",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -3297,7 +3297,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0370",
+    "exerciseId": "EX0372",
     "exerciseName": "Pogo March",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -3306,7 +3306,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0371",
+    "exerciseId": "EX0373",
     "exerciseName": "Preacher Curl",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Accessory",
@@ -3318,7 +3318,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0372",
+    "exerciseId": "EX0374",
     "exerciseName": "Prone T Raise",
     "exercisePurpose": "Resilience",
     "movementPattern": "Shoulder",
@@ -3330,7 +3330,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0373",
+    "exerciseId": "EX0375",
     "exerciseName": "Prone Y Raise",
     "exercisePurpose": "Resilience",
     "movementPattern": "Shoulder",
@@ -3362,7 +3362,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0374",
+    "exerciseId": "EX0376",
     "exerciseName": "Push-Up Plus",
     "exercisePurpose": "Resilience",
     "movementPattern": "Shoulder",
@@ -3371,7 +3371,7 @@
   },
   {
     "exerciseCategory": "Recovery",
-    "exerciseId": "EX0375",
+    "exerciseId": "EX0377",
     "exerciseName": "Quadriceps Foam Rolling",
     "exercisePurpose": "Recovery",
     "movementPattern": "Self-Myofascial Release",
@@ -3382,7 +3382,7 @@
   },
   {
     "exerciseCategory": "Mobility",
-    "exerciseId": "EX0376",
+    "exerciseId": "EX0378",
     "exerciseName": "Quadruped Thoracic Rotation",
     "exercisePurpose": "Mobility",
     "movementPattern": "Thoracic Mobility",
@@ -3402,7 +3402,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0377",
+    "exerciseId": "EX0379",
     "exerciseName": "Reverse Crunch",
     "exercisePurpose": "Strength",
     "movementPattern": "Core",
@@ -3411,7 +3411,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0378",
+    "exerciseId": "EX0380",
     "exerciseName": "Reverse Fly Machine",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Horizontal Pull",
@@ -3464,7 +3464,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0379",
+    "exerciseId": "EX0381",
     "exerciseName": "RKC Plank",
     "exercisePurpose": "Strength",
     "movementPattern": "Core",
@@ -3473,7 +3473,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0380",
+    "exerciseId": "EX0382",
     "exerciseName": "Rowing Ergometer",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Cyclical Conditioning",
@@ -3493,7 +3493,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0381",
+    "exerciseId": "EX0383",
     "exerciseName": "Safety-Bar Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -3506,7 +3506,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0382",
+    "exerciseId": "EX0384",
     "exerciseName": "Sandbag Bear-Hug Carry",
     "exercisePurpose": "Strength",
     "movementPattern": "Carry",
@@ -3517,7 +3517,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0383",
+    "exerciseId": "EX0385",
     "exerciseName": "Sandbag Front-Rack Carry",
     "exercisePurpose": "Strength",
     "movementPattern": "Carry",
@@ -3548,7 +3548,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0384",
+    "exerciseId": "EX0386",
     "exerciseName": "Seal Row",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Pull",
@@ -3572,7 +3572,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0385",
+    "exerciseId": "EX0387",
     "exerciseName": "Seated Calf Raise Machine",
     "exercisePurpose": "Strength",
     "movementPattern": "Calf Raise",
@@ -3595,7 +3595,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0386",
+    "exerciseId": "EX0388",
     "exerciseName": "Seated Dumbbell Shoulder Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Vertical Push",
@@ -3607,7 +3607,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0387",
+    "exerciseId": "EX0389",
     "exerciseName": "Seated Good Morning",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -3620,7 +3620,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0388",
+    "exerciseId": "EX0390",
     "exerciseName": "Seated Leg Curl Machine",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Knee Flexion",
@@ -3631,7 +3631,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0389",
+    "exerciseId": "EX0391",
     "exerciseName": "Selectorized Chest Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -3642,7 +3642,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0390",
+    "exerciseId": "EX0392",
     "exerciseName": "Selectorized Row Machine",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Pull",
@@ -3653,7 +3653,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0391",
+    "exerciseId": "EX0393",
     "exerciseName": "Selectorized Shoulder Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Vertical Push",
@@ -3664,7 +3664,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0392",
+    "exerciseId": "EX0394",
     "exerciseName": "Serratus Wall Slide",
     "exercisePurpose": "Resilience",
     "movementPattern": "Shoulder",
@@ -3673,7 +3673,7 @@
   },
   {
     "exerciseCategory": "Mobility",
-    "exerciseId": "EX0393",
+    "exerciseId": "EX0395",
     "exerciseName": "Shin Box Get-Up",
     "exercisePurpose": "Mobility",
     "movementPattern": "Hip Mobility",
@@ -3709,7 +3709,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0394",
+    "exerciseId": "EX0396",
     "exerciseName": "Shuttle Run",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Locomotion",
@@ -3727,7 +3727,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0395",
+    "exerciseId": "EX0397",
     "exerciseName": "Side-Lying External Rotation",
     "exercisePurpose": "Resilience",
     "movementPattern": "Shoulder",
@@ -3738,7 +3738,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0396",
+    "exerciseId": "EX0398",
     "exerciseName": "Side-Lying Hip Abduction",
     "exercisePurpose": "Resilience",
     "movementPattern": "Hip",
@@ -3747,7 +3747,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0397",
+    "exerciseId": "EX0399",
     "exerciseName": "Single-Arm Cable Chest Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -3769,7 +3769,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0398",
+    "exerciseId": "EX0400",
     "exerciseName": "Single-Arm Dumbbell Bench Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -3781,7 +3781,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0399",
+    "exerciseId": "EX0401",
     "exerciseName": "Single-Arm Dumbbell Overhead Carry",
     "exercisePurpose": "Shoulder Stability",
     "movementPattern": "Carry",
@@ -3792,7 +3792,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0400",
+    "exerciseId": "EX0402",
     "exerciseName": "Single-Arm Dumbbell Overhead Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Vertical Push",
@@ -3803,7 +3803,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0401",
+    "exerciseId": "EX0403",
     "exerciseName": "Single-Arm Kettlebell Floor Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -3814,7 +3814,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0402",
+    "exerciseId": "EX0404",
     "exerciseName": "Single-Arm Kettlebell Front-Rack Carry",
     "exercisePurpose": "Anti-Lateral Flexion",
     "movementPattern": "Carry",
@@ -3860,7 +3860,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0403",
+    "exerciseId": "EX0405",
     "exerciseName": "Single-Arm Lat Pulldown",
     "exercisePurpose": "Strength",
     "movementPattern": "Vertical Pull",
@@ -3882,7 +3882,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0404",
+    "exerciseId": "EX0406",
     "exerciseName": "Single-Kettlebell Romanian Deadlift",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -3893,7 +3893,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0405",
+    "exerciseId": "EX0407",
     "exerciseName": "Single-Leg 45-Degree Leg Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -3913,7 +3913,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0406",
+    "exerciseId": "EX0408",
     "exerciseName": "Single-Leg Balance with Head Turn",
     "exercisePurpose": "Balance",
     "movementPattern": "Balance",
@@ -3922,7 +3922,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0407",
+    "exerciseId": "EX0409",
     "exerciseName": "Single-Leg Calf Raise",
     "exercisePurpose": "Strength",
     "movementPattern": "Calf Raise",
@@ -3931,7 +3931,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0408",
+    "exerciseId": "EX0410",
     "exerciseName": "Single-Leg Clock Reach",
     "exercisePurpose": "Balance",
     "movementPattern": "Balance",
@@ -3949,7 +3949,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0409",
+    "exerciseId": "EX0411",
     "exerciseName": "Single-Leg Hip Thrust",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -3960,7 +3960,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0410",
+    "exerciseId": "EX0412",
     "exerciseName": "Single-Leg Hop",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -3969,7 +3969,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0411",
+    "exerciseId": "EX0413",
     "exerciseName": "Single-Leg Horizontal Leg Press",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -3980,7 +3980,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0412",
+    "exerciseId": "EX0414",
     "exerciseName": "Single-Leg Leg Extension Machine",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Knee Extension",
@@ -4000,7 +4000,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0413",
+    "exerciseId": "EX0415",
     "exerciseName": "Sit-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Core",
@@ -4009,7 +4009,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0414",
+    "exerciseId": "EX0416",
     "exerciseName": "Skater Jump",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -4018,7 +4018,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0415",
+    "exerciseId": "EX0417",
     "exerciseName": "Ski Ergometer",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Cyclical Conditioning",
@@ -4029,7 +4029,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0416",
+    "exerciseId": "EX0418",
     "exerciseName": "Slam-Ball Overhead Slam",
     "exercisePurpose": "Power",
     "movementPattern": "Power",
@@ -4040,7 +4040,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0417",
+    "exerciseId": "EX0419",
     "exerciseName": "Slam-Ball Repeated Slam",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Conditioning",
@@ -4051,7 +4051,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0418",
+    "exerciseId": "EX0420",
     "exerciseName": "Sled Push",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Sled",
@@ -4063,7 +4063,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0419",
+    "exerciseId": "EX0421",
     "exerciseName": "Sliding Leg Curl",
     "exercisePurpose": "Strength",
     "movementPattern": "Knee Flexion",
@@ -4072,7 +4072,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0420",
+    "exerciseId": "EX0422",
     "exerciseName": "Smith-Machine Back Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -4083,7 +4083,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0421",
+    "exerciseId": "EX0423",
     "exerciseName": "Smith-Machine Front Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",
@@ -4094,7 +4094,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0422",
+    "exerciseId": "EX0424",
     "exerciseName": "Smith-Machine Hip Thrust",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -4106,7 +4106,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0423",
+    "exerciseId": "EX0425",
     "exerciseName": "Smith-Machine Romanian Deadlift",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -4117,7 +4117,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0424",
+    "exerciseId": "EX0426",
     "exerciseName": "Smith-Machine Split Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -4157,7 +4157,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0425",
+    "exerciseId": "EX0427",
     "exerciseName": "Stability-Ball Leg Curl",
     "exercisePurpose": "Strength",
     "movementPattern": "Knee Flexion",
@@ -4168,7 +4168,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0426",
+    "exerciseId": "EX0428",
     "exerciseName": "Stability-Ball Rollout",
     "exercisePurpose": "Strength",
     "movementPattern": "Core",
@@ -4179,7 +4179,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0427",
+    "exerciseId": "EX0429",
     "exerciseName": "Stair Climber",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Cyclical Conditioning",
@@ -4190,7 +4190,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0428",
+    "exerciseId": "EX0430",
     "exerciseName": "Standing Band Hip Abduction",
     "exercisePurpose": "Resilience",
     "movementPattern": "Hip",
@@ -4210,7 +4210,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0429",
+    "exerciseId": "EX0431",
     "exerciseName": "Standing Calf Raise Machine",
     "exercisePurpose": "Strength",
     "movementPattern": "Calf Raise",
@@ -4263,7 +4263,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0430",
+    "exerciseId": "EX0432",
     "exerciseName": "Standing Leg Curl Machine",
     "exercisePurpose": "Hypertrophy",
     "movementPattern": "Knee Flexion",
@@ -4307,7 +4307,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0431",
+    "exerciseId": "EX0433",
     "exerciseName": "Suitcase March",
     "exercisePurpose": "Anti-Lateral Flexion",
     "movementPattern": "Core",
@@ -4318,7 +4318,7 @@
   },
   {
     "exerciseCategory": "Stretch",
-    "exerciseId": "EX0432",
+    "exerciseId": "EX0434",
     "exerciseName": "Supine Hamstring Stretch",
     "exercisePurpose": "Flexibility",
     "movementPattern": "Stretch",
@@ -4327,7 +4327,7 @@
   },
   {
     "exerciseCategory": "Stretch",
-    "exerciseId": "EX0433",
+    "exerciseId": "EX0435",
     "exerciseName": "Supine Spinal Twist",
     "exercisePurpose": "Flexibility",
     "movementPattern": "Stretch",
@@ -4336,7 +4336,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0434",
+    "exerciseId": "EX0436",
     "exerciseName": "Supported Single-Leg Balance",
     "exercisePurpose": "Balance",
     "movementPattern": "Balance",
@@ -4347,7 +4347,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0435",
+    "exerciseId": "EX0437",
     "exerciseName": "Supported Split Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Single Leg",
@@ -4358,7 +4358,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0436",
+    "exerciseId": "EX0438",
     "exerciseName": "Suspension-Trainer Fall-Out",
     "exercisePurpose": "Strength",
     "movementPattern": "Core",
@@ -4369,7 +4369,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0437",
+    "exerciseId": "EX0439",
     "exerciseName": "Suspension-Trainer Hamstring Curl",
     "exercisePurpose": "Strength",
     "movementPattern": "Knee Flexion",
@@ -4380,7 +4380,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0438",
+    "exerciseId": "EX0440",
     "exerciseName": "Suspension-Trainer Push-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -4391,7 +4391,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0439",
+    "exerciseId": "EX0441",
     "exerciseName": "Suspension-Trainer Row",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Pull",
@@ -4435,7 +4435,7 @@
   },
   {
     "exerciseCategory": "Recovery",
-    "exerciseId": "EX0440",
+    "exerciseId": "EX0442",
     "exerciseName": "Thoracic Spine Foam Rolling",
     "exercisePurpose": "Recovery",
     "movementPattern": "Self-Myofascial Release",
@@ -4464,7 +4464,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0441",
+    "exerciseId": "EX0443",
     "exerciseName": "Tibialis Raise Isometric",
     "exercisePurpose": "Resilience",
     "movementPattern": "Ankle",
@@ -4473,7 +4473,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0442",
+    "exerciseId": "EX0444",
     "exerciseName": "Toe Yoga",
     "exercisePurpose": "Resilience",
     "movementPattern": "Foot",
@@ -4493,7 +4493,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0443",
+    "exerciseId": "EX0445",
     "exerciseName": "Towel Hang",
     "exercisePurpose": "Strength",
     "movementPattern": "Grip",
@@ -4504,7 +4504,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0444",
+    "exerciseId": "EX0446",
     "exerciseName": "Trap-Bar Deadlift",
     "exercisePurpose": "Strength",
     "movementPattern": "Hinge",
@@ -4516,7 +4516,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0445",
+    "exerciseId": "EX0447",
     "exerciseName": "Trap-Bar Farmer Carry",
     "exercisePurpose": "Strength",
     "movementPattern": "Carry",
@@ -4528,7 +4528,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0446",
+    "exerciseId": "EX0448",
     "exerciseName": "Trap-Bar Shrug",
     "exercisePurpose": "Strength",
     "movementPattern": "Accessory",
@@ -4540,7 +4540,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0447",
+    "exerciseId": "EX0449",
     "exerciseName": "Treadmill Run",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Cyclical Conditioning",
@@ -4551,7 +4551,7 @@
   },
   {
     "exerciseCategory": "Conditioning",
-    "exerciseId": "EX0448",
+    "exerciseId": "EX0450",
     "exerciseName": "Treadmill Walk",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Cyclical Conditioning",
@@ -4562,7 +4562,7 @@
   },
   {
     "exerciseCategory": "Stretch",
-    "exerciseId": "EX0449",
+    "exerciseId": "EX0451",
     "exerciseName": "Upper-Trapezius Stretch",
     "exercisePurpose": "Flexibility",
     "movementPattern": "Stretch",
@@ -4571,7 +4571,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0450",
+    "exerciseId": "EX0452",
     "exerciseName": "V-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Core",
@@ -4589,7 +4589,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0451",
+    "exerciseId": "EX0453",
     "exerciseName": "Walking Knee Hug",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -4607,7 +4607,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0452",
+    "exerciseId": "EX0454",
     "exerciseName": "Walking Lunge with Rotation",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -4616,7 +4616,7 @@
   },
   {
     "exerciseCategory": "Warm-Up",
-    "exerciseId": "EX0453",
+    "exerciseId": "EX0455",
     "exerciseName": "Walking Quad Pull",
     "exercisePurpose": "Warm-Up",
     "movementPattern": "Dynamic Warm-Up",
@@ -4625,7 +4625,7 @@
   },
   {
     "exerciseCategory": "Prehab",
-    "exerciseId": "EX0454",
+    "exerciseId": "EX0456",
     "exerciseName": "Wall Sit",
     "exercisePurpose": "Resilience",
     "movementPattern": "Knee",
@@ -4643,7 +4643,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0455",
+    "exerciseId": "EX0457",
     "exerciseName": "Weighted Chin-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Vertical Pull",
@@ -4655,7 +4655,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0456",
+    "exerciseId": "EX0458",
     "exerciseName": "Weighted Pull-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Vertical Pull",
@@ -4667,7 +4667,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0457",
+    "exerciseId": "EX0459",
     "exerciseName": "Weighted Push-Up",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Push",
@@ -4678,7 +4678,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0458",
+    "exerciseId": "EX0460",
     "exerciseName": "Weighted Vest Walk",
     "exercisePurpose": "Conditioning",
     "movementPattern": "Carry",
@@ -4707,7 +4707,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0459",
+    "exerciseId": "EX0461",
     "exerciseName": "Wrist Roller",
     "exercisePurpose": "Strength",
     "movementPattern": "Grip",
@@ -4719,7 +4719,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0460",
+    "exerciseId": "EX0462",
     "exerciseName": "Yates Row",
     "exercisePurpose": "Strength",
     "movementPattern": "Horizontal Pull",
@@ -4731,7 +4731,7 @@
   },
   {
     "exerciseCategory": "Strength",
-    "exerciseId": "EX0461",
+    "exerciseId": "EX0463",
     "exerciseName": "Zercher Squat",
     "exercisePurpose": "Strength",
     "movementPattern": "Squat",

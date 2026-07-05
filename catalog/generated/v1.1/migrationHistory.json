@@ -1125,7 +1125,7 @@
     "sourceExerciseId": "EX0121",
     "sourceExerciseName": "Front Rack Carry",
     "targetCanonicalName": "Double-Kettlebell Front-Rack Carry",
-    "targetExerciseId": "EX0270"
+    "targetExerciseId": "EX0272"
   },
   {
     "catalogVersion": "1.1",
@@ -1377,7 +1377,7 @@
     "sourceExerciseId": "EX0037",
     "sourceExerciseName": "KB Rack Carry",
     "targetCanonicalName": "Double-Kettlebell Front-Rack Carry",
-    "targetExerciseId": "EX0270"
+    "targetExerciseId": "EX0272"
   },
   {
     "catalogVersion": "1.1",
@@ -1797,7 +1797,7 @@
     "sourceExerciseId": "EX0123",
     "sourceExerciseName": "Overhead Carry",
     "targetCanonicalName": "Double-Kettlebell Overhead Carry",
-    "targetExerciseId": "EX0271"
+    "targetExerciseId": "EX0273"
   },
   {
     "catalogVersion": "1.1",

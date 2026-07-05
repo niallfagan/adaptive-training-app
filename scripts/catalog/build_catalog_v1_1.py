@@ -180,7 +180,20 @@ def build_catalog() -> dict[str, Any]:
         )
 
     existing_numbers = [exercise_id_number(value) for value in existing_ids]
-    highest_existing = max(existing_numbers, default=0)
+
+    migration_source_ids = [
+        row["SourceExerciseId"]
+        for row in migration_rows
+    ]
+    migration_source_numbers = [
+        exercise_id_number(value)
+        for value in migration_source_ids
+    ]
+
+    # Never reuse any legacy exercise ID, even during a clean cutover.
+    # The migration artifact reserves all historical IDs as prior identities.
+    reserved_numbers = existing_numbers + migration_source_numbers
+    highest_existing = max(reserved_numbers, default=0)
 
     names = [row["ProposedCanonicalName"] for row in exercise_rows]
     normalized_names = [normalize_name(name) for name in names]
@@ -366,12 +379,10 @@ def build_catalog() -> dict[str, Any]:
         )
 
     migration: list[dict[str, Any]] = []
-    migration_source_ids: list[str] = []
 
     for row in migration_rows:
         source_id = row["SourceExerciseId"]
         exercise_id_number(source_id)
-        migration_source_ids.append(source_id)
 
         target_name = row["TargetCanonicalName"]
         target_id = row["TargetExerciseId"]
@@ -492,7 +503,7 @@ def build_catalog() -> dict[str, Any]:
         "idAllocation": {
             "existingExerciseCount": len(existing_ids),
             "newExerciseCount": len(new_rows),
-            "highestExistingExerciseId": (
+            "highestReservedLegacyExerciseId": (
                 format_exercise_id(highest_existing)
                 if highest_existing
                 else None
@@ -624,8 +635,12 @@ def main() -> int:
             f"{result['manifest']['counts']['migrationRows']}"
         )
         print(
-            "Existing exercise IDs: "
+            "Existing active IDs preserved: "
             f"{result['manifest']['idAllocation']['existingExerciseCount']}"
+        )
+        print(
+            "Highest reserved legacy ID: "
+            f"{result['manifest']['idAllocation']['highestReservedLegacyExerciseId']}"
         )
         print(
             "New exercise IDs: "
