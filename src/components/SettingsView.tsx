@@ -563,7 +563,7 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
             <span className="text-sm text-zinc-500 dark:text-zinc-400">Data Schema Version</span>
             <span className="text-sm font-mono text-zinc-900 dark:text-zinc-50 font-medium flex items-center space-x-1">
               <Layers className="w-4 h-4 text-blue-500" />
-              <span>3.0 (V7 Aligned)</span>
+              <span>3.0 (Catalog v1.1)</span>
             </span>
           </div>
         </div>
