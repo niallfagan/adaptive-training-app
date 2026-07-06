@@ -178,6 +178,21 @@ service cloud.firestore {
              (!('notes' in data) || (data.notes == null || (data.notes is string && data.notes.size() <= 2048)));
     }
 
+    function isWorkoutStartUpdate() {
+      return existing().workoutStatus == 'Planned' &&
+             incoming().workoutStatus == 'In Progress' &&
+             (!('startedAt' in existing()) || existing().startedAt == null) &&
+             incoming().startedAt == request.time &&
+             incoming().updatedAt == request.time &&
+             incoming().workoutId == existing().workoutId &&
+             incoming().createdAt == existing().createdAt &&
+             incoming().diff(existing()).affectedKeys().hasOnly([
+               'workoutStatus',
+               'startedAt',
+               'updatedAt'
+             ]);
+    }
+
     function isValidWorkout(data) {
       return data.keys().hasAll(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'source', 'schemaVersion', 'createdAt', 'updatedAt']) &&
              data.keys().hasOnly(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'startedAt', 'completedAt', 'readinessId', 'trainingLocationId', 'trainingLocationNameSnapshot', 'equipmentIdsSnapshot', 'loadCapabilitiesSnapshot', 'sessionRPE', 'howFeltPainIssues', 'workoutNotes', 'coachSummary', 'warmupPlan', 'cooldownPlan', 'source', 'schemaVersion', 'createdAt', 'updatedAt']) &&
@@ -444,12 +459,17 @@ service cloud.firestore {
                        incoming().createdAt == request.time &&
                        incoming().updatedAt == request.time;
       allow update: if isAuthorizedUser(userId) && isValidId(workoutId) &&
-                       isValidWorkout(incoming()) &&
-                       incoming().workoutId == existing().workoutId &&
-                       incoming().createdAt == existing().createdAt &&
-                       incoming().updatedAt == request.time &&
-                       (existing().workoutStatus != 'Completed' ||
-                        isSeededWorkoutReset(workoutId, existing(), incoming()));
+                       (
+                         isWorkoutStartUpdate() ||
+                         (
+                           isValidWorkout(incoming()) &&
+                           incoming().workoutId == existing().workoutId &&
+                           incoming().createdAt == existing().createdAt &&
+                           incoming().updatedAt == request.time &&
+                           (existing().workoutStatus != 'Completed' ||
+                            isSeededWorkoutReset(workoutId, existing(), incoming()))
+                         )
+                       );
       allow delete: if isAuthorizedUser(userId) &&
                        isValidId(workoutId) &&
                        (
