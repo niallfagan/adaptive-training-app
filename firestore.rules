@@ -298,7 +298,7 @@ service cloud.firestore {
              data.equipmentIds is list && data.equipmentIds.size() <= 50 &&
              data.loadCapabilities is map && isValidLoadCapabilities(data.loadCapabilities) &&
              data.notes is string && data.notes.size() <= 2048 &&
-             data.schemaVersion == '1.0' &&
+             data.schemaVersion in ['1.0', '1.1', '1.2'] &&
              data.createdAt is timestamp &&
              data.updatedAt is timestamp;
     }
@@ -307,7 +307,7 @@ service cloud.firestore {
       return data.keys().hasAll(['defaultTrainingLocationId', 'schemaVersion', 'updatedAt']) &&
              data.keys().hasOnly(['defaultTrainingLocationId', 'schemaVersion', 'updatedAt']) &&
              (data.defaultTrainingLocationId == null || isValidId(data.defaultTrainingLocationId)) &&
-             data.schemaVersion == '1.0' &&
+             data.schemaVersion in ['1.0', '1.1', '1.2'] &&
              data.updatedAt is timestamp;
     }
 

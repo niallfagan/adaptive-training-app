@@ -18,6 +18,14 @@ const TRAINING_SETTINGS_DOCUMENT_ID = 'training';
 const LOCATION_NAME_MAX_LENGTH = 80;
 const LOCATION_NOTES_MAX_LENGTH = 2048;
 
+const RETIRED_IMPLICIT_EQUIPMENT_IDS = new Set([
+  'bodyweight', 'floor', 'floor_space', 'wall', 'carry_space', 'ankle_strap'
+]);
+
+export function sanitizeEquipmentIds(equipmentIds: readonly string[]): string[] {
+  return [...new Set(equipmentIds.filter((id) => EQUIPMENT_IDS.has(id) && !RETIRED_IMPLICIT_EQUIPMENT_IDS.has(id)))].sort();
+}
+
 export interface TrainingLocationInput {
   name: string;
   isActive: boolean;
@@ -74,11 +82,12 @@ export function validateTrainingLocationInput(
     errors.push(`Notes must be ${LOCATION_NOTES_MAX_LENGTH} characters or fewer.`);
   }
 
-  const uniqueIds = new Set(input.equipmentIds);
-  if (uniqueIds.size !== input.equipmentIds.length) {
+  const sanitizedEquipmentIds = sanitizeEquipmentIds(input.equipmentIds);
+  const uniqueIds = new Set(sanitizedEquipmentIds);
+  if (uniqueIds.size !== sanitizedEquipmentIds.length) {
     errors.push('Equipment selections contain duplicates.');
   }
-  for (const equipmentId of input.equipmentIds) {
+  for (const equipmentId of sanitizeEquipmentIds(input.equipmentIds)) {
     if (!EQUIPMENT_IDS.has(equipmentId)) {
       errors.push(`Unknown equipment ID: ${equipmentId}`);
     }
@@ -137,7 +146,10 @@ export async function getTrainingLocationsSnapshot(
   ]);
 
   const locations = locationsSnap.docs
-    .map((locationDoc) => locationDoc.data() as TrainingLocation)
+    .map((locationDoc) => {
+      const location = locationDoc.data() as TrainingLocation;
+      return { ...location, equipmentIds: sanitizeEquipmentIds(location.equipmentIds ?? []) };
+    })
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const settings = settingsSnap.exists()
@@ -150,7 +162,7 @@ export async function getTrainingLocationsSnapshot(
 function settingsPayload(defaultTrainingLocationId: string | null) {
   return {
     defaultTrainingLocationId,
-    schemaVersion: '1.0',
+    schemaVersion: '1.2',
     updatedAt: serverTimestamp()
   };
 }
@@ -162,7 +174,7 @@ function locationPayload(locationId: string, input: TrainingLocationInput) {
     name,
     normalizedName: normalizeLocationName(name),
     isActive: input.isActive,
-    equipmentIds: [...new Set(input.equipmentIds)].sort(),
+    equipmentIds: sanitizeEquipmentIds(input.equipmentIds),
     loadCapabilities: {
       dumbbells: { ...input.loadCapabilities.dumbbells },
       kettlebells: {
@@ -171,7 +183,7 @@ function locationPayload(locationId: string, input: TrainingLocationInput) {
       weightPlates: { ...input.loadCapabilities.weightPlates }
     },
     notes: input.notes.trim(),
-    schemaVersion: '1.0'
+    schemaVersion: '1.2'
   };
 }
 

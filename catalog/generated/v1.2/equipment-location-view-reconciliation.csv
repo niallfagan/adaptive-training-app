@@ -1,0 +1,76 @@
+Workbook Reference ID,Canonical Live Equipment ID,Operation,Display Label,Location View Category,Group Order,Item Order,Visible
+bodyweight,DO NOT ADD,,Bodyweight,Excluded implicit environment,,,
+floor,DO NOT ADD,,Floor,Excluded implicit environment,,,
+wall,DO NOT ADD,,Wall,Excluded implicit environment,,,
+weight_plates,weight_plates,Keep / Update Location View Fields,Weight Plates,Weights,1,1,Yes
+dumbbells,dumbbells,Keep / Update Location View Fields,Dumbbells,Weights,1,2,Yes
+kettlebells,kettlebells,Keep / Update Location View Fields,Kettlebells,Weights,1,3,Yes
+barbell,barbell,Keep / Update Location View Fields,Barbell / Olympic Barbell,Bars,2,1,Yes
+trap_bar,trap_bar,Keep / Update Location View Fields,Trap Bar,Bars,2,2,Yes
+safety_squat_bar,safety_squat_bar,Keep / Update Location View Fields,Safety Squat Bar,Bars,2,3,Yes
+ez_curl_bar,ez_curl_bar,Add if missing / Update,EZ Curl Bar,Bars,2,4,Yes
+adjustable_bench,bench_adjustable,Keep / Update Location View Fields,Adjustable Bench,Benches and Platforms,4,1,Yes
+flat_bench,bench_flat,Keep / Update Location View Fields,Flat Bench,Benches and Platforms,4,2,Yes
+plyometric_box,box,Keep / Update Location View Fields,Plyometric Box,Benches and Platforms,4,3,Yes
+preacher_curl_bench,preacher_curl_bench,Keep / Update Location View Fields,Preacher Curl Bench,Benches and Platforms,4,4,Yes
+power_rack_squat_rack,rack,Keep / Update Location View Fields,Power Rack / Squat Rack,Racks and Stations,5,1,Yes
+pull_up_bar,pullup_bar,Keep / Update Location View Fields,Pull-Up Bar,Racks and Stations,5,2,Yes
+dip_bars,dip_bars,Keep / Update Location View Fields,Dip Bars,Racks and Stations,5,3,Yes
+landmine_attachment,landmine_attachment,Keep / Update Location View Fields,Landmine Attachment,Racks and Stations,5,4,Yes
+smith_machine,smith_machine,Keep / Reclassify Location View,Smith Machine,Racks and Stations,5,5,Yes
+adjustable_cable_station,cable_station,Keep / Update Location View Fields,Adjustable Cable Station,Cable and Pulley Equipment,7,1,Yes
+lat_pulldown_section,lat_pulldown_station,Keep / Update Location View Fields,Lat Pulldown Section,Cable and Pulley Equipment,7,2,Yes
+low_row_section,low_row_station,Keep / Update Location View Fields,Low Row Section,Cable and Pulley Equipment,7,3,Yes
+resistance_bands,resistance_bands,Keep / Update Location View Fields,Resistance Bands,Training Tools,9,1,Yes
+push_drag_sled,sled,Keep / Update Location View Fields,Push / Drag Sled,Training Tools,9,2,Yes
+mini_loop_bands,mini_bands,Keep / Update Location View Fields,Mini Loop Bands,Training Tools,9,3,Yes
+foam_roller,foam_roller,Keep / Update Location View Fields,Foam Roller,Training Tools,9,4,Yes
+stability_ball,stability_ball,Keep / Update Location View Fields,Stability Ball,Training Tools,9,5,Yes
+suspension_trainer,suspension_trainer,Rename display label / Update Location View Fields,TRX Bands,Training Tools,9,6,Yes
+stationary_bike,stationary_bike,Keep / Update Location View Fields,Stationary Bike,Cardio Equipment,10,1,Yes
+rowing_ergometer,rowing_machine,Keep / Update Location View Fields,Rowing Ergometer,Cardio Equipment,10,2,Yes
+treadmill,treadmill,Keep / Update Location View Fields,Treadmill,Cardio Equipment,10,3,Yes
+elliptical_trainer,elliptical,Keep / Update Location View Fields,Elliptical Trainer,Cardio Equipment,10,4,Yes
+stair_climber,stair_climber,Keep / Update Location View Fields,Stair Climber,Cardio Equipment,10,5,Yes
+ski_ergometer,ski_erg,Keep / Update Location View Fields,Ski Ergometer,Cardio Equipment,10,6,Yes
+air_bike,air_bike,Rename display label / Update Location View Fields,Air / Assault Bike,Cardio Equipment,10,7,Yes
+indoor_cycling_trainer,cycling_trainer,Keep / Update Location View Fields,Indoor Cycling Trainer,Cardio Equipment,10,8,Yes
+assisted_pull_up_dip_machine,machine_assisted_pullup_dip,Keep / Reclassify Location View,Assisted Pull Up / Dip Machine,Specialty Stations,11,1,Yes
+captains_chair,captains_chair,Keep / Update Location View Fields,Captain's Chair,Specialty Stations,11,2,Yes
+belt_squat_machine,machine_belt_squat,Keep / Reclassify Location View,Belt Squat Machine,Specialty Stations,11,3,Yes
+plate_loaded_chest_press,machine_chest_press_plate_loaded,Keep / Update Location View Fields,Plate Loaded Chest Press,Upper-Body Machines,12,1,Yes
+selectorized_chest_press,machine_chest_press_selectorized,Keep / Update Location View Fields,Selectorized Chest Press,Upper-Body Machines,12,2,Yes
+ab_crunch_machine,machine_ab_crunch,Keep / Update Location View Fields,Ab Crunch Machine,Upper-Body Machines,12,3,Yes
+plate_loaded_shoulder_press,machine_shoulder_press_plate_loaded,Keep / Update Location View Fields,Plate-Loaded Shoulder Press,Upper-Body Machines,12,4,Yes
+selectorized_shoulder_press,machine_shoulder_press_selectorized,Keep / Update Location View Fields,Selectorized Shoulder Press,Upper-Body Machines,12,5,Yes
+plate_loaded_row_machine,machine_row_plate_loaded,Keep / Update Location View Fields,Plate-Loaded Row Machine,Upper-Body Machines,12,6,Yes
+selectorized_row_machine,machine_row_selectorized,Keep / Update Location View Fields,Selectorized Row Machine,Upper-Body Machines,12,7,Yes
+pec_fly_pec_deck_machine,machine_pec_fly,Keep / Update Location View Fields,Pec Fly / Pec Deck Machine,Upper-Body Machines,12,8,Yes
+reverse_fly_machine,machine_reverse_fly,Keep / Update Location View Fields,Reverse Fly Machine,Upper-Body Machines,12,9,Yes
+lateral_raise_machine,machine_lateral_raise,Keep / Update Location View Fields,Lateral Raise Machine,Upper-Body Machines,12,10,Yes
+pullover_machine,machine_pullover,Keep / Update Location View Fields,Pullover Machine,Upper-Body Machines,12,11,Yes
+triceps_dip_machine,machine_triceps_dip,Keep / Update Location View Fields,Triceps Dip Machine,Upper-Body Machines,12,12,Yes
+45_degree_leg_press,machine_leg_press_45_degree,Keep / Update Location View Fields,45-Degree Leg Press,Lower-Body Machines,13,1,Yes
+horizontal_leg_press,machine_leg_press_horizontal,Keep / Update Location View Fields,Horizontal Leg Press,Lower-Body Machines,13,2,Yes
+hack_squat_machine,machine_hack_squat,Keep / Update Location View Fields,Hack Squat Machine,Lower-Body Machines,13,3,Yes
+hip_thrust_glute_drive_machine,machine_hip_thrust,Keep / Update Location View Fields,Hip Thrust / Glute Drive Machine,Lower-Body Machines,13,4,Yes
+glute_ham_developer,ghd,Keep / Update Location View Fields,Glute Ham Developer,Lower-Body Machines,13,5,Yes
+45_degree_back_extension_station,back_extension_station,Keep / Update Location View Fields,45 Degree Back Extension Station,Lower-Body Machines,13,6,Yes
+leg_extension_machine,machine_leg_extension,Keep / Update Location View Fields,Leg Extension Machine,Lower-Body Machines,13,7,Yes
+lying_leg_curl_machine,machine_leg_curl_lying,Keep / Update Location View Fields,Lying Leg Curl Machine,Lower-Body Machines,13,8,Yes
+seated_leg_curl_machine,machine_leg_curl_seated,Keep / Update Location View Fields,Seated Leg Curl Machine,Lower-Body Machines,13,9,Yes
+standing_leg_curl_machine,machine_leg_curl_standing,Keep / Update Location View Fields,Standing Leg Curl Machine,Lower-Body Machines,13,10,Yes
+seated_calf_raise_machine,machine_calf_raise_seated,Keep / Update Location View Fields,Seated Calf Raise Machine,Lower-Body Machines,13,11,Yes
+standing_calf_raise_machine,machine_calf_raise_standing,Keep / Update Location View Fields,Standing Calf Raise Machine,Lower-Body Machines,13,12,Yes
+glute_kickback_machine,machine_glute_kickback,Keep / Update Location View Fields,Glute Kickback Machine,Lower-Body Machines,13,13,Yes
+hip_abduction_machine,machine_hip_abduction,Keep / Update Location View Fields,Hip Abduction Machine,Lower-Body Machines,13,14,Yes
+hip_adduction_machine,machine_hip_adduction,Keep / Update Location View Fields,Hip Adduction Machine,Lower-Body Machines,13,15,Yes
+battle_ropes,battle_ropes,Keep / Update Location View Fields,Battle Ropes,Other/Specialty,14,1,Yes
+medicine_ball,medicine_ball,Keep / Update Location View Fields,Medicine Ball,Other/Specialty,14,2,Yes
+slam_ball,slam_ball,Keep / Update Location View Fields,Slam Ball,Other/Specialty,14,3,Yes
+ab_wheel,ab_wheel,Keep / Update Location View Fields,Ab Wheel,Other/Specialty,14,4,Yes
+sandbag,sandbag,Keep / Update Location View Fields,Sandbag,Other/Specialty,14,5,Yes
+grip_trainer,grip_trainer,Keep / Update Location View Fields,Grip Trainer,Other/Specialty,14,6,Yes
+weighted_vest,weighted_vest,Keep / Update Location View Fields,Weighted Vest,Other/Specialty,14,7,Yes
+wrist_roller,wrist_roller,Keep / Update Location View Fields,Wrist Roller,Other/Specialty,14,8,Yes
+gymnastic_rings,rings,Keep / Update Location View Fields,Gymnastic Rings,Other/Specialty,14,9,Yes

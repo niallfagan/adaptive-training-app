@@ -101,7 +101,7 @@ app.get('/api/v1/coaching-context', auth_1.authenticateApiKey, async (req, res) 
         const recentWorkouts = await service.getRecentWorkouts(userId, 42, 50);
         // Compose structured response payload
         const response = {
-            schemaVersion: '1.1',
+            schemaVersion: '1.2',
             generatedAt: new Date().toISOString(),
             integrationMode: 'read-only',
             dataCoverage: {
@@ -196,7 +196,7 @@ app.get('/api/v1/exercise-library/status', auth_1.authenticateApiKey, async (req
         })
             .sort((a, b) => a.name.localeCompare(b.name));
         const response = {
-            schemaVersion: '1.1',
+            schemaVersion: '1.2',
             generatedAt: new Date().toISOString(),
             metadata: {
                 catalogVersion: catalogVersions.length === 1
@@ -332,7 +332,7 @@ app.get('/api/v1/exercise-library', auth_1.authenticateApiKey, async (req, res) 
             ? exercises[exercises.length - 1].exerciseId
             : null;
         const response = {
-            schemaVersion: '1.1',
+            schemaVersion: '1.2',
             generatedAt: new Date().toISOString(),
             exercises,
             exerciseAlternatives,

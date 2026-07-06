@@ -1,0 +1,6814 @@
+[
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "3-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0001",
+    "exerciseName": "Barbell Back Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "High",
+    "movementPattern": "Squat",
+    "notes": "Sustainable if volume controlled",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "3-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0002",
+    "exerciseName": "Barbell Front Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "High",
+    "movementPattern": "Squat",
+    "notes": "Lower systemic cost than back squat",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "3-6",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0003",
+    "exerciseName": "Paused Back Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "High",
+    "movementPattern": "Squat",
+    "notes": "High local fatigue, moderate load",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "5-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0004",
+    "exerciseName": "Tempo Back Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "High",
+    "movementPattern": "Squat",
+    "notes": "Sneaky muscular fatigue",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "2-6",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0005",
+    "exerciseName": "Barbell Conventional Deadlift",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Very High",
+    "movementPattern": "Hinge",
+    "notes": "Highest systemic recovery demand",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "5-10",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0006",
+    "exerciseName": "Barbell Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "High",
+    "movementPattern": "Hinge",
+    "notes": "Excellent stimulus-to-fatigue ratio",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0007",
+    "exerciseName": "Barbell Hip Thrust",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low-Moderate",
+    "movementPattern": "Hinge",
+    "notes": "Glute stimulus with manageable recovery",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "3-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0008",
+    "exerciseName": "Barbell Bench Press",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Horizontal Push",
+    "notes": "Usually recovers well",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "5-10",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0009",
+    "exerciseName": "Barbell Incline Bench Press",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Horizontal Push",
+    "notes": "Slightly lower loading than flat bench",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack",
+      "bench_adjustable"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "3-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0010",
+    "exerciseName": "Barbell Overhead Press",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Vertical Push",
+    "notes": "More CNS cost than DB press",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "5-10",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0011",
+    "exerciseName": "Barbell Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Horizontal Pull",
+    "notes": "Depends heavily on loading",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "5-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0012",
+    "exerciseName": "Pendlay Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate-High",
+    "movementPattern": "Horizontal Pull",
+    "notes": "More explosive/systemic than standard row",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0013",
+    "exerciseName": "Dumbbell Bench Press",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Horizontal Push",
+    "notes": "Excellent sustainable press",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0014",
+    "exerciseName": "Dumbbell Incline Bench Press",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Horizontal Push",
+    "notes": "Shoulder-friendly",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_adjustable"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0015",
+    "exerciseName": "Standing Dumbbell Shoulder Press",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Vertical Push",
+    "notes": "Lower systemic cost than barbell OHP",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0016",
+    "exerciseName": "Dumbbell Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Horizontal Pull",
+    "notes": "Very recoverable",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0017",
+    "exerciseName": "Chest-Supported Dumbbell Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Horizontal Pull",
+    "notes": "Outstanding stimulus-to-fatigue ratio",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_adjustable"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0018",
+    "exerciseName": "Dumbbell Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Hinge",
+    "notes": "Lower systemic fatigue than barbell",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-10/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0019",
+    "exerciseName": "Dumbbell Reverse Lunge",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Single Leg",
+    "notes": "Usually manageable",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-10/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0020",
+    "exerciseName": "Dumbbell Rear-Foot-Elevated Split Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Very High",
+    "movementPattern": "Single Leg",
+    "notes": "Massive soreness/recovery cost",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-12/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0021",
+    "exerciseName": "Dumbbell Step-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Single Leg",
+    "notes": "Athletic and recoverable",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0022",
+    "exerciseName": "Kettlebell Swing",
+    "exercisePurpose": "Power",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Hinge",
+    "notes": "Excellent conditioning-to-fatigue ratio",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0023",
+    "exerciseName": "Double-Kettlebell Swing",
+    "exercisePurpose": "Power",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Hinge",
+    "notes": "Higher grip/core demand",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "5-10/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0024",
+    "exerciseName": "Kettlebell Clean",
+    "exercisePurpose": "Power",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Power",
+    "notes": "Technical but manageable",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "5-10",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0025",
+    "exerciseName": "Double-Kettlebell Clean",
+    "exercisePurpose": "Power",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Power",
+    "notes": "More systemic than single",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "3-8/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0026",
+    "exerciseName": "Kettlebell Clean and Press",
+    "exercisePurpose": "Power",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Power",
+    "notes": "Excellent hybrid movement",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "3-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0027",
+    "exerciseName": "Double-Kettlebell Clean and Press",
+    "exercisePurpose": "Power",
+    "fatigueCost": "High",
+    "movementPattern": "Power",
+    "notes": "Can become systemically taxing",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "5-10",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0028",
+    "exerciseName": "Single-Kettlebell Front Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Squat",
+    "notes": "Lower spinal load than barbell",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "5-10",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0029",
+    "exerciseName": "Double-Kettlebell Front Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "High",
+    "movementPattern": "Squat",
+    "notes": "Hard but usually recoverable",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "8-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0030",
+    "exerciseName": "Kettlebell Goblet Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Squat",
+    "notes": "Great low-cost movement",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "5-10/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0031",
+    "exerciseName": "Kettlebell Snatch",
+    "exercisePurpose": "Power",
+    "fatigueCost": "High",
+    "movementPattern": "Power",
+    "notes": "Explosive + technical fatigue",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "1-5/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0032",
+    "exerciseName": "Kettlebell Turkish Get-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low-Moderate",
+    "movementPattern": "Full Body",
+    "notes": "More neurological than muscular fatigue",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "3-8/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0033",
+    "exerciseName": "Kettlebell Windmill",
+    "exercisePurpose": "Strength / Mobility",
+    "fatigueCost": "Low",
+    "movementPattern": "Shoulder",
+    "notes": "Mobility/stability focused",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "5-15",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0034",
+    "exerciseName": "Kettlebell Halo",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Shoulder Mobility",
+    "notes": "Primarily movement prep",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-90 sec",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0035",
+    "exerciseName": "Kettlebell Suitcase Carry",
+    "exercisePurpose": "Anti-Lateral Flexion",
+    "fatigueCost": "Low",
+    "movementPattern": "Carry",
+    "notes": "Excellent low-cost core work",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-90 sec",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0036",
+    "exerciseName": "Kettlebell Farmer Carry",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Carry",
+    "notes": "Great athletic stimulus",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0038",
+    "exerciseName": "Cable Chest Press",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Horizontal Push",
+    "notes": "Joint-friendly pressing",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0039",
+    "exerciseName": "Cable Fly",
+    "exercisePurpose": "Hypertrophy",
+    "fatigueCost": "Low",
+    "movementPattern": "Horizontal Push",
+    "notes": "Local fatigue only",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0041",
+    "exerciseName": "Cable Triceps Pushdown",
+    "exercisePurpose": "Hypertrophy",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Accessory",
+    "notes": "Minimal systemic cost",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0042",
+    "exerciseName": "Overhead Cable Triceps Extension",
+    "exercisePurpose": "Hypertrophy",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Accessory",
+    "notes": "Isolation movement",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0043",
+    "exerciseName": "Lat Pulldown",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Vertical Pull",
+    "notes": "Easy to recover from",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "lat_pulldown_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0044",
+    "exerciseName": "Seated Cable Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Horizontal Pull",
+    "notes": "Excellent sustainable volume",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "low_row_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-15/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0045",
+    "exerciseName": "Single-Arm Cable Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Horizontal Pull",
+    "notes": "Great unilateral option",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "12-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0046",
+    "exerciseName": "Cable Face Pull",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Horizontal Pull",
+    "notes": "Great shoulder health movement",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0047",
+    "exerciseName": "Straight-Arm Pulldown",
+    "exercisePurpose": "Hypertrophy",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Vertical Pull",
+    "notes": "Low-fatigue lat work",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0048",
+    "exerciseName": "Cable Lateral Raise",
+    "exercisePurpose": "Hypertrophy",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Accessory",
+    "notes": "Isolation",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0049",
+    "exerciseName": "Cable Front Raise",
+    "exercisePurpose": "Hypertrophy",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Accessory",
+    "notes": "Isolation",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0050",
+    "exerciseName": "Cable Rear-Delt Fly",
+    "exercisePurpose": "Hypertrophy",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Horizontal Pull",
+    "notes": "Isolation",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0051",
+    "exerciseName": "Cable Pull-Through",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Hinge",
+    "notes": "Great hinge pattern with low recovery cost",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-15/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0052",
+    "exerciseName": "Pallof Press",
+    "exercisePurpose": "Anti-Rotation",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Core",
+    "notes": "Anti-rotation stability",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-15/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0053",
+    "exerciseName": "Cable Chop",
+    "exercisePurpose": "Rotation",
+    "fatigueCost": "Low",
+    "movementPattern": "Rotation",
+    "notes": "Athletic rotational work",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-15/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0054",
+    "exerciseName": "Cable Lift",
+    "exercisePurpose": "Rotation",
+    "fatigueCost": "Low",
+    "movementPattern": "Rotation",
+    "notes": "Rotational stability",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0055",
+    "exerciseName": "Cable Crunch",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Core",
+    "notes": "Local fatigue only",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-12/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0056",
+    "exerciseName": "Standing Landmine Press",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Vertical Push",
+    "notes": "One of best adult-life movements",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-12/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0057",
+    "exerciseName": "Half-Kneeling Landmine Press",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Vertical Push",
+    "notes": "Stable and shoulder-friendly",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0058",
+    "exerciseName": "Landmine Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Horizontal Pull",
+    "notes": "Very recoverable",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-12/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0059",
+    "exerciseName": "Meadows Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Horizontal Pull",
+    "notes": "More loading/stability demand",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0060",
+    "exerciseName": "Landmine Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low-Moderate",
+    "movementPattern": "Squat",
+    "notes": "Great stimulus-to-fatigue ratio",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-10/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0061",
+    "exerciseName": "Landmine Reverse Lunge",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Single Leg",
+    "notes": "Athletic and joint-friendly",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0062",
+    "exerciseName": "Landmine Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Hinge",
+    "notes": "Good posterior-chain option",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-15/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0063",
+    "exerciseName": "Landmine Rotation",
+    "exercisePurpose": "Rotation",
+    "fatigueCost": "Low",
+    "movementPattern": "Rotation",
+    "notes": "Athletic rotational training",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-10",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0064",
+    "exerciseName": "Landmine Thruster",
+    "exercisePurpose": "Conditioning",
+    "fatigueCost": "High",
+    "movementPattern": "Conditioning",
+    "notes": "Fatigue concentrator",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-10",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0065",
+    "exerciseName": "Pull-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Vertical Pull",
+    "notes": "Depends heavily on proximity to failure",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-10",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0066",
+    "exerciseName": "Chin-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Vertical Pull",
+    "notes": "Usually slightly easier recovery",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-25",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0068",
+    "exerciseName": "Push-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Horizontal Push",
+    "notes": "Highly sustainable",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0069",
+    "exerciseName": "Decline Push-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Horizontal Push",
+    "notes": "Strong progression option",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "6-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0070",
+    "exerciseName": "Ring Push-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Horizontal Push",
+    "notes": "High stabilization demand",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "rings"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0071",
+    "exerciseName": "Dip",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Vertical Push",
+    "notes": "Can stress shoulders/sternum",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "dip_bars"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "3-10",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0072",
+    "exerciseName": "Ring Dip",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "High",
+    "movementPattern": "Vertical Push",
+    "notes": "Significant stabilization + shoulder stress",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "rings"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0073",
+    "exerciseName": "Inverted Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Horizontal Pull",
+    "notes": "Very recoverable",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "barbell",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0074",
+    "exerciseName": "Ring Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low-Moderate",
+    "movementPattern": "Horizontal Pull",
+    "notes": "Excellent athletic pull",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "rings"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0075",
+    "exerciseName": "Pike Push-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Vertical Push",
+    "notes": "Great bodyweight shoulder work",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "1-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0076",
+    "exerciseName": "Handstand Push-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "High",
+    "movementPattern": "Vertical Push",
+    "notes": "Skill + fatigue intensive",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "10-20/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0077",
+    "exerciseName": "Walking Lunge",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Single Leg",
+    "notes": "Athletic movement",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-15/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0078",
+    "exerciseName": "Reverse Lunge",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Single Leg",
+    "notes": "Lower knee stress",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-15/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0079",
+    "exerciseName": "Split Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Single Leg",
+    "notes": "Lower fatigue than Bulgarians",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "3-10",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0080",
+    "exerciseName": "Jump Squat",
+    "exercisePurpose": "Power",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Power",
+    "notes": "Keep volume controlled",
+    "progressionType": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "3-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0081",
+    "exerciseName": "Broad Jump",
+    "exercisePurpose": "Power",
+    "fatigueCost": "Low-Moderate",
+    "movementPattern": "Power",
+    "notes": "Neural/power emphasis",
+    "progressionType": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "3-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0082",
+    "exerciseName": "Box Jump",
+    "exercisePurpose": "Power",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Power",
+    "notes": "Low volume only",
+    "progressionType": "Power",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-20",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0083",
+    "exerciseName": "Burpee",
+    "exercisePurpose": "Conditioning",
+    "fatigueCost": "High",
+    "movementPattern": "Conditioning",
+    "notes": "Very systemically taxing",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "20-60 sec",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0084",
+    "exerciseName": "Mountain Climber",
+    "exercisePurpose": "Conditioning",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Conditioning",
+    "notes": "Good low-equipment conditioning",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "20-60 sec",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0085",
+    "exerciseName": "Bear Crawl",
+    "exercisePurpose": "Conditioning",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Locomotion",
+    "notes": "Great athletic movement",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "20-60 sec",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0086",
+    "exerciseName": "Crab Walk",
+    "exercisePurpose": "Conditioning",
+    "fatigueCost": "Low-Moderate",
+    "movementPattern": "Locomotion",
+    "notes": "Shoulder/trunk coordination",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-90 sec",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0087",
+    "exerciseName": "Plank",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Core",
+    "notes": "Stability-focused",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "20-60 sec",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0088",
+    "exerciseName": "Side Plank",
+    "exercisePurpose": "Anti-Lateral Flexion",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Core",
+    "notes": "Stability-focused",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0089",
+    "exerciseName": "Dead Bug",
+    "exercisePurpose": "Motor Control",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Core",
+    "notes": "Movement quality exercise",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "20-60 sec",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0090",
+    "exerciseName": "Hollow Hold",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Core",
+    "notes": "Significant trunk fatigue",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "10-30",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0091",
+    "exerciseName": "Hollow Rock",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Core",
+    "notes": "Athletic trunk work",
+    "progressionType": "Density",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0092",
+    "exerciseName": "Hanging Knee Raise",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Core",
+    "notes": "Grip + trunk fatigue",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0093",
+    "exerciseName": "Hanging Leg Raise",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Core",
+    "notes": "More demanding than knee raise",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "3-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0094",
+    "exerciseName": "Toes-to-Bar",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "High",
+    "movementPattern": "Core",
+    "notes": "Grip + trunk + skill",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0095",
+    "exerciseName": "Bird Dog",
+    "exercisePurpose": "Motor Control",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Core",
+    "notes": "Recovery/stability movement",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "10-25",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0096",
+    "exerciseName": "Bodyweight Glute Bridge",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Hinge",
+    "notes": "Great recovery activation",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0097",
+    "exerciseName": "Single-Leg Glute Bridge",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Hinge",
+    "notes": "Athletic unilateral hinge",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "10-45 sec",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0098",
+    "exerciseName": "Copenhagen Plank",
+    "exercisePurpose": "Anti-Lateral Flexion",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Core",
+    "notes": "Excellent durability exercise",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-20",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0099",
+    "exerciseName": "Scapular Push-Up",
+    "exercisePurpose": "Warm-Up",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Dynamic Warm-Up",
+    "notes": "Great warmup/prehab",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "5-15",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0100",
+    "exerciseName": "Wall Slide",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Shoulder Mobility",
+    "notes": "Movement quality",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "20-90 sec",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0101",
+    "exerciseName": "Dead Hang",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Shoulder",
+    "notes": "Recovery/mobility",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "10-60 sec",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0102",
+    "exerciseName": "Active Hang",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Low",
+    "movementPattern": "Shoulder",
+    "notes": "Great shoulder health movement",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-10/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0103",
+    "exerciseName": "Landmine Split Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Single Leg",
+    "notes": "Athletic unilateral lower-body option",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Total Load",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-12/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0104",
+    "exerciseName": "Single-Arm Landmine Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low-Moderate",
+    "movementPattern": "Horizontal Pull",
+    "notes": "Unilateral landmine row variation",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0107",
+    "exerciseName": "Cable Pullover",
+    "exercisePurpose": "Hypertrophy",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Vertical Pull",
+    "notes": "Low-fatigue lat/serratus work",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "10-20/side",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0108",
+    "exerciseName": "Cable External Rotation",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Shoulder",
+    "notes": "Rotator cuff external rotation",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "10-20/side",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0109",
+    "exerciseName": "Cable Internal Rotation",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Shoulder",
+    "notes": "Rotator cuff internal rotation",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Cable Stack",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0110",
+    "exerciseName": "Cable Upright Row",
+    "exercisePurpose": "Hypertrophy",
+    "fatigueCost": "Low",
+    "movementPattern": "Horizontal Pull",
+    "notes": "Use only if shoulders tolerate it",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "3-8/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0111",
+    "exerciseName": "Kettlebell Push Press",
+    "exercisePurpose": "Power",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Vertical Push",
+    "notes": "Explosive single-arm press",
+    "progressionType": "Power",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "3-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0112",
+    "exerciseName": "Double-Kettlebell Push Press",
+    "exercisePurpose": "Power",
+    "fatigueCost": "High",
+    "movementPattern": "Vertical Push",
+    "notes": "Explosive double press",
+    "progressionType": "Power",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "3-8/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0113",
+    "exerciseName": "Kettlebell Strict Press",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Vertical Push",
+    "notes": "Strict single-arm overhead press",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "3-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0114",
+    "exerciseName": "Double-Kettlebell Strict Press",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "High",
+    "movementPattern": "Vertical Push",
+    "notes": "Strict double overhead press",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "8-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0115",
+    "exerciseName": "Double-Kettlebell Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Hinge",
+    "notes": "Low complexity posterior-chain work",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "6-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0116",
+    "exerciseName": "Double-Kettlebell Deadlift",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Hinge",
+    "notes": "Manageable hinge variation",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "8-20/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0117",
+    "exerciseName": "Kettlebell Walking Lunge",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "High",
+    "movementPattern": "Single Leg",
+    "notes": "Loaded unilateral gait pattern",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "20-60 sec/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0118",
+    "exerciseName": "Single-Arm Kettlebell Overhead Carry",
+    "exercisePurpose": "Shoulder Stability",
+    "fatigueCost": "Low-Moderate",
+    "movementPattern": "Carry",
+    "notes": "Shoulder stability carry",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-12/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0125",
+    "exerciseName": "Step-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Single Leg",
+    "notes": "Cycling-friendly unilateral strength",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-12/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0126",
+    "exerciseName": "Lateral Step-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Single Leg",
+    "notes": "Frontal-plane hip/knee durability",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-10/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0127",
+    "exerciseName": "Rear-Foot-Elevated Split Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Very High",
+    "movementPattern": "Single Leg",
+    "notes": "Same family as Bulgarian split squat",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "6-12/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0128",
+    "exerciseName": "Single-Leg Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Hinge",
+    "notes": "Hip stability and posterior-chain work",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "20-60 sec",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0129",
+    "exerciseName": "Spanish Squat Isometric",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Low",
+    "movementPattern": "Knee",
+    "notes": "Quad tendon/knee-friendly isometric",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Band Resistance",
+    "defaultLoadUnit": "None",
+    "defaultRepRange": "10-20/leg",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0130",
+    "exerciseName": "Terminal Knee Extension",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Knee",
+    "notes": "Knee extension control",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "6-12/leg",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0131",
+    "exerciseName": "Peterson Step-Up",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Low-Moderate",
+    "movementPattern": "Single Leg",
+    "notes": "Knee/VMO durability",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "15-30",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0133",
+    "exerciseName": "Tibialis Raise",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Ankle Dorsiflexion",
+    "notes": "Shin/ankle resilience",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "10-25",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0135",
+    "exerciseName": "Standing Calf Raise",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Calf Raise",
+    "notes": "Calf/ankle capacity",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "10-25",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0136",
+    "exerciseName": "Seated Dumbbell Calf Raise",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Calf Raise",
+    "notes": "Soleus-biased calf work",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "20-60 sec/side",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0137",
+    "exerciseName": "Single-Leg Balance",
+    "exercisePurpose": "Balance",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Balance",
+    "notes": "Foot/ankle proprioception",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-15",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0138",
+    "exerciseName": "Short-Foot Exercise",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Foot",
+    "notes": "Intrinsic foot strength",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0139",
+    "exerciseName": "McGill Curl-Up",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Core",
+    "notes": "Low-back-friendly core drill",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0140",
+    "exerciseName": "Ab Wheel Rollout",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate-High",
+    "movementPattern": "Core",
+    "notes": "High-tension anterior core",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "ab_wheel"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "10-30",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0141",
+    "exerciseName": "Russian Twist",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low-Moderate",
+    "movementPattern": "Rotation",
+    "notes": "Rotational trunk work",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Band Resistance",
+    "defaultLoadUnit": "None",
+    "defaultRepRange": "10-25/side",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0142",
+    "exerciseName": "Clamshell",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Hip",
+    "notes": "Glute med activation",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "mini_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Band Resistance",
+    "defaultLoadUnit": "None",
+    "defaultRepRange": "10-30 steps",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0143",
+    "exerciseName": "Monster Walk",
+    "exercisePurpose": "Warm-Up",
+    "fatigueCost": "Low",
+    "movementPattern": "Dynamic Warm-Up",
+    "notes": "Lateral hip stability",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "mini_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Band Resistance",
+    "defaultLoadUnit": "None",
+    "defaultRepRange": "10-30 steps",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0144",
+    "exerciseName": "Mini-Band Lateral Walk",
+    "exercisePurpose": "Warm-Up",
+    "fatigueCost": "Low",
+    "movementPattern": "Dynamic Warm-Up",
+    "notes": "Glute med endurance",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "mini_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "3-8/side",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0145",
+    "exerciseName": "Hip Airplane",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Low-Moderate",
+    "movementPattern": "Hip Mobility",
+    "notes": "Hip control and balance",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "5-10/side",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0146",
+    "exerciseName": "90/90 Hip Flow",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Hip Mobility",
+    "notes": "Hip internal/external rotation flow",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "20-60 sec/side",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0147",
+    "exerciseName": "90/90 Hold",
+    "exercisePurpose": "Flexibility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Stretch",
+    "notes": "Static hip rotation hold",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-90 sec/side",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0148",
+    "exerciseName": "Pigeon Stretch",
+    "exercisePurpose": "Flexibility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Stretch",
+    "notes": "Hip external rotation stretch",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-120 sec/side",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0149",
+    "exerciseName": "Couch Stretch",
+    "exercisePurpose": "Flexibility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Stretch",
+    "notes": "Hip flexor/quad stretch",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-120 sec",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0150",
+    "exerciseName": "Frog Stretch",
+    "exercisePurpose": "Flexibility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Stretch",
+    "notes": "Adductor mobility",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "8-15/side",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0151",
+    "exerciseName": "Adductor Rock Back",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Hip Mobility",
+    "notes": "Adductor mobility drill",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-90 sec/side",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0152",
+    "exerciseName": "Standing Hamstring Stretch",
+    "exercisePurpose": "Flexibility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Stretch",
+    "notes": "Hamstring mobility",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-90 sec/side",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0153",
+    "exerciseName": "Band-Assisted Hamstring Stretch",
+    "exercisePurpose": "Flexibility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Stretch",
+    "notes": "Supine hamstring stretch with band",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-15/side",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0154",
+    "exerciseName": "Knee-to-Wall Ankle Mobilization",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Ankle Mobility",
+    "notes": "Ankle dorsiflexion mobility",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-90 sec/side",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0155",
+    "exerciseName": "Standing Gastrocnemius Stretch",
+    "exercisePurpose": "Flexibility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Stretch",
+    "notes": "Gastrocnemius stretch",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-90 sec/side",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0156",
+    "exerciseName": "Soleus Stretch",
+    "exercisePurpose": "Flexibility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Stretch",
+    "notes": "Bent-knee calf stretch",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "5-15/side",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0157",
+    "exerciseName": "Open Book",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Thoracic Mobility",
+    "notes": "Thoracic rotation drill",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "5-15/side",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0158",
+    "exerciseName": "Thoracic Rotation",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Thoracic Mobility",
+    "notes": "General T-spine rotation",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "5-15/side",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0159",
+    "exerciseName": "Thread the Needle",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Thoracic Mobility",
+    "notes": "Thoracic/shoulder mobility",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "5-15",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0160",
+    "exerciseName": "Cat-Cow",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Spine Mobility",
+    "notes": "Spinal mobility",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "3-8/side",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0161",
+    "exerciseName": "Shoulder CARs",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Shoulder Mobility",
+    "notes": "Controlled shoulder articulation",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Band Resistance",
+    "defaultLoadUnit": "None",
+    "defaultRepRange": "8-20",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0162",
+    "exerciseName": "Band Shoulder Dislocate",
+    "exercisePurpose": "Warm-Up",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Dynamic Warm-Up",
+    "notes": "Shoulder mobility with band",
+    "progressionType": "Skill",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Band Resistance",
+    "defaultLoadUnit": "None",
+    "defaultRepRange": "12-25",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0163",
+    "exerciseName": "Band Pull-Apart",
+    "exercisePurpose": "Warm-Up",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Dynamic Warm-Up",
+    "notes": "Upper-back and shoulder health",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "8-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0164",
+    "exerciseName": "Cuban Press",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Low",
+    "movementPattern": "Accessory",
+    "notes": "Shoulder external rotation/press pattern",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0165",
+    "exerciseName": "Neck Flexion",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Neck",
+    "notes": "Neck flexor capacity",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0166",
+    "exerciseName": "Neck Extension",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Neck",
+    "notes": "Neck extensor capacity",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "10-20/side",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0167",
+    "exerciseName": "Neck Lateral Flexion",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Neck",
+    "notes": "Side neck strength",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "10-20/side",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0168",
+    "exerciseName": "Neck Rotation Isometric",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Neck",
+    "notes": "Neck rotation control",
+    "progressionType": "Volume",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "10-60 min",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0169",
+    "exerciseName": "Walk",
+    "exercisePurpose": "Conditioning",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Cyclical Conditioning",
+    "notes": "Low-stress recovery activity",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "10-60 min",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0170",
+    "exerciseName": "Stationary Bike",
+    "exercisePurpose": "Conditioning",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Cyclical Conditioning",
+    "notes": "Easy cycling recovery",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [
+      "stationary_bike"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "5-15 min",
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0171",
+    "exerciseName": "General Foam Rolling",
+    "exercisePurpose": "Recovery",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Self-Myofascial Release",
+    "notes": "Soft tissue recovery work",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [
+      "foam_roller"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0173",
+    "exerciseName": "Bodyweight Squat",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Squat",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-60 sec",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0174",
+    "exerciseName": "Bodyweight Squat Hold",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Squat Mobility",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-60 sec",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0175",
+    "exerciseName": "Goblet Squat Hold",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Squat Mobility",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "5-12",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0176",
+    "exerciseName": "Kettlebell Deadlift",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Hinge",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "kg",
+    "defaultRepRange": "6-15",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0177",
+    "exerciseName": "Single-Arm Kettlebell Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Horizontal Pull",
+    "progressionType": "Load",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "60-200 ft",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0178",
+    "exerciseName": "Dumbbell Farmer Carry",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Carry",
+    "progressionType": "Distance",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Per Hand",
+    "defaultLoadUnit": "lb",
+    "defaultRepRange": "40-100 ft/side",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0179",
+    "exerciseName": "Dumbbell Suitcase Carry",
+    "exercisePurpose": "Anti-Lateral Flexion",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Carry",
+    "progressionType": "Distance",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Band Resistance",
+    "defaultLoadUnit": "None",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0180",
+    "exerciseName": "Band Row",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Horizontal Pull",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Band Resistance",
+    "defaultLoadUnit": "None",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0181",
+    "exerciseName": "Band Lat Pulldown",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Vertical Pull",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Band Resistance",
+    "defaultLoadUnit": "None",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0182",
+    "exerciseName": "Band Face Pull",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Horizontal Pull",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Band Resistance",
+    "defaultLoadUnit": "None",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0183",
+    "exerciseName": "Band Triceps Pushdown",
+    "exercisePurpose": "Hypertrophy",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Accessory",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Band Resistance",
+    "defaultLoadUnit": "None",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0184",
+    "exerciseName": "Band External Rotation",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Shoulder",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Band Resistance",
+    "defaultLoadUnit": "None",
+    "defaultRepRange": "10-20",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0185",
+    "exerciseName": "Band Internal Rotation",
+    "exercisePurpose": "Resilience",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Shoulder",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "8-20",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0186",
+    "exerciseName": "Incline Push-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Low",
+    "movementPattern": "Horizontal Push",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "3-8",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0187",
+    "exerciseName": "Eccentric Pull-Up",
+    "exercisePurpose": "Strength",
+    "fatigueCost": "Moderate",
+    "movementPattern": "Vertical Pull",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-15",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0188",
+    "exerciseName": "Scapular Pull-Up",
+    "exercisePurpose": "Warm-Up",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Dynamic Warm-Up",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-60 sec",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0189",
+    "exerciseName": "World's Greatest Stretch Flow",
+    "exercisePurpose": "Warm-Up",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Dynamic Warm-Up",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-60 sec",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0190",
+    "exerciseName": "Hip Flexor Rock Back",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Hip Mobility",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-60 sec",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0191",
+    "exerciseName": "Deep Squat Pry",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Squat Mobility",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-60 sec",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0192",
+    "exerciseName": "Lat Stretch",
+    "exercisePurpose": "Flexibility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Stretch",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-60 sec",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0193",
+    "exerciseName": "Doorway Pec Stretch",
+    "exercisePurpose": "Flexibility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Stretch",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-60 sec",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0194",
+    "exerciseName": "Child's-Pose Lat Stretch",
+    "exercisePurpose": "Flexibility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Stretch",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-60 sec",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0195",
+    "exerciseName": "Downward-Dog Calf Pedal",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Ankle Mobility",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "5-10",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0196",
+    "exerciseName": "Wrist CARs",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Wrist Mobility",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Bodyweight",
+    "defaultLoadUnit": "BW",
+    "defaultRepRange": "5-10",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0197",
+    "exerciseName": "Ankle CARs",
+    "exercisePurpose": "Mobility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Ankle Mobility",
+    "progressionType": "Reps",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "30-60 sec",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0198",
+    "exerciseName": "Shoulder Extension Stretch",
+    "exercisePurpose": "Flexibility",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Stretch",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "2-5 min",
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0200",
+    "exerciseName": "Box Breathing",
+    "exercisePurpose": "Recovery",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Breathing",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "2-5 min",
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0201",
+    "exerciseName": "Crocodile Breathing",
+    "exercisePurpose": "Recovery",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Breathing",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "2-10 min",
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0202",
+    "exerciseName": "Legs Up the Wall",
+    "exercisePurpose": "Recovery",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Down-Regulation",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "defaultLoadType": "Time",
+    "defaultLoadUnit": "sec",
+    "defaultRepRange": "5-15 min",
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0203",
+    "exerciseName": "Easy Mobility Flow",
+    "exercisePurpose": "Recovery",
+    "fatigueCost": "Very Low",
+    "movementPattern": "Down-Regulation",
+    "progressionType": "Time",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0206",
+    "exerciseName": "45-Degree Back Extension",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "back_extension_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0207",
+    "exerciseName": "45-Degree Leg Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "machine_leg_press_45_degree"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0208",
+    "exerciseName": "90/90 Breathing",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Breathing",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0209",
+    "exerciseName": "90/90 Hip Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0210",
+    "exerciseName": "A-March",
+    "exercisePurpose": "Movement Preparation",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0211",
+    "exerciseName": "A-Skip",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0212",
+    "exerciseName": "Air Bike",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "air_bike"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0213",
+    "exerciseName": "Arm Circle",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0214",
+    "exerciseName": "Arnold Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0215",
+    "exerciseName": "Assisted Dip",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "machine_assisted_pullup_dip"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0216",
+    "exerciseName": "Assisted Nordic Hamstring Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0217",
+    "exerciseName": "Assisted Pistol Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0218",
+    "exerciseName": "Assisted Pull-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "machine_assisted_pullup_dip"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0219",
+    "exerciseName": "Backward Sled Drag",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Sled",
+    "requiredEquipmentIds": [
+      "sled",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0220",
+    "exerciseName": "Band Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0221",
+    "exerciseName": "Band Hip Adduction",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Hip",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0222",
+    "exerciseName": "Band Pallof Press",
+    "exercisePurpose": "Anti-Rotation",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0223",
+    "exerciseName": "Band-Assisted Pull-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "pullup_bar",
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0224",
+    "exerciseName": "Band-Resisted Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0225",
+    "exerciseName": "Barbell Box Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack",
+      "box"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0226",
+    "exerciseName": "Barbell Close-Grip Bench Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0227",
+    "exerciseName": "Barbell Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0228",
+    "exerciseName": "Barbell Deficit Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0229",
+    "exerciseName": "Barbell Floor Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0230",
+    "exerciseName": "Barbell Good Morning",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0231",
+    "exerciseName": "Barbell Hack Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0232",
+    "exerciseName": "Barbell Overhead Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0233",
+    "exerciseName": "Barbell Push Press",
+    "exercisePurpose": "Power",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0234",
+    "exerciseName": "Barbell Rack Pull",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0235",
+    "exerciseName": "Barbell Rear-Foot-Elevated Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack",
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0236",
+    "exerciseName": "Barbell Reverse Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0237",
+    "exerciseName": "Barbell Shrug",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0238",
+    "exerciseName": "Barbell Skull Crusher",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0239",
+    "exerciseName": "Barbell Step-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0240",
+    "exerciseName": "Barbell Stiff-Leg Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0241",
+    "exerciseName": "Barbell Sumo Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0242",
+    "exerciseName": "Barbell Walking Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0243",
+    "exerciseName": "Battle-Rope Alternating Waves",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Conditioning",
+    "requiredEquipmentIds": [
+      "battle_ropes"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0244",
+    "exerciseName": "Battle-Rope Double Waves",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Conditioning",
+    "requiredEquipmentIds": [
+      "battle_ropes"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0245",
+    "exerciseName": "Battle-Rope Slams",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Conditioning",
+    "requiredEquipmentIds": [
+      "battle_ropes"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0246",
+    "exerciseName": "Bear Sit Hip Switch",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Hip Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0247",
+    "exerciseName": "Belt Squat Machine",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "machine_belt_squat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0248",
+    "exerciseName": "Bench Dip",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0249",
+    "exerciseName": "Body Saw",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0250",
+    "exerciseName": "Bodyweight Hip Hinge",
+    "exercisePurpose": "Motor Control",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0251",
+    "exerciseName": "Bodyweight Squat-to-Stand",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0252",
+    "exerciseName": "Box Squat to Bench",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0253",
+    "exerciseName": "Butt-Kick March",
+    "exercisePurpose": "Movement Preparation",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0254",
+    "exerciseName": "Butterfly Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0255",
+    "exerciseName": "Cable Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0256",
+    "exerciseName": "Cable Glute Kickback",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hip Extension",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0257",
+    "exerciseName": "Cable High Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0258",
+    "exerciseName": "Calf Foam Rolling",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Self-Myofascial Release",
+    "requiredEquipmentIds": [
+      "foam_roller"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0259",
+    "exerciseName": "Calf Raise Isometric",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Ankle",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0260",
+    "exerciseName": "Captain's Chair Knee Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "captains_chair"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0261",
+    "exerciseName": "Carioca",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0262",
+    "exerciseName": "Chair Sit-to-Stand",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0263",
+    "exerciseName": "Child's Pose",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0264",
+    "exerciseName": "Close-Grip Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0265",
+    "exerciseName": "Copenhagen Plank Regression",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Hip",
+    "requiredEquipmentIds": [
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0266",
+    "exerciseName": "Cossack Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0267",
+    "exerciseName": "Countermovement Jump",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0268",
+    "exerciseName": "Cross-Body Shoulder Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0269",
+    "exerciseName": "Crush-Grip Trainer Close",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Grip",
+    "requiredEquipmentIds": [
+      "grip_trainer"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0270",
+    "exerciseName": "Cyclist Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0271",
+    "exerciseName": "Deep Squat Hold with Reach",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Squat Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0272",
+    "exerciseName": "Double-Kettlebell Front-Rack Carry",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0273",
+    "exerciseName": "Double-Kettlebell Overhead Carry",
+    "exercisePurpose": "Shoulder Stability",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0274",
+    "exerciseName": "Duck Walk",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0275",
+    "exerciseName": "Dumbbell Biceps Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0276",
+    "exerciseName": "Dumbbell Floor Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0277",
+    "exerciseName": "Dumbbell Fly",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0278",
+    "exerciseName": "Dumbbell Front Raise",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0279",
+    "exerciseName": "Dumbbell Front Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0280",
+    "exerciseName": "Dumbbell Front-Rack Carry",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0281",
+    "exerciseName": "Dumbbell Goblet Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0282",
+    "exerciseName": "Dumbbell Hammer Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0283",
+    "exerciseName": "Dumbbell Hip Thrust",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0284",
+    "exerciseName": "Dumbbell Jump Squat",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0285",
+    "exerciseName": "Dumbbell Lateral Raise",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0286",
+    "exerciseName": "Dumbbell Overhead Triceps Extension",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0287",
+    "exerciseName": "Dumbbell Pullover",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0288",
+    "exerciseName": "Dumbbell Rear-Delt Fly",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0289",
+    "exerciseName": "Dumbbell Reverse Wrist Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Grip",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0290",
+    "exerciseName": "Dumbbell Shrug",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0291",
+    "exerciseName": "Dumbbell Single-Leg Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0292",
+    "exerciseName": "Dumbbell Skull Crusher",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0293",
+    "exerciseName": "Dumbbell Standing Calf Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Calf Raise",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0294",
+    "exerciseName": "Dumbbell Walking Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0295",
+    "exerciseName": "Dumbbell Wrist Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Grip",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0296",
+    "exerciseName": "Elliptical Trainer",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "elliptical"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0297",
+    "exerciseName": "Fast Feet",
+    "exercisePurpose": "Coordination",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0298",
+    "exerciseName": "Figure-Four Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0299",
+    "exerciseName": "Forward Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0300",
+    "exerciseName": "Forward Sled Drag",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Sled",
+    "requiredEquipmentIds": [
+      "sled",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0301",
+    "exerciseName": "Frog Pump",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0302",
+    "exerciseName": "Front-Foot-Elevated Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0303",
+    "exerciseName": "GHD Glute-Ham Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "ghd"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0304",
+    "exerciseName": "GHD Hip Extension",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "ghd"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0305",
+    "exerciseName": "Glute Bridge March",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0306",
+    "exerciseName": "Glute Foam Rolling",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Self-Myofascial Release",
+    "requiredEquipmentIds": [
+      "foam_roller"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0307",
+    "exerciseName": "Glute Kickback Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hip Extension",
+    "requiredEquipmentIds": [
+      "machine_glute_kickback"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0308",
+    "exerciseName": "Goblet Squat Pry",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Squat Mobility",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0309",
+    "exerciseName": "Hack Squat Machine",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "machine_hack_squat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0310",
+    "exerciseName": "Half-Kneeling Hip Flexor Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0311",
+    "exerciseName": "Half-Kneeling Kettlebell Windmill",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Rotation",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0312",
+    "exerciseName": "Half-Kneeling Thoracic Rotation",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Thoracic Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0313",
+    "exerciseName": "Hamstring Foam Rolling",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Self-Myofascial Release",
+    "requiredEquipmentIds": [
+      "foam_roller"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0314",
+    "exerciseName": "Heel-to-Toe Walk",
+    "exercisePurpose": "Balance",
+    "movementPattern": "Balance",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0315",
+    "exerciseName": "High Knees",
+    "exercisePurpose": "Movement Preparation",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0316",
+    "exerciseName": "High-Knee March",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0317",
+    "exerciseName": "Hip Abduction Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hip Abduction",
+    "requiredEquipmentIds": [
+      "machine_hip_abduction"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0318",
+    "exerciseName": "Hip Adduction Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hip Adduction",
+    "requiredEquipmentIds": [
+      "machine_hip_adduction"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0319",
+    "exerciseName": "Hip CARs",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Hip Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0320",
+    "exerciseName": "Horizontal Leg Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "machine_leg_press_horizontal"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0321",
+    "exerciseName": "Inchworm",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0322",
+    "exerciseName": "Indoor Cycling Trainer",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "cycling_trainer"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0323",
+    "exerciseName": "Jumping Jack",
+    "exercisePurpose": "Movement Preparation",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0324",
+    "exerciseName": "Kettlebell Floor Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0325",
+    "exerciseName": "Kettlebell Rear-Foot-Elevated Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "kettlebells",
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0326",
+    "exerciseName": "Kettlebell Reverse Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0327",
+    "exerciseName": "Kettlebell Single-Leg Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0328",
+    "exerciseName": "Kettlebell Step-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "kettlebells",
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0329",
+    "exerciseName": "Kettlebell Swing Interval",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0330",
+    "exerciseName": "Knee Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0331",
+    "exerciseName": "Landmine Floor Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0332",
+    "exerciseName": "Landmine Hack Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0333",
+    "exerciseName": "Landmine Single-Leg Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "landmine_attachment"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0334",
+    "exerciseName": "Lateral Bear Crawl",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0335",
+    "exerciseName": "Lateral Bound",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0336",
+    "exerciseName": "Lateral Lunge",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0337",
+    "exerciseName": "Lateral Raise Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "machine_lateral_raise"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0338",
+    "exerciseName": "Lateral Shuffle",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0339",
+    "exerciseName": "Lateral Sled Drag",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Sled",
+    "requiredEquipmentIds": [
+      "sled",
+      "weight_plates"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0340",
+    "exerciseName": "Lateral Step-Over",
+    "exercisePurpose": "Balance",
+    "movementPattern": "Balance",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0341",
+    "exerciseName": "Leg Extension Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Knee Extension",
+    "requiredEquipmentIds": [
+      "machine_leg_extension"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0342",
+    "exerciseName": "Leg Swing Front-to-Back",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0343",
+    "exerciseName": "Leg Swing Side-to-Side",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0344",
+    "exerciseName": "Leg-Press Calf Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Calf Raise",
+    "requiredEquipmentIds": [
+      "machine_leg_press_45_degree"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0345",
+    "exerciseName": "Levator-Scapulae Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0346",
+    "exerciseName": "Lying Leg Curl Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "machine_leg_curl_lying"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0347",
+    "exerciseName": "Machine Ab Crunch",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "machine_ab_crunch"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0348",
+    "exerciseName": "Machine Hip Thrust",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "machine_hip_thrust"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0349",
+    "exerciseName": "Machine Pullover",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "machine_pullover"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0350",
+    "exerciseName": "Machine Triceps Dip",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "machine_triceps_dip"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0351",
+    "exerciseName": "Medicine-Ball Chest Pass",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0352",
+    "exerciseName": "Medicine-Ball Overhead Throw",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0353",
+    "exerciseName": "Medicine-Ball Rotational Throw",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0354",
+    "exerciseName": "Medicine-Ball Russian Twist",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Rotation",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0355",
+    "exerciseName": "Medicine-Ball Scoop Toss",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0356",
+    "exerciseName": "Medicine-Ball Shot-Put Throw",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0357",
+    "exerciseName": "Medicine-Ball Slam",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "medicine_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0358",
+    "exerciseName": "Mini-Band Glute Bridge",
+    "exercisePurpose": "Activation",
+    "movementPattern": "Hip",
+    "requiredEquipmentIds": [
+      "mini_bands"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0359",
+    "exerciseName": "Neck CARs",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Neck Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0360",
+    "exerciseName": "Nordic Hamstring Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0361",
+    "exerciseName": "Outdoor Run",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0362",
+    "exerciseName": "Overhead Triceps Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0363",
+    "exerciseName": "Pec Fly Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "machine_pec_fly"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0364",
+    "exerciseName": "Pistol Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0365",
+    "exerciseName": "Pistol Squat to Box",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "box"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0366",
+    "exerciseName": "Plate Pinch Hold",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Grip",
+    "requiredEquipmentIds": [
+      "weight_plates"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0367",
+    "exerciseName": "Plate-Loaded Chest Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "machine_chest_press_plate_loaded"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0368",
+    "exerciseName": "Plate-Loaded Row Machine",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "machine_row_plate_loaded"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0369",
+    "exerciseName": "Plate-Loaded Shoulder Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "machine_shoulder_press_plate_loaded"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0370",
+    "exerciseName": "Plyometric Push-Up",
+    "exercisePurpose": "Power",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0371",
+    "exerciseName": "Pogo Jump",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0372",
+    "exerciseName": "Pogo March",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0373",
+    "exerciseName": "Preacher Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "preacher_curl_bench"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0374",
+    "exerciseName": "Prone T Raise",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_adjustable"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0375",
+    "exerciseName": "Prone Y Raise",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_adjustable"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0376",
+    "exerciseName": "Push-Up Plus",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0377",
+    "exerciseName": "Quadriceps Foam Rolling",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Self-Myofascial Release",
+    "requiredEquipmentIds": [
+      "foam_roller"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0378",
+    "exerciseName": "Quadruped Thoracic Rotation",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Thoracic Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0379",
+    "exerciseName": "Reverse Crunch",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0380",
+    "exerciseName": "Reverse Fly Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "machine_reverse_fly"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0381",
+    "exerciseName": "RKC Plank",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0382",
+    "exerciseName": "Rowing Ergometer",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "rowing_machine"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0383",
+    "exerciseName": "Safety-Bar Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "safety_squat_bar",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0384",
+    "exerciseName": "Sandbag Bear-Hug Carry",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "sandbag"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0385",
+    "exerciseName": "Sandbag Front-Rack Carry",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "sandbag"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0386",
+    "exerciseName": "Seal Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0387",
+    "exerciseName": "Seated Calf Raise Machine",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Calf Raise",
+    "requiredEquipmentIds": [
+      "machine_calf_raise_seated"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0388",
+    "exerciseName": "Seated Dumbbell Shoulder Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_adjustable"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0389",
+    "exerciseName": "Seated Good Morning",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0390",
+    "exerciseName": "Seated Leg Curl Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "machine_leg_curl_seated"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0391",
+    "exerciseName": "Selectorized Chest Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "machine_chest_press_selectorized"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0392",
+    "exerciseName": "Selectorized Row Machine",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "machine_row_selectorized"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0393",
+    "exerciseName": "Selectorized Shoulder Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "machine_shoulder_press_selectorized"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0394",
+    "exerciseName": "Serratus Wall Slide",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Mobility",
+    "exerciseId": "EX0395",
+    "exerciseName": "Shin Box Get-Up",
+    "exercisePurpose": "Mobility",
+    "movementPattern": "Hip Mobility",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0396",
+    "exerciseName": "Shuttle Run",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Locomotion",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0397",
+    "exerciseName": "Side-Lying External Rotation",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Shoulder",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0398",
+    "exerciseName": "Side-Lying Hip Abduction",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Hip",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0399",
+    "exerciseName": "Single-Arm Cable Chest Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0400",
+    "exerciseName": "Single-Arm Dumbbell Bench Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "dumbbells",
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0401",
+    "exerciseName": "Single-Arm Dumbbell Overhead Carry",
+    "exercisePurpose": "Shoulder Stability",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0402",
+    "exerciseName": "Single-Arm Dumbbell Overhead Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Push",
+    "requiredEquipmentIds": [
+      "dumbbells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0403",
+    "exerciseName": "Single-Arm Kettlebell Floor Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0404",
+    "exerciseName": "Single-Arm Kettlebell Front-Rack Carry",
+    "exercisePurpose": "Anti-Lateral Flexion",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0405",
+    "exerciseName": "Single-Arm Lat Pulldown",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0406",
+    "exerciseName": "Single-Kettlebell Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0407",
+    "exerciseName": "Single-Leg 45-Degree Leg Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "machine_leg_press_45_degree"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0408",
+    "exerciseName": "Single-Leg Balance with Head Turn",
+    "exercisePurpose": "Balance",
+    "movementPattern": "Balance",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0409",
+    "exerciseName": "Single-Leg Calf Raise",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Calf Raise",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0410",
+    "exerciseName": "Single-Leg Clock Reach",
+    "exercisePurpose": "Balance",
+    "movementPattern": "Balance",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0411",
+    "exerciseName": "Single-Leg Hip Thrust",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "bench_flat"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0412",
+    "exerciseName": "Single-Leg Hop",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0413",
+    "exerciseName": "Single-Leg Horizontal Leg Press",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "machine_leg_press_horizontal"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0414",
+    "exerciseName": "Single-Leg Leg Extension Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Knee Extension",
+    "requiredEquipmentIds": [
+      "machine_leg_extension"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0415",
+    "exerciseName": "Sit-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0416",
+    "exerciseName": "Skater Jump",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0417",
+    "exerciseName": "Ski Ergometer",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "ski_erg"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0418",
+    "exerciseName": "Slam-Ball Overhead Slam",
+    "exercisePurpose": "Power",
+    "movementPattern": "Power",
+    "requiredEquipmentIds": [
+      "slam_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0419",
+    "exerciseName": "Slam-Ball Repeated Slam",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Conditioning",
+    "requiredEquipmentIds": [
+      "slam_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0420",
+    "exerciseName": "Sled Push",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Sled",
+    "requiredEquipmentIds": [
+      "sled",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0421",
+    "exerciseName": "Sliding Leg Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0422",
+    "exerciseName": "Smith-Machine Back Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "smith_machine"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0423",
+    "exerciseName": "Smith-Machine Front Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "smith_machine"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0424",
+    "exerciseName": "Smith-Machine Hip Thrust",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "smith_machine",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0425",
+    "exerciseName": "Smith-Machine Romanian Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "smith_machine"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0426",
+    "exerciseName": "Smith-Machine Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "smith_machine"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0427",
+    "exerciseName": "Stability-Ball Leg Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "stability_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0428",
+    "exerciseName": "Stability-Ball Rollout",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "stability_ball"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0429",
+    "exerciseName": "Stair Climber",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "stair_climber"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0430",
+    "exerciseName": "Standing Band Hip Abduction",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Hip",
+    "requiredEquipmentIds": [
+      "resistance_bands"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0431",
+    "exerciseName": "Standing Calf Raise Machine",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Calf Raise",
+    "requiredEquipmentIds": [
+      "machine_calf_raise_standing"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0432",
+    "exerciseName": "Standing Leg Curl Machine",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "machine_leg_curl_standing"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0433",
+    "exerciseName": "Suitcase March",
+    "exercisePurpose": "Anti-Lateral Flexion",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "kettlebells"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0434",
+    "exerciseName": "Supine Hamstring Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0435",
+    "exerciseName": "Supine Spinal Twist",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0436",
+    "exerciseName": "Supported Single-Leg Balance",
+    "exercisePurpose": "Balance",
+    "movementPattern": "Balance",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0437",
+    "exerciseName": "Supported Split Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Single Leg",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0438",
+    "exerciseName": "Suspension-Trainer Fall-Out",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0439",
+    "exerciseName": "Suspension-Trainer Hamstring Curl",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Knee Flexion",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0440",
+    "exerciseName": "Suspension-Trainer Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0441",
+    "exerciseName": "Suspension-Trainer Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "suspension_trainer"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Recovery",
+    "exerciseId": "EX0442",
+    "exerciseName": "Thoracic Spine Foam Rolling",
+    "exercisePurpose": "Recovery",
+    "movementPattern": "Self-Myofascial Release",
+    "requiredEquipmentIds": [
+      "foam_roller"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0443",
+    "exerciseName": "Tibialis Raise Isometric",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Ankle",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0444",
+    "exerciseName": "Toe Yoga",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Foot",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0445",
+    "exerciseName": "Towel Hang",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Grip",
+    "requiredEquipmentIds": [
+      "pullup_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0446",
+    "exerciseName": "Trap-Bar Deadlift",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Hinge",
+    "requiredEquipmentIds": [
+      "trap_bar",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0447",
+    "exerciseName": "Trap-Bar Farmer Carry",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "trap_bar",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0448",
+    "exerciseName": "Trap-Bar Shrug",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "trap_bar",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0449",
+    "exerciseName": "Treadmill Run",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "treadmill"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Conditioning",
+    "exerciseId": "EX0450",
+    "exerciseName": "Treadmill Walk",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Cyclical Conditioning",
+    "requiredEquipmentIds": [
+      "treadmill"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Stretch",
+    "exerciseId": "EX0451",
+    "exerciseName": "Upper-Trapezius Stretch",
+    "exercisePurpose": "Flexibility",
+    "movementPattern": "Stretch",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0452",
+    "exerciseName": "V-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Core",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0453",
+    "exerciseName": "Walking Knee Hug",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0454",
+    "exerciseName": "Walking Lunge with Rotation",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Warm-Up",
+    "exerciseId": "EX0455",
+    "exerciseName": "Walking Quad Pull",
+    "exercisePurpose": "Warm-Up",
+    "movementPattern": "Dynamic Warm-Up",
+    "requiredEquipmentIds": [],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Prehab",
+    "exerciseId": "EX0456",
+    "exerciseName": "Wall Sit",
+    "exercisePurpose": "Resilience",
+    "movementPattern": "Knee",
+    "requiredEquipmentIds": [],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0457",
+    "exerciseName": "Weighted Chin-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "pullup_bar",
+      "weighted_vest"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0458",
+    "exerciseName": "Weighted Pull-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Vertical Pull",
+    "requiredEquipmentIds": [
+      "pullup_bar",
+      "weighted_vest"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0459",
+    "exerciseName": "Weighted Push-Up",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Push",
+    "requiredEquipmentIds": [
+      "weighted_vest"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0460",
+    "exerciseName": "Weighted Vest Walk",
+    "exercisePurpose": "Conditioning",
+    "movementPattern": "Carry",
+    "requiredEquipmentIds": [
+      "weighted_vest"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0461",
+    "exerciseName": "Wrist Roller",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Grip",
+    "requiredEquipmentIds": [
+      "wrist_roller",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0462",
+    "exerciseName": "Yates Row",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Horizontal Pull",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0463",
+    "exerciseName": "Zercher Squat",
+    "exercisePurpose": "Strength",
+    "movementPattern": "Squat",
+    "requiredEquipmentIds": [
+      "barbell",
+      "weight_plates",
+      "rack"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0464",
+    "exerciseName": "Cable Kickback",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hip Extension",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0465",
+    "exerciseName": "Cable Hip Abduction",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hip Abduction",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0466",
+    "exerciseName": "Cable Hip Adduction",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Hip Adduction",
+    "requiredEquipmentIds": [
+      "cable_station"
+    ],
+    "unilateral": true
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0467",
+    "exerciseName": "EZ-Bar Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "ez_curl_bar"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0468",
+    "exerciseName": "EZ-Bar Skull Crusher",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "ez_curl_bar",
+      "bench_flat"
+    ],
+    "unilateral": false
+  },
+  {
+    "active": true,
+    "catalogVersion": "1.2",
+    "exerciseCategory": "Strength",
+    "exerciseId": "EX0469",
+    "exerciseName": "EZ-Bar Reverse Curl",
+    "exercisePurpose": "Hypertrophy",
+    "movementPattern": "Accessory",
+    "requiredEquipmentIds": [
+      "ez_curl_bar"
+    ],
+    "unilateral": false
+  }
+]

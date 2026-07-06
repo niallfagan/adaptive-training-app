@@ -88,7 +88,7 @@ app.get('/api/v1/coaching-context', authenticateApiKey, async (req, res) => {
 
     // Compose structured response payload
     const response: CoachingContextResponse = {
-      schemaVersion: '1.1',
+      schemaVersion: '1.2',
       generatedAt: new Date().toISOString(),
       integrationMode: 'read-only',
       dataCoverage: {
@@ -205,7 +205,7 @@ app.get('/api/v1/exercise-library/status', authenticateApiKey, async (req, res) 
       .sort((a, b) => a.name.localeCompare(b.name));
 
     const response: ExerciseLibraryStatusResponse = {
-      schemaVersion: '1.1',
+      schemaVersion: '1.2',
       generatedAt: new Date().toISOString(),
       metadata: {
         catalogVersion:
@@ -386,7 +386,7 @@ app.get('/api/v1/exercise-library', authenticateApiKey, async (req, res) => {
         : null;
 
     const response: ExerciseLibraryResponse = {
-      schemaVersion: '1.1',
+      schemaVersion: '1.2',
       generatedAt: new Date().toISOString(),
       exercises,
       exerciseAlternatives,

@@ -2,14 +2,15 @@ import { useEffect, useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import {
   COMMON_KETTLEBELL_WEIGHTS_KG,
-  EQUIPMENT_CATALOG,
-  EQUIPMENT_CATEGORIES
+  LOCATION_EDITOR_EQUIPMENT,
+  LOCATION_VIEW_CATEGORIES
 } from '../data/equipmentCatalog';
 import { TrainingLocation, TrainingLocationLoadCapabilities } from '../types';
 import {
   createEmptyLoadCapabilities,
   TrainingLocationInput,
-  validateTrainingLocationInput
+  validateTrainingLocationInput,
+  sanitizeEquipmentIds
 } from '../services/trainingLocations';
 
 interface TrainingLocationModalProps {
@@ -59,7 +60,7 @@ export default function TrainingLocationModal({
     if (!isOpen) return;
     setName(location?.name ?? '');
     setIsActive(location?.isActive ?? true);
-    setEquipmentIds(location?.equipmentIds ? [...location.equipmentIds] : []);
+    setEquipmentIds(sanitizeEquipmentIds(location?.equipmentIds ?? []));
     setLoadCapabilities(cloneCapabilities(location?.loadCapabilities));
     setNotes(location?.notes ?? '');
     setSubmitError(null);
@@ -182,13 +183,16 @@ export default function TrainingLocationModal({
           </div>
 
           <div className="space-y-5">
-            {EQUIPMENT_CATEGORIES.map((category) => (
+            {LOCATION_VIEW_CATEGORIES.map((category) => {
+              const items = LOCATION_EDITOR_EQUIPMENT.filter((item) => item.locationViewCategory === category);
+              if (items.length === 0) return null;
+              return (
               <section key={category} className="space-y-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   {category}
                 </h3>
                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                  {EQUIPMENT_CATALOG.filter((item) => item.category === category).map((item) => (
+                  {items.map((item) => (
                     <label
                       key={item.id}
                       className="flex items-center gap-2 rounded-xl border border-zinc-200 px-3 py-2.5 text-sm text-zinc-800 dark:border-zinc-700 dark:text-zinc-200"
@@ -204,7 +208,8 @@ export default function TrainingLocationModal({
                   ))}
                 </div>
               </section>
-            ))}
+              );
+            })}
           </div>
 
           {equipmentIds.includes('dumbbells') && (

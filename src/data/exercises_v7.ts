@@ -7,7 +7,7 @@
  */
 
 import { Exercise, ExerciseAlternative } from '../types';
-import exercisesCatalog from '../../catalog/generated/v1.1/exerciseCatalog.json';
+import exercisesCatalog from '../../catalog/generated/v1.2/exerciseCatalog.json';
 import alternativesSeed from './exercise_alternatives_seed.json';
 
 export function getExercisesSeed(): Exercise[] {

@@ -111,7 +111,7 @@ export interface ExerciseLibraryItem {
  * Exercise Library response structure
  */
 export interface ExerciseLibraryResponse {
-  schemaVersion: '1.1';
+  schemaVersion: '1.2';
   generatedAt: string;
   exercises: ExerciseLibraryItem[];
   exerciseAlternatives: any[];
@@ -128,7 +128,7 @@ export interface ExerciseLibraryResponse {
 }
 
 export interface ExerciseLibraryStatusResponse {
-  schemaVersion: '1.1';
+  schemaVersion: '1.2';
   generatedAt: string;
   metadata: {
     catalogVersion: string | null;
