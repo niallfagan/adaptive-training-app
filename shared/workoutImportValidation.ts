@@ -123,29 +123,30 @@ export function validateWorkoutImportPayloadCore(
     errors.push({ path: 'workoutType', value: payload.workoutType, message: 'workoutType cannot exceed 64 characters.' });
   }
 
-  if (payload.coachSummary !== undefined && payload.coachSummary !== null) {
-    if (typeof payload.coachSummary !== 'string') {
-      errors.push({ path: 'coachSummary', value: payload.coachSummary, message: 'coachSummary must be a string or null.' });
-    } else if (payload.coachSummary.length > 4096) {
-      errors.push({ path: 'coachSummary', value: payload.coachSummary, message: 'coachSummary cannot exceed 4096 characters.' });
-    }
-  }
+  const validateRequiredWorkoutText = (
+    fieldName: 'coachSummary' | 'warmupPlan' | 'cooldownPlan',
+    label: string
+  ) => {
+    const value = payload[fieldName];
 
-  if (payload.warmupPlan !== undefined && payload.warmupPlan !== null) {
-    if (typeof payload.warmupPlan !== 'string') {
-      errors.push({ path: 'warmupPlan', value: payload.warmupPlan, message: 'warmupPlan must be a string or null.' });
-    } else if (payload.warmupPlan.length > 4096) {
-      errors.push({ path: 'warmupPlan', value: payload.warmupPlan, message: 'warmupPlan cannot exceed 4096 characters.' });
+    if (value === undefined) {
+      errors.push({ path: fieldName, value, message: `Missing required field "${fieldName}".` });
+      return;
     }
-  }
 
-  if (payload.cooldownPlan !== undefined && payload.cooldownPlan !== null) {
-    if (typeof payload.cooldownPlan !== 'string') {
-      errors.push({ path: 'cooldownPlan', value: payload.cooldownPlan, message: 'cooldownPlan must be a string or null.' });
-    } else if (payload.cooldownPlan.length > 4096) {
-      errors.push({ path: 'cooldownPlan', value: payload.cooldownPlan, message: 'cooldownPlan cannot exceed 4096 characters.' });
+    if (typeof value !== 'string' || value.trim() === '') {
+      errors.push({ path: fieldName, value, message: `${label} must be a non-empty string.` });
+      return;
     }
-  }
+
+    if (value.length > 4096) {
+      errors.push({ path: fieldName, value, message: `${fieldName} cannot exceed 4096 characters.` });
+    }
+  };
+
+  validateRequiredWorkoutText('coachSummary', 'coachSummary');
+  validateRequiredWorkoutText('warmupPlan', 'warmupPlan');
+  validateRequiredWorkoutText('cooldownPlan', 'cooldownPlan');
 
   if (payload.readinessId !== undefined && payload.readinessId !== null) {
     if (typeof payload.readinessId !== 'string' || payload.readinessId.length > 128) {

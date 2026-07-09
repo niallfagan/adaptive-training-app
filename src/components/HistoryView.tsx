@@ -29,6 +29,7 @@ import {
   BlockType, 
   CompletionStatus 
 } from '../types';
+import { formatLoad, formatRestAfterExercise, formatRestBetweenRounds, formatRestBetweenSets, formatRestDuration, formatTransitionBetweenExercises } from '../utils/formatters';
 import { 
   ArrowLeft, 
   Calendar, 
@@ -472,12 +473,6 @@ export default function HistoryView() {
     });
   };
 
-  const formatRestDuration = (sec: number) => {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return m > 0 ? `${m} min${s > 0 ? ` ${s} sec` : ''}` : `${s} sec`;
-  };
-
   const parseUnambiguousReps = (reps: string | number | null | undefined): number | null => {
     if (reps === null || reps === undefined) return null;
     if (typeof reps === 'number') {
@@ -499,7 +494,7 @@ export default function HistoryView() {
     let loadStr = '';
     if (!isDurationBased) {
       if (ex.targetLoadValue > 0) {
-        loadStr = `${ex.targetLoadValue} ${ex.targetLoadUnit}`;
+        loadStr = formatLoad({ value: ex.targetLoadValue, unit: ex.targetLoadUnit, type: ex.targetLoadType });
       } else if (ex.targetLoadType && ex.targetLoadType.toLowerCase() !== 'time') {
         loadStr = ex.targetLoadType;
       }
@@ -511,11 +506,7 @@ export default function HistoryView() {
     
     let restStr = '';
     if (!isInsideSuperset && ex.recommendedRestSec !== null && ex.recommendedRestSec !== undefined) {
-      const min = Math.floor(ex.recommendedRestSec / 60);
-      const sec = ex.recommendedRestSec % 60;
-      restStr = min > 0 
-        ? `Rest between sets: ${min} min${sec > 0 ? ` ${sec} sec` : ''}` 
-        : `Rest between sets: ${sec} sec`;
+      restStr = formatRestBetweenSets(ex.recommendedRestSec);
     }
     
     const parts = [
@@ -543,7 +534,7 @@ export default function HistoryView() {
       }
     } else {
       if (set.actualLoadValue !== null && set.actualLoadValue !== undefined) {
-        parts.push(`${set.actualLoadValue} ${set.actualLoadUnit || ''}`);
+        parts.push(formatLoad({ value: set.actualLoadValue, unit: set.actualLoadUnit, type: set.actualLoadType }));
       }
       if (set.actualReps !== null && set.actualReps !== undefined) {
         parts.push(`${set.actualReps} r`);
@@ -564,7 +555,7 @@ export default function HistoryView() {
       const parts: string[] = [];
       
       if (ex.targetLoadValue > 0) {
-        parts.push(`${ex.targetLoadValue} ${ex.targetLoadUnit || ''}`);
+        parts.push(formatLoad({ value: ex.targetLoadValue, unit: ex.targetLoadUnit, type: ex.targetLoadType }));
       } else if (ex.targetLoadType && ex.targetLoadType.toLowerCase() !== 'time') {
         parts.push(ex.targetLoadType);
       }
@@ -1031,7 +1022,7 @@ export default function HistoryView() {
                                       <span>
                                         {restBetweenExercisesSec === 0 
                                           ? 'Move directly between exercises' 
-                                          : `Transition: ${formatRestDuration(restBetweenExercisesSec)}`}
+                                          : formatTransitionBetweenExercises(restBetweenExercisesSec)}
                                       </span>
                                     </div>
                                   )}
@@ -1039,7 +1030,7 @@ export default function HistoryView() {
                                   {restBetweenRoundsSec !== undefined && restBetweenRoundsSec !== null && (
                                     <div className="flex items-center gap-1.5">
                                       <span>🔁</span>
-                                      <span>Round Rest: {formatRestDuration(restBetweenRoundsSec)}</span>
+                                      <span>{formatRestBetweenRounds(restBetweenRoundsSec)}</span>
                                     </div>
                                   )}
                                 </div>
@@ -1083,7 +1074,7 @@ export default function HistoryView() {
                                 <p className="text-xs font-extrabold text-zinc-650 dark:text-zinc-350 flex items-center justify-center gap-2">
                                   <span>⏳</span>
                                   <span>
-                                    Rest {formatRestDuration(group.items[group.items.length - 1].restAfterExerciseSec!)} before beginning the next block
+                                    {formatRestAfterExercise(group.items[group.items.length - 1].restAfterExerciseSec!, 'block')}
                                   </span>
                                 </p>
                               </div>
@@ -1102,7 +1093,7 @@ export default function HistoryView() {
                             })}
                           </div>
 
-                          {/* Post-block restAfterExercise for standalone */}
+                          {/* Post-exercise transition for standalone */}
                           {group.items[group.items.length - 1]?.restAfterExerciseSec !== undefined &&
                            group.items[group.items.length - 1]?.restAfterExerciseSec !== null &&
                            group.items[group.items.length - 1]?.restAfterExerciseSec > 0 && (
@@ -1111,7 +1102,7 @@ export default function HistoryView() {
                                 <p className="text-xs font-extrabold text-zinc-650 dark:text-zinc-350 flex items-center justify-center gap-2">
                                   <span>⏳</span>
                                   <span>
-                                    Rest {formatRestDuration(group.items[group.items.length - 1].restAfterExerciseSec!)} before beginning the next block
+                                    {formatRestAfterExercise(group.items[group.items.length - 1].restAfterExerciseSec!, 'straight')}
                                   </span>
                                 </p>
                               </div>

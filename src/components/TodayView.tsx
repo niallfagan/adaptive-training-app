@@ -26,6 +26,7 @@ import { db } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import { WorkoutRecord, WorkoutExercise, SetLog, BlockType, CompletionStatus, WorkoutStatus } from '../types';
 import ExerciseEditModal from './ExerciseEditModal';
+import { formatLoad, formatRestAfterExercise, formatRestBetweenRounds, formatRestBetweenSets, formatRestDuration, formatTransitionBetweenExercises } from '../utils/formatters';
 
 export default function TodayView() {
   const { user } = useAuth();
@@ -1340,7 +1341,7 @@ export default function TodayView() {
       
       // Load
       if (ex.targetLoadValue > 0) {
-        parts.push(`${ex.targetLoadValue} ${ex.targetLoadUnit || ''}`);
+        parts.push(formatLoad({ value: ex.targetLoadValue, unit: ex.targetLoadUnit, type: ex.targetLoadType }));
       } else if (ex.targetLoadType && ex.targetLoadType.toLowerCase() !== 'time') {
         parts.push(ex.targetLoadType);
       }
@@ -1379,7 +1380,7 @@ export default function TodayView() {
       }
     } else {
       if (set.actualLoadValue !== null && set.actualLoadValue !== undefined) {
-        parts.push(`${set.actualLoadValue} ${set.actualLoadUnit || ''}`);
+        parts.push(formatLoad({ value: set.actualLoadValue, unit: set.actualLoadUnit, type: set.actualLoadType }));
       }
       if (set.actualReps !== null && set.actualReps !== undefined) {
         parts.push(`${set.actualReps} r`);
@@ -1405,7 +1406,7 @@ export default function TodayView() {
       }
     } else {
       if (set.actualLoadValue !== null && set.actualLoadValue !== undefined) {
-        parts.push(`${set.actualLoadValue} ${set.actualLoadUnit || ''}`);
+        parts.push(formatLoad({ value: set.actualLoadValue, unit: set.actualLoadUnit, type: set.actualLoadType }));
       }
       if (set.actualReps !== null && set.actualReps !== undefined) {
         parts.push(`${set.actualReps} r`);
@@ -1418,12 +1419,6 @@ export default function TodayView() {
     return parts.join(' · ');
   };
 
-  const formatRestDuration = (sec: number) => {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return m > 0 ? `${m} min${s > 0 ? ` ${s} sec` : ''}` : `${s} sec`;
-  };
-
   const formatPrescription = (ex: WorkoutExercise, isSupersetCard?: boolean) => {
     const isDurationBased = ex.targetDurationSec !== null && ex.targetDurationSec > 0;
     
@@ -1433,7 +1428,7 @@ export default function TodayView() {
     let loadStr = '';
     if (!isDurationBased) {
       if (ex.targetLoadValue > 0) {
-        loadStr = `${ex.targetLoadValue} ${ex.targetLoadUnit}`;
+        loadStr = formatLoad({ value: ex.targetLoadValue, unit: ex.targetLoadUnit, type: ex.targetLoadType });
       } else if (ex.targetLoadType && ex.targetLoadType.toLowerCase() !== 'time') {
         loadStr = ex.targetLoadType;
       }
@@ -1445,11 +1440,7 @@ export default function TodayView() {
     
     let restStr = '';
     if (!isInsideSuperset && ex.recommendedRestSec !== null && ex.recommendedRestSec !== undefined) {
-      const min = Math.floor(ex.recommendedRestSec / 60);
-      const sec = ex.recommendedRestSec % 60;
-      restStr = min > 0 
-        ? `Rest between sets: ${min} min${sec > 0 ? ` ${sec} sec` : ''}` 
-        : `Rest between sets: ${sec} sec`;
+      restStr = formatRestBetweenSets(ex.recommendedRestSec);
     }
     
     const parts = [
@@ -2111,7 +2102,7 @@ export default function TodayView() {
                             <span>
                               {restBetweenExercisesSec === 0 
                                 ? 'Move directly between exercises' 
-                                : `Transition between exercises: ${formatRestDuration(restBetweenExercisesSec)}`}
+                                : formatTransitionBetweenExercises(restBetweenExercisesSec)}
                             </span>
                           </div>
                         )}
@@ -2119,7 +2110,7 @@ export default function TodayView() {
                         {restBetweenRoundsSec !== undefined && restBetweenRoundsSec !== null && (
                           <div className="flex items-center gap-1.5">
                             <span className="text-zinc-400 dark:text-zinc-600">🔁</span>
-                            <span>Rest between rounds: {formatRestDuration(restBetweenRoundsSec)}</span>
+                            <span>{formatRestBetweenRounds(restBetweenRoundsSec)}</span>
                           </div>
                         )}
                       </div>
@@ -2163,7 +2154,7 @@ export default function TodayView() {
                       <p className="text-xs font-extrabold text-zinc-700 dark:text-zinc-350 flex items-center justify-center gap-2">
                         <span className="text-zinc-400 dark:text-zinc-500 font-mono">⏳</span>
                         <span>
-                          Rest {formatRestDuration(group.items[group.items.length - 1].restAfterExerciseSec!)} before the next block
+                          {formatRestAfterExercise(group.items[group.items.length - 1].restAfterExerciseSec!, 'block')}
                         </span>
                       </p>
                     </div>
@@ -2177,7 +2168,7 @@ export default function TodayView() {
                 <div className="space-y-4">
                   {group.items.map((ex) => renderExerciseCard(ex, false))}
                 </div>
-                {/* Post-block rest after a standalone exercise */}
+                {/* Post-exercise transition after a standalone exercise */}
                 {group.items[group.items.length - 1]?.restAfterExerciseSec !== undefined &&
                  group.items[group.items.length - 1]?.restAfterExerciseSec !== null &&
                  group.items[group.items.length - 1]?.restAfterExerciseSec > 0 && (
@@ -2186,7 +2177,7 @@ export default function TodayView() {
                       <p className="text-xs font-extrabold text-zinc-700 dark:text-zinc-350 flex items-center justify-center gap-2">
                         <span className="text-zinc-400 dark:text-zinc-500 font-mono">⏳</span>
                         <span>
-                          Rest {formatRestDuration(group.items[group.items.length - 1].restAfterExerciseSec!)} before the next block
+                          {formatRestAfterExercise(group.items[group.items.length - 1].restAfterExerciseSec!, 'straight')}
                         </span>
                       </p>
                     </div>

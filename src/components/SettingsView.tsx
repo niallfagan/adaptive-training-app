@@ -11,6 +11,7 @@ import { runWorkoutSeeder, SeederStats } from '../utils/seeder';
 import { Dumbbell, CloudOff } from 'lucide-react';
 import { validateWorkoutImportPayload, importWorkoutAtomics, ValidationError } from '../utils/workoutImporter';
 import TrainingLocationsSettings from './TrainingLocationsSettings';
+import { formatLoad } from '../utils/formatters';
 
 interface SettingsViewProps {
   onSignOut?: () => void;
@@ -768,10 +769,10 @@ export default function SettingsView({ onSignOut, userEmail }: SettingsViewProps
                                       </span>
                                     </div>
                                     <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
-                                      Targets: {ex.targetSets} sets × {ex.targetReps} reps • {ex.targetLoadValue} {ex.targetLoadUnit} • RPE {ex.targetRPE}
+                                      Targets: {ex.targetSets} sets × {ex.targetReps} reps • {formatLoad({ value: ex.targetLoadValue, unit: ex.targetLoadUnit, type: ex.targetLoadType })} • RPE {ex.targetRPE}
                                     </p>
                                     <p className="text-[9px] text-amber-600 dark:text-amber-400 font-mono italic">
-                                      ✓ Prepopulating {ex.targetSets} SetLogs: status="Pending", reps={ex.targetReps}, load={ex.targetLoadValue}
+                                      ✓ Prepopulating {ex.targetSets} SetLogs: status="Pending", reps={ex.targetReps}, load={formatLoad({ value: ex.targetLoadValue, unit: ex.targetLoadUnit, type: ex.targetLoadType })}
                                     </p>
                                   </li>
                                 ))}

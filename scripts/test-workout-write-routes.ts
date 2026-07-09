@@ -301,8 +301,8 @@ const validWorkout = {
   workoutDate: '2026-07-04',
   workoutType: 'Strength',
   coachSummary: 'Route-level integration test.',
-  warmupPlan: null,
-  cooldownPlan: null,
+  warmupPlan: 'General movement plus progressive ramp-up sets.',
+  cooldownPlan: 'Easy breathing and light mobility.',
   readinessId: 'readiness-001',
   source: 'Custom GPT',
   blocks: [

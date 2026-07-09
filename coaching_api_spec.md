@@ -352,9 +352,9 @@ interface WorkoutImportPayload {
   workoutName: string;          // Heading (e.g. "Lower Body Push")
   workoutDate: string;          // Scheduled date (YYYY-MM-DD)
   workoutType: 'Strength' | 'Bike' | 'Mobility' | 'Recovery' | 'Other';
-  coachSummary: string;         // Short context coaching introduction
-  warmupPlan?: string | null;   // Optional workout-level warm-up text
-  cooldownPlan?: string | null; // Optional workout-level cooldown text
+  coachSummary: string;         // Required non-empty workout-level coaching summary
+  warmupPlan: string;           // Required non-empty whole-session warm-up plan
+  cooldownPlan: string;         // Required non-empty whole-session cooldown/recovery transition
   readinessId?: string | null;  // Linked date ID (YYYY-MM-DD) or null
   source: 'Custom GPT';
   blocks: WorkoutBlockImport[];
@@ -372,11 +372,14 @@ interface ExerciseImport {
   targetReps: string;           // Reps prescription (e.g. "5", "6-8", "30s")
   targetLoadValue: number;      // Numeric load
   targetLoadUnit: 'lb' | 'kg' | 'mixed';
-  targetLoadType: string;       // "Barbell", "Dumbbell", "Bodyweight", etc.
+  targetLoadType: string;       // Semantic load type. Use "Per Hand" for per-hand dumbbell/kettlebell prescriptions; UI renders 30 lb/hand.
   targetRPE: number | null;     // Target RPE (1-10 or null)
   displayedTechniqueCue: string;// Canonical tech cue to render
-  sessionCoaching?: string;     // Custom session effort notes/tempo (optional)
-  recommendedRestSec?: number;  // Rest within or after sets (optional)
+  sessionCoaching?: string;     // Exercise-specific session effort notes/tempo; not a workout-level warm-up/cooldown substitute
+  recommendedRestSec?: number | null;       // Rest between sets of a standalone exercise
+  restBetweenExercisesSec?: number | null;  // Transition between exercises inside a superset/circuit; omit/null for Straight blocks
+  restBetweenRoundsSec?: number | null;     // Rest after one complete superset/circuit round; omit/null for Straight blocks
+  restAfterExerciseSec?: number | null;     // Transition after the final set/round before the next exercise/block
 }
 ```
 
@@ -386,5 +389,54 @@ The importer implements robust validation, idempotency safeguards, and transacti
 2. **Deduplication States**:
    * **Already Imported**: If `importRequestId` is identical and the payload hash is identical, the importer skips processing and safely returns `Already imported` with the matched `workoutId`.
    * **Idempotency Conflict**: If the `importRequestId` matches an existing receipt but the payload hash is different, the transaction fails with an `Idempotency Conflict` and rolls back.
-3. **Warm-Up and Cooldown Constraints**: Optional workout-level text instructions (`warmupPlan` and `cooldownPlan`) are saved at the workout root. They do not spawn completion controls, check-ins, or logs, remaining as read-only cues for the user.
-4. **Operation Count Limits**: Imposes a 4,096-character validation check on string prescriptions to safeguard Firestore against abuse and payload inflation.
+3. **Workout-Level Plan Constraints**: `coachSummary`, `warmupPlan`, and `cooldownPlan` are required non-empty strings for create and revision payloads. `warmupPlan` is a concise whole-session preparation sequence, including general movement and exercise-specific ramp-up guidance where appropriate. `cooldownPlan` is a brief, practical recovery transition. Exercise-level `sessionCoaching` does not replace either workout-level field.
+4. **Rest Field Semantics**: Rest fields are independent prescriptions, not copied defaults. Use `recommendedRestSec` for rest between sets of a standalone exercise. Use `restBetweenExercisesSec` for transitions between exercises inside supersets/circuits. Use `restBetweenRoundsSec` after one complete superset/circuit round. Use `restAfterExerciseSec` only when there is a distinct transition after the final set/round before the next exercise/block; in multi-exercise blocks, positive values belong on the final exercise. Leave non-applicable fields null or omitted. Equal numbers are allowed only when deliberately prescribed and should still display if both fields are populated.
+5. **Per-Hand Load Display**: Store per-hand prescriptions with `targetLoadValue`, `targetLoadUnit`, and `targetLoadType: "Per Hand"`; the app renders `30 lb/hand` or `20 kg/hand`. Do not calculate or store inferred total load as the primary prescription.
+6. **Operation Count Limits**: Imposes a 4,096-character validation check on string prescriptions to safeguard Firestore against abuse and payload inflation.
+
+
+### 8.3 Rest Field Examples
+
+Straight block example:
+```json
+{
+  "blockType": "Straight",
+  "restBetweenExercisesSec": null,
+  "restBetweenRoundsSec": null,
+  "exercises": [
+    {
+      "recommendedRestSec": 90,
+      "restAfterExerciseSec": 120
+    }
+  ]
+}
+```
+UI meaning: rest 90 seconds between sets; after the final set, rest 120 seconds before the next exercise.
+
+Superset example:
+```json
+{
+  "blockType": "Superset",
+  "restBetweenExercisesSec": 15,
+  "restBetweenRoundsSec": 75,
+  "exercises": [
+    { "exerciseOrderInBlock": 1, "recommendedRestSec": null, "restAfterExerciseSec": null },
+    { "exerciseOrderInBlock": 2, "recommendedRestSec": null, "restAfterExerciseSec": 120 }
+  ]
+}
+```
+UI meaning: transition 15 seconds between exercises, rest 75 seconds between rounds, then after the final round rest 120 seconds before the next block.
+
+Circuit example:
+```json
+{
+  "blockType": "Circuit",
+  "restBetweenExercisesSec": 10,
+  "restBetweenRoundsSec": 90,
+  "exercises": [
+    { "exerciseOrderInBlock": 1, "recommendedRestSec": null, "restAfterExerciseSec": null },
+    { "exerciseOrderInBlock": 2, "recommendedRestSec": null, "restAfterExerciseSec": null },
+    { "exerciseOrderInBlock": 3, "recommendedRestSec": null, "restAfterExerciseSec": 120 }
+  ]
+}
+```

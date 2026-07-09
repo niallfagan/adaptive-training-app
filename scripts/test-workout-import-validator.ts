@@ -28,7 +28,7 @@ const validPayload = {
   workoutType: 'Strength',
   coachSummary: 'Exercise the shared validator.',
   warmupPlan: 'Brief progressive warm-up.',
-  cooldownPlan: null,
+  cooldownPlan: 'Brief breathing and light stretching.',
   readinessId: '2026-07-04',
   source: 'Custom GPT',
   blocks: [
@@ -136,6 +136,54 @@ assert(
 );
 
 console.log('[PASS] Valid payload maps correctly.');
+
+
+const missingWarmupResult = validateWorkoutImportPayloadCore(
+  {
+    ...validPayload,
+    importRequestId: 'validator_missing_warmup_001',
+    warmupPlan: undefined
+  },
+  catalogue
+);
+
+assert(!missingWarmupResult.valid, 'Missing warmupPlan should fail.');
+assert(
+  missingWarmupResult.errors.some(error => error.path === 'warmupPlan'),
+  'Missing warmupPlan error should identify warmupPlan.'
+);
+
+const blankCooldownResult = validateWorkoutImportPayloadCore(
+  {
+    ...validPayload,
+    importRequestId: 'validator_blank_cooldown_001',
+    cooldownPlan: '   '
+  },
+  catalogue
+);
+
+assert(!blankCooldownResult.valid, 'Blank cooldownPlan should fail.');
+assert(
+  blankCooldownResult.errors.some(error => error.path === 'cooldownPlan'),
+  'Blank cooldownPlan error should identify cooldownPlan.'
+);
+
+const blankCoachSummaryResult = validateWorkoutImportPayloadCore(
+  {
+    ...validPayload,
+    importRequestId: 'validator_blank_summary_001',
+    coachSummary: ''
+  },
+  catalogue
+);
+
+assert(!blankCoachSummaryResult.valid, 'Blank coachSummary should fail.');
+assert(
+  blankCoachSummaryResult.errors.some(error => error.path === 'coachSummary'),
+  'Blank coachSummary error should identify coachSummary.'
+);
+
+console.log('[PASS] Required workout-level plan fields are enforced.');
 
 const unknownFieldResult =
   validateWorkoutImportPayloadCore(

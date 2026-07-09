@@ -152,8 +152,8 @@ const validPayload = {
   workoutDate: '2026-07-04',
   workoutType: 'Strength',
   coachSummary: 'Test server validation adapter.',
-  warmupPlan: null,
-  cooldownPlan: null,
+  warmupPlan: 'General movement plus progressive ramp-up sets.',
+  cooldownPlan: 'Easy breathing and light mobility.',
   readinessId: null,
   source: 'Custom GPT',
   blocks: [
