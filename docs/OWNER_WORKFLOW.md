@@ -2,6 +2,94 @@
 
 **Status: Current — Reference**
 
-Niall is the nontechnical product owner. This is his first software project; he is a quick study but does not intend to become a developer. Architecture and review happen in ChatGPT project chats. Implementation happens in Codex desktop. Cloud Shell is used only when Google Cloud or production operations require it.
+## Roles and approvals
 
-Instructions for Niall must be plain, safe, concise, and copy-paste ready. Separate review from execution, group safe commands, identify the expected result, and stop before deployments, destructive operations, or secret changes unless he explicitly authorizes them.
+The product owner leads product direction, architecture decisions, implementation scope, prioritization, acceptance, merge approval, and deployment approval. Codex implements approved work, validates it, performs proportional closeout, and identifies documentation, Issue-tracking, repository-governance, and deployment consequences. Architecture and review happen in ChatGPT project chats; implementation happens in Codex. Cloud Shell is used only when Google Cloud or production operations require it.
+
+Instructions for the product owner must be plain, safe, concise, and copy-paste ready. Separate review from execution, group safe commands, identify the expected result, and stop before deployments, destructive operations, secret changes, or material scope changes unless the product owner explicitly authorizes them. Merge and deployment are separate approved actions.
+
+GitHub is the durable record. Codex tasks and ChatGPT conversations are working environments, not the permanent task list.
+
+## Work classification and proportional closeout
+
+Classify every meaningful task before implementation. Codex may recommend reclassification if the work grows, but the product owner decides.
+
+### Patch
+
+A small, bounded correction. Closeout normally includes focused tests or checks, relevant documentation review, follow-up capture, changelog review, and deployment disposition. A milestone folder is not required by default.
+
+### Feature or enhancement
+
+A meaningful change within one or more subsystems. Closeout normally includes a full documentation-impact review, current-state and changelog review, Issue and backlog disposition, acceptance evidence where useful, and a milestone record only when justified.
+
+### Milestone
+
+A major release, migration, architecture change, locked baseline, or independently significant body of work. Closeout normally includes the full Definition of Done; milestone closeout records; exact SHA and pull request; deployment status; supersession review; Issue and backlog reconciliation; current-state and changelog updates; repository-structure review; and a tag or release where appropriate.
+
+Detailed milestone expectations are in [docs/history/README.md](history/README.md).
+
+## Standard closeout flow
+
+1. Codex completes the approved work and validation.
+2. Codex reviews documentation and governance impact.
+3. Codex updates affected current documents within scope.
+4. Codex identifies newly discovered bugs, enhancements, cleanup, deferred decisions, architecture concerns, documentation gaps, security concerns, and future work.
+5. Codex classifies each item and proposes GitHub Issues for actionable out-of-scope work.
+6. The product owner approves, rejects, combines, postpones, or reprioritizes those proposals.
+7. Codex creates only explicitly approved Issues, with appropriate labels and links.
+8. Codex updates the changelog, current project state, backlog, milestone records, and supersession records when applicable.
+9. The draft pull request is reviewed.
+10. Merge and any deployment occur through separate approval.
+
+## GitHub Issues and the backlog
+
+GitHub Issues are the durable actionable work list for bugs, enhancements, cleanup, documentation, security, catalog, GPT, frontend, backend, operations, and deferred architecture. One approved Issue should normally map to one bounded branch and one draft pull request unless related Issues are intentionally grouped.
+
+By default, Codex produces a proposed Issue register. The product owner decides which entries should become Issues, and Codex creates only those explicitly authorized. Even when creation is authorized, Codex should avoid duplicates, speculative work, and silent scope expansion.
+
+A useful Issue explains:
+
+- the current problem or proposed improvement and why it matters;
+- current and desired behavior;
+- evidence or reproduction steps;
+- scope boundaries and acceptance criteria;
+- relevant files and documentation;
+- suggested type, labels, and priority;
+- dependencies or blockers; and
+- whether a product or architecture decision is still required.
+
+The Issue should preserve the durable requirement; exact implementation prompts are usually temporary.
+
+Use [docs/BACKLOG.md](BACKLOG.md) for enduring product or architecture context. Use GitHub Issues for actionable work. When a backlog topic becomes actionable, link or create an approved Issue rather than maintaining two independent descriptions that can drift.
+
+## Documentation upkeep
+
+Codex should update documentation whenever approved work makes current documentation inaccurate. Every closeout must explicitly record the disposition of:
+
+- [README.md](../README.md);
+- [docs/START_HERE.md](START_HERE.md);
+- [docs/CURRENT_PROJECT_STATE.md](CURRENT_PROJECT_STATE.md);
+- affected files under [docs/app/current/](app/current/), [docs/catalog/current/](catalog/current/), and [docs/gpt/current/](gpt/current/);
+- [CHANGELOG.md](../CHANGELOG.md);
+- [docs/BACKLOG.md](BACKLOG.md);
+- milestone records in [docs/history/README.md](history/README.md);
+- acceptance evidence and artifact manifests; and
+- [docs/archive/SUPERSESSION_REGISTER.md](archive/SUPERSESSION_REGISTER.md).
+
+Routine updates within the approved documentation architecture may be made when necessary. A substantial reorganization requires a proposal and explicit product-owner approval. Codex should identify structural friction—such as duplicate authority, stale indexes, excessive folder depth, unclear ownership among app, catalog, and GPT documents, or a new subsystem needing governance—and propose a migration plan instead of reorganizing independently.
+
+## Product-owner closeout questions
+
+At closeout, the product owner should be able to answer:
+
+- Is the work classification still correct?
+- Is the approved work complete?
+- Were tests and verification sufficient?
+- Are current documents accurate?
+- Were new bugs and future work durably captured?
+- Which proposed Issues should be created, and are any ready for Codex?
+- Did the project state materially change?
+- Is a milestone record required?
+- Is deployment required and separately authorized?
+- Is the repository still organized clearly?
+- Is the pull request safe to merge?

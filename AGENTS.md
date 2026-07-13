@@ -1,10 +1,94 @@
 # Repository instructions for agents
 
+## Core safety and operating rules
+
 - Never work directly on `main`; use a dedicated branch and draft pull request.
 - Never deploy without explicit authorization.
 - During documentation-only tasks, do not change application code, Firebase configuration, Firestore rules, catalog data, generated outputs, or production state.
 - Keep `current`, `history`, and `archive` distinct. Archived material must name its replacement.
 - Inspect implementation, validators, rules, tests, and configuration before asserting accuracy.
 - Do not expose secrets or personal identifiers. Report discrepancies instead of guessing.
-- Give Niall plain-language, safe, concise, copy-paste-ready operational instructions. Group safe command sequences.
+- Give the product owner plain-language, safe, concise, copy-paste-ready operational instructions. Group safe command sequences.
 - Report files changed, checks run, unresolved conflicts, and limitations.
+- Do not silently broaden approved scope. If safety or correctness requires a scope change, explain it and obtain product-owner approval.
+
+## Work classification and proportional closeout
+
+Classify each meaningful task before implementation. Recommend reclassification if the scope grows materially, but the product owner approves the change.
+
+### Patch
+
+A small, bounded correction with no material architecture, schema, catalog, GPT-baseline, or deployment-model change.
+
+Closeout normally includes focused validation, relevant documentation review, changelog review, follow-up capture, and deployment disposition. A patch does not require a milestone folder by default.
+
+### Feature or enhancement
+
+A meaningful change within one or more subsystems that does not establish a major release boundary.
+
+Closeout normally includes a full documentation-impact review, current-project-state and changelog review, Issue and backlog disposition, acceptance evidence where useful, and a milestone record only when release, audit, or migration value justifies one.
+
+### Milestone
+
+A major body of work that establishes a durable baseline, release, migration, architecture, locked baseline, or governance boundary.
+
+Closeout normally includes the complete Definition of Done; milestone `CLOSEOUT.md`, `ACCEPTANCE_EVIDENCE.md`, and `ARTIFACT_MANIFEST.md`; exact SHA and pull request; deployment status; current-state and changelog updates; supersession review; Issue and backlog reconciliation; repository-structure review; and a tag or release where appropriate.
+
+## Definition of Done and documentation impact
+
+Every implementation, documentation, catalog, GPT, security, deployment, or repository-governance task requires a proportional closeout review. Assess and report:
+
+- implementation or documentation changes made;
+- automated tests, validation, and manual checks performed;
+- whether [README.md](README.md) requires an update;
+- whether [docs/START_HERE.md](docs/START_HERE.md) or [docs/CURRENT_PROJECT_STATE.md](docs/CURRENT_PROJECT_STATE.md) requires an update;
+- whether relevant files under [docs/app/current/](docs/app/current/), [docs/catalog/current/](docs/catalog/current/), or [docs/gpt/current/](docs/gpt/current/) require updates;
+- whether [CHANGELOG.md](CHANGELOG.md) or [docs/BACKLOG.md](docs/BACKLOG.md) requires an update;
+- whether milestone, acceptance-evidence, artifact-manifest, or [supersession](docs/archive/SUPERSESSION_REGISTER.md) records require updates;
+- whether repository structure or documentation organization is affected;
+- deployment disposition; and
+- unresolved discrepancies or follow-up work.
+
+For each item, make the required update within scope or state clearly that no update is required and why.
+
+## Bugs, Issues, and future work
+
+Classify every newly discovered bug, defect, enhancement, cleanup item, deferred decision, architecture concern, documentation gap, security concern, or future-work item as one of:
+
+1. resolved in scope;
+2. proposed GitHub Issue;
+3. backlog context;
+4. accepted limitation; or
+5. not actionable.
+
+No follow-up item may remain only in a Codex task conversation or pull-request comment. GitHub Issues are the durable actionable work list; [docs/BACKLOG.md](docs/BACKLOG.md) holds enduring product or architecture context.
+
+Unless explicitly authorized, do not create GitHub Issues automatically. Provide a proposed Issue register for product-owner approval instead. Each proposal should include title; type and suggested labels; practical description; evidence or reproduction steps; expected outcome; impact and urgency; dependencies or blockers; relevant files, documents, commits, pull requests, or milestones; and whether it is ready for Codex or still needs a product decision. Avoid duplicates and speculative work.
+
+Do not silently expand scope to resolve newly discovered work unless safety or correctness requires it and the product owner approves the change.
+
+## Routine maintenance and structural change
+
+Perform routine documentation maintenance within approved scope when implementation changes make current documentation inaccurate. Routine maintenance includes updating affected current specs and subsystem documents, [CHANGELOG.md](CHANGELOG.md), [docs/CURRENT_PROJECT_STATE.md](docs/CURRENT_PROJECT_STATE.md) after material state changes, milestone evidence, supersession references, and approved backlog changes.
+
+Do not independently make a substantial repository or documentation reorganization. Explicit product-owner approval is required for adding or removing a top-level subsystem, changing the documentation-authority model, moving major document families, splitting or combining major folders, changing naming or versioning conventions, retiring an authoritative document family, or changing milestone or archive architecture. Propose the structural change, explain the problem, identify migration and link impacts, and wait for approval.
+
+## Final report requirements
+
+The final report must include:
+
+- task classification;
+- files changed;
+- tests and checks run;
+- documentation updated;
+- documentation considered but not updated, with reasons;
+- changelog and current-state disposition;
+- backlog disposition;
+- proposed or created GitHub Issues;
+- milestone and supersession disposition;
+- repository-structure impact;
+- deployment status;
+- unresolved discrepancies; and
+- confirmation of whether production state changed.
+
+A task is complete only when approved scope is done and discovered follow-up work is resolved, documented, or proposed for durable tracking.
