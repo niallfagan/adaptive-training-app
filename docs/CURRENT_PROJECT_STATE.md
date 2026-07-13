@@ -42,3 +42,7 @@ Current app, catalog, and GPT documents are separate. Executable authority, curr
 Deferred work includes multi-user architecture, separation of universal doctrine from athlete-specific policy/runtime state, migration of reviewed follow-ups into GitHub Issues after this documentation PR, catalog input provenance, the verified `blockLabel` wording correction, and technical cleanup candidates such as `metadata.json`, `users.json`, duplicate Firebase client configuration, legacy v7 files, and `firebase-blueprint.json` authority/freshness.
 
 For repository-dependent work read `README.md`, `AGENTS.md`, `docs/START_HERE.md`, this file, `docs/DOCUMENTATION_AUTHORITY.md`, then relevant current subsystem documentation. Use milestone/archive records only for historical questions. Update this file only when architecture, deployment assumptions, GPT/catalog baselines, governance, or major limitations materially change.
+
+## Deployment automation baseline
+
+The repository contains manual-only, current-main-SHA-guarded GitHub Actions workflows for Hosting, Functions, Firestore rules, Firestore indexes, and a boundary-separated full release. They use Workload Identity Federation and three intended deployment identities. Setup of WIF, identities, IAM, and GitHub variables remains a one-time manual operation; deployment is required but not authorized. `coachingApi` is configured for the dedicated `coaching-api-runtime` identity on its next authorized deployment.
