@@ -1,117 +1,34 @@
 name: Deploy Firestore rules to production
-
 on:
   workflow_dispatch:
     inputs:
       expected_sha:
-        description: Full 40-character main commit SHA approved for deployment
+        description: Full 40-character current main SHA approved for deployment
         required: true
         type: string
-
 permissions:
   contents: read
   id-token: write
-
 concurrency:
   group: production-deployment
   cancel-in-progress: false
-
 jobs:
   deploy:
-    name: Deploy Firestore rules
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - name: Record start
-        shell: bash
-        run: echo "DEPLOYMENT_STARTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
-
-      - name: Check out current main
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           ref: main
           fetch-depth: 0
           persist-credentials: false
-
-      - name: Verify deliberate current-main deployment
-        shell: bash
-        env:
-          EXPECTED_SHA: ${{ inputs.expected_sha }}
-        run: |
-          set -euo pipefail
-          test "${{ github.event_name }}" = "workflow_dispatch"
-          test "${{ github.ref }}" = "refs/heads/main"
-          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
-          test "$EXPECTED_SHA" = "$(git rev-parse HEAD)"
-          git fetch --no-tags origin main
-          test "$EXPECTED_SHA" = "$(git rev-parse origin/main)"
-          git merge-base --is-ancestor "$EXPECTED_SHA" origin/main
-
-      - name: Set up Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: ./.github/actions/deploy-production
         with:
-          node-version: 22
-          cache: npm
-
-      - name: Install and validate application
-        shell: bash
-        run: |
-          npm ci
-          npm run lint
-          npm run build
-          npx --yes yaml-lint@1.7.0 .github/workflows/*.yml
-(default)
-      - name: Authenticate to Google Cloud immediately before deployment
-        id: auth
-        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
-        with:
-          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ vars.GCP_FIRESTORE_DEPLOYER_SA }}
+          expected_sha: ${{ inputs.expected_sha }}
           project_id: ${{ vars.GCP_PROJECT_ID }}
-          create_credentials_file: true
-
-      - name: Deploy Firestore rules only
-        id: deploy
-        shell: bash
-        run: npx --yes firebase-tools@14.22.0 deploy --project "${{ vars.GCP_PROJECT_ID }}" --only "firestore:rules"
-
-      - name: Write audit summary and record
-        if: always()
-        shell: bash
-        env:
-          COMPONENT: Firestore rules
-          DEPLOY_OUTCOME: ${{ steps.deploy.outcome }}
-          EXPECTED_SHA: ${{ inputs.expected_sha }}
-          TARGET: Firestore rules for (default)
-          PRODUCTION_REF: 
-        run: |
-          set -euo pipefail
-          ended_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          commit_message="$(git log -1 --pretty=%s 2>/dev/null || printf 'unavailable')"
-          status="$DEPLOY_OUTCOME"
-          if [ -z "$status" ]; then status="not-run"; fi
-          printf '{"actor":"%s","project":"%s","component":"%s","workflow":"%s","gitSha":"%s","commitMessage":"%s","boundary":"%s","startedAt":"%s","endedAt":"%s","status":"%s","target":"%s","rollback":"Redeploy a previously approved main SHA using this same manual workflow."}\n'             "${{ github.actor }}" "${{ vars.GCP_PROJECT_ID }}" "$COMPONENT" "${{ github.workflow }}" "$EXPECTED_SHA" "$commit_message" "$TARGET" "$DEPLOYMENT_STARTED_AT" "$ended_at" "$status" "$PRODUCTION_REF" > deployment-record.json
-          {
-            echo "## Production deployment record"
-            echo "- Actor: ${{ github.actor }}"
-            echo "- Project: ${{ vars.GCP_PROJECT_ID }}"
-            echo "- Component: $COMPONENT"
-            echo "- Workflow: ${{ github.workflow }}"
-            echo "- Git SHA: $EXPECTED_SHA"
-            echo "- Commit: $commit_message"
-            echo "- Boundary: $TARGET"
-            echo "- Started: $DEPLOYMENT_STARTED_AT"
-            echo "- Ended: $ended_at"
-            echo "- Status: $status"
-            echo "- Target: $PRODUCTION_REF"
-            echo "- Rollback: deliberately dispatch this workflow for a previously approved SHA after it is current main."
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload deployment record
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: deployment-record-firestore-rules-${{ github.run_id }}
-          path: deployment-record.json
-          if-no-files-found: error
-          retention-days: 90
+          provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_FIRESTORE_DEPLOYER_SA }}
+          firebase_only: firestore:rules
+          component: firestore-rules
+          target: Firestore database (default)
+          build_functions: "false"
