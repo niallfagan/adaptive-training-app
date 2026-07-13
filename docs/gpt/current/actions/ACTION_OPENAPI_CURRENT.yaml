@@ -476,4 +476,676 @@ components:
             type: object
             additionalProperties: true
         metadata:
-          $ref: '#/components/sch×¸¶‰ËkºwµçU¹½¸µ•µÁÑäİ¡½±”µÍ•ÍÍ¥½¸½½±‘½İ¸½ÈÉ•½Ù•ÉäÑÉ…¹Í¥Ñ¥½¸¸(€€€€€€€€€€€á•É¥Í”µ±•Ù•°Í•ÍÍ¥½¹½…¡¥¹œ¥Ì¹½Ğ„ÍÕ‰ÍÑ¥ÑÕÑ”¸(€€€€€€€É•…‘¥¹•ÍÍ%è(€€€€€€€€€ÑåÁ”è(€€€€€€€€€€´ÍÑÉ¥¹œ(€€€€€€€€€€´€¹Õ±°œ(€€€€€€€€€µ…á1•¹Ñ è€ÄÈà(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸è1¥Ù”É•…‘¥¹•ÍÌÉ•½É%İ¡•¸Ñ¡”İ½É­½ÕĞ¥Ì‰…Í•½¸„ÕÉÉ•¹Ğ(€€€€€€€€€€€É•…‘¥¹•ÍÌ•¹ÑÉäì½Ñ¡•Éİ¥Í”¹Õ±°¸9•Ù•È¥¹Ù•¹Ğ…¸%¸(€€€€€€€Í½ÕÉ”è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€•¹Õ´è(€€€€€€€€€€´ÕÍÑ½´AP(€€€€€€€€€‘•™…Õ±ĞèÕÍÑ½´AP(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸è=É¥¥¸µ…É­•È™½ÈAPµÉ•…Ñ•½ÈAPµÉ•Ù¥Í•İ½É­½ÕÑÌ¸5ÕÍĞ(€€€€€€€€€€€‰”ÕÍÑ½´AP¸(€€€€€€€‰±½­Ìè(€€€€€€€€€ÑåÁ”è…ÉÉ…ä(€€€€€€€€€µ¥¹%Ñ•µÌè€Ä(€€€€€€€€€¥Ñ•µÌè(€€€€€€€€€€€€‘É•˜è€œŒ½½µÁ½¹•¹ÑÌ½Í¡•µ…Ì½]½É­½ÕÑ	±½­A…å±½…œ(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸è½µÁ±•Ñ”½É‘•É•İ½É­½ÕĞÍÑÉÕÑÕÉ”¸	±½­ÌµÕÍĞ‰”¹½¸µ•µÁÑä(€€€€€€€€€€€…¹Í•ÅÕ•¹Ñ¥…°‰ä‰±½­=É‘•ÈÍÑ…ÉÑ¥¹œ…Ğ€Ä¸(€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€]½É­½ÕÑ	±½­A…å±½…è(€€€€€ÑåÁ”è½‰©•Ğ(€€€€€É•ÅÕ¥É•è(€€€€€€´‰±½­QåÁ”(€€€€€€´‰±½­=É‘•È(€€€€€€´•á•É¥Í•Ì(€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€‰±½­QåÁ”è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€•¹Õ´è(€€€€€€€€€€´MÑÉ…¥¡Ğ(€€€€€€€€€€´MÕÁ•ÉÍ•Ğ(€€€€€€€€€€´¥ÉÕ¥Ğ(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸è	±½¬ÍÑÉÕÑÕÉ”¸MÑÉ…¥¡Ğ½¹Ñ…¥¹Ì•á…Ñ±ä€Ä•á•É¥Í”ìMÕÁ•ÉÍ•Ğ(€€€€€€€€€€€•á…Ñ±ä€Èì¥ÉÕ¥Ğ€Ì½Èµ½É”¸¡½½Í”Ñ¡”ÑåÁ”Ñ¡…Ğµ…Ñ¡•ÌÑ¡”•á•É¥Í”(€€€€€€€€€€€½Õ¹Ğ¸(€€€€€€€‰±½­=É‘•Èè(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€Ä(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èM•ÅÕ•¹Ñ¥…°…É½ÍÌ‰±½­ÌÍÑ…ÉÑ¥¹œ…Ğ€Ä(€€€€€€€‰±½­1…‰•°è(€€€€€€€€€ÑåÁ”è(€€€€€€€€€€´ÍÑÉ¥¹œ(€€€€€€€€€€´€¹Õ±°œ(€€€€€€€€€µ…á1•¹Ñ è€ÌÈ(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸è€=ÁÑ¥½¹…°Í¡½ÉĞ¡Õµ…¸µÉ•…‘…‰±”‰±½¬±…‰•°¸5…á¥µÕ´€ÌÈ¡…É…Ñ•ÉÌ¸(€€€€€€€€€€€á…µÁ±•Ìè€œ¹¡½ÈAÉ•ÍÌœœ°€œM¡½Õ±‘•ÈMÕÁ•ÉÍ•Ğœœ°€œ…ÉÉä€¬!…¹œœœ¸œ(€€€€€€€É•ÍÑ	•Ñİ••¹á•É¥Í•ÍM•Œè(€€€€€€€€€ÑåÁ”è(€€€€€€€€€€´¥¹Ñ••È(€€€€€€€€€€´€¹Õ±°œ(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èQÉ…¹Í¥Ñ¥½¸‰•Ñİ••¸•á•É¥Í•Ì¥¹Í¥‘”„MÕÁ•ÉÍ•Ğ½È¥ÉÕ¥Ğ¸(€€€€€€€€€€€5ÕÍĞ‰”¹Õ±°½Èé•É¼™½ÈMÑÉ…¥¡Ğ‰±½­Ìì‘¼¹½Ğ½Áä™É½´É•½µµ•¹‘•‘I•ÍÑM•Œ(€€€€€€€€€€€‰ä‘•™…Õ±Ğ¸(€€€€€€€É•ÍÑ	•Ñİ••¹I½Õ¹‘ÍM•Œè(€€€€€€€€€ÑåÁ”è(€€€€€€€€€€´¥¹Ñ••È(€€€€€€€€€€´€¹Õ±°œ(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èI•ÍĞ…™Ñ•È½¹”½µÁ±•Ñ”MÕÁ•ÉÍ•Ğ½È¥ÉÕ¥ĞÉ½Õ¹¸5ÕÍĞ‰”(€€€€€€€€€€€¹Õ±°½Èé•É¼™½ÈMÑÉ…¥¡Ğ‰±½­Ìì‘¼¹½Ğ½Áä™É½´É•½µµ•¹‘•‘I•ÍÑM•Œ(€€€€€€€€€€€‰ä‘•™…Õ±Ğ¸(€€€€€€€•á•É¥Í•Ìè(€€€€€€€€€ÑåÁ”è…ÉÉ…ä(€€€€€€€€€µ¥¹%Ñ•µÌè€Ä(€€€€€€€€€¥Ñ•µÌè(€€€€€€€€€€€€‘É•˜è€œŒ½½µÁ½¹•¹ÑÌ½Í¡•µ…Ì½]½É­½ÕÑá•É¥Í•A…å±½…œ(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸è½µÁ±•Ñ”½É‘•É••á•É¥Í•Ì¥¸Ñ¡¥Ì‰±½¬ì•á•É¥Í•=É‘•É%¹	±½¬(€€€€€€€€€€€µÕÍĞÍÑ…ÉĞ…Ğ€Ä…¹‰”Í•ÅÕ•¹Ñ¥…°¸(€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€]½É­½ÕÑá•É¥Í•A…å±½…è(€€€€€ÑåÁ”è½‰©•Ğ(€€€€€É•ÅÕ¥É•è(€€€€€€´•á•É¥Í•%(€€€€€€´•á•É¥Í•9…µ”(€€€€€€´•á•É¥Í•=É‘•É%¹	±½¬(€€€€€€´Ñ…É•ÑM•ÑÌ(€€€€€€´Ñ…É•ÑI•ÁÌ(€€€€€€´Ñ…É•ÑÕÉ…Ñ¥½¹M•Œ(€€€€€€´Ñ…É•Ñ1½…‘Y…±Õ”(€€€€€€´Ñ…É•Ñ1½…‘U¹¥Ğ(€€€€€€´Ñ…É•Ñ1½…‘QåÁ”(€€€€€€´Ñ…É•ÑIA(€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€•á•É¥Í•%è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€µ¥¹1•¹Ñ è€Ä(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èá…Ğ…Ñ¥Ù”…¹½¹¥…°•á•É¥Í•%É•ÑÕÉ¹•‰äÑ¡”±¥Ù”‰½Õ¹‘•(€€€€€€€€€€€•á•É¥Í”±¥‰É…Éä¸9•Ù•È¥¹Ù•¹Ğ½ÈÍ•É¥…±¥é”…¸…±¥…Ì¸(€€€€€€€•á•É¥Í•9…µ”è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€µ¥¹1•¹Ñ è€Ä(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èá…Ğ…Ñ¥Ù”…¹½¹¥…°•á•É¥Í•9…µ”Á…¥É•İ¥Ñ •á•É¥Í•%(€€€€€€€€€€€¥¸Ñ¡”Í…µ”±¥Ù”±¥‰É…ÉäÉ•½É¸(€€€€€€€•á•É¥Í•=É‘•É%¹	±½¬è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€Ä(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èM•ÅÕ•¹Ñ¥…°İ¥Ñ¡¥¸Ñ¡”‰±½¬ÍÑ…ÉÑ¥¹œ…Ğ€Ä(€€€€€€€Ñ…É•ÑM•ÑÌè(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€Ä(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èI•ÅÕ¥É•¹Õµ‰•È½˜ÁÉ•ÍÉ¥‰•İ½É¬Í•ÑÌ½ÈÉ½ÕÁ•É½Õ¹‘Ì™½È(€€€€€€€€€€€Ñ¡¥Ì•á•É¥Í”ìµÕÍĞ‰”½¡•É•¹Ğİ¥Ñ Ñ¡”‰±½¬ÍÑÉÕÑÕÉ”¸(€€€€€€€Ñ…É•ÑI•ÁÌè(€€€€€€€€€½¹•=˜è(€€€€€€€€€€´ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€€€µ¥¹1•¹Ñ è€Ä(€€€€€€€€€€´ÑåÁ”è¹Õµ‰•È(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èI•ÅÕ¥É•¡Õµ…¸µÉ•…‘…‰±”ÁÉ•ÍÉ¥ÁÑ¥½¸¸Q¥µ•°‘¥ÍÑ…¹”°Õ¹¥±…Ñ•É…°°(€€€€€€€€€€€½È‰É•…Ñ µ‰…Í•İ½É¬µÕÍĞÉ•µ…¥¸Õ¹‘•ÉÍÑ…¹‘…‰±”Ñ¼Ñ¡”…Ñ¡±•Ñ”ìÑ¥µ•(€€€€€€€€€€€İ½É¬…±Í¼É•ÅÕ¥É•ÌÑ…É•ÑÕÉ…Ñ¥½¹M•Œ¸(€€€€€€€Ñ…É•ÑÕÉ…Ñ¥½¹M•Œè(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èI•ÅÕ¥É•µ…¡¥¹”µÉ•…‘…‰±”‘ÕÉ…Ñ¥½¸¸UÍ”€À™½È¹½¸µÑ¥µ•İ½É¬(€€€€€€€€€€€…¹Ñ¡”ÁÉ•ÍÉ¥‰•Í•½¹‘Ì™½ÈÑ¥µ•İ½É¬¸(€€€€€€€Ñ…É•Ñ1½…‘Y…±Õ”è(€€€€€€€€€½¹•=˜è(€€€€€€€€€€´ÑåÁ”è¹Õµ‰•È(€€€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€€€€´ÑåÁ”è€¹Õ±°œ(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èI•ÅÕ¥É•±½…Ù…±Õ”™¥•±¸UÍ”„¹Õµ•É¥Œ‰•ÍĞ•ÍÑ¥µ…Ñ”™½È(€€€€€€€€€€€•áÑ•É¹…±±ä±½…‘•İ½É¬¸UÍ”¹Õ±°½¹±äİ¡•¸•áÑ•É¹…°±½…•¹Õ¥¹•±ä‘½•Ì(€€€€€€€€€€€¹½Ğ…ÁÁ±ä¸(€€€€€€€Ñ…É•Ñ1½…‘U¹¥Ğè(€€€€€€€€€½¹•=˜è(€€€€€€€€€€´ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€€€µ¥¹1•¹Ñ è€Ä(€€€€€€€€€€´ÑåÁ”è€¹Õ±°œ(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èI•ÅÕ¥É•±½…µÕ¹¥Ğ™¥•±¸UÍ”„¹½¸µ•µÁÑä…ÕÉ…Ñ”Õ¹¥Ğİ¡•¸(€€€€€€€€€€€Ñ…É•Ñ1½…‘Y…±Õ”¥Ì¹Õµ•É¥Œì½Ñ¡•Éİ¥Í”¹Õ±°¸(€€€€€€€Ñ…É•Ñ1½…‘QåÁ”è(€€€€€€€€€½¹•=˜è(€€€€€€€€€€´ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€€€µ¥¹1•¹Ñ è€Ä(€€€€€€€€€€´ÑåÁ”è€¹Õ±°œ(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èI•ÅÕ¥É•±½…µÍ•µ…¹Ñ¥Ì™¥•±¸UÍ”„¹½¸µ•µÁÑä…ÕÉ…Ñ”ÑåÁ”(€€€€€€€€€€€İ¡•¸Ñ…É•Ñ1½…‘Y…±Õ”¥Ì¹Õµ•É¥Œì½Ñ¡•Éİ¥Í”¹Õ±°¸½ÈÁ…¥É•‘Õµ‰‰•±°½­•ÑÑ±•‰•±°(€€€€€€€€€€€İ½É¬ÁÉ•ÍÉ¥‰•Á•È¡…¹°ÕÍ”A•È!…¹…¹ÍÑ½É”Ñ¡”Á•Èµ¡…¹Ù…±Õ”°¹•Ù•È(€€€€€€€€€€€¥¹™•ÉÉ•Á…¥É•Ñ½Ñ…°¸(€€€€€€€Ñ…É•ÑIAè(€€€€€€€€€ÑåÁ”è¹Õµ‰•È(€€€€€€€€€µ¥¹¥µÕ´è€Ä(€€€€€€€€€µ…á¥µÕ´è€ÄÀ(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èI•ÅÕ¥É•Ñ…É•Ğ•™™½ÉĞ™É½´€ÄÑ¡É½Õ €ÄÀ¸5ÕÍĞÉ•™±•ĞÑ¡”(€€€€€€€€€€€¥¹Ñ•¹‘•İ½É­¥¹œµÍ•Ğ•™™½ÉĞ™½ÈÑ¡¥Ì•á•É¥Í”¸(€€€€€€€É•½µµ•¹‘•‘I•ÍÑM•Œè(€€€€€€€€€ÑåÁ”è(€€€€€€€€€€´¥¹Ñ••È(€€€€€€€€€€´€¹Õ±°œ(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èI•ÍĞ‰•Ñİ••¸Í•ÑÌ½˜„ÍÑ…¹‘…±½¹”•á•É¥Í”¸9Õ±°½½µ¥Ğİ¡•¸(€€€€€€€€€€€¹½Ğ…ÁÁ±¥…‰±”°•ÍÁ•¥…±±ä¥¹Í¥‘”MÕÁ•ÉÍ•Ğ½¥ÉÕ¥Ğ‰±½­ÌÕ¹±•ÍÌÍ•Á…É…Ñ•±ä(€€€€€€€€€€€¥¹Ñ•¹‘•¸(€€€€€€€É•ÍÑ™Ñ•Éá•É¥Í•M•Œè(€€€€€€€€€ÑåÁ”è(€€€€€€€€€€´¥¹Ñ••È(€€€€€€€€€€´€¹Õ±°œ(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸è€QÉ…¹Í¥Ñ¥½¸…™Ñ•ÈÑ¡”™¥¹…°Í•Ğ½È½µÁ±•Ñ•‰±½¬‰•™½É”Ñ¡”(€€€€€€€€€€€¹•áĞ•á•É¥Í”½‰±½¬¸%¸MÕÁ•ÉÍ•Ğ½È¥ÉÕ¥Ğ‰±½­Ì°Á½Í¥Ñ¥Ù”É•ÍĞ¥Ì…±±½İ•(€€€€€€€€€€€½¹±ä½¸Ñ¡”™¥¹…°•á•É¥Í”¥¸Ñ¡”‰±½¬¸1•…Ù”¹Õ±°½½µ¥ÑÑ•İ¡•¸¹¼‘¥ÍÑ¥¹Ğ(€€€€€€€€€€€Á½ÍĞµ•á•É¥Í”½‰±½¬ÑÉ…¹Í¥Ñ¥½¸¥Ì¥¹Ñ•¹‘•ì‘¼¹½ĞÍÕÁÁÉ•ÍÌÍ½±•±ä‰•…ÕÍ”(€€€€€€€€€€€Ñ¡”¹Õµ‰•È•ÅÕ…±Ì…¹½Ñ¡•ÈÉ•ÍĞ™¥•±¸((€€€€€€€€€€€€œ(€€€€€€€‘¥ÍÁ±…å•‘Q•¡¹¥ÅÕ•Õ”è(€€€€€€€€€ÑåÁ”è(€€€€€€€€€€´ÍÑÉ¥¹œ(€€€€€€€€€€´€¹Õ±°œ(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸è=ÁÑ¥½¹…°Í¡½ÉĞ•Ù•ÉÉ••¸Ñ•¡¹¥ÅÕ”Õ”ÍÕ¥Ñ…‰±”™½È‘¥ÍÁ±…ä(€€€€€€€€€€€‘ÕÉ¥¹œÑ¡”•á•É¥Í”ì¹½ĞÑ¡”Í•ÍÍ¥½¸µÍÁ•¥™¥ŒÉ…Ñ¥½¹…±”¸(€€€€€€€Í•ÍÍ¥½¹½…¡¥¹œè(€€€€€€€€€ÑåÁ”è(€€€€€€€€€€´ÍÑÉ¥¹œ(€€€€€€€€€€´€¹Õ±°œ(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸è=ÁÑ¥½¹…°Í•ÍÍ¥½¸µÍÁ•¥™¥Œ½…¡¥¹œ™½È¡½ÜÑ¼•á•ÕÑ”Ñ¡¥Ì(€€€€€€€€€€€•á•É¥Í”Ñ½‘…ä¸½•Ì¹½ĞÉ•Á±…”İ½É­½ÕĞµ±•Ù•°İ…ÉµÕÁA±…¸°½½±‘½İ¹A±…¸°(€€€€€€€€€€€½È½…¡MÕµµ…Éä¸(€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€]½É­½ÕÑI•Ù¥Í¥½¹I•ÅÕ•ÍĞè(€€€€€ÑåÁ”è½‰©•Ğ(€€€€€É•ÅÕ¥É•è(€€€€€€´É•Ù¥Í¥½¹I•ÅÕ•ÍÑ%(€€€€€€´•áÁ•Ñ•‘A±…¹Y•ÉÍ¥½¸(€€€€€€´İ½É­½ÕĞ(€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€É•Ù¥Í¥½¹I•ÅÕ•ÍÑ%è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€µ¥¹1•¹Ñ è€Ä(€€€€€€€€€µ…á1•¹Ñ è€ÄÈà(€€€€€€€€€Á…ÑÑ•É¸èym„µéµhÀ´å|µt¬(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èU¹¥ÅÕ”É•Ù¥Í¥½¸¥‘•µÁ½Ñ•¹ä­•ä¸I•ÕÍ”½¹±ä™½È…¸¥‘•¹Ñ¥…°(€€€€€€€€€€€É•ÑÉäì¥˜…¹äÉ•Á±…•µ•¹Ğµİ½É­½ÕĞ™¥•±¡…¹•Ì°•¹•É…Ñ”„¹•Ü­•ä¸(€€€€€€€•áÁ•Ñ•‘A±…¹Y•ÉÍ¥½¸è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€Ä(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸èá…ĞÕÉÉ•¹ĞÁ±…¹Y•ÉÍ¥½¸™É½´É•™É•Í¡•±¥Ù”½¹Ñ•áĞ¸ÍÑ…±”(€€€€€€€€€€€Ù…±Õ”µÕÍĞ‰”¡…¹‘±•…ÌA19}YIM%=9}=91%P°¹½ĞÕ•ÍÍ•…É½Õ¹¸(€€€€€€€İ½É­½ÕĞè(€€€€€€€€€€‘É•˜è€œŒ½½µÁ½¹•¹ÑÌ½Í¡•µ…Ì½]½É­½ÕÑ%µÁ½ÉÑA…å±½…œ(€€€€€€€€€‘•ÍÉ¥ÁÑ¥½¸è½µÁ±•Ñ”É•Á±…•µ•¹Ğİ½É­½ÕĞÁ…å±½…¸I•Ù¥Í¥½¸É•Á±…•ÌÑ¡”(€€€€€€€€€€€•¹Ñ¥É”A±…¹¹•İ½É­½ÕĞÁ±…¸ì½µ¥ÑÑ•ÁÉ¥½È½¹Ñ•¹Ğ¥ÌÉ•µ½Ù•¸(€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€]½É­½ÕÑÉ•…Ñ•MÕ•ÍÍI•ÍÁ½¹Í”è(€€€€€ÑåÁ”è½‰©•Ğ(€€€€€É•ÅÕ¥É•è(€€€€€€´ÍÕ•ÍÌ(€€€€€€´ÍÑ…ÑÕÌ(€€€€€€´Í¡•µ…Y•ÉÍ¥½¸(€€€€€€´¥µÁ½ÉÑI•ÅÕ•ÍÑ%(€€€€€€´İ½É­½ÕÑ%(€€€€€€´Á…å±½…‘!…Í (€€€€€€´İ½É­½ÕÑMÑ…ÑÕÌ(€€€€€€´½Á•É…Ñ¥½¹Ì(€€€€€€´É•…Ñ•‘Ğ(€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€ÍÕ•ÍÌè(€€€€€€€€€ÑåÁ”è‰½½±•…¸(€€€€€€€€€½¹ÍĞèÑÉÕ”(€€€€€€€ÍÑ…ÑÕÌè(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€•¹Õ´è(€€€€€€€€€€´É•…Ñ•(€€€€€€€€€€´…±É•…‘å}É•…Ñ•(€€€€€€€Í¡•µ…Y•ÉÍ¥½¸è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€½¹ÍĞè€œÄ¸Àœ(€€€€€€€¥µÁ½ÉÑI•ÅÕ•ÍÑ%è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€İ½É­½ÕÑ%è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€Á…å±½…‘!…Í è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€İ½É­½ÕÑMÑ…ÑÕÌè(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€½¹ÍĞèA±…¹¹•(€€€€€€€½Á•É…Ñ¥½¹Ìè(€€€€€€€€€€‘É•˜è€œŒ½½µÁ½¹•¹ÑÌ½Í¡•µ…Ì½]½É­½ÕÑÉ•…Ñ•=Á•É…Ñ¥½¹Ìœ(€€€€€€€É•…Ñ•‘Ğè(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€™½Éµ…Ğè‘…Ñ”µÑ¥µ”(€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€]½É­½ÕÑÉ•…Ñ•=Á•É…Ñ¥½¹Ìè(€€€€€ÑåÁ”è½‰©•Ğ(€€€€€É•ÅÕ¥É•è(€€€€€€´İ½É­½ÕÑÍÉ•…Ñ•(€€€€€€´•á•É¥Í•ÍÉ•…Ñ•(€€€€€€´Í•ÑÍÉ•…Ñ•(€€€€€€´É••¥ÁÑÍÉ•…Ñ•(€€€€€€´Ñ½Ñ…°(€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€İ½É­½ÕÑÍÉ•…Ñ•è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€•á•É¥Í•ÍÉ•…Ñ•è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€Í•ÑÍÉ•…Ñ•è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€É••¥ÁÑÍÉ•…Ñ•è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€Ñ½Ñ…°è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€]½É­½ÕÑI•Ù¥Í¥½¹MÕ•ÍÍI•ÍÁ½¹Í”è(€€€€€ÑåÁ”è½‰©•Ğ(€€€€€É•ÅÕ¥É•è(€€€€€€´ÍÕ•ÍÌ(€€€€€€´ÍÑ…ÑÕÌ(€€€€€€´Í¡•µ…Y•ÉÍ¥½¸(€€€€€€´É•Ù¥Í¥½¹I•ÅÕ•ÍÑ%(€€€€€€´İ½É­½ÕÑ%(€€€€€€´Á…å±½…‘!…Í (€€€€€€´İ½É­½ÕÑMÑ…ÑÕÌ(€€€€€€´ÁÉ•Ù¥½ÕÍA±…¹Y•ÉÍ¥½¸(€€€€€€´Á±…¹Y•ÉÍ¥½¸(€€€€€€´½Á•É…Ñ¥½¹Ì(€€€€€€´É•Ù¥Í•‘Ğ(€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€ÍÕ•ÍÌè(€€€€€€€€€ÑåÁ”è‰½½±•…¸(€€€€€€€€€½¹ÍĞèÑÉÕ”(€€€€€€€ÍÑ…ÑÕÌè(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€•¹Õ´è(€€€€€€€€€€´É•Ù¥Í•(€€€€€€€€€€´…±É•…‘å}É•Ù¥Í•(€€€€€€€Í¡•µ…Y•ÉÍ¥½¸è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€½¹ÍĞè€œÄ¸Àœ(€€€€€€€É•Ù¥Í¥½¹I•ÅÕ•ÍÑ%è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€İ½É­½ÕÑ%è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€Á…å±½…‘!…Í è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€İ½É­½ÕÑMÑ…ÑÕÌè(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€½¹ÍĞèA±…¹¹•(€€€€€€€ÁÉ•Ù¥½ÕÍA±…¹Y•ÉÍ¥½¸è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€Ä(€€€€€€€Á±…¹Y•ÉÍ¥½¸è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€Ä(€€€€€€€½Á•É…Ñ¥½¹Ìè(€€€€€€€€€€‘É•˜è€œŒ½½µÁ½¹•¹ÑÌ½Í¡•µ…Ì½]½É­½ÕÑI•Ù¥Í¥½¹=Á•É…Ñ¥½¹Ìœ(€€€€€€€É•Ù¥Í•‘Ğè(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€™½Éµ…Ğè‘…Ñ”µÑ¥µ”(€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€]½É­½ÕÑI•Ù¥Í¥½¹=Á•É…Ñ¥½¹Ìè(€€€€€ÑåÁ”è½‰©•Ğ(€€€€€É•ÅÕ¥É•è(€€€€€€´•á•É¥Í•Í•±•Ñ•(€€€€€€´Í•ÑÍ•±•Ñ•(€€€€€€´•á•É¥Í•ÍÉ•…Ñ•(€€€€€€´Í•ÑÍÉ•…Ñ•(€€€€€€´É•Ù¥Í¥½¹I••¥ÁÑÍÉ•…Ñ•(€€€€€€´Ñ½Ñ…°(€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€•á•É¥Í•Í•±•Ñ•è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€Í•ÑÍ•±•Ñ•è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€•á•É¥Í•ÍÉ•…Ñ•è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€Í•ÑÍÉ•…Ñ•è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€É•Ù¥Í¥½¹I••¥ÁÑÍÉ•…Ñ•è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€Ñ½Ñ…°è(€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€Á¥ÉÉ½ÉI•ÍÁ½¹Í”è(€€€€€ÑåÁ”è½‰©•Ğ(€€€€€É•ÅÕ¥É•è(€€€€€€´ÍÕ•ÍÌ(€€€€€€´•ÉÉ½È(€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€ÍÕ•ÍÌè(€€€€€€€€€ÑåÁ”è‰½½±•…¸(€€€€€€€€€½¹ÍĞè™…±Í”(€€€€€€€•ÉÉ½Èè(€€€€€€€€€€‘É•˜è€œŒ½½µÁ½¹•¹ÑÌ½Í¡•µ…Ì½Á¥ÉÉ½Èœ(€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€Á¥ÉÉ½Èè(€€€€€ÑåÁ”è½‰©•Ğ(€€€€€É•ÅÕ¥É•è(€€€€€€´½‘”(€€€€€€´µ•ÍÍ…”(€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€½‘”è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€•¹Õ´è(€€€€€€€€€€´%9Y1%}IEUMP(€€€€€€€€€€´%9Y1%})M=8(€€€€€€€€€€´Y1%Q%=9}II=H(€€€€€€€€€€´U9UQ!9Q%Q(€€€€€€€€€€´U9UQ!=I%i(€€€€€€€€€€´5Q!=}9=Q}11=](€€€€€€€€€€´]I%Q}9=Q}%5A159Q(€€€€€€€€€€´%5A=Q9e}=91%P(€€€€€€€€€€´UA1%Q}I%M,(€€€€€€€€€€´U9-9=]9}aI%M(€€€€€€€€€€´9=9%1}aI%M}5%M5Q (€€€€€€€€€€´1=Q%=9}IEU%I(€€€€€€€€€€´1=Q%=9}%9Y1%(€€€€€€€€€€´]=I-=UQ}9=Q}=U9(€€€€€€€€€€´]=I-=UQ}9=Q}A199(€€€€€€€€€€´A19}YIM%=9}=91%P(€€€€€€€€€€´%9QI91}II=H(€€€€€€€µ•ÍÍ…”è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€‘•Ñ…¥±Ìè(€€€€€€€€€ÑåÁ”è…ÉÉ…ä(€€€€€€€€€¥Ñ•µÌè(€€€€€€€€€€€€‘É•˜è€œŒ½½µÁ½¹•¹ÑÌ½Í¡•µ…Ì½Á¥ÉÉ½É•Ñ…¥°œ(€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€Á¥ÉÉ½É•Ñ…¥°è(€€€€€ÑåÁ”è½‰©•Ğ(€€€€€É•ÅÕ¥É•è(€€€€€€´µ•ÍÍ…”(€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€Á…Ñ è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€µ•ÍÍ…”è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€Ù…±Õ”èíô(€€€€€€€…¹‘¥‘…Ñ•Ìè(€€€€€€€€€ÑåÁ”è…ÉÉ…ä(€€€€€€€€€¥Ñ•µÌè(€€€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€á•É¥Í•1¥‰É…ÉåMÑ…ÑÕÍI•ÍÁ½¹Í”è(€€€€€ÑåÁ”è½‰©•Ğ(€€€€€É•ÅÕ¥É•è(€€€€€€´Í¡•µ…Y•ÉÍ¥½¸(€€€€€€´•¹•É…Ñ•‘Ğ(€€€€€€´µ•Ñ…‘…Ñ„(€€€€€€´Ù…±¥‘…Ñ¥½¸(€€€€€€´Í…µÁ±•á•É¥Í•Ì(€€€€€€´‘…Ñ…MÑ…Ñ”(€€€€€€´ÑÉ…¥¹¥¹1½…Ñ¥½¹Ì(€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€Í¡•µ…Y•ÉÍ¥½¸è(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€½¹ÍĞè€œÄ¸Èœ(€€€€€€€•¹•É…Ñ•‘Ğè(€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€™½Éµ…Ğè‘…Ñ”µÑ¥µ”(€€€€€€€µ•Ñ…‘…Ñ„è(€€€€€€€€€ÑåÁ”è½‰©•Ğ(€€€€€€€€€É•ÅÕ¥É•è(€€€€€€€€€€´…Ñ…±½Y•ÉÍ¥½¸(€€€€€€€€€€´Ñ½Ñ…±á•É¥Í•Ì(€€€€€€€€€€´Ñ½Ñ…±±Ñ•É¹…Ñ¥Ù•Ì(€€€€€€€€€€´…Ñ¥Ù•=¹±ä(€€€€€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€€€€€…Ñ…±½Y•ÉÍ¥½¸è(€€€€€€€€€€€€€½¹•=˜è(€€€€€€€€€€€€€€´ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€€€€€€€½¹ÍĞè€œÄ¸Èœ(€€€€€€€€€€€€€€´ÑåÁ”è€¹Õ±°œ(€€€€€€€€€€€Ñ½Ñ…±á•É¥Í•Ìè(€€€€€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€€€€€Ñ½Ñ…±±Ñ•É¹…Ñ¥Ù•Ìè(€€€€€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€€€€€…Ñ¥Ù•=¹±äè(€€€€€€€€€€€€€ÑåÁ”è‰½½±•…¸(€€€€€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€€€€€Ù…±¥‘…Ñ¥½¸è(€€€€€€€€€ÑåÁ”è½‰©•Ğ(€€€€€€€€€É•ÅÕ¥É•è(€€€€€€€€€€´É•ÅÕ¥É•‘ÅÕ¥Áµ•¹Ñ%‘ÍMÑÉÕÑÕÉ•(€€€€€€€€€€´±•…å¥•±‘ÍAÉ•Í•¹Ğ(€€€€€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€€€€€É•ÅÕ¥É•‘ÅÕ¥Áµ•¹Ñ%‘ÍMÑÉÕÑÕÉ•è(€€€€€€€€€€€€€ÑåÁ”è‰½½±•…¸(€€€€€€€€€€€±•…å¥•±‘ÍAÉ•Í•¹Ğè(€€€€€€€€€€€€€ÑåÁ”è‰½½±•…¸(€€€€€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€€€€€Í…µÁ±•á•É¥Í•Ìè(€€€€€€€€€ÑåÁ”è…ÉÉ…ä(€€€€€€€€€µ…á%Ñ•µÌè€Ô(€€€€€€€€€¥Ñ•µÌè(€€€€€€€€€€€ÑåÁ”è½‰©•Ğ(€€€€€€€€€€€É•ÅÕ¥É•è(€€€€€€€€€€€€´•á•É¥Í•%(€€€€€€€€€€€€´•á•É¥Í•9…µ”(€€€€€€€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€€€€€€€•á•É¥Í•%è(€€€€€€€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€€€€€•á•É¥Í•9…µ”è(€€€€€€€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€€€€€‘…Ñ…MÑ…Ñ”è(€€€€€€€€€ÑåÁ”è½‰©•Ğ(€€€€€€€€€É•ÅÕ¥É•è(€€€€€€€€€€´İ½É­½ÕÑÌ(€€€€€€€€€€´É•…‘¥¹•ÍÌ(€€€€€€€€€€´İ½É­½ÕÑ%µÁ½ÉÑÌ(€€€€€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€€€€€İ½É­½ÕÑÌè(€€€€€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€€€€€É•…‘¥¹•ÍÌè(€€€€€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€€€€€İ½É­½ÕÑ%µÁ½ÉÑÌè(€€€€€€€€€€€€€ÑåÁ”è¥¹Ñ••È(€€€€€€€€€€€€€µ¥¹¥µÕ´è€À(€€€€€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€€€€€ÑÉ…¥¹¥¹1½…Ñ¥½¹Ìè(€€€€€€€€€ÑåÁ”è…ÉÉ…ä(€€€€€€€€€¥Ñ•µÌè(€€€€€€€€€€€ÑåÁ”è½‰©•Ğ(€€€€€€€€€€€É•ÅÕ¥É•è(€€€€€€€€€€€€´±½…Ñ¥½¹%(€€€€€€€€€€€€´¹…µ”(€€€€€€€€€€€€´¥ÍÑ¥Ù”(€€€€€€€€€€€€´¥Í•™…Õ±Ğ(€€€€€€€€€€€ÁÉ½Á•ÉÑ¥•Ìè(€€€€€€€€€€€€€±½…Ñ¥½¹%è(€€€€€€€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€€€€€¹…µ”è(€€€€€€€€€€€€€€€ÑåÁ”èÍÑÉ¥¹œ(€€€€€€€€€€€€€¥ÍÑ¥Ù”è(€€€€€€€€€€€€€€€ÑåÁ”è‰½½±•…¸(€€€€€€€€€€€€€¥Í•™…Õ±Ğè(€€€€€€€€€€€€€€€ÑåÁ”è‰½½±•…¸(€€€€€€€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(€€€€€…‘‘¥Ñ¥½¹…±AÉ½Á•ÉÑ¥•Ìè™…±Í”(
+          $ref: '#/components/schemas/ExerciseLibraryMetadata'
+      additionalProperties: true
+    CanonicalExercise:
+      type: object
+      required:
+      - exerciseId
+      - exerciseName
+      - exerciseCategory
+      - movementPattern
+      - exercisePurpose
+      - unilateral
+      - requiredEquipmentIds
+      - active
+      - catalogVersion
+      properties:
+        exerciseId:
+          type: string
+        exerciseName:
+          type: string
+        exerciseCategory:
+          type: string
+        movementPattern:
+          type: string
+        exercisePurpose:
+          type: string
+        unilateral:
+          type: boolean
+        requiredEquipmentIds:
+          type: array
+          items:
+            type: string
+        active:
+          type: boolean
+        catalogVersion:
+          type: string
+          const: '1.2'
+        defaultRepRange:
+          type:
+          - string
+          - 'null'
+        fatigueCost:
+          type:
+          - string
+          - 'null'
+        progressionType:
+          type:
+          - string
+          - 'null'
+        defaultLoadUnit:
+          type:
+          - string
+          - 'null'
+        defaultLoadType:
+          type:
+          - string
+          - 'null'
+        techniqueCues:
+          oneOf:
+          - type: array
+            items:
+              type: string
+          - type: 'null'
+        programmingIntent:
+          type:
+          - string
+          - 'null'
+        notes:
+          type:
+          - string
+          - 'null'
+      additionalProperties: false
+    ExerciseLibraryMetadata:
+      type: object
+      required:
+      - catalogVersion
+      - totalExercises
+      - totalAlternatives
+      - returnedExercises
+      - limit
+      - hasMore
+      - nextCursor
+      - activeOnly
+      properties:
+        catalogVersion:
+          type: string
+          const: '1.2'
+        totalExercises:
+          type: integer
+          minimum: 0
+        totalAlternatives:
+          type: integer
+          minimum: 0
+        activeOnly:
+          type: boolean
+        returnedExercises:
+          type: integer
+          minimum: 0
+          maximum: 50
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 50
+        hasMore:
+          type: boolean
+        nextCursor:
+          oneOf:
+          - type: string
+          - type: 'null'
+      additionalProperties: true
+    WorkoutImportPayload:
+      type: object
+      required:
+      - importRequestId
+      - workoutName
+      - workoutDate
+      - workoutType
+      - coachSummary
+      - warmupPlan
+      - cooldownPlan
+      - source
+      - blocks
+      properties:
+        importRequestId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[a-zA-Z0-9_-]+$
+          description: Unique create idempotency key. Reuse only for an identical
+            retry; if any nested workout field changes, generate a new key.
+        workoutName:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: Required non-empty athlete-facing workout title.
+        workoutDate:
+          type: string
+          format: date
+          description: Target local calendar date for the Planned workout in YYYY-MM-DD
+            format.
+        workoutType:
+          type: string
+          maxLength: 64
+          examples:
+          - Strength
+          description: Required workout category. For Strength AI app writes, use
+            Strength unless the deployed contract explicitly supports another value.
+        coachSummary:
+          type: string
+          minLength: 1
+          maxLength: 4096
+          description: Concise workout-level coaching rationale. Normally 1â€“3 sentences
+            or about 40â€“80 words. State the session objective and main readiness-driven
+            adjustment without duplicating the full user-facing explanation.
+        warmupPlan:
+          type: string
+          minLength: 1
+          maxLength: 4096
+          description: Required non-empty whole-session warm-up plan that prepares
+            the athlete for the workout. Exercise-level sessionCoaching is not a substitute.
+        cooldownPlan:
+          type: string
+          minLength: 1
+          maxLength: 4096
+          description: Required non-empty whole-session cooldown or recovery transition.
+            Exercise-level sessionCoaching is not a substitute.
+        readinessId:
+          type:
+          - string
+          - 'null'
+          maxLength: 128
+          description: Live readiness record ID when the workout is based on a current
+            readiness entry; otherwise null. Never invent an ID.
+        source:
+          type: string
+          enum:
+          - Custom GPT
+          default: Custom GPT
+          description: Origin marker for GPT-created or GPT-revised workouts. Must
+            be Custom GPT.
+        blocks:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/WorkoutBlockPayload'
+          description: Complete ordered workout structure. Blocks must be non-empty
+            and sequential by blockOrder starting at 1.
+      additionalProperties: false
+    WorkoutBlockPayload:
+      type: object
+      required:
+      - blockType
+      - blockOrder
+      - exercises
+      properties:
+        blockType:
+          type: string
+          enum:
+          - Straight
+          - Superset
+          - Circuit
+          description: Block structure. Straight contains exactly 1 exercise; Superset
+            exactly 2; Circuit 3 or more. Choose the type that matches the exercise
+            count.
+        blockOrder:
+          type: integer
+          minimum: 1
+          description: Sequential across blocks starting at 1
+        blockLabel:
+          type:
+          - string
+          - 'null'
+          maxLength: 32
+          description: 'Optional short human-readable block label. Maximum 32 characters.
+            Examples: ''Anchor Press'', ''Shoulder Superset'', ''Carry + Hang''.'
+        restBetweenExercisesSec:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: Transition between exercises inside a Superset or Circuit.
+            Must be null or zero for Straight blocks; do not copy from recommendedRestSec
+            by default.
+        restBetweenRoundsSec:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: Rest after one complete Superset or Circuit round. Must be
+            null or zero for Straight blocks; do not copy from recommendedRestSec
+            by default.
+        exercises:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/WorkoutExercisePayload'
+          description: Complete ordered exercises in this block; exerciseOrderInBlock
+            must start at 1 and be sequential.
+      additionalProperties: false
+    WorkoutExercisePayload:
+      type: object
+      required:
+      - exerciseId
+      - exerciseName
+      - exerciseOrderInBlock
+      - targetSets
+      - targetReps
+      - targetDurationSec
+      - targetLoadValue
+      - targetLoadUnit
+      - targetLoadType
+      - targetRPE
+      properties:
+        exerciseId:
+          type: string
+          minLength: 1
+          description: Exact active canonical exerciseId returned by the live bounded
+            exercise library. Never invent or serialize an alias.
+        exerciseName:
+          type: string
+          minLength: 1
+          description: Exact active canonical exerciseName paired with exerciseId
+            in the same live library record.
+        exerciseOrderInBlock:
+          type: integer
+          minimum: 1
+          description: Sequential within the block starting at 1
+        targetSets:
+          type: integer
+          minimum: 1
+          description: Required number of prescribed work sets or grouped rounds for
+            this exercise; must be coherent with the block structure.
+        targetReps:
+          oneOf:
+          - type: string
+            minLength: 1
+          - type: number
+          description: Required human-readable prescription. Timed, distance, unilateral,
+            or breath-based work must remain understandable to the athlete; timed
+            work also requires targetDurationSec.
+        targetDurationSec:
+          type: integer
+          minimum: 0
+          description: Required machine-readable duration. Use 0 for non-timed work
+            and the prescribed seconds for timed work.
+        targetLoadValue:
+          oneOf:
+          - type: number
+            minimum: 0
+          - type: 'null'
+          description: Required load value field. Use a numeric best estimate for
+            externally loaded work. Use null only when external load genuinely does
+            not apply.
+        targetLoadUnit:
+          oneOf:
+          - type: string
+            minLength: 1
+          - type: 'null'
+          description: Required load-unit field. Use a non-empty accurate unit when
+            targetLoadValue is numeric; otherwise null.
+        targetLoadType:
+          oneOf:
+          - type: string
+            minLength: 1
+          - type: 'null'
+          description: Required load-semantics field. Use a non-empty accurate type
+            when targetLoadValue is numeric; otherwise null. For paired dumbbell/kettlebell
+            work prescribed per hand, use Per Hand and store the per-hand value, never
+            inferred paired total.
+        targetRPE:
+          type: number
+          minimum: 1
+          maximum: 10
+          description: Required target effort from 1 through 10. Must reflect the
+            intended working-set effort for this exercise.
+        recommendedRestSec:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: Rest between sets of a standalone exercise. Null/omit when
+            not applicable, especially inside Superset/Circuit blocks unless separately
+            intended.
+        restAfterExerciseSec:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: 'Transition after the final set or completed block before the
+            next exercise/block. In Superset or Circuit blocks, positive rest is allowed
+            only on the final exercise in the block. Leave null/omitted when no distinct
+            post-exercise/block transition is intended; do not suppress solely because
+            the number equals another rest field.
+
+            '
+        displayedTechniqueCue:
+          type:
+          - string
+          - 'null'
+          description: Optional short evergreen technique cue suitable for display
+            during the exercise; not the session-specific rationale.
+        sessionCoaching:
+          type:
+          - string
+          - 'null'
+          description: Optional session-specific coaching for how to execute this
+            exercise today. Does not replace workout-level warmupPlan, cooldownPlan,
+            or coachSummary.
+      additionalProperties: false
+    WorkoutRevisionRequest:
+      type: object
+      required:
+      - revisionRequestId
+      - expectedPlanVersion
+      - workout
+      properties:
+        revisionRequestId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[a-zA-Z0-9_-]+$
+          description: Unique revision idempotency key. Reuse only for an identical
+            retry; if any replacement-workout field changes, generate a new key.
+        expectedPlanVersion:
+          type: integer
+          minimum: 1
+          description: Exact current planVersion from refreshed live context. A stale
+            value must be handled as PLAN_VERSION_CONFLICT, not guessed around.
+        workout:
+          $ref: '#/components/schemas/WorkoutImportPayload'
+          description: Complete replacement workout payload. Revision replaces the
+            entire Planned workout plan; omitted prior content is removed.
+      additionalProperties: false
+    WorkoutCreateSuccessResponse:
+      type: object
+      required:
+      - success
+      - status
+      - schemaVersion
+      - importRequestId
+      - workoutId
+      - payloadHash
+      - workoutStatus
+      - operations
+      - createdAt
+      properties:
+        success:
+          type: boolean
+          const: true
+        status:
+          type: string
+          enum:
+          - created
+          - already_created
+        schemaVersion:
+          type: string
+          const: '1.0'
+        importRequestId:
+          type: string
+        workoutId:
+          type: string
+        payloadHash:
+          type: string
+        workoutStatus:
+          type: string
+          const: Planned
+        operations:
+          $ref: '#/components/schemas/WorkoutCreateOperations'
+        createdAt:
+          type: string
+          format: date-time
+      additionalProperties: false
+    WorkoutCreateOperations:
+      type: object
+      required:
+      - workoutsCreated
+      - exercisesCreated
+      - setsCreated
+      - receiptsCreated
+      - total
+      properties:
+        workoutsCreated:
+          type: integer
+          minimum: 0
+        exercisesCreated:
+          type: integer
+          minimum: 0
+        setsCreated:
+          type: integer
+          minimum: 0
+        receiptsCreated:
+          type: integer
+          minimum: 0
+        total:
+          type: integer
+          minimum: 0
+      additionalProperties: false
+    WorkoutRevisionSuccessResponse:
+      type: object
+      required:
+      - success
+      - status
+      - schemaVersion
+      - revisionRequestId
+      - workoutId
+      - payloadHash
+      - workoutStatus
+      - previousPlanVersion
+      - planVersion
+      - operations
+      - revisedAt
+      properties:
+        success:
+          type: boolean
+          const: true
+        status:
+          type: string
+          enum:
+          - revised
+          - already_revised
+        schemaVersion:
+          type: string
+          const: '1.0'
+        revisionRequestId:
+          type: string
+        workoutId:
+          type: string
+        payloadHash:
+          type: string
+        workoutStatus:
+          type: string
+          const: Planned
+        previousPlanVersion:
+          type: integer
+          minimum: 1
+        planVersion:
+          type: integer
+          minimum: 1
+        operations:
+          $ref: '#/components/schemas/WorkoutRevisionOperations'
+        revisedAt:
+          type: string
+          format: date-time
+      additionalProperties: false
+    WorkoutRevisionOperations:
+      type: object
+      required:
+      - exercisesDeleted
+      - setsDeleted
+      - exercisesCreated
+      - setsCreated
+      - revisionReceiptsCreated
+      - total
+      properties:
+        exercisesDeleted:
+          type: integer
+          minimum: 0
+        setsDeleted:
+          type: integer
+          minimum: 0
+        exercisesCreated:
+          type: integer
+          minimum: 0
+        setsCreated:
+          type: integer
+          minimum: 0
+        revisionReceiptsCreated:
+          type: integer
+          minimum: 0
+        total:
+          type: integer
+          minimum: 0
+      additionalProperties: false
+    ApiErrorResponse:
+      type: object
+      required:
+      - success
+      - error
+      properties:
+        success:
+          type: boolean
+          const: false
+        error:
+          $ref: '#/components/schemas/ApiError'
+      additionalProperties: false
+    ApiError:
+      type: object
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: string
+          enum:
+          - INVALID_REQUEST
+          - INVALID_JSON
+          - VALIDATION_ERROR
+          - UNAUTHENTICATED
+          - UNAUTHORIZED
+          - METHOD_NOT_ALLOWED
+          - WRITE_NOT_IMPLEMENTED
+          - IDEMPOTENCY_CONFLICT
+          - DUPLICATE_RISK
+          - UNKNOWN_EXERCISE
+          - CANONICAL_EXERCISE_MISMATCH
+          - LOCATION_REQUIRED
+          - LOCATION_INVALID
+          - WORKOUT_NOT_FOUND
+          - WORKOUT_NOT_PLANNED
+          - PLAN_VERSION_CONFLICT
+          - INTERNAL_ERROR
+        message:
+          type: string
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApiErrorDetail'
+      additionalProperties: false
+    ApiErrorDetail:
+      type: object
+      required:
+      - message
+      properties:
+        path:
+          type: string
+        message:
+          type: string
+        value: {}
+        candidates:
+          type: array
+          items:
+            type: string
+      additionalProperties: false
+    ExerciseLibraryStatusResponse:
+      type: object
+      required:
+      - schemaVersion
+      - generatedAt
+      - metadata
+      - validation
+      - sampleExercises
+      - dataState
+      - trainingLocations
+      properties:
+        schemaVersion:
+          type: string
+          const: '1.2'
+        generatedAt:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+          required:
+          - catalogVersion
+          - totalExercises
+          - totalAlternatives
+          - activeOnly
+          properties:
+            catalogVersion:
+              oneOf:
+              - type: string
+                const: '1.2'
+              - type: 'null'
+            totalExercises:
+              type: integer
+              minimum: 0
+            totalAlternatives:
+              type: integer
+              minimum: 0
+            activeOnly:
+              type: boolean
+          additionalProperties: false
+        validation:
+          type: object
+          required:
+          - requiredEquipmentIdsStructured
+          - legacyFieldsPresent
+          properties:
+            requiredEquipmentIdsStructured:
+              type: boolean
+            legacyFieldsPresent:
+              type: boolean
+          additionalProperties: false
+        sampleExercises:
+          type: array
+          maxItems: 5
+          items:
+            type: object
+            required:
+            - exerciseId
+            - exerciseName
+            properties:
+              exerciseId:
+                type: string
+              exerciseName:
+                type: string
+            additionalProperties: false
+        dataState:
+          type: object
+          required:
+          - workouts
+          - readiness
+          - workoutImports
+          properties:
+            workouts:
+              type: integer
+              minimum: 0
+            readiness:
+              type: integer
+              minimum: 0
+            workoutImports:
+              type: integer
+              minimum: 0
+          additionalProperties: false
+        trainingLocations:
+          type: array
+          items:
+            type: object
+            required:
+            - locationId
+            - name
+            - isActive
+            - isDefault
+            properties:
+              locationId:
+                type: string
+              name:
+                type: string
+              isActive:
+                type: boolean
+              isDefault:
+                type: boolean
+            additionalProperties: false
+      additionalProperties: false
