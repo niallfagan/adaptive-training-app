@@ -22,6 +22,7 @@ Deploy only the surface explicitly approved. A documentation change requires no 
 - approved access to Firebase project `adaptive-training-app-48892`;
 - Node.js and npm compatible with the repository; Functions currently target Node.js 22;
 - Firebase CLI and, when required, Google Cloud CLI;
+- billing enabled for the Firebase project and permission to enable the Cloud Functions v2 supporting services;
 - a reviewed commit on an approved branch;
 - current backups or a known rollback revision for the affected boundary;
 - `COACH_API_KEY` and `AUTHORIZED_USER_UID` stored in Secret Manager for production.
@@ -36,6 +37,22 @@ gcloud config set project adaptive-training-app-48892
 firebase projects:list
 gcloud config get-value project
 ```
+
+Confirm or enable the services used by second-generation Functions, Cloud Run builds, secrets, artifacts, and logs:
+
+```bash
+gcloud services enable \
+  cloudfunctions.googleapis.com \
+  run.googleapis.com \
+  cloudbuild.googleapis.com \
+  artifactregistry.googleapis.com \
+  secretmanager.googleapis.com \
+  logging.googleapis.com
+
+gcloud services list --enabled
+```
+
+Expected result: each named service is enabled in `adaptive-training-app-48892`. Service enablement is a project-level operation; run it only with the required authorization.
 
 Cloud Shell is reserved for Firebase/Google Cloud operations that cannot reasonably be completed through Codex or GitHub.
 
@@ -57,6 +74,20 @@ npm ci
 npm run build
 cd ..
 ```
+
+For local coaching API integration, provide disposable values through the repository-supported ignored local Functions secret/environment file. Never use a production or revoked credential. Start only the Firestore and Functions emulators:
+
+```bash
+firebase emulators:start --only firestore,functions
+```
+
+In a separate terminal, run the repository's authentication, authorization, constant-time comparison, and serialization checks:
+
+```bash
+npx tsx scripts/test-coaching-api.ts
+```
+
+Expected result: the emulator starts without binding production secrets, and the coaching API test script completes with its authentication/serialization checks passing. A missing dependency, unsafe credential source, unexpected production project selection, or failed assertion is a stop condition; it is not permission to deploy.
 
 Catalog-specific validation is documented in [Catalog validation](../../catalog/current/CATALOG_VALIDATION.md). Do not run an `--apply` migration during ordinary build verification.
 
