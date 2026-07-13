@@ -1,0 +1,9 @@
+# Deployment security
+
+**Status: Current — Normative**
+
+Production deployment is a separate, deliberate action after merge. Only the five production workflows may deploy, and each is triggered only with `workflow_dispatch` from current `main` with the approved full SHA. Pushes, pull requests, merges, schedules, and Codex tasks cannot deploy.
+
+Google authentication uses short-lived Workload Identity Federation credentials. No service-account key, `FIREBASE_TOKEN`, or permanent deployment secret is stored in GitHub. The provider must restrict repository ID `1287464476`, owner ID `299234756`, repository, `refs/heads/main`, `workflow_dispatch`, and the exact workflow paths.
+
+Deployment identities are boundary-specific: `github-deploy-hosting`, `github-deploy-functions`, and `github-deploy-firestore`. The `coachingApi` runtime uses `coaching-api-runtime@adaptive-training-app-48892.iam.gserviceaccount.com`. Secret values are never retrieved by workflows. GitHub summaries/artifacts and Google Cloud audit logs preserve actor, SHA, boundary, and result.
