@@ -12,7 +12,11 @@ Future work must separate universal doctrine, profile facts, derived user coachi
 
 ## Block-label wording
 
-The Final Locked package recorded a follow-up about the inclusive 32-character validation message. Repository code search was unavailable in the connected checkout, so this remains an explicitly unresolved verification item; no code was changed.
+The shared workout-import validator accepts `blockLabel` values of exactly 32 characters and rejects only values longer than 32, but its error says “under 32 characters.” The behavior is correctly inclusive; the message is inaccurate. This documentation PR intentionally makes no code change. Create a GitHub Issue for the message-only correction after this PR is merged.
+
+## Catalog source-input provenance
+
+The v1.2 tree contains generated JSON, reconciliation data, application projections, manifests, and migration scripts, but no complete committed reviewed source-input CSV/workbook layer. Define and commit a governed input format in a later catalog change, with provenance and deterministic regeneration tests. Do not promote the omitted historical workbook: some of its decisions conflict with the accepted final baseline.
 
 ## Technical cleanup candidates
 

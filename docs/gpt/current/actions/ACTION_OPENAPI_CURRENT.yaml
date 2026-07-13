@@ -6,7 +6,7 @@ info:
     one new Planned strength workout or fully replace the plan of an existing Planned
     strength workout. All operations require bearer API-key authentication. The API
     does not manage long-term cycling or other non-strength training plans.
-  version: 2.9.0
+  version: 2.9.2
 servers:
 - url: https://us-central1-adaptive-training-app-48892.cloudfunctions.net/coachingApi
   description: Production Firebase Cloud Function
