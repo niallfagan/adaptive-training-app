@@ -1,0 +1,133 @@
+name: Deploy full approved release to production
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full 40-character main commit SHA approved for the complete release
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.context.outputs.sha }}
+      message: ${{ steps.context.outputs.message }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - id: context
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          test "${{ github.event_name }}" = "workflow_dispatch"
+          test "${{ github.ref }}" = "refs/heads/main"
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$EXPECTED_SHA" = "$(git rev-parse HEAD)"
+          git fetch --no-tags origin main
+          test "$EXPECTED_SHA" = "$(git rev-parse origin/main)"
+          git merge-base --is-ancestor "$EXPECTED_SHA" origin/main
+          echo "sha=$EXPECTED_SHA" >> "$GITHUB_OUTPUT"
+          echo "message=$(git log -1 --pretty=%s)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+      - shell: bash
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          npx --yes yaml-lint@1.7.0 .github/workflows/*.yml
+      - shell: bash
+        working-directory: functions
+        run: |
+          npm ci
+          npm run build
+
+  hosting:
+    needs: validate
+    uses: ./.github/workflows/deploy-hosting-production.yml
+    with:
+      expected_sha: ${{ needs.validate.outputs.sha }}
+    secrets: inherit
+
+  functions:
+    needs: [validate, hosting]
+    if: always() && needs.validate.result == 'success' && needs.hosting.result == 'success'
+    uses: ./.github/workflows/deploy-functions-production.yml
+    with:
+      expected_sha: ${{ needs.validate.outputs.sha }}
+    secrets: inherit
+
+  firestore-rules:
+    needs: [validate, functions]
+    if: always() && needs.validate.result == 'success' && needs.functions.result == 'success'
+    uses: ./.github/workflows/deploy-firestore-rules-production.yml
+    with:
+      expected_sha: ${{ needs.validate.outputs.sha }}
+    secrets: inherit
+
+  firestore-indexes:
+    needs: [validate, firestore-rules]
+    if: always() && needs.validate.result == 'success' && needs.firestore-rules.result == 'success'
+    uses: ./.github/workflows/deploy-firestore-indexes-production.yml
+    with:
+      expected_sha: ${{ needs.validate.outputs.sha }}
+    secrets: inherit
+
+  release-summary:
+    needs: [validate, hosting, functions, firestore-rules, firestore-indexes]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Record complete or partial release
+        shell: bash
+        env:
+          SHA: ${{ inputs.expected_sha }}
+          VALIDATE: ${{ needs.validate.result }}
+          HOSTING: ${{ needs.hosting.result }}
+          FUNCTIONS: ${{ needs.functions.result }}
+          RULES: ${{ needs.firestore-rules.result }}
+          INDEXES: ${{ needs.firestore-indexes.result }}
+        run: |
+          ended_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          status="success"
+          if [ "$VALIDATE/$HOSTING/$FUNCTIONS/$RULES/$INDEXES" != "success/success/success/success/success" ]; then status="partial-or-failed"; fi
+          printf '{"actor":"%s","project":"%s","component":"full-release","workflow":"%s","gitSha":"%s","boundary":"separate Hosting, Functions, rules, and indexes jobs","endedAt":"%s","status":"%s","jobs":{"validate":"%s","hosting":"%s","functions":"%s","rules":"%s","indexes":"%s"},"rollback":"Redeploy each successfully changed boundary from a previously approved current-main SHA."}\n'             "${{ github.actor }}" "${{ vars.GCP_PROJECT_ID }}" "${{ github.workflow }}" "$SHA" "$ended_at" "$status" "$VALIDATE" "$HOSTING" "$FUNCTIONS" "$RULES" "$INDEXES" > deployment-record.json
+          {
+            echo "## Full release result"
+            echo "- Actor: ${{ github.actor }}"
+            echo "- Project: ${{ vars.GCP_PROJECT_ID }}"
+            echo "- SHA: $SHA"
+            echo "- Validation: $VALIDATE"
+            echo "- Hosting: $HOSTING"
+            echo "- Functions: $FUNCTIONS"
+            echo "- Firestore rules: $RULES"
+            echo "- Firestore indexes: $INDEXES"
+            echo "- Overall: $status"
+            echo "- A non-success after any successful component is a partial deployment and requires deliberate boundary-specific rollback."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: deployment-record-full-release-${{ github.run_id }}
+          path: deployment-record.json
+          if-no-files-found: error
+          retention-days: 90
