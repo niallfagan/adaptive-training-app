@@ -92,3 +92,7 @@ The final report must include:
 - confirmation of whether production state changed.
 
 A task is complete only when approved scope is done and discovered follow-up work is resolved, documented, or proposed for durable tracking.
+
+## Production deployment automation
+
+Never dispatch a production workflow from an implementation task. Merge approval and deployment approval are separate. Production workflows must remain manual-only, current-main-SHA guarded, WIF-authenticated, action-SHA pinned, boundary-specific, auditable, and free of permanent Google credentials. See [deployment security](docs/app/current/DEPLOYMENT_SECURITY.md).
