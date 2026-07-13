@@ -1,19 +1,23 @@
 # Documentation architecture validation
 
-**Status: Current — Reference**
+**Status: Current — Reference**  
+**Verified: 2026-07-13**
 
-Verified on 2026-07-12 against baseline `03cffe3af397ea5103ebe35b8422540d1b969b28`:
+Validation was performed against baseline `03cffe3af397ea5103ebe35b8422540d1b969b28`, PR head `f95d39bf8513563517f5d5330cc667d881741e88`, the complete PR diff, current implementation files, and both supplied milestone packages.
 
-- required structure and non-empty documents are present;
-- staged Markdown relative links resolve;
-- changes are documentation/YAML only; application code, Firestore/Firebase configuration, catalog source/generated data, and production state are unchanged;
-- root `DEPLOYMENT.md`, `CATALOG_V1_2_POLISH_DEPLOYMENT.md`, `coaching_api_spec.md`, and `security_spec.md` were superseded and removed;
-- the new root README describes the React/TypeScript/Vite/Firebase system;
-- authority, history, archive, and backlog roles are explicit;
-- no revoked credential value was retained in staged documentation;
-- OpenAPI remains filename/package 2.9.2 versus internal `info.version` 2.9.0, unresolved;
-- GPT-005 parity failed after final-newline normalization: Markdown exact block 7,734 characters versus exact text 7,727; both preserved;
-- `firebase-blueprint.json` is retained provisionally and documented as non-authoritative/stale pending reconciliation;
-- the Catalog v1.2 workbook was not committed because no unique required current authority was established beyond existing catalog artifacts and milestone evidence.
+- The durable operational, API, and security content of the four deleted root documents was migrated into current app/catalog guidance and catalog milestone evidence before deletion remained in effect.
+- App, catalog, and GPT authority is separated; executable, current, deployment, historical, archive, and backlog roles are distinguished.
+- Firestore documentation now reflects user-scoped exercises/alternatives. Firestore rules validate shapes/fields, not canonical ID/name pairs across documents.
+- The responsibility split is corrected: GPT checks location/equipment feasibility before writing; backend validates payload/canonical identity and snapshots context; backend does not enforce full required-equipment compatibility.
+- Catalog claims match the committed generated JSON, reconciliation CSV, application projections, manifests, and scripts. The absent complete source-input layer is backlog work.
+- Catalog milestone records include accepted counts, SHA, deployment evidence, backup, affected IDs/mappings, checksums/dispositions, supersession, and workbook rationale.
+- GPT milestone records map each artifact to a current/historical/omitted/superseded/backlog disposition. GPT-001 through GPT-006 remain substantively preserved subject only to approved administrative changes and the GPT-003 limitation note.
+- GPT-005 parity passes: 7,727 normalized characters, 7,791 UTF-8 bytes, SHA-256 `8f31411f8820fb11f0977de57f1dc1d84c7c769c8c7a0803a8cfbba8f97b6fa8`; deployed Builder bytes remain unavailable.
+- Action OpenAPI’s supported artifact designation is 2.9.2. Only stale internal `info.version` metadata was changed from 2.9.0 to 2.9.2; all five routes match the backend. Deployed schema parity remains unavailable.
+- The `blockLabel` behavior is verified inclusive of 32 characters; only the “under 32 characters” error is inaccurate. No code change belongs in this PR; create a later Issue.
+- `docs/CURRENT_PROJECT_STATE.md` was added and linked from `docs/START_HERE.md`.
+- The v1.2 workbook was omitted because its store-everywhere bodyweight/floor/wall decisions conflict with the accepted implicit/non-equipment baseline; remaining durable decisions are represented elsewhere.
+- Required documents are non-empty and substantive; relative Markdown links resolve; no revoked credential, secret value, or unnecessary personal identifier was introduced.
+- Changes are limited to documentation plus the single OpenAPI metadata line. No application code, Firestore/Firebase configuration, catalog data, generated output, deployment, or production state changed.
 
-The connected repository API did not provide a local checkout or deployed GPT Builder inspection, so repository-wide executable documentation tooling and deployed-artifact comparison were not available. These limitations are recorded rather than guessed.
+Package limitations preserved: the catalog ZIP’s checksum list names older GPT/OpenAPI filenames than the files actually supplied. Live Firebase state and deployed GPT Builder fields were not independently read back; package closeout records are historical evidence, not current telemetry.
