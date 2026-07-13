@@ -7,3 +7,5 @@ Strength AI is a private, single-user adaptive training system. The React/Vite P
 Read in this order: [authority](DOCUMENTATION_AUTHORITY.md), [product](app/current/PRODUCT_SPECIFICATION.md), [system architecture](app/current/SYSTEM_ARCHITECTURE.md), [catalog](catalog/current/CATALOG_ARCHITECTURE.md), then [GPT routing](gpt/current/deployment/GPT-006_KNOWLEDGE_MAP.md). Owner operations are in [OWNER_WORKFLOW.md](OWNER_WORKFLOW.md); deferred work is in [BACKLOG.md](BACKLOG.md).
 
 Current documents define intended behavior. Implementation, validators, deployed rules, and runtime configuration must be checked before changes. Historical ZIP packages are captured through milestone records and manifests; they are not required to orient or operate the repository.
+
+The latest documentation-only checks and known verification limits are in [VALIDATION_REPORT.md](VALIDATION_REPORT.md).
