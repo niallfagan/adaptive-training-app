@@ -3,7 +3,7 @@
 **Status: Current — Reference**  
 **Verified: 2026-07-13**
 
-Validation was performed against baseline `03cffe3af397ea5103ebe35b8422540d1b969b28`, PR head `f95d39bf8513563517f5d5330cc667d881741e88`, the complete PR diff, current implementation files, and both supplied milestone packages.
+Validation was performed against baseline `03cffe3af397ea5103ebe35b8422540d1b969b28`, corrective starting head `f95d39bf8513563517f5d5330cc667d881741e88`, the complete updated PR diff, current implementation files, and both supplied milestone packages. Final remote blob hashes were compared with all 24 validated local corrective files after publication.
 
 - The durable operational, API, and security content of the four deleted root documents was migrated into current app/catalog guidance and catalog milestone evidence before deletion remained in effect.
 - App, catalog, and GPT authority is separated; executable, current, deployment, historical, archive, and backlog roles are distinguished.
