@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-07-13
+
+- Added manual-only, Workload Identity Federation production workflows for Hosting, Functions, Firestore rules/indexes, and a controlled full release.
+- Configured `coachingApi` to use a dedicated runtime service account on its next authorized deployment.
+- Added deployment security, operations, architecture, and milestone evidence; production was not changed.
+
+
 ## 2026-07-12
 
 - Established documentation authority, current/reference/history/archive layers, ADRs, milestone records, and the locked GPT baseline.
