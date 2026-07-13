@@ -639,6 +639,7 @@ export const coachingApi = onRequest(
   {
     cors: false, // Server-to-server integration only, no browser CORS required
     maxInstances: 2, // Cost control scaling limit
+    serviceAccount: 'coaching-api-runtime@adaptive-training-app-48892.iam.gserviceaccount.com',
     secrets: [coachApiKey, authorizedUserUid], // Bind the secrets to the Cloud Function
   },
   app
