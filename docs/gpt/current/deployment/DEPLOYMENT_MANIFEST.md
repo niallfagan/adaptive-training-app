@@ -7,10 +7,11 @@
 - Builder instruction source: `GPT-005_BUILDER_INSTRUCTIONS.md`
 - Exact instruction artifact: `GPT-005_BUILDER_INSTRUCTIONS_EXACT.txt`
 - Action schema: `../actions/ACTION_OPENAPI_CURRENT.yaml`
+- Supported Action artifact/release designation: 2.9.2
 - Package: `Strength_AI_GPT_Final_Locked_v1.0`
 - Document versions: GPT-001 1.0; GPT-002 2.0.1; GPT-003 1.1; GPT-004 1.1; GPT-005 1.2; GPT-006 1.1
-- Last repository verification: 2026-07-12
+- Repository verification: 2026-07-13
 
-The package filename says OpenAPI 2.9.2 while `info.version` says 2.9.0. Routes align conceptually with the current backend, but no read-only deployed Builder inspection was available; the discrepancy remains unresolved and neither identifier was guessed. Source artifacts describe the locked package; deployed configuration remains runtime authority.
+GPT-005 intended Builder text matches. Excluding the Markdown heading/separator wrapper and normalizing only the final-newline convention, both representations contain 7,727 characters, 7,791 UTF-8 bytes, and SHA-256 `8f31411f8820fb11f0977de57f1dc1d84c7c769c8c7a0803a8cfbba8f97b6fa8`. Including the exact artifact’s final newline gives 7,728 characters, matching the Markdown document’s stated count. The package closeout identifies this as the installed v1.2 baseline; byte-level readback of the currently deployed Builder field was not available.
 
-GPT-005 parity check failed after final-newline normalization: the Markdown exact-text section measured 7,734 characters and the exact `.txt` artifact measured 7,727 characters. Both package artifacts are preserved without silently selecting or rewriting either one; deployment must verify the installed Builder text against the intended source.
+The package filename, package manifest, and closeout identify Action OpenAPI 2.9.2, and all five methods/paths match current backend routes. The imported YAML’s internal `info.version` value of 2.9.0 was stale metadata and is corrected to 2.9.2 without other schema changes. Deployed Action-schema parity still requires read-only Builder configuration access.
