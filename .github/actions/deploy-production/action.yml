@@ -67,11 +67,11 @@ runs:
         ended_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
         status="${DEPLOY_OUTCOME:-not-run}"
         commit_message="$(git log -1 --pretty=%s 2>/dev/null || printf unavailable)"
-        printf '{"actor":"%s","project":"%s","component":"%s","workflow":"%s","gitSha":"%s","commitMessage":"%s","boundary":"%s","startedAt":"%s","endedAt":"%s","status":"%s","target":"%s","rollback":"Dispatch the boundary workflow for a previously approved SHA after it is current main."}\n' "${{ github.actor }}" "${{ inputs.project_id }}" "${{ inputs.component }}" "${{ github.workflow }}" "${{ inputs.expected_sha }}" "$commit_message" "${{ inputs.firebase_only }}" "$DEPLOYMENT_STARTED_AT" "$ended_at" "$status" "${{ inputs.target }}" > deployment-record.json
+        printf '{"actor":"%s","project":"%s","projectNumber":"%s","component":"%s","workflow":"%s","gitSha":"%s","commitMessage":"%s","boundary":"%s","startedAt":"%s","endedAt":"%s","status":"%s","target":"%s","rollback":"Dispatch the boundary workflow for a previously approved SHA after it is current main."}\n' "${{ github.actor }}" "${{ inputs.project_id }}" "${{ vars.GCP_PROJECT_NUMBER }}" "${{ inputs.component }}" "${{ github.workflow }}" "${{ inputs.expected_sha }}" "$commit_message" "${{ inputs.firebase_only }}" "$DEPLOYMENT_STARTED_AT" "$ended_at" "$status" "${{ inputs.target }}" > deployment-record.json
         {
           echo "## Production deployment record"
           echo "- Actor: ${{ github.actor }}"
-          echo "- Project: ${{ inputs.project_id }}"
+          echo "- Project: ${{ inputs.project_id }} (${{ vars.GCP_PROJECT_NUMBER }})"
           echo "- Component: ${{ inputs.component }}"
           echo "- Workflow: ${{ github.workflow }}"
           echo "- Git SHA: ${{ inputs.expected_sha }}"
