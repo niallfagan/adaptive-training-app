@@ -317,17 +317,17 @@ In particular:
 
 Upload the following current files:
 
-1. `GPT-001_Strength_AI_GPT_Operating_Specification_v1.0-rc2.md`
-2. `GPT-002_Workout_Write_and_Export_Contract_v2.0.1-rc3.md`
-3. `GPT-003_Coaching_Doctrine_v1.1-rc2.md`
-4. `GPT-004_Niall_Athlete_Profile_v1.1-rc2.md`
-5. `GPT-006_Strength_AI_GPT_Knowledge_Map_v1.0-rc2.md`
+1. `GPT-001_OPERATING_SPECIFICATION.md`
+2. `GPT-002_WORKOUT_WRITE_AND_EXPORT_CONTRACT.md`
+3. `GPT-003_COACHING_DOCTRINE.md`
+4. `GPT-004_NIALL_ATHLETE_PROFILE.md`
+5. `GPT-006_KNOWLEDGE_MAP.md`
 
 Install separately in the Builder instruction field:
 
-6. `GPT-005_GPT_Builder_Instructions_Exact_v1.2-rc3.txt`
+6. `GPT-005_BUILDER_INSTRUCTIONS_EXACT.txt`
 
-Configure `05_Action_OpenAPI_Current_v2.9.2_prompt_hardened.yaml` in the GPT Action editor. It is an Action configuration artifact, not a GPT Knowledge file.
+Configure `ACTION_OPENAPI_CURRENT.yaml` in the GPT Action editor. It is an Action configuration artifact, not a GPT Knowledge file.
 
 ### 7.1 Do not upload GPT-005 as a Knowledge file unless needed for audit
 
