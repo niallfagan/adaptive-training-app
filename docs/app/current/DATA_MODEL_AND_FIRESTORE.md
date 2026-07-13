@@ -1,0 +1,65 @@
+# Data model and Firestore
+
+**Status: Current — Reference**
+
+`firestore.rules`, `firestore.indexes.json`, current TypeScript contracts, shared validators, and backend services are implementation authority. `firebase-blueprint.json` is provisional and stale where it conflicts with them.
+
+## Current user-scoped paths
+
+| Path | Purpose |
+|---|---|
+| `users/{uid}` | Profile, timezone, units, account metadata |
+| `users/{uid}/exercises/{exerciseId}` | Runtime canonical exercise projection |
+| `users/{uid}/exerciseAlternatives/{alternativeId}` | Runtime alternative mapping projection |
+| `users/{uid}/readiness/{readinessId}` | Daily readiness record |
+| `users/{uid}/trainingLocations/{locationId}` | Location equipment and load capabilities |
+| `users/{uid}/settings/training` | Default training location |
+| `users/{uid}/programState/{stateId}` | Current program-state records |
+| `users/{uid}/workouts/{workoutId}` | Workout root and lifecycle/snapshots |
+| `.../workouts/{workoutId}/exercises/{workoutExerciseId}` | Ordered exercise prescription/snapshot |
+| `.../exercises/{workoutExerciseId}/sets/{setId}` | Planned/actual set log |
+| `users/{uid}/workoutImports/{requestId}` | Create idempotency receipt |
+
+Revision receipts are backend-owned records used by the revision service. Exact deployed paths should be confirmed from the service before operational use.
+
+Exercises and alternatives are **not** documented as shared top-level Firestore catalog collections: current rules place their runtime projections under `users/{uid}`. Repository catalog JSON is separate from Firestore runtime placement.
+
+## Ownership and authorization
+
+Client rules require the authenticated UID to match the path and the current verified owner identity. The Function uses Admin SDK access but binds every request to one configured `AUTHORIZED_USER_UID`. This is single-user authorization, not a finished multi-tenant model.
+
+## Readiness and locations
+
+Readiness uses a local `YYYY-MM-DD` identity/date plus implemented scales, time, notes, timestamps, and optional location snapshot fields. Training locations store canonical equipment IDs and structured load capabilities. Training settings identify the default location. Current-day readiness selection takes precedence in coaching context.
+
+## Workout root
+
+Important fields include workout identity/name/date/type/status; lifecycle timestamps; readiness link; training-location/equipment/load-capability snapshots; session RPE/feedback/notes; coach summary; warm-up/cooldown; source/schema version; creation/update timestamps; and backend `planVersion` where present.
+
+Stored frontend types tolerate historical nullable warm-up/cooldown values. Current GPT create/revise validation requires non-empty strings.
+
+## Workout exercises and sets
+
+Exercise records snapshot canonical ID/name, global/block order, block label/type, targets, technique/session coaching, independent rest fields, next-session adjustment, and substitution provenance. Set logs record target-derived Pending rows and actual values, completion status, notes, and timestamps.
+
+These snapshots intentionally preserve historical meaning if catalog names, equipment, location configuration, or coaching defaults later change.
+
+## Status and plan version
+
+Statuses are Planned, In Progress, Completed, and Cancelled. Browser rules constrain allowed writes and immutable fields. GPT create initializes Planned with plan version 1. GPT revision requires exact `expectedPlanVersion`, fully replaces only a Planned plan, and increments the version transactionally.
+
+## Canonical identity and validation
+
+The backend shared validator loads active user-scoped exercise records and cross-checks exact `exerciseId`/`exerciseName`. Firestore rules validate permitted shapes/fields but do not perform a cross-document canonical pair lookup. GPT checks live equipment feasibility; the backend snapshots location context but does not currently perform full `requiredEquipmentIds` compatibility enforcement.
+
+## Timestamps and denormalization
+
+Client-rule timestamp invariants use `request.time` where defined. Backend writes use server timestamps. Denormalized names, location identity, equipment IDs, load capabilities, and set targets are deliberate snapshots rather than normalization errors.
+
+## Indexes
+
+Two collection-scoped workout indexes support `workoutStatus` with ascending and descending `workoutDate`. Any query change requiring a new composite index must update and deploy `firestore.indexes.json` separately.
+
+## `firebase-blueprint.json`
+
+Retain provisionally, but treat as non-authoritative. It contains legacy exercise fields and omits current location, snapshot, rest, catalog-version, and plan-version details. Correction or retirement requires a separate reviewed cleanup decision.

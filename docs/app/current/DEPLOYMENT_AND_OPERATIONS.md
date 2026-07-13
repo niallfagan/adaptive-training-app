@@ -1,0 +1,221 @@
+# Deployment and operations
+
+**Status: Current — Reference**
+
+This guide describes reusable deployment and recovery procedures. It is not authorization to deploy. Confirm the intended commit, affected boundary, project, secrets, and rollback point before any production command.
+
+## Deployment boundaries
+
+Strength AI has separate deployable surfaces:
+
+- Firebase Hosting for the React/Vite PWA;
+- the `coachingApi` second-generation Cloud Function;
+- Firestore security rules;
+- Firestore composite indexes;
+- GPT Builder instructions and Action schema, configured outside Firebase;
+- catalog migrations, which are production data operations rather than ordinary code deployments.
+
+Deploy only the surface explicitly approved. A documentation change requires no deployment.
+
+## Prerequisites
+
+- approved access to Firebase project `adaptive-training-app-48892`;
+- Node.js and npm compatible with the repository; Functions currently target Node.js 22;
+- Firebase CLI and, when required, Google Cloud CLI;
+- billing enabled for the Firebase project and permission to enable the Cloud Functions v2 supporting services;
+- a reviewed commit on an approved branch;
+- current backups or a known rollback revision for the affected boundary;
+- `COACH_API_KEY` and `AUTHORIZED_USER_UID` stored in Secret Manager for production.
+
+Select and verify the project before consequential commands:
+
+```bash
+firebase login
+firebase use adaptive-training-app-48892
+gcloud auth login
+gcloud config set project adaptive-training-app-48892
+firebase projects:list
+gcloud config get-value project
+```
+
+Confirm or enable the services used by second-generation Functions, Cloud Run builds, secrets, artifacts, and logs:
+
+```bash
+gcloud services enable \
+  cloudfunctions.googleapis.com \
+  run.googleapis.com \
+  cloudbuild.googleapis.com \
+  artifactregistry.googleapis.com \
+  secretmanager.googleapis.com \
+  logging.googleapis.com
+
+gcloud services list --enabled
+```
+
+Expected result: each named service is enabled in `adaptive-training-app-48892`. Service enablement is a project-level operation; run it only with the required authorization.
+
+Cloud Shell is reserved for Firebase/Google Cloud operations that cannot reasonably be completed through Codex or GitHub.
+
+## Local build and validation
+
+From the repository root:
+
+```bash
+npm ci
+npm run lint
+npm run build
+```
+
+Build Functions separately. The Functions `prebuild` step copies the authoritative shared workout-import sources into `functions/src/shared` before TypeScript compilation:
+
+```bash
+cd functions
+npm ci
+npm run build
+cd ..
+```
+
+For local coaching API integration, provide disposable values through the repository-supported ignored local Functions secret/environment file. Never use a production or revoked credential. Start only the Firestore and Functions emulators:
+
+```bash
+firebase emulators:start --only firestore,functions
+```
+
+In a separate terminal, run the repository's authentication, authorization, constant-time comparison, and serialization checks:
+
+```bash
+npx tsx scripts/test-coaching-api.ts
+```
+
+Expected result: the emulator starts without binding production secrets, and the coaching API test script completes with its authentication/serialization checks passing. A missing dependency, unsafe credential source, unexpected production project selection, or failed assertion is a stop condition; it is not permission to deploy.
+
+Catalog-specific validation is documented in [Catalog validation](../../catalog/current/CATALOG_VALIDATION.md). Do not run an `--apply` migration during ordinary build verification.
+
+## Local environment and production secrets
+
+`.env.example` contains placeholders only. Local values belong in ignored files. Never commit an API key, Firebase credential, authorized UID, or service-account key.
+
+The Function binds these production secrets:
+
+- `COACH_API_KEY`: bearer credential for the private Action API;
+- `AUTHORIZED_USER_UID`: the one account the server reads and writes for.
+
+Set or rotate them interactively in Secret Manager:
+
+```bash
+firebase functions:secrets:set COACH_API_KEY
+firebase functions:secrets:set AUTHORIZED_USER_UID
+```
+
+Do not place secret values in command history, documentation, PR text, logs, URLs, or GPT knowledge files.
+
+## Firestore rules and indexes
+
+Review `firestore.rules` and `firestore.indexes.json` against the target commit. The current indexes support active and closed workout queries using `workoutStatus` with ascending or descending `workoutDate`.
+
+Deploy both together only when both are approved:
+
+```bash
+firebase deploy --only firestore:rules,firestore:indexes
+```
+
+Or deploy one reviewed boundary:
+
+```bash
+firebase deploy --only firestore:rules
+firebase deploy --only firestore:indexes
+```
+
+After rules deployment, run authorized and negative access checks. After index deployment, verify active-workout and history queries complete without missing-index errors.
+
+## Functions deployment
+
+Build before deployment, then deploy only the coaching API:
+
+```bash
+cd functions
+npm ci
+npm run build
+cd ..
+firebase deploy --only functions:coachingApi
+```
+
+Verify the deployed endpoint with invalid/missing authentication first, then with an approved credential through a secure client. Confirm all five route families, stable error envelopes, bounded catalog reads, and create/revise behavior using disposable Planned-workout test data only when a write test is separately authorized.
+
+## Hosting deployment
+
+Build the PWA and deploy Hosting only:
+
+```bash
+npm ci
+npm run lint
+npm run build
+firebase deploy --only hosting
+```
+
+The production application is `https://adaptive-training-app-48892.web.app`. Verify authentication, readiness, locations, workout overview, start/log/complete/cancel behavior, history, and error presentation appropriate to the deployed scope.
+
+## Combined deployments
+
+Avoid broad combined deployments by default. When an approved release genuinely spans Hosting and Functions:
+
+```bash
+npm ci
+npm run lint
+npm run build
+cd functions
+npm ci
+npm run build
+cd ..
+firebase deploy --only hosting,functions:coachingApi
+```
+
+Rules, indexes, and catalog migrations remain separately reviewable production changes.
+
+## GPT Action setup
+
+The current source schema is [`ACTION_OPENAPI_CURRENT.yaml`](../../gpt/current/actions/ACTION_OPENAPI_CURRENT.yaml). In the private GPT Builder:
+
+1. configure API-key authentication as a bearer credential;
+2. install the reviewed Action schema;
+3. install Builder instructions from the exact artifact recorded in the [GPT deployment manifest](../../gpt/current/deployment/DEPLOYMENT_MANIFEST.md);
+4. run read-only context, status, and bounded-library checks before any write acceptance;
+5. verify create and revise only with explicit user authorization and controlled Planned-workout data.
+
+Repository source and deployed Builder configuration are separate artifacts. Record any deployed verification; do not infer parity from repository files alone.
+
+## Verification checklist
+
+- confirm the deployed commit/revision and intended project;
+- confirm missing and malformed bearer credentials fail safely;
+- confirm the configured UID cannot be caller-selected;
+- confirm coaching context returns schema `1.2` and bounded history;
+- confirm catalog status and bounded library retrieval match the current manifest;
+- confirm Firestore reads and writes stay under the authorized user path;
+- confirm no unrelated workout, readiness, import, location, or catalog counts changed;
+- inspect Function and Hosting logs without printing secret values;
+- record tests, manual checks, deployment status, known limitations, and rollback reference.
+
+## Key rotation
+
+1. Generate and store a new API key through Secret Manager.
+2. Redeploy `coachingApi` so the new secret version is bound.
+3. Update the private GPT Action credential.
+4. Verify authenticated reads and controlled writes.
+5. Retire the prior credential after successful verification.
+
+Never preserve a revoked credential value merely to document that it was revoked.
+
+## Rollback
+
+- **Hosting:** redeploy the last accepted repository commit or use the prior Hosting release through Firebase tooling.
+- **Functions:** restore the last accepted commit and redeploy `functions:coachingApi`, or route traffic to the prior Cloud Run revision when operationally appropriate.
+- **Rules/indexes:** redeploy the last reviewed files; validate access and queries immediately.
+- **Secrets:** restore an approved secret version and redeploy the Function, then update the Action credential if required.
+- **Catalog migration:** use the migration-specific backup and rollback evidence; do not improvise reverse writes.
+
+Rollback does not replace root-cause review. Record the failed revision, symptoms, restored revision, data impact, and follow-up work.
+
+## Owner-facing workflow
+
+Give the product owner one safe command group at a time. State the expected result and stop point. Separate repository merge approval, deployment authorization, and live-data migration authorization; none implies the others.
