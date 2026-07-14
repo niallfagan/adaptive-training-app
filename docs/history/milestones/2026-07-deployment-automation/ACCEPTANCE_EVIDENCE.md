@@ -23,3 +23,9 @@ Implementation is ready for draft-PR review. Deployment and production verificat
 ## Deferred preview enhancement evidence
 
 The milestone preserves a proposed, unimplemented enhancement for a manually triggered browser-accessible preview of an exact unpublished branch or PR SHA. The preview would use a temporary Firebase Hosting URL with expiration and cleanup, would not affect production Hosting, and should preferably use a separate preview project and identity. Current review remains limited to temporary Codex previews/screenshots. Priority is undecided and the enhancement is not next by default. No Issue was created.
+
+## First Hosting attempt and corrective patch
+
+The first manually dispatched Hosting workflow attempt from main SHA `5bdb11a33a25cc2c97fc07621caebce0ffd43edb` failed safely while GitHub loaded the local composite action. GitHub rejected the unsupported direct `vars.GCP_PROJECT_NUMBER` reference before any Google authentication step and before any Firebase deployment; production did not change.
+
+The patch makes `project_number` a required composite-action input, passes the existing repository variable from all eight caller sites, preserves it in the JSON record and job summary, and adds dependency-free contract checks. All workflow checkout uses are pinned to official `actions/checkout` v7.0.0 SHA `9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0`, whose official action metadata uses Node.js 24.

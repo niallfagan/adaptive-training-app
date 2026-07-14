@@ -3,6 +3,7 @@ description: Validate current main, authenticate with WIF, deploy one Firebase b
 inputs:
   expected_sha: { required: true, description: Approved full main SHA }
   project_id: { required: true, description: Google Cloud project ID }
+  project_number: { required: true, description: Google Cloud project number for audit records }
   provider: { required: true, description: Workload Identity Provider }
   service_account: { required: true, description: Narrow deployment identity }
   firebase_only: { required: true, description: Explicit Firebase deployment target }
@@ -72,11 +73,11 @@ runs:
         ended_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
         status="${DEPLOY_OUTCOME:-not-run}"
         commit_message="$(git log -1 --pretty=%s 2>/dev/null || printf unavailable)"
-        printf '{"actor":"%s","project":"%s","projectNumber":"%s","component":"%s","workflow":"%s","gitSha":"%s","commitMessage":"%s","boundary":"%s","startedAt":"%s","endedAt":"%s","status":"%s","target":"%s","rollback":"Dispatch the boundary workflow for a previously approved SHA after it is current main."}\n' "${{ github.actor }}" "${{ inputs.project_id }}" "${{ vars.GCP_PROJECT_NUMBER }}" "${{ inputs.component }}" "${{ github.workflow }}" "${{ inputs.expected_sha }}" "$commit_message" "${{ inputs.firebase_only }}" "$DEPLOYMENT_STARTED_AT" "$ended_at" "$status" "${{ inputs.target }}" > deployment-record.json
+        printf '{"actor":"%s","project":"%s","projectNumber":"%s","component":"%s","workflow":"%s","gitSha":"%s","commitMessage":"%s","boundary":"%s","startedAt":"%s","endedAt":"%s","status":"%s","target":"%s","rollback":"Dispatch the boundary workflow for a previously approved SHA after it is current main."}\n' "${{ github.actor }}" "${{ inputs.project_id }}" "${{ inputs.project_number }}" "${{ inputs.component }}" "${{ github.workflow }}" "${{ inputs.expected_sha }}" "$commit_message" "${{ inputs.firebase_only }}" "$DEPLOYMENT_STARTED_AT" "$ended_at" "$status" "${{ inputs.target }}" > deployment-record.json
         {
           echo "## Production deployment record"
           echo "- Actor: ${{ github.actor }}"
-          echo "- Project: ${{ inputs.project_id }} (${{ vars.GCP_PROJECT_NUMBER }})"
+          echo "- Project: ${{ inputs.project_id }} (${{ inputs.project_number }})"
           echo "- Component: ${{ inputs.component }}"
           echo "- Workflow: ${{ github.workflow }}"
           echo "- Git SHA: ${{ inputs.expected_sha }}"
