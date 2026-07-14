@@ -11,7 +11,7 @@ Five manual-only production workflows establish separate Hosting, Functions, Fir
 
 `coachingApi` is configured to preserve the dedicated runtime service account. No cloud identity, IAM binding, API, GitHub variable/secret/environment setting, live secret, data, GPT, catalog, or production resource was changed.
 
-**Deployment disposition:** deployment required but not authorized.
+**Deployment disposition:** deployment required; the first authorized Hosting attempt failed safely during GitHub composite-action template validation before Google authentication or deployment. A corrective patch is pending review, and production remains unchanged.
 
 ## Remaining setup
 
