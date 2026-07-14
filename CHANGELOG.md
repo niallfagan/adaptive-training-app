@@ -4,6 +4,8 @@
 
 - Fixed the deployment composite-action project-number contract after the first Hosting attempt failed safely during template validation, before Google authentication or deployment.
 - Updated every workflow checkout pin to official `actions/checkout` v7.0.0 at reviewed SHA `9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0` (Node.js 24).
+- Replaced the private-repository current-main `git fetch` guard with a read-only GitHub API SHA comparison after the second Hosting attempt failed safely before dependencies, Google authentication, or deployment.
+- Updated deployment artifacts to official `actions/upload-artifact` v7.0.1 at reviewed SHA `043fb46d1a93c77aae656e7c1c64a875d1fc6a0a` (Node.js 24), and map skipped deployment outcomes to `not-run`.
 
 
 ## 2026-07-13
