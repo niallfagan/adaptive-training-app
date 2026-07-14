@@ -227,3 +227,7 @@ Production deployments are manual-only GitHub Actions. Focused workflows deploy 
 Required repository variables are `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_HOSTING_DEPLOYER_SA`, `GCP_FUNCTIONS_DEPLOYER_SA`, `GCP_FIRESTORE_DEPLOYER_SA`, `FUNCTION_REGION`, `FUNCTION_NAME`, and `HOSTING_URL`. One-time setup must create/restrict WIF and the documented identities, grant only boundary-required roles, and confirm the runtime identity can access existing secrets and Firestore. Routine releases then require no Cloud Shell.
 
 Rollback is a new deliberate focused dispatch after the desired previously reviewed commit is restored as current main. For a partial full release, inspect the per-boundary results and deliberately roll forward or roll back only boundaries that changed.
+
+## Pull-request validation
+
+Pull requests targeting `main` automatically run a read-only validation workflow covering the root install/lint/build, Functions install/build, production workflow YAML, and static deployment-safety invariants. It has no OIDC permission, Google authentication, Firebase deployment, or production effect. Automatic validation is permitted; automatic deployment remains prohibited.
