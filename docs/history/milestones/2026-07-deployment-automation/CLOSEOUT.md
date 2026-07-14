@@ -19,4 +19,20 @@ Enable Security Token Service if needed; create the provider and four documented
 
 ## Governance
 
-No document was superseded and no repository reorganization occurred. The milestone folder follows the existing history convention. No Issues were created. One proposed operations Issue is to execute and evidence the one-time Google/GitHub setup and first authorized release.
+No document was superseded and no repository reorganization occurred. The milestone folder follows the existing history convention. No Issues were created.
+
+## Proposed Issue register
+
+### Complete and evidence one-time production deployment setup
+
+- **Type:** Operations / security
+- **Outcome:** Create and restrict WIF and the four documented identities, apply least-privilege IAM, add the documented GitHub variables, and evidence the first separately authorized deployment.
+- **Priority/readiness:** Required before deployment; ready after product-owner authorization.
+
+### Add manually triggered browser previews for unpublished application changes
+
+- **Type:** Enhancement / operations / developer workflow
+- **Current limitation:** Review is limited to temporary Codex previews and screenshots; there is no durable browser-accessible URL for an unpublished branch or pull-request commit.
+- **Desired outcome:** A manual-only preview workflow accepts an exact commit SHA and creates a temporary Firebase Hosting preview URL for that unpublished commit, with defined expiration and cleanup.
+- **Safety boundary:** It must not affect production Hosting. Prefer a separate Firebase preview project and narrowly scoped preview identity. Production remains a separate post-merge manual action.
+- **Priority/readiness:** Priority is undecided, it is not designated as the next enhancement, and implementation requires a separate product decision and authorization.
