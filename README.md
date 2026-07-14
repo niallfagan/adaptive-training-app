@@ -16,3 +16,7 @@ npm run build
 ```
 
 Functions are built separately with `npm ci` and `npm run build` from `functions/`. Copy placeholder-only `.env.example` values into an ignored local file as needed. Never commit secrets or deploy without explicit authorization.
+
+## Production deployment
+
+Production deploys are separate from merge and run only through the manual GitHub Actions workflows documented in [deployment operations](docs/app/current/DEPLOYMENT_AND_OPERATIONS.md). They use an approved current-main SHA and short-lived Workload Identity Federation credentials; Codex tasks, pushes, pull requests, merges, and schedules do not deploy.

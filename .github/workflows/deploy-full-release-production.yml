@@ -1,0 +1,136 @@
+name: Deploy full approved release to production
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full 40-character current main SHA approved for the complete release
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+jobs:
+  approval:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          test "${{ github.event_name }}" = workflow_dispatch
+          test "${{ github.ref }}" = refs/heads/main
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+  hosting:
+    needs: [approval]
+    if: always() && needs.approval.result == 'success'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/deploy-production
+        with:
+          expected_sha: ${{ inputs.expected_sha }}
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_HOSTING_DEPLOYER_SA }}
+          firebase_only: hosting:adaptive-training-app-48892
+          component: hosting
+          target: ${{ vars.HOSTING_URL }}
+          build_functions: "false"
+
+  functions:
+    needs: [approval, hosting]
+    if: always() && needs.approval.result == 'success' && needs.hosting.result == 'success'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/deploy-production
+        with:
+          expected_sha: ${{ inputs.expected_sha }}
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_FUNCTIONS_DEPLOYER_SA }}
+          firebase_only: functions:coachingApi
+          component: functions
+          target: ${{ vars.FUNCTION_NAME }} in ${{ vars.FUNCTION_REGION }}
+          build_functions: "true"
+
+  rules:
+    needs: [approval, functions]
+    if: always() && needs.approval.result == 'success' && needs.functions.result == 'success'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/deploy-production
+        with:
+          expected_sha: ${{ inputs.expected_sha }}
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_FIRESTORE_DEPLOYER_SA }}
+          firebase_only: firestore:rules
+          component: firestore-rules
+          target: Firestore database (default)
+          build_functions: "false"
+
+  indexes:
+    needs: [approval, rules]
+    if: always() && needs.approval.result == 'success' && needs.rules.result == 'success'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/deploy-production
+        with:
+          expected_sha: ${{ inputs.expected_sha }}
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_FIRESTORE_DEPLOYER_SA }}
+          firebase_only: firestore:indexes
+          component: firestore-indexes
+          target: Firestore database (default)
+          build_functions: "false"
+
+  release-summary:
+    needs: [approval, hosting, functions, rules, indexes]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - shell: bash
+        run: |
+          results="${{ needs.hosting.result }}/${{ needs.functions.result }}/${{ needs.rules.result }}/${{ needs.indexes.result }}"
+          status=success
+          if [ "$results" != "success/success/success/success" ]; then status=partial-or-failed; fi
+          printf '{"actor":"%s","project":"%s","component":"full-release","workflow":"%s","gitSha":"%s","status":"%s","jobResults":"%s","rollback":"Use the focused workflow for each successfully changed boundary."}\n' "${{ github.actor }}" "${{ vars.GCP_PROJECT_ID }}" "${{ github.workflow }}" "${{ inputs.expected_sha }}" "$status" "$results" > deployment-record.json
+          echo "## Full release: $status" >> "$GITHUB_STEP_SUMMARY"
+          echo "Hosting / Functions / Rules / Indexes: $results" >> "$GITHUB_STEP_SUMMARY"
+          echo "Any success followed by a non-success is a partial deployment." >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: deployment-record-full-release-${{ github.run_id }}
+          path: deployment-record.json
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,34 @@
+name: Deploy Firestore rules to production
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full 40-character current main SHA approved for deployment
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/deploy-production
+        with:
+          expected_sha: ${{ inputs.expected_sha }}
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_FIRESTORE_DEPLOYER_SA }}
+          firebase_only: firestore:rules
+          component: firestore-rules
+          target: Firestore database (default)
+          build_functions: "false"

@@ -64,3 +64,7 @@ Hosting, Function code, Firestore rules, indexes, secrets, GPT Builder instructi
 ## Deferred architecture
 
 Multi-user tenancy, role/coach access, persistent coaching state, derived program ownership, cycling/Oura integration, and a complete committed catalog source layer are not designed by current implementation.
+
+## Deployment control plane
+
+GitHub Actions is the reviewed deployment control plane after merge. A shared guard enforces workflow-dispatch, main, exact current SHA, validation-before-authentication, WIF, explicit component targeting, concurrency, and audit records. Hosting, Functions, and Firestore use separate deployment identities. The `coachingApi` runtime identity is distinct from build/deploy identities and from the legacy default compute account.

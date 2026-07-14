@@ -93,3 +93,7 @@ At closeout, the product owner should be able to answer:
 - Is deployment required and separately authorized?
 - Is the repository still organized clearly?
 - Is the pull request safe to merge?
+
+## Routine deployment after one-time setup
+
+Review and merge a pull request first. Deployment is a separate approval: open Actions, select the focused production workflow (or the controlled full release), choose `main`, paste the exact current full main SHA, and deliberately run it. Review the job summary and deployment-record artifact. Do not use Cloud Shell for routine releases and never add a Google key or `FIREBASE_TOKEN`.
