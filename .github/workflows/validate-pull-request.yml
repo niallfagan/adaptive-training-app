@@ -51,7 +51,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npx --yes yaml-lint@1.7.0 .github/workflows/*.yml
+          npx --yes yaml-lint@1.7.0 .github/workflows/*.yml .github/actions/deploy-production/action.yml
 
       - name: Validate deployment safety invariants
         shell: bash
