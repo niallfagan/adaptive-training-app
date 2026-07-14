@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-07-14
+
+- Fixed the deployment composite-action project-number contract after the first Hosting attempt failed safely during template validation, before Google authentication or deployment.
+- Updated every workflow checkout pin to official `actions/checkout` v7.0.0 at reviewed SHA `9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0` (Node.js 24).
+
+
 ## 2026-07-13
 
 - Added manual-only, Workload Identity Federation production workflows for Hosting, Functions, Firestore rules/indexes, and a controlled full release.
