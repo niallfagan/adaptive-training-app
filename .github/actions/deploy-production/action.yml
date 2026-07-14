@@ -20,15 +20,31 @@ runs:
       shell: bash
       env:
         EXPECTED_SHA: ${{ inputs.expected_sha }}
+        EVENT_SHA: ${{ github.sha }}
+        GITHUB_TOKEN: ${{ github.token }}
+        GITHUB_API_URL: ${{ github.api_url }}
+        GITHUB_REPOSITORY: ${{ github.repository }}
       run: |
         set -euo pipefail
         test "${{ github.event_name }}" = "workflow_dispatch"
         test "${{ github.ref }}" = "refs/heads/main"
         [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
-        test "$EXPECTED_SHA" = "$(git rev-parse HEAD)"
-        git fetch --no-tags origin main
-        test "$EXPECTED_SHA" = "$(git rev-parse origin/main)"
-        git merge-base --is-ancestor "$EXPECTED_SHA" origin/main
+        [[ "$EVENT_SHA" =~ ^[0-9a-f]{40}$ ]]
+        [[ "$GITHUB_API_URL" == https://* ]]
+        [[ "$GITHUB_REPOSITORY" =~ ^[^/]+/[^/]+$ ]]
+        test -n "$GITHUB_TOKEN"
+        local_head_sha="$(git rev-parse HEAD)"
+        [[ "$local_head_sha" =~ ^[0-9a-f]{40}$ ]]
+        test "$EXPECTED_SHA" = "$EVENT_SHA"
+        test "$EXPECTED_SHA" = "$local_head_sha"
+        remote_ref_json="$(curl --silent --show-error --fail-with-body \
+          --header "Accept: application/vnd.github+json" \
+          --header "Authorization: Bearer $GITHUB_TOKEN" \
+          --header "X-GitHub-Api-Version: 2022-11-28" \
+          "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/git/ref/heads/main")"
+        remote_main_sha="$(printf '%s' "$remote_ref_json" | node -e 'const fs=require("fs");const data=JSON.parse(fs.readFileSync(0,"utf8"));process.stdout.write(typeof data?.object?.sha==="string"?data.object.sha:"");')"
+        [[ "$remote_main_sha" =~ ^[0-9a-f]{40}$ ]]
+        test "$EXPECTED_SHA" = "$remote_main_sha"
     - name: Set up Node.js
       uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
       with:
@@ -72,6 +88,7 @@ runs:
       run: |
         ended_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
         status="${DEPLOY_OUTCOME:-not-run}"
+        if [ "$status" = "skipped" ]; then status="not-run"; fi
         commit_message="$(git log -1 --pretty=%s 2>/dev/null || printf unavailable)"
         printf '{"actor":"%s","project":"%s","projectNumber":"%s","component":"%s","workflow":"%s","gitSha":"%s","commitMessage":"%s","boundary":"%s","startedAt":"%s","endedAt":"%s","status":"%s","target":"%s","rollback":"Dispatch the boundary workflow for a previously approved SHA after it is current main."}\n' "${{ github.actor }}" "${{ inputs.project_id }}" "${{ inputs.project_number }}" "${{ inputs.component }}" "${{ github.workflow }}" "${{ inputs.expected_sha }}" "$commit_message" "${{ inputs.firebase_only }}" "$DEPLOYMENT_STARTED_AT" "$ended_at" "$status" "${{ inputs.target }}" > deployment-record.json
         {
@@ -91,7 +108,7 @@ runs:
         } >> "$GITHUB_STEP_SUMMARY"
     - name: Upload deployment record
       if: always()
-      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
       with:
         name: deployment-record-${{ inputs.component }}-${{ github.run_id }}-${{ github.job }}
         path: deployment-record.json
