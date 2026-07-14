@@ -2,7 +2,8 @@
 
 | Artifact | Purpose |
 |---|---|
-| `.github/actions/deploy-production/action.yml` | Shared guard, validation, WIF authentication, deployment, and audit recording |
+| `.github/actions/deploy-production/action.yml` | Shared guard, pre-auth Firebase CLI installation, validation, WIF authentication, deployment, and audit recording |
+| `.github/workflows/validate-pull-request.yml` | Read-only automatic PR build, YAML, and deployment-safety validation; never authenticates or deploys |
 | `.github/workflows/deploy-hosting-production.yml` | Hosting-only manual deployment |
 | `.github/workflows/deploy-functions-production.yml` | `coachingApi`-only manual deployment |
 | `.github/workflows/deploy-firestore-rules-production.yml` | Rules-only manual deployment |
