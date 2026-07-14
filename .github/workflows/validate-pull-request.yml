@@ -96,6 +96,39 @@ jobs:
           if (/\$\{\{\s*vars\./.test(action)) {
             fail('composite action must not reference the vars context directly');
           }
+          if (/git\s+fetch|origin\/main/.test(action)) {
+            fail('composite action must not fetch Git refs or rely on origin/main');
+          }
+          const requiredMainGuardPatterns = [
+            /EVENT_SHA:\s*\$\{\{\s*github\.sha\s*\}\}/,
+            /GITHUB_TOKEN:\s*\$\{\{\s*github\.token\s*\}\}/,
+            /GITHUB_API_URL:\s*\$\{\{\s*github\.api_url\s*\}\}/,
+            /GITHUB_REPOSITORY:\s*\$\{\{\s*github\.repository\s*\}\}/,
+            /local_head_sha="\$\(git rev-parse HEAD\)"/,
+            /git\/ref\/heads\/main/,
+            /test "\$EXPECTED_SHA" = "\$EVENT_SHA"/,
+            /test "\$EXPECTED_SHA" = "\$local_head_sha"/,
+            /test "\$EXPECTED_SHA" = "\$remote_main_sha"/,
+            /\[\[ "\$remote_main_sha" =~ \^\[0-9a-f\]\{40\}\$ \]\]/,
+          ];
+          for (const pattern of requiredMainGuardPatterns) {
+            if (!pattern.test(action)) fail(`current-main guard is missing required check: ${pattern}`);
+          }
+          if (!action.includes('Authorization: Bearer $GITHUB_TOKEN')) {
+            fail('GitHub API request must authenticate through an Authorization header');
+          }
+          if (/(?:https?:\/\/|\$GITHUB_API_URL)[^\n"']*(?:GITHUB_TOKEN|github\.token|token=)/i.test(action)) {
+            fail('GitHub token must not be embedded in a URL');
+          }
+          if (/(?:echo|printf)[^\n]*(?:GITHUB_TOKEN|github\.token)|set\s+-x/.test(action)) {
+            fail('GitHub token must not be printed');
+          }
+          if (/GITHUB_TOKEN[^\n]*(?:>>|GITHUB_ENV|GITHUB_OUTPUT)|persist-credentials:\s*true/.test(action)) {
+            fail('GitHub token or checkout credentials must not be persisted');
+          }
+          if (!action.includes('if [ "$status" = "skipped" ]; then status="not-run"; fi')) {
+            fail('skipped deployment outcome must map to not-run');
+          }
           if (!/^  project_number:\s*\{[^}]*required:\s*true[^}]*\}/m.test(action)) {
             fail('composite action must declare required project_number input');
           }
@@ -123,17 +156,45 @@ jobs:
             fail(`expected 8 project_number-plumbed shared-action invocations, found ${projectNumberArguments}/${sharedActionInvocations}`);
           }
 
-          const workflowDirectory = '.github/workflows';
-          const workflowFiles = fs.readdirSync(workflowDirectory)
-            .filter(name => name.endsWith('.yml') || name.endsWith('.yaml'));
-          for (const name of workflowFiles) {
-            const text = fs.readFileSync(`${workflowDirectory}/${name}`, 'utf8');
-            for (const line of text.split('\n').filter(line => /^\s*-?\s*uses:\s*actions\/checkout@/.test(line))) {
-              if (!line.includes('actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0')) {
-                fail(`${name} must pin actions/checkout v7.0.0 at the reviewed SHA`);
+          function yamlFilesUnder(directory) {
+            return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+              const path = `${directory}/${entry.name}`;
+              if (entry.isDirectory()) return yamlFilesUnder(path);
+              return entry.name.endsWith('.yml') || entry.name.endsWith('.yaml') ? [path] : [];
+            });
+          }
+
+          const githubYamlFiles = yamlFilesUnder('.github');
+          let checkoutInvocations = 0;
+          let uploadInvocations = 0;
+          for (const file of githubYamlFiles) {
+            const text = fs.readFileSync(file, 'utf8');
+            const checkoutChunks = text.split(/uses:\s*actions\/checkout@[0-9a-f]{40}/).slice(1);
+            checkoutInvocations += checkoutChunks.length;
+            for (const chunk of checkoutChunks) {
+              const invocation = chunk.split(/\n\s+- uses:/, 1)[0];
+              if (!/persist-credentials:\s*false/.test(invocation)) {
+                fail(`${file} must keep persist-credentials: false for every checkout`);
+              }
+            }
+            for (const line of text.split('\n').filter(line => /^\s*-?\s*uses:/.test(line))) {
+              const target = line.replace(/^\s*-?\s*uses:\s*/, '').trim();
+              if (!target.startsWith('./') && !/@[0-9a-f]{40}$/.test(target)) {
+                fail(`${file} has an unpinned action: ${target}`);
+              }
+              if (target.startsWith('actions/checkout@') && target !== 'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0') {
+                fail(`${file} must pin actions/checkout v7.0.0 at the reviewed SHA`);
+              }
+              if (target.startsWith('actions/upload-artifact@')) {
+                uploadInvocations += 1;
+                if (target !== 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a') {
+                  fail(`${file} must pin actions/upload-artifact v7.0.1 at the reviewed SHA`);
+                }
               }
             }
           }
+          if (checkoutInvocations === 0) fail('expected at least one checkout invocation');
+          if (uploadInvocations !== 2) fail(`expected 2 reviewed upload-artifact invocations, found ${uploadInvocations}`);
           const install = action.indexOf('npm install --global firebase-tools@14.22.0');
           const authenticate = action.indexOf('google-github-actions/auth@');
           const deploy = action.indexOf('run: firebase deploy --project');
