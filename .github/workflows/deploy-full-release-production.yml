@@ -132,7 +132,7 @@ jobs:
           echo "Hosting / Functions / Rules / Indexes: $results" >> "$GITHUB_STEP_SUMMARY"
           echo "Any success followed by a non-success is a partial deployment." >> "$GITHUB_STEP_SUMMARY"
       - if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: deployment-record-full-release-${{ github.run_id }}
           path: deployment-record.json
