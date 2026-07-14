@@ -1,0 +1,120 @@
+name: Validate pull request
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Build and deployment-safety validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install, lint, and build application
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Install and build Functions
+        shell: bash
+        working-directory: functions
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+
+      - name: Validate workflow YAML
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes yaml-lint@1.7.0 .github/workflows/*.yml
+
+      - name: Validate deployment safety invariants
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+
+          const productionWorkflows = [
+            '.github/workflows/deploy-hosting-production.yml',
+            '.github/workflows/deploy-functions-production.yml',
+            '.github/workflows/deploy-firestore-rules-production.yml',
+            '.github/workflows/deploy-firestore-indexes-production.yml',
+            '.github/workflows/deploy-full-release-production.yml',
+          ];
+
+          function fail(message) {
+            console.error(`DEPLOYMENT SAFETY CHECK FAILED: ${message}`);
+            process.exitCode = 1;
+          }
+
+          for (const file of productionWorkflows) {
+            const text = fs.readFileSync(file, 'utf8');
+            const dispatchCount = (text.match(/workflow_dispatch:/g) || []).length;
+            if (dispatchCount !== 1) fail(`${file} must declare workflow_dispatch exactly once`);
+            for (const trigger of ['push', 'pull_request', 'schedule', 'repository_dispatch']) {
+              if (new RegExp(`^\\s+${trigger}:`, 'm').test(text)) fail(`${file} contains forbidden trigger ${trigger}`);
+            }
+            if (!/permissions:\s*\n\s+contents: read\s*\n\s+id-token: write/m.test(text)) {
+              fail(`${file} must use only contents: read and id-token: write`);
+            }
+            for (const line of text.split('\n').filter(line => /^\s*-?\s*uses:/.test(line))) {
+              const target = line.replace(/^\s*-?\s*uses:\s*/, '').trim();
+              if (!target.startsWith('./') && !/@[0-9a-f]{40}$/.test(target)) {
+                fail(`${file} has an unpinned action: ${target}`);
+              }
+            }
+          }
+
+          const actionFile = '.github/actions/deploy-production/action.yml';
+          const action = fs.readFileSync(actionFile, 'utf8');
+          const install = action.indexOf('npm install --global firebase-tools@14.22.0');
+          const authenticate = action.indexOf('google-github-actions/auth@');
+          const deploy = action.indexOf('run: firebase deploy --project');
+          if (!(install >= 0 && authenticate > install && deploy > authenticate)) {
+            fail('Firebase CLI must be installed and version-checked before Google authentication, then invoked from the installed binary');
+          }
+          const credentialWindow = action.slice(authenticate, deploy);
+          if (/\bnpx\b|\bnpm\s+(?:ci|install|run)\b/.test(credentialWindow)) {
+            fail('package installation or resolution appears between Google authentication and deployment');
+          }
+          const postAuth = action.slice(authenticate);
+          if (postAuth.includes('npx --yes firebase-tools')) {
+            fail('Firebase package resolution appears after Google authentication');
+          }
+          for (const target of ['hosting:adaptive-training-app-48892', 'functions:coachingApi', 'firestore:rules', 'firestore:indexes']) {
+            const all = productionWorkflows.map(file => fs.readFileSync(file, 'utf8')).join('\n');
+            if (!all.includes(target)) fail(`explicit deployment target is missing: ${target}`);
+          }
+          if (/FIREBASE_TOKEN|GOOGLE_APPLICATION_CREDENTIALS\s*:|service[-_ ]account.{0,20}(json|key)/i.test(action)) {
+            fail('permanent credential pattern found in deployment action');
+          }
+
+          const validator = fs.readFileSync('.github/workflows/validate-pull-request.yml', 'utf8');
+          if (!/permissions:\s*\n\s+contents: read/m.test(validator)) fail('PR validation must have contents: read permission');
+          if (validator.includes('id' + '-token:')) fail('PR validation must not request OIDC permission');
+          const executableLines = validator.split('\n').filter(line => /^\s+(?:uses|run):/.test(line));
+          if (executableLines.some(line => line.includes('google-github-actions/' + 'auth@'))) fail('PR validation must not authenticate to Google');
+          if (executableLines.some(line => /firebase\s+deploy/.test(line))) fail('PR validation must not deploy Firebase');
+
+          if (process.exitCode) process.exit(process.exitCode);
+          console.log('Deployment safety invariants passed.');
+          NODE
