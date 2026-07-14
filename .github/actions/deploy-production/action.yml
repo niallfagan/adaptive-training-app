@@ -47,6 +47,11 @@ runs:
       run: |
         npm ci
         npm run build
+    - name: Install pinned Firebase CLI before authentication
+      shell: bash
+      run: |
+        npm install --global firebase-tools@14.22.0
+        test "$(firebase --version)" = "14.22.0"
     - name: Authenticate immediately before deployment
       uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
       with:
@@ -57,7 +62,7 @@ runs:
     - name: Deploy only the approved boundary
       id: deploy
       shell: bash
-      run: npx --yes firebase-tools@14.22.0 deploy --project "${{ inputs.project_id }}" --only "${{ inputs.firebase_only }}"
+      run: firebase deploy --project "${{ inputs.project_id }}" --only "${{ inputs.firebase_only }}"
     - name: Write audit record
       if: always()
       shell: bash
