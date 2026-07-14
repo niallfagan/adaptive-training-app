@@ -24,21 +24,28 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install, lint, and build application
+      - name: Install application and Functions dependencies
         shell: bash
         run: |
           set -euo pipefail
           npm ci
+          npm --prefix functions ci
+
+      - name: Generate shared Functions sources
+        shell: bash
+        run: npm --prefix functions run sync:shared
+
+      - name: Lint and build application
+        shell: bash
+        run: |
+          set -euo pipefail
           npm run lint
           npm run build
 
-      - name: Install and build Functions
+      - name: Build Functions
         shell: bash
         working-directory: functions
-        run: |
-          set -euo pipefail
-          npm ci
-          npm run build
+        run: npm run build
 
       - name: Validate workflow YAML
         shell: bash
