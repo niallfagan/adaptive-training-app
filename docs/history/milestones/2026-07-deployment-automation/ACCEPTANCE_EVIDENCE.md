@@ -7,14 +7,19 @@
 - Checkout, setup-node, upload-artifact, and Google auth use reviewed full commit SHAs.
 - The shared action rejects non-dispatch, non-main, malformed SHA, checkout/origin-main mismatch, and non-contained commits.
 - Every deployment names the Firebase project and exactly one component target.
-- Authentication follows install, lint, build, workflow-YAML validation, and applicable Functions build.
+- The pinned Firebase CLI is installed and version-checked before authentication; after authentication only the installed `firebase` binary is invoked.
+- Authentication follows install, lint, build, workflow-YAML validation, applicable Functions build, and Firebase CLI installation.
 - Audit records are written and uploaded on success or failure; production jobs do not use `continue-on-error`.
 - Source inspection confirms Functions SDK `6.0.1` supports second-generation `onRequest` options and the runtime service-account option is set without changing routes, secrets, region, memory, or authentication.
 
 ## Execution evidence
 
-Repository API inspection was completed without a local clone, local Git, GitHub CLI, Google authentication, or production access. Build commands were not executed in this API-only task runner. Each production workflow repeats `npm ci`, root lint/build, YAML validation, and the Functions build where applicable before authentication. These checks must succeed in the first deliberate dry review/authorized dispatch.
+Repository API inspection was completed without a local clone, local Git, GitHub CLI, Google authentication, or production access. The read-only pull-request validation workflow now runs root install/lint/build, the Functions install/build, workflow YAML validation, and deployment-safety invariants automatically without OIDC, Google authentication, or deployment. Its actual GitHub result is authoritative and must be reported before merge.
 
 ## Acceptance
 
 Implementation is ready for draft-PR review. Deployment and production verification remain required but not authorized. Production did not change.
+
+## Deferred preview enhancement evidence
+
+The milestone preserves a proposed, unimplemented enhancement for a manually triggered browser-accessible preview of an exact unpublished branch or PR SHA. The preview would use a temporary Firebase Hosting URL with expiration and cleanup, would not affect production Hosting, and should preferably use a separate preview project and identity. Current review remains limited to temporary Codex previews/screenshots. Priority is undecided and the enhancement is not next by default. No Issue was created.
