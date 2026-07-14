@@ -37,16 +37,16 @@ runs:
       shell: bash
       run: |
         npm ci
+        npm --prefix functions ci
+        npm --prefix functions run sync:shared
         npm run lint
         npm run build
         npx --yes yaml-lint@1.7.0 .github/workflows/*.yml
-    - name: Install and build Functions
+    - name: Build Functions
       if: inputs.build_functions == 'true'
       shell: bash
       working-directory: functions
-      run: |
-        npm ci
-        npm run build
+      run: npm run build
     - name: Install pinned Firebase CLI before authentication
       shell: bash
       run: |
