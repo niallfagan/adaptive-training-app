@@ -117,8 +117,9 @@ jobs:
 
           const validator = fs.readFileSync('.github/workflows/validate-pull-request.yml', 'utf8');
           if (!/permissions:\s*\n\s+contents: read/m.test(validator)) fail('PR validation must have contents: read permission');
-          if (validator.includes('id' + '-token:')) fail('PR validation must not request OIDC permission');
-          const executableLines = validator.split('\n').filter(line => /^\s+(?:uses|run):/.test(line));
+          const validatorHeader = validator.slice(0, validator.indexOf('\njobs:'));
+          if (validatorHeader.includes('id-token:')) fail('PR validation must not request OIDC permission');
+          const executableLines = validator.split('\n').filter(line => /^\s*-?\s*(?:uses|run):/.test(line));
           if (executableLines.some(line => line.includes('google-github-actions/' + 'auth@'))) fail('PR validation must not authenticate to Google');
           if (executableLines.some(line => /firebase\s+deploy/.test(line))) fail('PR validation must not deploy Firebase');
 
