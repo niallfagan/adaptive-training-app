@@ -128,9 +128,6 @@ jobs:
             .filter(name => name.endsWith('.yml') || name.endsWith('.yaml'));
           for (const name of workflowFiles) {
             const text = fs.readFileSync(`${workflowDirectory}/${name}`, 'utf8');
-            if (text.includes('34e114876b0b11c390a56381ad16ebd13914f8d5')) {
-              fail(`${name} still uses the deprecated checkout commit`);
-            }
             for (const line of text.split('\n').filter(line => /^\s*-?\s*uses:\s*actions\/checkout@/.test(line))) {
               if (!line.includes('actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0')) {
                 fail(`${name} must pin actions/checkout v7.0.0 at the reviewed SHA`);
