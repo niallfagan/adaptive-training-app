@@ -4,7 +4,9 @@
 
 ## Roles and approvals
 
-The product owner leads product direction, architecture decisions, implementation scope, prioritization, acceptance, merge approval, and deployment approval. Codex implements approved work, validates it, performs proportional closeout, and identifies documentation, Issue-tracking, repository-governance, and deployment consequences. Architecture and review happen in ChatGPT project chats; implementation happens in Codex. Cloud Shell is used only when Google Cloud or production operations require it.
+The product owner leads product direction, architecture decisions, implementation scope, prioritization, acceptance, merge approval, and deployment approval. Codex implements approved work, validates it, performs proportional closeout, and identifies documentation, Issue-tracking, repository-governance, and deployment consequences. Architecture and review happen in ChatGPT project chats; implementation happens in Codex.
+
+Routine Codex repository work uses the installed GitHub-connected cloud/API integration. It does not require a local repository checkout, local Git, GitHub CLI, `gh` authentication, or Cloud Shell. If that integration is unavailable, Codex reports the connector limitation instead of instructing the product owner to create another GitHub credential. Local tooling may still be used when the product owner explicitly chooses a local-development task. Cloud Shell remains available only for exceptional IAM, secret, billing, architecture, or emergency operations.
 
 Instructions for the product owner must be plain, safe, concise, and copy-paste ready. Separate review from execution, group safe commands, identify the expected result, and stop before deployments, destructive operations, secret changes, or material scope changes unless the product owner explicitly authorizes them. Merge and deployment are separate approved actions.
 
