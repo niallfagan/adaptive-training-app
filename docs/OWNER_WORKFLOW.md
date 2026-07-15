@@ -28,6 +28,14 @@ A major release, migration, architecture change, locked baseline, or independent
 
 Detailed milestone expectations are in [docs/history/README.md](history/README.md).
 
+## Documentation and operational closeout timing
+
+Implementation pull requests update the specifications, security guidance, operating instructions, and other documents required to review the implementation accurately. If deployment remains necessary, the changelog and milestone record must say `implementation complete; deployment pending` or use equally explicit wording.
+
+After the implementation is merged, deployment is separately approved, and production is verified, final production-state claims, operational acceptance evidence, artifact manifests, and milestone closeout are completed in a separate documentation task and pull request. Failed attempts may remain as chronological evidence, but provisional evidence is not final closeout evidence.
+
+Merge approval, deployment approval, and final closeout are separate steps. A documentation-only post-deployment closeout pull request does not itself require deployment.
+
 ## Standard closeout flow
 
 1. Codex completes the approved work and validation.
@@ -37,9 +45,10 @@ Detailed milestone expectations are in [docs/history/README.md](history/README.m
 5. Codex classifies each item and proposes GitHub Issues for actionable out-of-scope work.
 6. The product owner approves, rejects, combines, postpones, or reprioritizes those proposals.
 7. Codex creates only explicitly approved Issues, with appropriate labels and links.
-8. Codex updates the changelog, current project state, backlog, milestone records, and supersession records when applicable.
-9. The draft pull request is reviewed.
-10. Merge and any deployment occur through separate approval.
+8. Codex updates implementation-facing documentation and marks deployment-dependent records as pending when applicable.
+9. The draft implementation pull request is reviewed and merged only after separate approval.
+10. Deployment occurs only after its own approval.
+11. When deployment is required, Codex completes final production-state and milestone evidence in a separate post-deployment documentation task and draft pull request.
 
 ## GitHub Issues and the backlog
 
