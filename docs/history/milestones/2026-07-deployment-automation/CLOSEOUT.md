@@ -42,6 +42,13 @@ Implementation documentation accompanied the implementation pull requests. Final
 
 No document was superseded, no repository reorganization occurred, and no GitHub Issues were created. The old proposal to complete one-time production deployment setup is retired because setup and operational acceptance are complete. The separate preview proposal is folded into the next operations workstream below.
 
+## Accepted limitations
+
+- No GitHub plan upgrade or environment-reviewer gate is currently approved.
+- Cloud Shell remains available only for exceptional IAM, secret, billing, architecture, or emergency operations.
+- The recurring Regional Access Boundary/Gaia warning was non-blocking and requires action only if it becomes operationally disruptive.
+- No deliberate live-production rollback exercise was performed. The reviewed rollback procedure remains the accepted control.
+
 ## Proposed Issue register
 
 ### Codex-operated delivery and preview
@@ -55,10 +62,18 @@ No document was superseded, no repository reorganization occurred, and no GitHub
 - **Impact/priority:** This is the approved next operations workstream. Unrelated enhancements remain deferred.
 - **Readiness:** Requires separate design, implementation, security review, and product-owner authorization.
 
-### Update action runtimes that still emit Node.js 20 warnings
+### Refresh pinned deployment toolchain runtimes and dependencies
 
 - **Type:** Maintenance / operations
-- **Evidence:** The pinned setup-node and Google authentication actions emit Node.js 20 action-runtime warnings.
-- **Desired outcome:** Review official successors, pin reviewed immutable SHAs that use a supported runtime, and repeat proportionate implementation and deployment acceptance.
-- **Impact/priority:** Low priority; current deployment completed successfully.
-- **Readiness:** Ready for a separate maintenance decision. Action pins are intentionally unchanged by this documentation-only closeout.
+- **Evidence:** The pinned setup-node and Google authentication actions emit Node.js 20 runtime warnings. Installing pinned Firebase CLI `14.22.0` emits deprecated transitive-dependency warnings.
+- **Desired outcome:** Review official successors, use immutable reviewed action and toolchain pins, and repeat proportionate deployment acceptance.
+- **Impact/priority:** Low priority; the warnings did not block accepted deployment.
+- **Readiness:** Ready for a separate maintenance decision. Action and Firebase CLI pins are intentionally unchanged by this documentation-only closeout.
+
+### Investigate frontend production bundle size
+
+- **Type:** Maintenance / frontend / performance
+- **Evidence:** The production build emitted an approximately 1.4 MB JavaScript chunk warning.
+- **Desired outcome:** Investigate safe code splitting and load-performance improvements without sacrificing functionality, coaching quality, or application reliability.
+- **Impact/priority:** Low priority and unrelated to deployment acceptance.
+- **Readiness:** Ready for a separate investigation decision; no Issue has been created.
