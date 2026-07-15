@@ -9,3 +9,9 @@ Google authentication uses short-lived Workload Identity Federation credentials.
 Deployment identities are boundary-specific: `github-deploy-hosting`, `github-deploy-functions`, and `github-deploy-firestore`. The `coachingApi` runtime uses `coaching-api-runtime@adaptive-training-app-48892.iam.gserviceaccount.com`. Secret values are never retrieved by workflows. GitHub summaries/artifacts and Google Cloud audit logs preserve actor, SHA, boundary, and result.
 
 Automatic pull-request validation targeting `main` is permitted because it has only `contents: read`, never requests an OIDC token, never authenticates to Google, and never deploys. Automatic deployment remains prohibited. The Firebase CLI is installed and version-checked before WIF authentication; no npm installation, package resolution, or `npx` execution occurs while production credentials exist.
+
+## Accepted production posture
+
+Production deployment automation is operationally accepted for application commit `5df594d78ece550faec798ad209561dee487918c`. The Functions deployment identity has Service Account User only on the service accounts required by deployment, including the App Engine default service account identified by the Firebase CLI. It has Secret Manager Viewer on `COACH_API_KEY` and `AUTHORIZED_USER_UID` only to inspect deployment-time secret metadata. The dedicated `coachingApi` runtime identity retains Secret Accessor on both secrets; the legacy default Compute service account's Secret Accessor bindings were removed from both after runtime and production coaching verification.
+
+No secret values are recorded here. No permanent Google credential, service-account JSON key, or `FIREBASE_TOKEN` is used.

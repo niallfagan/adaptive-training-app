@@ -1,38 +1,79 @@
 # Deployment automation milestone closeout
 
 **Classification:** Milestone  
-**Branch:** `agent/deployment-automation-milestone`  
-**Base SHA:** `ee8bf3e3e0c84362d22ecdc434c66720da6e1b32`  
-**Pull request / final SHA:** recorded in the draft PR; merge SHA is not yet available.
+**Implementation branch:** `agent/deployment-automation-milestone`  
+**Implementation base SHA:** `ee8bf3e3e0c84362d22ecdc434c66720da6e1b32`  
+**Implementation pull requests:** [#3](https://github.com/niallfagan/adaptive-training-app/pull/3), [#4](https://github.com/niallfagan/adaptive-training-app/pull/4), and [#5](https://github.com/niallfagan/adaptive-training-app/pull/5)  
+**Production-deployed application SHA:** `5df594d78ece550faec798ad209561dee487918c`  
+**Post-deployment closeout branch:** `agent/closeout-deployment-automation-milestone`
 
-## Result
+## Final result
 
-Five manual-only production workflows establish separate Hosting, Functions, Firestore rules, Firestore indexes, and controlled full-release boundaries. They require an approved full current-main SHA, serialize production work, validate before WIF authentication, use pinned actions, deploy explicit targets, and emit audit summaries/artifacts. The full release uses separate jobs and the three narrow deployment identities, and reports partial completion.
+The milestone is operationally accepted. Five manual-only workflows provide separate Hosting, Functions, Firestore rules, Firestore indexes, and controlled full-release boundaries. They require the exact approved current-main SHA, serialize production work, validate and install the pinned Firebase CLI before WIF authentication, use immutable action pins, deploy explicit component targets, and emit audit summaries and artifacts.
 
-`coachingApi` is configured to preserve the dedicated runtime service account. No cloud identity, IAM binding, API, GitHub variable/secret/environment setting, live secret, data, GPT, catalog, or production resource was changed.
+Production project `adaptive-training-app-48892` (project number `898248463756`) runs the accepted application revision at `https://adaptive-training-app-48892.web.app`. Hosting, `coachingApi`, Firestore rules, and Firestore indexes were deployed and verified. Full approved release [run 29425624578](https://github.com/niallfagan/adaptive-training-app/actions/runs/29425624578) completed approval, Hosting, Functions, rules, indexes, and release-summary jobs successfully; the summary recorded `success/success/success/success`.
 
-**Deployment disposition:** deployment required. The first authorized Hosting attempt failed safely during composite-action template validation. The second attempt, from main SHA `216a17a885c0cfbf6f8c0a3cf5076d5481b9de9e`, failed safely when credential-free checkout prevented a later private-repository `git fetch`; dependency installation, Google authentication, and Firebase deployment did not run. The corrective patch verifies current `main` through the read-only GitHub API token while preserving `persist-credentials: false`. Production remains unchanged, and a new owner-authorized deployment attempt is still required.
+The `coachingApi` runtime identity is `coaching-api-runtime@adaptive-training-app-48892.iam.gserviceaccount.com`. A normal production coaching request succeeded, and the active-workout and workout-history views loaded without missing-index errors. Hosting was visually verified.
 
-## Remaining setup
+## IAM and credential disposition
 
-Enable Security Token Service if needed; create the provider and four documented service accounts; apply least-privilege roles; restrict WIF claims to the documented IDs/ref/event/workflow paths; add the nine repository variables; verify the runtime identity can access the two existing secrets and required Firestore resources; review and merge the PR; then deliberately dispatch a focused workflow or the full release from current main.
+The Functions deployment identity has Service Account User only on the service accounts required by deployment, including the App Engine default service account after the Firebase CLI identified that requirement. It has Secret Manager Viewer on `COACH_API_KEY` and `AUTHORIZED_USER_UID` so deployment can inspect secret metadata. The dedicated runtime identity retains Secret Accessor on both secrets. After runtime and production coaching verification, the legacy default Compute service account's Secret Accessor bindings were removed from both secrets.
 
-## Governance
+No secret values are included. Deployment uses short-lived Workload Identity Federation; no permanent Google credential, service-account JSON key, or `FIREBASE_TOKEN` is used.
 
-No document was superseded and no repository reorganization occurred. The milestone folder follows the existing history convention. No Issues were created.
+## Failure chronology
+
+Four failed attempts or blockers were surfaced clearly and corrected without permanent credentials:
+
+1. unsupported direct `vars` access in the composite action failed workflow loading before authentication or deployment;
+2. credential-free checkout in the private repository made a later `git fetch` fail before authentication or deployment;
+3. Functions deployment identified missing `iam.serviceAccounts.ActAs` on the App Engine default service account; and
+4. Functions deployment identified missing `secretmanager.secrets.get` on the two Function-bound secrets.
+
+The first two produced reviewed code patches in PRs #4 and #5. The latter two were resolved with narrowly scoped one-time IAM changes before final successful deployment. These chronological failures do not supersede the final successful acceptance evidence.
+
+## Commit and deployment distinction
+
+The production application revision remains `5df594d78ece550faec798ad209561dee487918c`. This closeout is a later documentation-only commit on the closeout draft pull request. Merging that pull request will move repository `main` without changing the deployed application revision. No production deployment is required for the closeout pull request.
+
+## Governance and repository disposition
+
+Implementation documentation accompanied the implementation pull requests. Final production-state, operational acceptance, artifact-manifest, and milestone-closeout claims were completed only after separately approved merge, deployment, and verification. Merge approval, deployment approval, and final closeout remain separate gates.
+
+No document was superseded, no repository reorganization occurred, and no GitHub Issues were created. The old proposal to complete one-time production deployment setup is retired because setup and operational acceptance are complete. The separate preview proposal is folded into the next operations workstream below.
+
+## Accepted limitations
+
+- No GitHub plan upgrade or environment-reviewer gate is currently approved.
+- Cloud Shell remains available only for exceptional IAM, secret, billing, architecture, or emergency operations.
+- The recurring Regional Access Boundary/Gaia warning was non-blocking and requires action only if it becomes operationally disruptive.
+- No deliberate live-production rollback exercise was performed. The reviewed rollback procedure remains the accepted control.
 
 ## Proposed Issue register
 
-### Complete and evidence one-time production deployment setup
+### Codex-operated delivery and preview
 
-- **Type:** Operations / security
-- **Outcome:** Create and restrict WIF and the four documented identities, apply least-privilege IAM, add the documented GitHub variables, and evidence the first separately authorized deployment.
-- **Priority/readiness:** Required before deployment; ready after product-owner authorization.
+- **Type:** Enhancement / operations / developer workflow / security
+- **Status:** Approved next operations workstream; no Issue created
+- **Phase 1:** After explicit product-owner approval, allow Codex to dispatch only allowlisted production workflows from current `main` for the exact approved SHA, then monitor and report the run.
+- **Phase 2:** Create a temporary browser-accessible preview for an exact unpublished branch or pull-request SHA, preferably with a separate Firebase preview project and narrowly scoped preview identity, plus expiration and cleanup.
+- **Phase 3:** Add a read-only production-access preflight and automated post-deployment smoke checks.
+- **Safety boundaries:** No arbitrary workflow dispatch, broad Google Cloud administration, production secrets exposed to Codex, permanent Google credentials, or bypass of the current-main SHA guard. GitHub's audit record must identify the dispatching integration and preserve the owner-approved SHA. Rollback remains a separate deliberate approved dispatch.
+- **Impact/priority:** This is the approved next operations workstream. Unrelated enhancements remain deferred.
+- **Readiness:** Requires separate design, implementation, security review, and product-owner authorization.
 
-### Add manually triggered browser previews for unpublished application changes
+### Refresh pinned deployment toolchain runtimes and dependencies
 
-- **Type:** Enhancement / operations / developer workflow
-- **Current limitation:** Review is limited to temporary Codex previews and screenshots; there is no durable browser-accessible URL for an unpublished branch or pull-request commit.
-- **Desired outcome:** A manual-only preview workflow accepts an exact commit SHA and creates a temporary Firebase Hosting preview URL for that unpublished commit, with defined expiration and cleanup.
-- **Safety boundary:** It must not affect production Hosting. Prefer a separate Firebase preview project and narrowly scoped preview identity. Production remains a separate post-merge manual action.
-- **Priority/readiness:** Priority is undecided, it is not designated as the next enhancement, and implementation requires a separate product decision and authorization.
+- **Type:** Maintenance / operations
+- **Evidence:** The pinned setup-node and Google authentication actions emit Node.js 20 runtime warnings. Installing pinned Firebase CLI `14.22.0` emits deprecated transitive-dependency warnings.
+- **Desired outcome:** Review official successors, use immutable reviewed action and toolchain pins, and repeat proportionate deployment acceptance.
+- **Impact/priority:** Low priority; the warnings did not block accepted deployment.
+- **Readiness:** Ready for a separate maintenance decision. Action and Firebase CLI pins are intentionally unchanged by this documentation-only closeout.
+
+### Investigate frontend production bundle size
+
+- **Type:** Maintenance / frontend / performance
+- **Evidence:** The production build emitted an approximately 1.4 MB JavaScript chunk warning.
+- **Desired outcome:** Investigate safe code splitting and load-performance improvements without sacrificing functionality, coaching quality, or application reliability.
+- **Impact/priority:** Low priority and unrelated to deployment acceptance.
+- **Readiness:** Ready for a separate investigation decision; no Issue has been created.

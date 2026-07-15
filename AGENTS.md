@@ -12,6 +12,12 @@
 - Report files changed, checks run, unresolved conflicts, and limitations.
 - Do not silently broaden approved scope. If safety or correctness requires a scope change, explain it and obtain product-owner approval.
 
+## GitHub-connected Codex operating model
+
+Routine Codex repository work should use the installed GitHub-connected cloud/API integration. It should not require a local repository checkout, local Git, GitHub CLI, `gh` authentication, or Cloud Shell. If the GitHub integration is unavailable, report that connector limitation instead of instructing the product owner to create another GitHub credential. Local tooling remains available when the product owner explicitly chooses a local-development task.
+
+Cloud Shell is reserved for exceptional IAM, secret, billing, architecture, or emergency operations and is not the routine repository operating path.
+
 ## Work classification and proportional closeout
 
 Classify each meaningful task before implementation. Recommend reclassification if the scope grows materially, but the product owner approves the change.
@@ -96,3 +102,11 @@ A task is complete only when approved scope is done and discovered follow-up wor
 ## Production deployment automation
 
 Never dispatch a production workflow from an implementation task. Merge approval and deployment approval are separate. Production workflows must remain manual-only, current-main-SHA guarded, WIF-authenticated, action-SHA pinned, boundary-specific, auditable, and free of permanent Google credentials. See [deployment security](docs/app/current/DEPLOYMENT_SECURITY.md).
+
+## Implementation, deployment, and final closeout timing
+
+Implementation pull requests must include the specifications, security guidance, operating instructions, and other documentation needed for accurate review. When production deployment is required but has not occurred, changelog and milestone language must say `implementation complete; deployment pending` or an equivalent unambiguous status.
+
+Final claims about production state, operational acceptance evidence, deployment artifacts, and milestone completion belong in a separate post-deployment documentation task and pull request after the implementation is merged, deployment is separately approved, and production verification is complete. Deployment failures may be preserved as chronological evidence, but provisional evidence must not be presented as final closeout.
+
+Merge approval, deployment approval, and final closeout are separate gates. A documentation-only post-deployment closeout pull request does not require production deployment.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-07-15
+
+- Completed and verified the deployment-automation milestone in production for application commit `5df594d78ece550faec798ad209561dee487918c`: Hosting, `coachingApi`, Firestore rules, Firestore indexes, and the controlled full release all succeeded.
+- Recorded the final least-privilege deployment/runtime IAM disposition, successful production checks, safe failed attempts and corrections, and the next approved operations workstream.
+- Clarified that implementation review, deployment approval, and final post-deployment documentation closeout are separate gates.
+
 ## 2026-07-14
 
 - Fixed the deployment composite-action project-number contract after the first Hosting attempt failed safely during template validation, before Google authentication or deployment.
