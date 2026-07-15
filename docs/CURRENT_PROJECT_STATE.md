@@ -1,7 +1,7 @@
 # Strength AI current project state
 
 **Status: Current — Reference**  
-**Last updated: 2026-07-13**
+**Last updated: 2026-07-15**
 
 ## Purpose and authority
 
@@ -45,4 +45,6 @@ For repository-dependent work read `README.md`, `AGENTS.md`, `docs/START_HERE.md
 
 ## Deployment automation baseline
 
-The repository contains manual-only, current-main-SHA-guarded GitHub Actions workflows for Hosting, Functions, Firestore rules, Firestore indexes, and a boundary-separated full release. They use Workload Identity Federation and three intended deployment identities. Setup of WIF, identities, IAM, and GitHub variables remains a one-time manual operation; deployment is required but not authorized. `coachingApi` is configured for the dedicated `coaching-api-runtime` identity on its next authorized deployment.
+The manual-only, current-main-SHA-guarded GitHub Actions workflows for Hosting, Functions, Firestore rules, Firestore indexes, and the boundary-separated full release are operationally accepted. Production application commit `5df594d78ece550faec798ad209561dee487918c` is deployed to project `adaptive-training-app-48892`; full release run [29425624578](https://github.com/niallfagan/adaptive-training-app/actions/runs/29425624578) completed all four component jobs successfully.
+
+The workflows use short-lived Workload Identity Federation and boundary-specific deployment identities. `coachingApi` runs as `coaching-api-runtime@adaptive-training-app-48892.iam.gserviceaccount.com`. No permanent Google credential or `FIREBASE_TOKEN` is used. Merging later documentation-only commits may move repository `main` without changing the production application revision and does not require deployment.
