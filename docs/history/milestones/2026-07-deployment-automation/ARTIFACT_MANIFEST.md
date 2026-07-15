@@ -26,14 +26,14 @@
 | Private-main verification corrective PR | [#5](https://github.com/niallfagan/adaptive-training-app/pull/5) |
 | Production-deployed application commit | [`5df594d78ece550faec798ad209561dee487918c`](https://github.com/niallfagan/adaptive-training-app/commit/5df594d78ece550faec798ad209561dee487918c) |
 | Full approved release | [Run 29425624578](https://github.com/niallfagan/adaptive-training-app/actions/runs/29425624578) |
-| Hosting deployment record | Artifact `8347165882` |
-| Functions deployment record | Artifact `8347260259` |
-| Firestore rules deployment record | Artifact `8347305045` |
-| Firestore indexes deployment record | Artifact `8347348221` |
-| Full-release record | Artifact `8347353859` |
+| Hosting deployment record | Artifact `8347165882`; `sha256:d0f4637f75429fce1e407dbcbc3dc74c85158e33c443e1e2c14a6a85eeb87a4c` |
+| Functions deployment record | Artifact `8347260259`; `sha256:833a686ab4c1791c12992a31d1edb7d508108879ba2131a462b8ec29bca95e39` |
+| Firestore rules deployment record | Artifact `8347305045`; `sha256:5bba86cfb6c77d91734e9a331e73ad6258b65a005cad860a3cbe03012e5578cf` |
+| Firestore indexes deployment record | Artifact `8347348221`; `sha256:c8d87d092dd4b04aa8ca2ed662f9d69d92137451f37614fa659b5e2c0c69bfd2` |
+| Full-release record | Artifact `8347353859`; `sha256:2b7391dd02c20c22d1778749bc493fa0e0ba1729ea25e940dca26c51cba243e8` |
 
-The full-release record reports `success/success/success/success` for Hosting, Functions, rules, and indexes. Component records preserve actor, project, project number, component, workflow, deployed Git SHA, explicit boundary, timestamps, result, target, and rollback guidance.
+The full-release record reports `success/success/success/success` for Hosting, Functions, rules, and indexes. Component records preserve actor, project, project number, component, workflow, deployed Git SHA, explicit boundary, timestamps, result, target, and rollback guidance. The downloadable artifacts expire on 2026-10-13.
 
 ## Omitted artifacts
 
-No repository ZIP, credential, service-account key, secret value, Firebase token, live response payload, or user data is included. GitHub retains commit, pull-request, workflow-log, job, and deployment-record history. The later documentation-only closeout commit is distinct from the production-deployed application commit and does not require deployment.
+No repository ZIP, credential, service-account key, secret value, Firebase token, live response payload, or user data is included. The committed milestone evidence permanently preserves the deployed SHA, workflow run ID, artifact identifiers, SHA-256 digests, and recorded outcomes after the downloadable artifact files expire. The later documentation-only closeout commit is distinct from the production-deployed application commit and does not require deployment.
