@@ -65,6 +65,18 @@ The dedicated runtime identity retains Secret Accessor on both secrets. The lega
 
 The first two were corrected through PRs #4 and #5. The IAM blockers were corrected narrowly without adding permanent credentials. Final focused deployments and full release run `29425624578` succeeded.
 
+## Non-blocking warnings and accepted limitations
+
+- Pinned setup-node and Google authentication actions emitted Node.js 20 action-runtime warnings.
+- Installing pinned Firebase CLI `14.22.0` emitted deprecated transitive-dependency warnings.
+- The production build emitted an approximately 1.4 MB JavaScript chunk warning.
+- The recurring Regional Access Boundary/Gaia warning was non-blocking and needs action only if it becomes operationally disruptive.
+- No GitHub plan upgrade or environment-reviewer gate is currently approved.
+- Cloud Shell remains reserved for exceptional IAM, secret, billing, architecture, or emergency operations.
+- No deliberate live-production rollback exercise was performed; the reviewed rollback procedure remains the accepted control.
+
+The action/toolchain and bundle-size warnings are captured as separate low-priority proposals. They do not weaken or reopen deployment acceptance.
+
 ## Final acceptance
 
 Deployment automation is implemented, deployed, and verified. Production application SHA `5df594d78ece550faec798ad209561dee487918c` is accepted. The later closeout commit changes documentation only, does not change the deployed application revision, and requires no deployment.
