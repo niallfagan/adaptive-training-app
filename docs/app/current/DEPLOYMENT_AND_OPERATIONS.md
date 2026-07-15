@@ -224,7 +224,9 @@ Give the product owner one safe command group at a time. State the expected resu
 
 Production deployments are manual-only GitHub Actions. Focused workflows deploy Hosting, `coachingApi`, Firestore rules, or indexes independently; the full-release workflow sequences the same boundaries with separate jobs and identities. Every run requires the expected full current-main SHA, refuses other refs/events or stale commits, validates before WIF authentication, serializes through `production-deployment`, targets project `adaptive-training-app-48892` explicitly, and records an audit artifact.
 
-Required repository variables are `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_HOSTING_DEPLOYER_SA`, `GCP_FUNCTIONS_DEPLOYER_SA`, `GCP_FIRESTORE_DEPLOYER_SA`, `FUNCTION_REGION`, `FUNCTION_NAME`, and `HOSTING_URL`. One-time setup must create/restrict WIF and the documented identities, grant only boundary-required roles, and confirm the runtime identity can access existing secrets and Firestore. Routine releases then require no Cloud Shell.
+Required repository variables are `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_HOSTING_DEPLOYER_SA`, `GCP_FUNCTIONS_DEPLOYER_SA`, `GCP_FIRESTORE_DEPLOYER_SA`, `FUNCTION_REGION`, `FUNCTION_NAME`, and `HOSTING_URL`. One-time WIF, identity, IAM, repository-variable, runtime-secret-access, and operational acceptance setup is complete. Routine releases require a separate owner-approved dispatch and do not require Cloud Shell.
+
+Production application commit `5df594d78ece550faec798ad209561dee487918c` completed the controlled full release in [run 29425624578](https://github.com/niallfagan/adaptive-training-app/actions/runs/29425624578). All four component results were successful. Later documentation-only closeout commits do not change the deployed application revision and require no deployment.
 
 Rollback is a new deliberate focused dispatch after the desired previously reviewed commit is restored as current main. For a partial full release, inspect the per-boundary results and deliberately roll forward or roll back only boundaries that changed.
 
