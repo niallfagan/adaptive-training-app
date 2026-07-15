@@ -32,6 +32,10 @@ This is the approved next operations workstream, but no GitHub Issue has been cr
 
 The safety boundary excludes arbitrary workflow dispatch, broad Google Cloud administration, production secrets exposed to Codex, permanent Google credentials, and any bypass of the current-main SHA guard. GitHub's audit record must identify the dispatching integration and preserve the owner-approved SHA. Rollback remains a separate deliberate approved dispatch. Other proposed enhancements remain deferred.
 
-## Action-runtime warning maintenance
+## Refresh pinned deployment toolchain runtimes and dependencies
 
-A separate low-priority maintenance change should review the Node.js 20 runtime warnings emitted by the currently pinned setup-node and Google authentication actions, update only to separately reviewed immutable action SHAs, and repeat implementation and deployment acceptance as appropriate. This documentation-only closeout intentionally does not change action pins.
+A separate low-priority maintenance change should review the Node.js 20 runtime warnings emitted by the pinned setup-node and Google authentication actions, plus deprecated transitive-dependency warnings emitted while installing pinned Firebase CLI `14.22.0`. Review official successors, use immutable reviewed action and toolchain pins, and repeat proportionate deployment acceptance. This documentation-only closeout intentionally does not change any action or Firebase CLI pin.
+
+## Investigate frontend production bundle size
+
+The production build emitted a warning for an approximately 1.4 MB JavaScript chunk. A separate low-priority investigation should evaluate safe code splitting and load-performance improvements without sacrificing functionality, coaching quality, or application reliability. This proposal is unrelated to deployment acceptance and no GitHub Issue has been created.
