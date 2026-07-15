@@ -21,3 +21,17 @@ The v1.2 tree contains generated JSON, reconciliation data, application projecti
 ## Technical cleanup candidates
 
 Review, but do not delete without separate authorization: `metadata.json`, incomplete/vestigial `users.json`, duplicate Firebase client configuration, referenced legacy v7 files, and freshness issues in `firebase-blueprint.json`.
+
+## Codex-operated delivery and preview
+
+This is the approved next operations workstream, but no GitHub Issue has been created. Its planned phases are:
+
+1. after explicit product-owner approval, allow Codex to dispatch only allowlisted production workflows from current `main` for the exact approved SHA, then monitor and report the run;
+2. add temporary browser-accessible previews for an exact unpublished branch or pull-request SHA, preferably through a separate Firebase preview project and narrowly scoped identity, with expiration and cleanup; and
+3. add a read-only production-access preflight and automated post-deployment smoke checks.
+
+The safety boundary excludes arbitrary workflow dispatch, broad Google Cloud administration, production secrets exposed to Codex, permanent Google credentials, and any bypass of the current-main SHA guard. GitHub's audit record must identify the dispatching integration and preserve the owner-approved SHA. Rollback remains a separate deliberate approved dispatch. Other proposed enhancements remain deferred.
+
+## Action-runtime warning maintenance
+
+A separate low-priority maintenance change should review the Node.js 20 runtime warnings emitted by the currently pinned setup-node and Google authentication actions, update only to separately reviewed immutable action SHAs, and repeat implementation and deployment acceptance as appropriate. This documentation-only closeout intentionally does not change action pins.
