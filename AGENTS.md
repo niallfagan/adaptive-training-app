@@ -12,6 +12,12 @@
 - Report files changed, checks run, unresolved conflicts, and limitations.
 - Do not silently broaden approved scope. If safety or correctness requires a scope change, explain it and obtain product-owner approval.
 
+## GitHub-connected Codex operating model
+
+Routine Codex repository work should use the installed GitHub-connected cloud/API integration. It should not require a local repository checkout, local Git, GitHub CLI, `gh` authentication, or Cloud Shell. If the GitHub integration is unavailable, report that connector limitation instead of instructing the product owner to create another GitHub credential. Local tooling remains available when the product owner explicitly chooses a local-development task.
+
+Cloud Shell is reserved for exceptional IAM, secret, billing, architecture, or emergency operations and is not the routine repository operating path.
+
 ## Work classification and proportional closeout
 
 Classify each meaningful task before implementation. Recommend reclassification if the scope grows materially, but the product owner approves the change.
