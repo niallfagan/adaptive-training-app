@@ -96,3 +96,11 @@ A task is complete only when approved scope is done and discovered follow-up wor
 ## Production deployment automation
 
 Never dispatch a production workflow from an implementation task. Merge approval and deployment approval are separate. Production workflows must remain manual-only, current-main-SHA guarded, WIF-authenticated, action-SHA pinned, boundary-specific, auditable, and free of permanent Google credentials. See [deployment security](docs/app/current/DEPLOYMENT_SECURITY.md).
+
+## Implementation, deployment, and final closeout timing
+
+Implementation pull requests must include the specifications, security guidance, operating instructions, and other documentation needed for accurate review. When production deployment is required but has not occurred, changelog and milestone language must say `implementation complete; deployment pending` or an equivalent unambiguous status.
+
+Final claims about production state, operational acceptance evidence, deployment artifacts, and milestone completion belong in a separate post-deployment documentation task and pull request after the implementation is merged, deployment is separately approved, and production verification is complete. Deployment failures may be preserved as chronological evidence, but provisional evidence must not be presented as final closeout.
+
+Merge approval, deployment approval, and final closeout are separate gates. A documentation-only post-deployment closeout pull request does not require production deployment.
