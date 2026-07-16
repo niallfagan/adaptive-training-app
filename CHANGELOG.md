@@ -2,7 +2,9 @@
 
 ## 2026-07-16
 
-- Implementation complete; deployment pending separate product-owner approval: tightened workout lifecycle Firestore rules so GPT-created workouts with valid `planVersion` can be cancelled or completed while cancellation remains limited to Planned/In Progress workouts and pending-set skip batches.
+- Closed out the workout-stabilization patch after successful production deployment from main SHA `1fe614e164ed6b99055f4a28a4e053eaff31de24`: Firestore rules deployed successfully through the `firestore:rules` boundary and Hosting deployed successfully to `https://adaptive-training-app-48892.web.app`.
+- Confirmed production acceptance for the root permissions failure: after a full PWA close/reopen, cancelling the previously failing GPT-created workout succeeded without a permissions error, pending sets became Skipped, and the cancelled workout remained available. Mixed Completed/Skipped-set preservation was accepted based on the Firestore emulator regression suite rather than manual production reproduction.
+- Functions and Firestore indexes were intentionally unchanged and not redeployed for this patch because no Functions source-behavior or index change was required.
 - Corrected the shared workout validator `blockLabel` error wording to match the inclusive 32-character contract and added 31/32/33-character regression coverage.
 
 ## 2026-07-15
