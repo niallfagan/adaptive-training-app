@@ -12,7 +12,6 @@ export interface UserProfile {
   timezone: string;
   preferredUnits: 'lb' | 'kg' | 'mixed';
   schemaVersion: string;
-  planVersion?: number;
   createdAt: any; // Firestore Timestamp
   updatedAt: any; // Firestore Timestamp
 }
