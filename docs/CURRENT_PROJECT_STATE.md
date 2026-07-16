@@ -47,4 +47,6 @@ For repository-dependent work read `README.md`, `AGENTS.md`, `docs/START_HERE.md
 
 The manual-only, current-main-SHA-guarded GitHub Actions workflows for Hosting, Functions, Firestore rules, Firestore indexes, and the boundary-separated full release are operationally accepted. Production application commit `5df594d78ece550faec798ad209561dee487918c` is deployed to project `adaptive-training-app-48892`; full release run [29425624578](https://github.com/niallfagan/adaptive-training-app/actions/runs/29425624578) completed all four component jobs successfully.
 
+Owner-approved deployment remains a separate manual GitHub workflow dispatch. The deferred Codex dispatch feasibility investigation created no production capability, service, GitHub App, Auth0 configuration, cloud project, credential, or permission; any future revisit requires then-current capability review and fresh authorization.
+
 The workflows use short-lived Workload Identity Federation and boundary-specific deployment identities. `coachingApi` runs as `coaching-api-runtime@adaptive-training-app-48892.iam.gserviceaccount.com`. No permanent Google credential or `FIREBASE_TOKEN` is used. Merging later documentation-only commits may move repository `main` without changing the production application revision and does not require deployment.
