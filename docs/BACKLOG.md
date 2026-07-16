@@ -22,15 +22,22 @@ The v1.2 tree contains generated JSON, reconciliation data, application projecti
 
 Review, but do not delete without separate authorization: `metadata.json`, incomplete/vestigial `users.json`, duplicate Firebase client configuration, referenced legacy v7 files, and freshness issues in `firebase-blueprint.json`.
 
-## Codex-operated delivery and preview
+## Deferred Codex deployment-dispatch feasibility
 
-This is the approved next operations workstream, but no GitHub Issue has been created. Its planned phases are:
+Phase 1 is deferred and is not the approved next architecture. Read-only discovery confirmed that the installed GitHub integration can inspect repository and Actions information but does not expose the required narrowly constrained production workflow-dispatch capability. A custom control plane involving a narrow MCP/app, OAuth, Cloud Run, Auth0, a dedicated GitHub App, transactional challenges, audit storage, and revocation controls was assessed but not implemented. Controlled surface-feasibility attempts failed closed and did not reach a production workflow dispatch.
 
-1. after explicit product-owner approval, allow Codex to dispatch only allowlisted production workflows from current `main` for the exact approved SHA, then monitor and report the run;
-2. add temporary browser-accessible previews for an exact unpublished branch or pull-request SHA, preferably through a separate Firebase preview project and narrowly scoped identity, with expiration and cleanup; and
-3. add a read-only production-access preflight and automated post-deployment smoke checks.
+The custom approach imposed disproportionate identity, hosting, credential, security, maintenance, testing, and operational burden for the limited convenience gained. Manual GitHub `workflow_dispatch` therefore remains the approved routine deployment method.
 
-The safety boundary excludes arbitrary workflow dispatch, broad Google Cloud administration, production secrets exposed to Codex, permanent Google credentials, and any bypass of the current-main SHA guard. GitHub's audit record must identify the dispatching integration and preserve the owner-approved SHA. Rollback remains a separate deliberate approved dispatch. Other proposed enhancements remain deferred.
+Reconsider only if a native, supportable OpenAI/GitHub action provides narrow dispatch with reliable per-call owner approval; GitHub offers a materially simpler suitable native approval model; deployment frequency makes the manual step meaningfully costly; or the product owner separately reauthorizes a custom service after reviewing its ongoing burden. Any future work must verify then-current capabilities and obtain fresh approval rather than treating the historical custom-service design as committed.
+
+## Temporary unpublished previews and deployment checks
+
+Keep these as separate deferred enhancements, not part of the Phase 1 closeout and not automatically next:
+
+- temporary browser-accessible previews for an exact unpublished branch or pull-request SHA, preferably through a separate preview project and narrow identity with expiration and cleanup; and
+- read-only production preflight plus automated post-deployment smoke checks.
+
+No GitHub Issues have been created. Each enhancement requires a separate product decision, security review, prioritization, and authorization.
 
 ## Refresh pinned deployment toolchain runtimes and dependencies
 

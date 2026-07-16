@@ -2,6 +2,8 @@
 
 ## 2026-07-15
 
+- Closed the Phase 1 Codex deployment-dispatch feasibility investigation as deferred, without implementing or dispatching any production capability; manual GitHub deployment remains authoritative.
+- Recorded narrow revisit criteria, separated preview/preflight/toolchain/bundle proposals, and added governed Codex-to-ChatGPT Library or ZIP handoff rules.
 - Completed and verified the deployment-automation milestone in production for application commit `5df594d78ece550faec798ad209561dee487918c`: Hosting, `coachingApi`, Firestore rules, Firestore indexes, and the controlled full release all succeeded.
 - Recorded the final least-privilege deployment/runtime IAM disposition, successful production checks, safe failed attempts and corrections, and the next approved operations workstream.
 - Clarified that implementation review, deployment approval, and final post-deployment documentation closeout are separate gates.
