@@ -10,7 +10,13 @@ Routine Codex repository work uses the installed GitHub-connected cloud/API inte
 
 Instructions for the product owner must be plain, safe, concise, and copy-paste ready. Separate review from execution, group safe commands, identify the expected result, and stop before deployments, destructive operations, secret changes, or material scope changes unless the product owner explicitly authorizes them. Merge and deployment are separate approved actions.
 
-GitHub is the durable record. Codex tasks and ChatGPT conversations are working environments, not the permanent task list.
+GitHub is authoritative for code, repository documentation, milestone records, backlog and current state, and other durable technical truth. Codex tasks and ChatGPT conversations are working environments, not the permanent task list.
+
+## ChatGPT Library and downloadable handoffs
+
+When ChatGPT Library capability is available, Codex saves its final handoff report and appropriate non-repository evidence there and reports the exact filenames in the closeout. External read-only assessments, redacted browser or configuration test evidence, and temporary review packages are appropriate when they do not belong in GitHub. Do not create Library copies of authoritative GitHub documents merely for handoff; duplicate authorities become stale.
+
+When Library is unavailable, Codex provides downloadable local output files and states the limitation. Multiple deliverables are packaged in one cleanly named ZIP by default. A single file is also zipped when bypassing document-preview behavior materially improves downloading. Files inside ZIPs use clean, stable names without copy-number suffixes where practical. Library and ZIP handoffs must never contain secrets, tokens, credentials, cookies, MFA codes, recovery material, or unredacted sensitive authentication evidence.
 
 ## Work classification and proportional closeout
 
