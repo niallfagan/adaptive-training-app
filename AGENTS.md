@@ -1,5 +1,16 @@
 # Repository instructions for agents
 
+
+## Repository validation setup
+
+- Functions shared sources must be synchronized before direct root TypeScript validation because the root `tsc --noEmit` check includes Functions source files that import generated/copy-synchronized modules under `functions/src/shared/`.
+- `npm run lint` performs this automatically through the root `prelint` script.
+- If direct typechecking or an interrupted validation run reports missing `functions/src/shared/*` modules, run this recovery command from the repository root before retrying:
+
+```bash
+npm --prefix functions run sync:shared
+```
+
 ## Core safety and operating rules
 
 - Never work directly on `main`; use a dedicated branch and draft pull request.
