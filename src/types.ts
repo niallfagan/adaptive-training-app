@@ -12,6 +12,7 @@ export interface UserProfile {
   timezone: string;
   preferredUnits: 'lb' | 'kg' | 'mixed';
   schemaVersion: string;
+  planVersion?: number;
   createdAt: any; // Firestore Timestamp
   updatedAt: any; // Firestore Timestamp
 }
@@ -184,6 +185,7 @@ export interface WorkoutRecord {
   cooldownPlan?: string | null; // read-only workout-level cooldown prescriptions
   source: 'Custom GPT' | 'Manual' | 'Imported' | 'Other';
   schemaVersion: string;
+  planVersion?: number;
   createdAt: any;
   updatedAt: any;
 }

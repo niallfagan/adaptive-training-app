@@ -138,6 +138,62 @@ assert(
 console.log('[PASS] Valid payload maps correctly.');
 
 
+
+const blockLabel31Result = validateWorkoutImportPayloadCore(
+  {
+    ...validPayload,
+    importRequestId: 'validator_block_label_31_001',
+    blocks: [
+      {
+        ...validPayload.blocks[0],
+        blockLabel: 'A'.repeat(31)
+      }
+    ]
+  },
+  catalogue
+);
+assert(blockLabel31Result.valid, '31-character blockLabel should pass.');
+
+const blockLabel32Result = validateWorkoutImportPayloadCore(
+  {
+    ...validPayload,
+    importRequestId: 'validator_block_label_32_001',
+    blocks: [
+      {
+        ...validPayload.blocks[0],
+        blockLabel: 'B'.repeat(32)
+      }
+    ]
+  },
+  catalogue
+);
+assert(blockLabel32Result.valid, '32-character blockLabel should pass.');
+
+const blockLabel33Result = validateWorkoutImportPayloadCore(
+  {
+    ...validPayload,
+    importRequestId: 'validator_block_label_33_001',
+    blocks: [
+      {
+        ...validPayload.blocks[0],
+        blockLabel: 'C'.repeat(33)
+      }
+    ]
+  },
+  catalogue
+);
+assert(!blockLabel33Result.valid, '33-character blockLabel should fail.');
+assert(
+  blockLabel33Result.errors.some(
+    error =>
+      error.path === 'blocks[0].blockLabel' &&
+      error.message.includes('32 characters or fewer')
+  ),
+  '33-character blockLabel error should describe the inclusive 32-character limit.'
+);
+
+console.log('[PASS] blockLabel 31/32/33-character boundary is enforced.');
+
 const missingWarmupResult = validateWorkoutImportPayloadCore(
   {
     ...validPayload,
