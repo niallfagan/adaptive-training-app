@@ -754,6 +754,7 @@ async function runTests() {
     // 16-Cancelled. Change parent to Cancelled
     await updateDoc(mutableWorkoutRef, {
       workoutStatus: "Cancelled",
+      completedAt: null,
       updatedAt: serverTimestamp()
     });
 
@@ -779,14 +780,38 @@ async function runTests() {
       "Child exercise update under Cancelled parent is denied"
     );
 
-    // 16-Completed. Change parent to Completed
-    await updateDoc(mutableWorkoutRef, {
+    // 16-Completed. Use a separate pre-existing In Progress parent and change it to Completed.
+    const completedParentWorkoutId = "workout_completed_parent_blocked";
+    const completedParentWorkoutRef = doc(db, 'users', userId, 'workouts', completedParentWorkoutId);
+    await setDoc(completedParentWorkoutRef, {
+      workoutId: completedParentWorkoutId,
+      workoutName: "Completed Parent Workout",
+      workoutDate: "2026-07-01",
+      workoutType: "Strength",
+      workoutStatus: "In Progress",
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+
+    const completedParentExistingChildId = "ex_EX0001_completed_transition";
+    const completedParentExistingChildRef = doc(db, 'users', userId, 'workouts', completedParentWorkoutId, 'exercises', completedParentExistingChildId);
+    await setDoc(completedParentExistingChildRef, {
+      workoutExerciseId: completedParentExistingChildId,
+      exerciseId: "EX0001",
+      exerciseNameSnapshot: "Completed Parent Existing Ex",
+      exerciseOrder: 0
+    });
+
+    await updateDoc(completedParentWorkoutRef, {
       workoutStatus: "Completed",
+      completedAt: serverTimestamp(),
       updatedAt: serverTimestamp()
     });
 
     const blockedChildId = "ex_EX0003_blocked";
-    const blockedChildRef = doc(db, 'users', userId, 'workouts', mutableWorkoutId, 'exercises', blockedChildId);
+    const blockedChildRef = doc(db, 'users', userId, 'workouts', completedParentWorkoutId, 'exercises', blockedChildId);
 
     // 16c. Child create under Completed parent is denied
     await assertFails(
@@ -801,7 +826,7 @@ async function runTests() {
 
     // 16d. Child update under Completed parent is denied
     await assertFails(
-      updateDoc(transitionChildRef, {
+      updateDoc(completedParentExistingChildRef, {
         exerciseNameSnapshot: "Transition Ex Try Hack Completed"
       }),
       "Child exercise update under Completed parent is denied"
@@ -865,12 +890,29 @@ async function runTests() {
       const workoutRef = doc(db, 'users', userId, 'workouts', id);
       const exerciseRef = doc(db, 'users', userId, 'workouts', id, 'exercises', 'ex_1');
       const seedBatch = writeBatch(db);
-      seedBatch.set(workoutRef, baseWorkout(id, status, planVersion));
+      seedBatch.set(workoutRef, baseWorkout(id, 'Planned', planVersion));
       seedBatch.set(exerciseRef, exercisePayload('ex_1'));
       seedBatch.set(doc(db, 'users', userId, 'workouts', id, 'exercises', 'ex_1', 'sets', 'set_pending'), setPayload('set_pending', 1, 'Pending'));
       seedBatch.set(doc(db, 'users', userId, 'workouts', id, 'exercises', 'ex_1', 'sets', 'set_completed'), setPayload('set_completed', 2, 'Completed'));
       seedBatch.set(doc(db, 'users', userId, 'workouts', id, 'exercises', 'ex_1', 'sets', 'set_skipped'), setPayload('set_skipped', 3, 'Skipped'));
-      await assertSucceeds(seedBatch.commit(), `Seed ${status} workout ${id} with planVersion ${planVersion}`);
+      await assertSucceeds(seedBatch.commit(), `Seed Planned workout ${id} with planVersion ${planVersion}`);
+
+      if (status === 'In Progress' || status === 'Completed') {
+        await assertSucceeds(updateDoc(workoutRef, {
+          workoutStatus: 'In Progress',
+          startedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        }), `Transition seeded workout ${id} to In Progress`);
+      }
+
+      if (status === 'Completed') {
+        await assertSucceeds(updateDoc(workoutRef, {
+          workoutStatus: 'Completed',
+          completedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        }), `Transition seeded workout ${id} to Completed`);
+      }
+
       return workoutRef;
     };
 
