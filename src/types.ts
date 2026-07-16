@@ -184,6 +184,7 @@ export interface WorkoutRecord {
   cooldownPlan?: string | null; // read-only workout-level cooldown prescriptions
   source: 'Custom GPT' | 'Manual' | 'Imported' | 'Other';
   schemaVersion: string;
+  planVersion?: number;
   createdAt: any;
   updatedAt: any;
 }

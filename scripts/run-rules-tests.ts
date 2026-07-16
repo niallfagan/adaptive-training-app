@@ -67,6 +67,13 @@ async function runTests() {
     throw new Error(`Expected ${desc} to fail, but it succeeded.`);
   };
 
+  const assert: (condition: unknown, desc: string) => asserts condition = (condition, desc) => {
+    if (!condition) {
+      throw new Error(desc);
+    }
+    console.log(`   [PASS] ${desc}`);
+  };
+
   let batch = writeBatch(db);
 
   try {
@@ -747,6 +754,7 @@ async function runTests() {
     // 16-Cancelled. Change parent to Cancelled
     await updateDoc(mutableWorkoutRef, {
       workoutStatus: "Cancelled",
+      completedAt: null,
       updatedAt: serverTimestamp()
     });
 
@@ -772,14 +780,38 @@ async function runTests() {
       "Child exercise update under Cancelled parent is denied"
     );
 
-    // 16-Completed. Change parent to Completed
-    await updateDoc(mutableWorkoutRef, {
+    // 16-Completed. Use a separate pre-existing In Progress parent and change it to Completed.
+    const completedParentWorkoutId = "workout_completed_parent_blocked";
+    const completedParentWorkoutRef = doc(db, 'users', userId, 'workouts', completedParentWorkoutId);
+    await setDoc(completedParentWorkoutRef, {
+      workoutId: completedParentWorkoutId,
+      workoutName: "Completed Parent Workout",
+      workoutDate: "2026-07-01",
+      workoutType: "Strength",
+      workoutStatus: "In Progress",
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+
+    const completedParentExistingChildId = "ex_EX0001_completed_transition";
+    const completedParentExistingChildRef = doc(db, 'users', userId, 'workouts', completedParentWorkoutId, 'exercises', completedParentExistingChildId);
+    await setDoc(completedParentExistingChildRef, {
+      workoutExerciseId: completedParentExistingChildId,
+      exerciseId: "EX0001",
+      exerciseNameSnapshot: "Completed Parent Existing Ex",
+      exerciseOrder: 0
+    });
+
+    await updateDoc(completedParentWorkoutRef, {
       workoutStatus: "Completed",
+      completedAt: serverTimestamp(),
       updatedAt: serverTimestamp()
     });
 
     const blockedChildId = "ex_EX0003_blocked";
-    const blockedChildRef = doc(db, 'users', userId, 'workouts', mutableWorkoutId, 'exercises', blockedChildId);
+    const blockedChildRef = doc(db, 'users', userId, 'workouts', completedParentWorkoutId, 'exercises', blockedChildId);
 
     // 16c. Child create under Completed parent is denied
     await assertFails(
@@ -794,16 +826,179 @@ async function runTests() {
 
     // 16d. Child update under Completed parent is denied
     await assertFails(
-      updateDoc(transitionChildRef, {
+      updateDoc(completedParentExistingChildRef, {
         exerciseNameSnapshot: "Transition Ex Try Hack Completed"
       }),
       "Child exercise update under Completed parent is denied"
     );
 
+
     // ----------------------------------------------------
-    // TEST 17: Hash / Idempotency Unit Tests
+    // TEST 17: Workout cancellation and planVersion regression tests
     // ----------------------------------------------------
-    console.log("\n17. Running canonical payload hashing contract tests...");
+    console.log("\n17. Testing workout cancellation, completion, planVersion, and blockLabel boundaries...");
+    await testEnv.clearFirestore();
+
+    const baseWorkout = (id: string, status: string = 'Planned', planVersion: any = 1) => {
+      const data: any = {
+        workoutId: id,
+        workoutName: `Lifecycle ${id}`,
+        workoutDate: '2026-07-16',
+        workoutType: 'Strength',
+        workoutStatus: status,
+        completedAt: null,
+        source: 'Custom GPT',
+        schemaVersion: '3.0',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+
+      if (planVersion !== undefined) {
+        data.planVersion = planVersion;
+      }
+
+      if (status === 'In Progress' || status === 'Completed') {
+        data.startedAt = serverTimestamp();
+      }
+      if (status === 'Completed') {
+        data.completedAt = serverTimestamp();
+      }
+
+      return data;
+    };
+
+    const exercisePayload = (id: string, blockLabel: string = 'A') => ({
+      workoutExerciseId: id,
+      exerciseId: 'EX0001',
+      exerciseNameSnapshot: 'Barbell Bench Press',
+      exerciseOrder: 1,
+      blockLabel,
+      blockType: 'Straight',
+      blockOrder: 1,
+      exerciseOrderInBlock: 1
+    });
+
+    const setPayload = (id: string, setNumber: number, completionStatus: string) => ({
+      setId: id,
+      setNumber,
+      completionStatus,
+      completedAt: completionStatus === 'Completed' ? serverTimestamp() : null,
+      updatedAt: serverTimestamp()
+    });
+
+    const seedWorkoutWithSets = async (id: string, status: string, planVersion: any = 1) => {
+      const workoutRef = doc(db, 'users', userId, 'workouts', id);
+      const exerciseRef = doc(db, 'users', userId, 'workouts', id, 'exercises', 'ex_1');
+      const seedBatch = writeBatch(db);
+      seedBatch.set(workoutRef, baseWorkout(id, 'Planned', planVersion));
+      seedBatch.set(exerciseRef, exercisePayload('ex_1'));
+      seedBatch.set(doc(db, 'users', userId, 'workouts', id, 'exercises', 'ex_1', 'sets', 'set_pending'), setPayload('set_pending', 1, 'Pending'));
+      seedBatch.set(doc(db, 'users', userId, 'workouts', id, 'exercises', 'ex_1', 'sets', 'set_completed'), setPayload('set_completed', 2, 'Completed'));
+      seedBatch.set(doc(db, 'users', userId, 'workouts', id, 'exercises', 'ex_1', 'sets', 'set_skipped'), setPayload('set_skipped', 3, 'Skipped'));
+      await assertSucceeds(seedBatch.commit(), `Seed Planned workout ${id} with planVersion ${planVersion}`);
+
+      if (status === 'In Progress' || status === 'Completed') {
+        await assertSucceeds(updateDoc(workoutRef, {
+          workoutStatus: 'In Progress',
+          startedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        }), `Transition seeded workout ${id} to In Progress`);
+      }
+
+      if (status === 'Completed') {
+        await assertSucceeds(updateDoc(workoutRef, {
+          workoutStatus: 'Completed',
+          completedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        }), `Transition seeded workout ${id} to Completed`);
+      }
+
+      return workoutRef;
+    };
+
+    const cancelWorkoutBatch = async (id: string, actingDb = db, mutateWorkoutFields: Record<string, unknown> = {}) => {
+      const cancelBatch = writeBatch(actingDb);
+      const workoutRef = doc(actingDb, 'users', userId, 'workouts', id);
+      cancelBatch.update(workoutRef, {
+        workoutStatus: 'Cancelled',
+        completedAt: null,
+        updatedAt: serverTimestamp(),
+        ...mutateWorkoutFields
+      });
+      cancelBatch.update(doc(actingDb, 'users', userId, 'workouts', id, 'exercises', 'ex_1', 'sets', 'set_pending'), {
+        completionStatus: 'Skipped',
+        completedAt: null,
+        updatedAt: serverTimestamp()
+      });
+      return cancelBatch.commit();
+    };
+
+    await seedWorkoutWithSets('cancel_planned_plan_v1', 'Planned', 1);
+    await assertSucceeds(cancelWorkoutBatch('cancel_planned_plan_v1'), 'Planned workout with valid planVersion can be cancelled atomically');
+    let cancelledWorkout = await getDoc(doc(db, 'users', userId, 'workouts', 'cancel_planned_plan_v1'));
+    assert(cancelledWorkout.exists(), 'Cancelled workout record should remain present.');
+    assert(cancelledWorkout.data()?.workoutStatus === 'Cancelled', 'Cancelled workout status should be persisted.');
+    assert(cancelledWorkout.data()?.completedAt === null, 'Cancelled workout completedAt should be null.');
+    let pendingSet = await getDoc(doc(db, 'users', userId, 'workouts', 'cancel_planned_plan_v1', 'exercises', 'ex_1', 'sets', 'set_pending'));
+    let completedSet = await getDoc(doc(db, 'users', userId, 'workouts', 'cancel_planned_plan_v1', 'exercises', 'ex_1', 'sets', 'set_completed'));
+    let skippedSet = await getDoc(doc(db, 'users', userId, 'workouts', 'cancel_planned_plan_v1', 'exercises', 'ex_1', 'sets', 'set_skipped'));
+    assert(pendingSet.exists() && completedSet.exists() && skippedSet.exists(), 'Existing set records should remain present after cancellation.');
+    assert(pendingSet.data()?.completionStatus === 'Skipped', 'Pending set should become Skipped.');
+    assert(completedSet.data()?.completionStatus === 'Completed', 'Completed set should remain Completed.');
+    assert(skippedSet.data()?.completionStatus === 'Skipped', 'Already Skipped set should remain Skipped.');
+
+    await seedWorkoutWithSets('cancel_in_progress_plan_v1', 'In Progress', 1);
+    await assertSucceeds(cancelWorkoutBatch('cancel_in_progress_plan_v1'), 'In Progress workout with valid planVersion can be cancelled atomically');
+
+    const unauthorizedCancelDb = testEnv.authenticatedContext('other_user', {
+      email: 'other@example.com',
+      email_verified: true
+    }).firestore();
+    await seedWorkoutWithSets('cancel_unauthorized_plan_v1', 'Planned', 1);
+    await assertFails(cancelWorkoutBatch('cancel_unauthorized_plan_v1', unauthorizedCancelDb), 'Unauthorized user cannot cancel another user workout');
+
+    await seedWorkoutWithSets('cancel_completed_plan_v1', 'Completed', 1);
+    await assertFails(cancelWorkoutBatch('cancel_completed_plan_v1'), 'Completed workout cannot be cancelled or reopened through cancellation');
+
+    await seedWorkoutWithSets('cancel_unrelated_mutation_plan_v1', 'Planned', 1);
+    await assertFails(cancelWorkoutBatch('cancel_unrelated_mutation_plan_v1', db, { workoutName: 'Unauthorized cancellation rename' }), 'Cancellation transition cannot alter unrelated workout fields');
+    let atomicWorkout = await getDoc(doc(db, 'users', userId, 'workouts', 'cancel_unrelated_mutation_plan_v1'));
+    let atomicPendingSet = await getDoc(doc(db, 'users', userId, 'workouts', 'cancel_unrelated_mutation_plan_v1', 'exercises', 'ex_1', 'sets', 'set_pending'));
+    assert(atomicWorkout.data()?.workoutStatus === 'Planned', 'Denied cancellation batch leaves workout unchanged.');
+    assert(atomicPendingSet.data()?.completionStatus === 'Pending', 'Denied cancellation batch leaves child set unchanged.');
+
+    await assertSucceeds(setDoc(doc(db, 'users', userId, 'workouts', 'missing_plan_version'), baseWorkout('missing_plan_version', 'Planned', undefined)), 'Workout without planVersion remains valid for legacy records');
+    for (const [suffix, invalidPlanVersion] of Object.entries({ string: '1', float: 1.5, zero: 0, negative: -1 })) {
+      const invalidWorkout = baseWorkout(`invalid_plan_${suffix}`, 'Planned', invalidPlanVersion);
+      await assertFails(setDoc(doc(db, 'users', userId, 'workouts', `invalid_plan_${suffix}`), invalidWorkout), `Invalid planVersion ${suffix} is rejected`);
+    }
+
+    await seedWorkoutWithSets('complete_plan_v1', 'In Progress', 1);
+    await assertSucceeds(updateDoc(doc(db, 'users', userId, 'workouts', 'complete_plan_v1'), {
+      workoutStatus: 'Completed',
+      completedAt: serverTimestamp(),
+      sessionRPE: 7,
+      howFeltPainIssues: '',
+      workoutNotes: '',
+      updatedAt: serverTimestamp()
+    }), 'Legitimate workout completion is not blocked by planVersion');
+
+    await seedWorkoutWithSets('start_plan_v1', 'Planned', 1);
+    await assertSucceeds(updateDoc(doc(db, 'users', userId, 'workouts', 'start_plan_v1'), {
+      workoutStatus: 'In Progress',
+      startedAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    }), 'Existing start workout transition remains valid with planVersion');
+
+    await seedWorkoutWithSets('block_label_rules', 'Planned', 1);
+    await assertSucceeds(setDoc(doc(db, 'users', userId, 'workouts', 'block_label_rules', 'exercises', 'label_31'), exercisePayload('label_31', 'A'.repeat(31))), 'Firestore accepts 31-character blockLabel');
+    await assertSucceeds(setDoc(doc(db, 'users', userId, 'workouts', 'block_label_rules', 'exercises', 'label_32'), exercisePayload('label_32', 'B'.repeat(32))), 'Firestore accepts 32-character blockLabel');
+    await assertFails(setDoc(doc(db, 'users', userId, 'workouts', 'block_label_rules', 'exercises', 'label_33'), exercisePayload('label_33', 'C'.repeat(33))), 'Firestore rejects 33-character blockLabel');
+
+    // ----------------------------------------------------
+    // TEST 18: Hash / Idempotency Unit Tests
+    // ----------------------------------------------------
+    console.log("\n18. Running canonical payload hashing contract tests...");
 
     const basePayload: ImportWorkoutPayload = {
       importRequestId: "req_123",

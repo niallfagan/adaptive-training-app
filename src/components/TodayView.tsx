@@ -536,6 +536,15 @@ export default function TodayView() {
     if (w.coachSummary !== undefined && w.coachSummary !== null) {
       payload.coachSummary = w.coachSummary;
     }
+    if (w.warmupPlan !== undefined && w.warmupPlan !== null) {
+      payload.warmupPlan = w.warmupPlan;
+    }
+    if (w.cooldownPlan !== undefined && w.cooldownPlan !== null) {
+      payload.cooldownPlan = w.cooldownPlan;
+    }
+    if (w.planVersion !== undefined && w.planVersion !== null) {
+      payload.planVersion = w.planVersion;
+    }
 
     return payload;
   };

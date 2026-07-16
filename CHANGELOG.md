@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-07-16
+
+- Implementation complete; deployment pending separate product-owner approval: tightened workout lifecycle Firestore rules so GPT-created workouts with valid `planVersion` can be cancelled or completed while cancellation remains limited to Planned/In Progress workouts and pending-set skip batches.
+- Corrected the shared workout validator `blockLabel` error wording to match the inclusive 32-character contract and added 31/32/33-character regression coverage.
+
 ## 2026-07-15
 
 - Closed the Phase 1 Codex deployment-dispatch feasibility investigation as deferred, without implementing or dispatching any production capability; manual GitHub deployment remains authoritative.

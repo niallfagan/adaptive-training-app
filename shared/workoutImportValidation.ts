@@ -232,7 +232,7 @@ const allowedBlockKeys = [
         errors.push({
           path: `${blockPath}.blockLabel`,
           value: block.blockLabel,
-          message: 'blockLabel must be a string under 32 characters.'
+          message: 'blockLabel must be a string of 32 characters or fewer.'
         });
       }
     }
