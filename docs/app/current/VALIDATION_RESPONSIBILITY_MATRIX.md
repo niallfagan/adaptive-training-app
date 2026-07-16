@@ -10,7 +10,7 @@ Only high-risk rules are listed. “Final runtime authority” identifies the la
 | Location/equipment feasibility | GPT-002 + live context | Must check before write | Does not prove feasibility | Snapshots location; does not load `requiredEquipmentIds` for full enforcement | Validates stored equipment field shapes | Displays location/prescription | GPT pre-write; enforcement gap remains |
 | Workout status | Lifecycle | Create/revise Planned only | Separate routes | Enforces create/revision boundary | Enforces client transitions/shapes | Exposes appropriate controls | Backend + deployed rules |
 | `planVersion` | Revision contract | Refreshes and submits expected value | Revision envelope | Exact transactional compare/increment | Stores allowed shape | Displays/refreshes indirectly | Backend transaction |
-| `blockLabel` | GPT-002/shared validator | Max 32 | Schema bound | Rejects length >32; message wording is inaccurate | Stores allowed field shape | Renders label | Backend validator |
+| `blockLabel` | GPT-002/shared validator | Max 32 | Schema bound | Rejects length >32 with inclusive 32-character wording | Stores allowed field shape | Renders label | Backend validator |
 | Coach summary/warm-up/cooldown | GPT-002 | Required non-empty current payload | Required by current schema | Required non-empty, bounded | Stores permitted shape | Renders workout-level text | Backend for Actions |
 | Load tuple | GPT-002 | Chooses coherent value/unit/type | Carries tuple | Validates types/ranges/allowed semantics | Validates stored shape | Formats target/actual load | Backend; frontend presentation |
 | Per-hand display | GPT-002 + formatter | Stores per-hand value | Carries `Per Hand` | Preserves tuple | Stores tuple | Renders `/hand` | Frontend display |

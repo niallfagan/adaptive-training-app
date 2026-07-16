@@ -1,13 +1,13 @@
 # Strength AI current project state
 
 **Status: Current — Reference**  
-**Last updated: 2026-07-15**
+**Last updated: 2026-07-16**
 
 ## Purpose and authority
 
 Strength AI, also called the Adaptive Training System, is a private adaptive strength-training application and coaching system in `niallfagan/adaptive-training-app`. GitHub is the durable source of truth for implementation, current documentation, GPT source documents, catalog artifacts, milestone history, and tracked follow-up work. Read GitHub directly for current branches, pull requests, and commits; do not copy transient task state here.
 
-The previously verified implementation baseline for this documentation milestone is `03cffe3af397ea5103ebe35b8422540d1b969b28`. Current executable behavior and deployment state must still be verified before consequential work.
+The currently verified production application baseline for the workout-stabilization patch is main SHA `1fe614e164ed6b99055f4a28a4e053eaff31de24`. Current executable behavior and deployment state must still be verified before consequential work.
 
 ## Current system
 
@@ -39,14 +39,14 @@ Catalog v1.1 and v1.2 migrations are recorded complete. Current known decisions 
 
 Current app, catalog, and GPT documents are separate. Executable authority, current guidance, deployment artifacts, historical evidence, archive, and backlog have distinct roles. New milestones use commits, pull requests, tags/releases where appropriate, concise closeout records, acceptance evidence, and artifact manifests—not repository ZIPs as the permanent record.
 
-Deferred work includes multi-user architecture, separation of universal doctrine from athlete-specific policy/runtime state, migration of reviewed follow-ups into GitHub Issues after this documentation PR, catalog input provenance, the verified `blockLabel` wording correction, and technical cleanup candidates such as `metadata.json`, `users.json`, duplicate Firebase client configuration, legacy v7 files, and `firebase-blueprint.json` authority/freshness.
+Deferred work includes multi-user architecture, separation of universal doctrine from athlete-specific policy/runtime state, migration of reviewed follow-ups into GitHub Issues after this documentation PR, catalog input provenance, and technical cleanup candidates such as `metadata.json`, `users.json`, duplicate Firebase client configuration, legacy v7 files, and `firebase-blueprint.json` authority/freshness.
 
 For repository-dependent work read `README.md`, `AGENTS.md`, `docs/START_HERE.md`, this file, `docs/DOCUMENTATION_AUTHORITY.md`, then relevant current subsystem documentation. Use milestone/archive records only for historical questions. Update this file only when architecture, deployment assumptions, GPT/catalog baselines, governance, or major limitations materially change.
 
 ## Deployment automation baseline
 
-The manual-only, current-main-SHA-guarded GitHub Actions workflows for Hosting, Functions, Firestore rules, Firestore indexes, and the boundary-separated full release are operationally accepted. Production application commit `5df594d78ece550faec798ad209561dee487918c` is deployed to project `adaptive-training-app-48892`; full release run [29425624578](https://github.com/niallfagan/adaptive-training-app/actions/runs/29425624578) completed all four component jobs successfully.
+The manual-only, current-main-SHA-guarded GitHub Actions workflows for Hosting, Functions, Firestore rules, Firestore indexes, and the boundary-separated full release are operationally accepted. Production application commit `1fe614e164ed6b99055f4a28a4e053eaff31de24` is deployed for Hosting and Firestore rules in project `adaptive-training-app-48892`. The workout-stabilization patch deployed Firestore rules through the `firestore:rules` boundary from 2026-07-16T19:38:08Z to 2026-07-16T19:39:21Z, and deployed Hosting to `https://adaptive-training-app-48892.web.app` from 2026-07-16T19:43:50Z to 2026-07-16T19:44:56Z. Functions and Firestore indexes remain on their prior accepted deployments because this patch required no Functions source-behavior or index change.
 
 Owner-approved deployment remains a separate manual GitHub workflow dispatch. The deferred Codex dispatch feasibility investigation created no production capability, service, GitHub App, Auth0 configuration, cloud project, credential, or permission; any future revisit requires then-current capability review and fresh authorization.
 
-The workflows use short-lived Workload Identity Federation and boundary-specific deployment identities. `coachingApi` runs as `coaching-api-runtime@adaptive-training-app-48892.iam.gserviceaccount.com`. No permanent Google credential or `FIREBASE_TOKEN` is used. Merging later documentation-only commits may move repository `main` without changing the production application revision and does not require deployment.
+The workflows use short-lived Workload Identity Federation and boundary-specific deployment identities. `coachingApi` runs as `coaching-api-runtime@adaptive-training-app-48892.iam.gserviceaccount.com`. No permanent Google credential or `FIREBASE_TOKEN` is used. Merging later documentation-only commits may move repository `main` without changing the production application revision and does not require deployment. The workout-stabilization production acceptance confirmed cancellation of a previously failing GPT-created workout; mixed Completed/Skipped-set preservation was accepted from Firestore emulator regression coverage rather than manual production reproduction.
