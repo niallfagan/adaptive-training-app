@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-07-16 — Remove obsolete development UI; synchronize shared sources before lint
+
+- Removed obsolete owner-only development surfaces for raw structured-workout JSON import, Milestone 6 workout fixture seeding, and Milestone 9 workout-screen diagnostics while preserving the Settings Delete Test Workout admin tool and Training Locations placement.
+- Added the root `prelint` hook so `npm run lint` synchronizes Functions shared sources before TypeScript validation.
+- Implementation complete; deployment pending.
+
+
 ## 2026-07-16
 
 - Closed out the workout-stabilization patch after successful production deployment from main SHA `1fe614e164ed6b99055f4a28a4e053eaff31de24`: Firestore rules deployed successfully through the `firestore:rules` boundary and Hosting deployed successfully to `https://adaptive-training-app-48892.web.app`.

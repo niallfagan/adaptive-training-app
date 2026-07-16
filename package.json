@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
+    "prelint": "npm --prefix functions run sync:shared",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
