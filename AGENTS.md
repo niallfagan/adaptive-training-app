@@ -18,6 +18,12 @@ Routine Codex repository work should use the installed GitHub-connected cloud/AP
 
 Cloud Shell is reserved for exceptional IAM, secret, billing, architecture, or emergency operations and is not the routine repository operating path.
 
+## Codex-to-ChatGPT handoff
+
+GitHub remains authoritative for code, repository documentation, milestone records, backlog/current state, and durable technical truth. When ChatGPT Library is available, Codex should save its final handoff report and any non-repository evidence package there at task closeout and report the exact Library filenames. Suitable material includes external read-only assessments, redacted browser or configuration test evidence, and temporary review packages that do not belong in the repository. Do not duplicate authoritative GitHub documents in Library.
+
+If Library is unavailable, produce downloadable local output files and state that limitation. Package multiple files in one ZIP by default; also ZIP a single file when that materially improves downloading by bypassing document preview. Use clean, stable filenames without copy-number suffixes where practical. Never include secrets, tokens, credentials, cookies, MFA codes, recovery material, or unredacted sensitive authentication evidence in Library or ZIP handoffs.
+
 ## Work classification and proportional closeout
 
 Classify each meaningful task before implementation. Recommend reclassification if the scope grows materially, but the product owner approves the change.
