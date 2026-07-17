@@ -4,7 +4,8 @@
 
 - Removed obsolete owner-only development surfaces for raw structured-workout JSON import, Milestone 6 workout fixture seeding, and Milestone 9 workout-screen diagnostics while preserving the Settings Delete Test Workout admin tool and Training Locations placement.
 - Added the root `prelint` hook so `npm run lint` synchronizes Functions shared sources before TypeScript validation.
-- Implementation complete; deployment pending.
+- Hosting deployment completed successfully for deployed Git SHA `2809579102649503193198bda8d86a38042f84a8` through boundary `hosting:adaptive-training-app-48892` to `https://adaptive-training-app-48892.web.app` from 2026-07-16T21:18:03Z to 2026-07-16T21:19:24Z. Product-owner production acceptance passed after a full app reopen/refresh: Training Locations and Delete Test Workout remain present, and Structured Workout Import, the Milestone 6 seeding fixture, and Milestone 9 diagnostics are absent.
+- Cloud Functions, Firestore rules, and Firestore indexes were intentionally not redeployed for this patch because the approved production change was Hosting-only and required no Functions, rules, index, catalog, or production-data change.
 
 
 ## 2026-07-16

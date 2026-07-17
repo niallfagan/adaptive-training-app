@@ -226,7 +226,7 @@ Production deployments are manual-only GitHub Actions. Focused workflows deploy 
 
 Required repository variables are `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_HOSTING_DEPLOYER_SA`, `GCP_FUNCTIONS_DEPLOYER_SA`, `GCP_FIRESTORE_DEPLOYER_SA`, `FUNCTION_REGION`, `FUNCTION_NAME`, and `HOSTING_URL`. One-time WIF, identity, IAM, repository-variable, runtime-secret-access, and operational acceptance setup is complete. Routine releases require a separate owner-approved dispatch and do not require Cloud Shell.
 
-Production application commit `5df594d78ece550faec798ad209561dee487918c` completed the controlled full release in [run 29425624578](https://github.com/niallfagan/adaptive-training-app/actions/runs/29425624578). All four component results were successful. Later documentation-only closeout commits do not change the deployed application revision and require no deployment.
+Production application commit `5df594d78ece550faec798ad209561dee487918c` completed the controlled full release in [run 29425624578](https://github.com/niallfagan/adaptive-training-app/actions/runs/29425624578). All four component results were successful. A later Hosting-only deployment verified main SHA `2809579102649503193198bda8d86a38042f84a8` at `https://adaptive-training-app-48892.web.app`; it did not redeploy Cloud Functions, Firestore rules, or Firestore indexes. Later documentation-only closeout commits do not change the deployed application revision and require no deployment.
 
 Rollback is a new deliberate focused dispatch after the desired previously reviewed commit is restored as current main. For a partial full release, inspect the per-boundary results and deliberately roll forward or roll back only boundaries that changed.
 
