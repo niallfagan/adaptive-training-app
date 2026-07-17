@@ -7,7 +7,7 @@
 
 Strength AI, also called the Adaptive Training System, is a private adaptive strength-training application and coaching system in `niallfagan/adaptive-training-app`. GitHub is the durable source of truth for implementation, current documentation, GPT source documents, catalog artifacts, milestone history, and tracked follow-up work. Read GitHub directly for current branches, pull requests, and commits; do not copy transient task state here.
 
-The currently verified production application baseline for the workout-stabilization patch is main SHA `1fe614e164ed6b99055f4a28a4e053eaff31de24`. Current executable behavior and deployment state must still be verified before consequential work.
+The currently verified Firebase Hosting production application baseline is main SHA `2809579102649503193198bda8d86a38042f84a8`, deployed to `https://adaptive-training-app-48892.web.app` for the obsolete-development-UI removal patch. Firestore rules remain verified at workout-stabilization SHA `1fe614e164ed6b99055f4a28a4e053eaff31de24`, while Cloud Functions and Firestore indexes remain on their prior accepted deployments. Current executable behavior and deployment state must still be verified before consequential work.
 
 ## Current system
 
@@ -45,7 +45,9 @@ For repository-dependent work read `README.md`, `AGENTS.md`, `docs/START_HERE.md
 
 ## Deployment automation baseline
 
-The manual-only, current-main-SHA-guarded GitHub Actions workflows for Hosting, Functions, Firestore rules, Firestore indexes, and the boundary-separated full release are operationally accepted. Production application commit `1fe614e164ed6b99055f4a28a4e053eaff31de24` is deployed for Hosting and Firestore rules in project `adaptive-training-app-48892`. The workout-stabilization patch deployed Firestore rules through the `firestore:rules` boundary from 2026-07-16T19:38:08Z to 2026-07-16T19:39:21Z, and deployed Hosting to `https://adaptive-training-app-48892.web.app` from 2026-07-16T19:43:50Z to 2026-07-16T19:44:56Z. Functions and Firestore indexes remain on their prior accepted deployments because this patch required no Functions source-behavior or index change.
+The manual-only, current-main-SHA-guarded GitHub Actions workflows for Hosting, Functions, Firestore rules, Firestore indexes, and the boundary-separated full release are operationally accepted. Hosting currently serves main SHA `2809579102649503193198bda8d86a38042f84a8` in project `adaptive-training-app-48892`; the Hosting-only deployment ran through boundary `hosting:adaptive-training-app-48892` from 2026-07-16T21:18:03Z to 2026-07-16T21:19:24Z and completed successfully. Product-owner production acceptance passed after a full app reopen/refresh: Training Locations remained present in Settings, Delete Test Workout remained available under Developer & Admin Tools, and Structured Workout Import, the Milestone 6 seeding fixture, and Milestone 9 workout-screen diagnostics were absent.
+
+Firestore rules remain verified at workout-stabilization SHA `1fe614e164ed6b99055f4a28a4e053eaff31de24`, deployed through the `firestore:rules` boundary from 2026-07-16T19:38:08Z to 2026-07-16T19:39:21Z. Cloud Functions and Firestore indexes remain on their prior accepted deployments. The obsolete-development-UI patch intentionally did not redeploy Cloud Functions, Firestore rules, or Firestore indexes because it required no Functions source-behavior, rules, or index change.
 
 Owner-approved deployment remains a separate manual GitHub workflow dispatch. The deferred Codex dispatch feasibility investigation created no production capability, service, GitHub App, Auth0 configuration, cloud project, credential, or permission; any future revisit requires then-current capability review and fresh authorization.
 
