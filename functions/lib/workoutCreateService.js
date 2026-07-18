@@ -125,7 +125,7 @@ class WorkoutCreateService {
                 warmupPlan: normalizeString(payload.warmupPlan),
                 cooldownPlan: normalizeString(payload.cooldownPlan),
                 source: normalizeSource(payload.source),
-                schemaVersion: '3.0',
+                schemaVersion: '4.0',
                 createdAt: firestore_1.FieldValue.serverTimestamp(),
                 updatedAt: firestore_1.FieldValue.serverTimestamp()
             });
@@ -152,8 +152,10 @@ class WorkoutCreateService {
                     targetLoadUnit: exercise.targetLoadUnit ?? null,
                     targetLoadType: exercise.targetLoadType ?? null,
                     targetRPE: exercise.targetRPE ?? null,
-                    displayedTechniqueCue: exercise.displayedTechniqueCue ?? null,
-                    sessionCoaching: exercise.sessionCoaching ?? null,
+                    coachingCues: exercise.coachingCues ?? '',
+                    exerciseNotes: exercise.exerciseNotes ?? '',
+                    protocol: exercise.protocol ?? null,
+                    setMethod: exercise.setMethod ?? null,
                     blockLabel: exercise.blockLabel ?? null,
                     blockType: exercise.blockType ?? null,
                     blockOrder: exercise.blockOrder ?? null,
@@ -161,7 +163,6 @@ class WorkoutCreateService {
                     nextSessionAdjustment: exercise.nextSessionAdjustment ?? null,
                     substitutedFromExerciseId: exercise.substitutedFromExerciseId ?? null,
                     substitutionReason: exercise.substitutionReason ?? null,
-                    legacyCoachNotes: exercise.legacyCoachNotes ?? null
                 });
                 for (const set of exercise.sets ?? []) {
                     const setId = `set_${set.setNumber}`;
@@ -178,8 +179,6 @@ class WorkoutCreateService {
                         actualDurationSec: set.actualDurationSec ?? null,
                         actualRPE: set.actualRPE ?? null,
                         completionStatus: set.completionStatus || 'Pending',
-                        substitutionNotes: set.substitutionNotes ?? '',
-                        notes: set.notes ?? '',
                         completedAt: null,
                         updatedAt: firestore_1.FieldValue.serverTimestamp()
                     });

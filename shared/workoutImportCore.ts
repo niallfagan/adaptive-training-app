@@ -8,7 +8,8 @@ export type ImportWorkoutType =
 export type ImportBlockType =
   | 'Straight'
   | 'Superset'
-  | 'Circuit';
+  | 'Circuit'
+  | 'Complex';
 
 export type ImportCompletionStatus =
   | 'Pending'
@@ -21,6 +22,93 @@ export type ImportSource =
   | 'Imported'
   | 'Other';
 
+
+export type ClockOwnerProtocolType =
+  | 'RepeatingInterval'
+  | 'WorkRecovery'
+  | 'AMRAP'
+  | 'ForTime';
+
+export type WorkoutProtocolType =
+  | ClockOwnerProtocolType
+  | 'FixedRounds'
+  | 'Ladder'
+  | 'Chipper';
+
+export interface ProtocolUnit {
+  unitId: string;
+  order: number;
+  exerciseRef: string;
+  prescription: string;
+  reps?: string | null;
+  durationSec?: number | null;
+}
+
+export interface ProtocolSegment {
+  segmentId: string;
+  order: number;
+  segmentType: 'Work' | 'Recovery' | 'Round' | 'Movement';
+  durationSec?: number | null;
+  target?: string | null;
+  unitRefs?: string[];
+}
+
+export type WorkoutProtocol =
+  | {
+      type: 'RepeatingInterval';
+      intervalCount: number;
+      intervalDurationSec: number;
+      units: ProtocolUnit[];
+    }
+  | {
+      type: 'WorkRecovery';
+      rounds: number;
+      workDurationSec: number;
+      recoveryDurationSec: number;
+      units: ProtocolUnit[];
+      segments: ProtocolSegment[];
+    }
+  | {
+      type: 'AMRAP';
+      durationSec: number;
+      units: ProtocolUnit[];
+    }
+  | {
+      type: 'ForTime';
+      target: string;
+      timeCapSec?: number | null;
+      units: ProtocolUnit[];
+    }
+  | {
+      type: 'FixedRounds';
+      rounds: number;
+      units: ProtocolUnit[];
+    }
+  | {
+      type: 'Ladder';
+      rounds: number;
+      progression: string;
+      units: ProtocolUnit[];
+    }
+  | {
+      type: 'Chipper';
+      units: ProtocolUnit[];
+    };
+
+export type WorkoutSetMethod =
+  | {
+      type: 'Cluster';
+      clusters: number;
+      repsPerCluster: number;
+      intraClusterRestSec: number;
+    }
+  | {
+      type: 'RestPause';
+      activationReps: string;
+      miniSets: number;
+      restPauseRestSec: number;
+    };
+
 export interface ImportSetPayload {
   setNumber: number;
   completionStatus: ImportCompletionStatus;
@@ -30,8 +118,6 @@ export interface ImportSetPayload {
   actualReps: number | null;
   actualDurationSec: number | null;
   actualRPE: number | null;
-  substitutionNotes?: string;
-  notes?: string;
 }
 
 export interface ImportExercisePayload {
@@ -49,8 +135,8 @@ export interface ImportExercisePayload {
   targetLoadUnit?: string | null;
   targetLoadType?: string | null;
   targetRPE?: number | null;
-  displayedTechniqueCue?: string | null;
-  sessionCoaching?: string | null;
+  coachingCues?: string | null;
+  exerciseNotes?: string | null;
   blockLabel?: string | null;
   blockType?: ImportBlockType | null;
   blockOrder?: number | null;
@@ -58,7 +144,8 @@ export interface ImportExercisePayload {
   nextSessionAdjustment?: string | null;
   substitutedFromExerciseId?: string | null;
   substitutionReason?: string | null;
-  legacyCoachNotes?: string | null;
+  protocol?: WorkoutProtocol | null;
+  setMethod?: WorkoutSetMethod | null;
   sets: ImportSetPayload[];
 }
 
@@ -206,8 +293,9 @@ export function sanitizeAndSerializePayload(
         targetRPE: number | null;
         recommendedRestSec: number | null;
         restAfterExerciseSec: number | null;
-        displayedTechniqueCue: string | null;
-        sessionCoaching: string | null;
+        coachingCues: string | null;
+        protocol: WorkoutProtocol | null;
+        setMethod: WorkoutSetMethod | null;
       }>;
     }
   >();
@@ -257,10 +345,9 @@ export function sanitizeAndSerializePayload(
       restAfterExerciseSec: normalizeNumber(
         exercise.restAfterExerciseSec
       ),
-      displayedTechniqueCue: normalizeString(
-        exercise.displayedTechniqueCue
-      ),
-      sessionCoaching: normalizeString(exercise.sessionCoaching)
+      coachingCues: normalizeString(exercise.coachingCues),
+      protocol: exercise.protocol ?? null,
+      setMethod: exercise.setMethod ?? null
     });
   }
 

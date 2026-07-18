@@ -52,3 +52,8 @@ Firestore rules remain verified at workout-stabilization SHA `1fe614e164ed6b9905
 Owner-approved deployment remains a separate manual GitHub workflow dispatch. The deferred Codex dispatch feasibility investigation created no production capability, service, GitHub App, Auth0 configuration, cloud project, credential, or permission; any future revisit requires then-current capability review and fresh authorization.
 
 The workflows use short-lived Workload Identity Federation and boundary-specific deployment identities. `coachingApi` runs as `coaching-api-runtime@adaptive-training-app-48892.iam.gserviceaccount.com`. No permanent Google credential or `FIREBASE_TOKEN` is used. Merging later documentation-only commits may move repository `main` without changing the production application revision and does not require deployment. The workout-stabilization production acceptance confirmed cancellation of a previously failing GPT-created workout; mixed Completed/Skipped-set preservation was accepted from Firestore emulator regression coverage rather than manual production reproduction.
+
+
+## Issue #9 implementation status
+
+Issue #9 schema-4.0 implementation is complete in the implementation branch; deployment, live Custom GPT configuration, and post-deployment operational closeout remain pending. No production state has changed from this implementation task.

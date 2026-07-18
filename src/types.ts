@@ -195,6 +195,93 @@ export enum BlockType {
   Circuit = 'Circuit'
 }
 
+
+export type ClockOwnerProtocolType =
+  | 'RepeatingInterval'
+  | 'WorkRecovery'
+  | 'AMRAP'
+  | 'ForTime';
+
+export type WorkoutProtocolType =
+  | ClockOwnerProtocolType
+  | 'FixedRounds'
+  | 'Ladder'
+  | 'Chipper';
+
+export interface ProtocolUnit {
+  unitId: string;
+  order: number;
+  exerciseRef: string;
+  prescription: string;
+  reps?: string | null;
+  durationSec?: number | null;
+}
+
+export interface ProtocolSegment {
+  segmentId: string;
+  order: number;
+  segmentType: 'Work' | 'Recovery' | 'Round' | 'Movement';
+  durationSec?: number | null;
+  target?: string | null;
+  unitRefs?: string[];
+}
+
+export type WorkoutProtocol =
+  | {
+      type: 'RepeatingInterval';
+      intervalCount: number;
+      intervalDurationSec: number;
+      units: ProtocolUnit[];
+    }
+  | {
+      type: 'WorkRecovery';
+      rounds: number;
+      workDurationSec: number;
+      recoveryDurationSec: number;
+      units: ProtocolUnit[];
+      segments: ProtocolSegment[];
+    }
+  | {
+      type: 'AMRAP';
+      durationSec: number;
+      units: ProtocolUnit[];
+    }
+  | {
+      type: 'ForTime';
+      target: string;
+      timeCapSec?: number | null;
+      units: ProtocolUnit[];
+    }
+  | {
+      type: 'FixedRounds';
+      rounds: number;
+      units: ProtocolUnit[];
+    }
+  | {
+      type: 'Ladder';
+      rounds: number;
+      progression: string;
+      units: ProtocolUnit[];
+    }
+  | {
+      type: 'Chipper';
+      units: ProtocolUnit[];
+    };
+
+export type WorkoutSetMethod =
+  | {
+      type: 'Cluster';
+      clusters: number;
+      repsPerCluster: number;
+      intraClusterRestSec: number;
+    }
+  | {
+      type: 'RestPause';
+      activationReps: string;
+      miniSets: number;
+      restPauseRestSec: number;
+    };
+
 export interface WorkoutExercise {
   workoutExerciseId: string; // Document ID
   exerciseId: string; // references canonical EXxxxx ID
@@ -215,9 +302,10 @@ export interface WorkoutExercise {
   targetRPE: number | null;
 
   // Structured coaching guidance
-  displayedTechniqueCue: string; // single concise cue visible by default
-  sessionCoaching?: string; // effort targets, tempo, pauses for today
-  legacyCoachNotes?: string; // migration placeholder only
+  coachingCues: string; // GPT-authored technique and execution cues, read-only in UI
+  exerciseNotes: string; // user-authored notes, editable only while In Progress
+  protocol?: WorkoutProtocol | null;
+  setMethod?: WorkoutSetMethod | null;
 
   // Grouping metadata
   blockLabel: string; // e.g. "A", "B", "C"
@@ -250,8 +338,10 @@ export interface SetLog {
   actualRPE: number | null;
 
   completionStatus: CompletionStatus;
-  substitutionNotes: string;
-  notes: string;
+  /** Retired schema-3 fields: ignored by schema-4 write paths/UI. */
+  substitutionNotes?: string;
+  notes?: string;
+
   completedAt: any | null;
   updatedAt: any;
 }

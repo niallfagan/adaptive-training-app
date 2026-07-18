@@ -245,7 +245,7 @@ service cloud.firestore {
 
     function isValidWorkoutExercise(data) {
       return data.keys().hasAll(['workoutExerciseId', 'exerciseId', 'exerciseNameSnapshot', 'exerciseOrder']) &&
-             data.keys().hasOnly(['workoutExerciseId', 'exerciseId', 'exerciseNameSnapshot', 'exerciseOrder', 'targetSets', 'targetReps', 'targetDurationSec', 'recommendedRestSec', 'restBetweenExercisesSec', 'restBetweenRoundsSec', 'restAfterExerciseSec', 'targetLoadValue', 'targetLoadUnit', 'targetLoadType', 'targetRPE', 'displayedTechniqueCue', 'sessionCoaching', 'blockLabel', 'blockType', 'blockOrder', 'exerciseOrderInBlock', 'nextSessionAdjustment', 'substitutedFromExerciseId', 'substitutionReason', 'legacyCoachNotes']) &&
+             data.keys().hasOnly(['workoutExerciseId', 'exerciseId', 'exerciseNameSnapshot', 'exerciseOrder', 'targetSets', 'targetReps', 'targetDurationSec', 'recommendedRestSec', 'restBetweenExercisesSec', 'restBetweenRoundsSec', 'restAfterExerciseSec', 'targetLoadValue', 'targetLoadUnit', 'targetLoadType', 'targetRPE', 'coachingCues', 'exerciseNotes', 'protocol', 'setMethod', 'blockLabel', 'blockType', 'blockOrder', 'exerciseOrderInBlock', 'nextSessionAdjustment', 'substitutedFromExerciseId', 'substitutionReason', ]) &&
              data.workoutExerciseId is string && data.workoutExerciseId.size() <= 128 &&
              data.exerciseId is string && data.exerciseId.size() <= 128 &&
              data.exerciseNameSnapshot is string && data.exerciseNameSnapshot.size() <= 256 &&
@@ -261,21 +261,22 @@ service cloud.firestore {
              (!('targetLoadUnit' in data) || (data.targetLoadUnit == null || (data.targetLoadUnit is string && data.targetLoadUnit.size() <= 32))) &&
              (!('targetLoadType' in data) || (data.targetLoadType == null || (data.targetLoadType is string && data.targetLoadType.size() <= 128))) &&
              (!('targetRPE' in data) || (data.targetRPE == null || (data.targetRPE is number && data.targetRPE >= 1.0 && data.targetRPE <= 10.0))) &&
-             (!('displayedTechniqueCue' in data) || (data.displayedTechniqueCue == null || (data.displayedTechniqueCue is string && data.displayedTechniqueCue.size() <= 1024))) &&
-             (!('sessionCoaching' in data) || (data.sessionCoaching == null || (data.sessionCoaching is string && data.sessionCoaching.size() <= 4096))) &&
+             (!('coachingCues' in data) || (data.coachingCues == null || (data.coachingCues is string && data.coachingCues.size() > 0 && data.coachingCues.size() <= 4096))) &&
+             (!('exerciseNotes' in data) || (data.exerciseNotes == null || (data.exerciseNotes is string && data.exerciseNotes.size() <= 4096))) &&
+             (!('protocol' in data) || (data.protocol == null || data.protocol is map)) &&
+             (!('setMethod' in data) || (data.setMethod == null || data.setMethod is map)) &&
              (!('blockLabel' in data) || (data.blockLabel == null || (data.blockLabel is string && data.blockLabel.size() <= 32))) &&
-             (!('blockType' in data) || (data.blockType == null || (data.blockType is string && (data.blockType == 'Straight' || data.blockType == 'Superset' || data.blockType == 'Circuit')))) &&
+             (!('blockType' in data) || (data.blockType == null || (data.blockType is string && (data.blockType == 'Straight' || data.blockType == 'Superset' || data.blockType == 'Circuit' || data.blockType == 'Complex')))) &&
              (!('blockOrder' in data) || (data.blockOrder == null || (data.blockOrder is int && data.blockOrder >= 0))) &&
              (!('exerciseOrderInBlock' in data) || (data.exerciseOrderInBlock == null || (data.exerciseOrderInBlock is int && data.exerciseOrderInBlock >= 0))) &&
              (!('nextSessionAdjustment' in data) || (data.nextSessionAdjustment == null || (data.nextSessionAdjustment is string && data.nextSessionAdjustment.size() <= 128))) &&
              (!('substitutedFromExerciseId' in data) || (data.substitutedFromExerciseId == null || (data.substitutedFromExerciseId is string && data.substitutedFromExerciseId.size() <= 128))) &&
-             (!('substitutionReason' in data) || (data.substitutionReason == null || (data.substitutionReason is string && data.substitutionReason.size() <= 1024))) &&
-             (!('legacyCoachNotes' in data) || (data.legacyCoachNotes == null || (data.legacyCoachNotes is string && data.legacyCoachNotes.size() <= 4096)));
+             (!('substitutionReason' in data) || (data.substitutionReason == null || (data.substitutionReason is string && data.substitutionReason.size() <= 1024)));
     }
 
     function isValidWorkoutSet(data) {
       return data.keys().hasAll(['setId', 'setNumber', 'completionStatus']) &&
-             data.keys().hasOnly(['setId', 'setNumber', 'actualLoadValue', 'actualLoadUnit', 'actualLoadType', 'actualReps', 'actualDurationSec', 'actualRPE', 'completionStatus', 'substitutionNotes', 'notes', 'completedAt', 'updatedAt']) &&
+             data.keys().hasOnly(['setId', 'setNumber', 'actualLoadValue', 'actualLoadUnit', 'actualLoadType', 'actualReps', 'actualDurationSec', 'actualRPE', 'completionStatus', 'completedAt', 'updatedAt']) &&
              data.setId is string && data.setId.size() <= 128 &&
              data.setNumber is int && data.setNumber >= 1 &&
              data.completionStatus is string && (data.completionStatus == 'Pending' || data.completionStatus == 'Completed' || data.completionStatus == 'Skipped') &&
@@ -285,8 +286,6 @@ service cloud.firestore {
              (!('actualReps' in data) || (data.actualReps == null || (data.actualReps is int && data.actualReps >= 0 && data.actualReps <= 500))) &&
              (!('actualDurationSec' in data) || (data.actualDurationSec == null || (data.actualDurationSec is int && data.actualDurationSec >= 0))) &&
              (!('actualRPE' in data) || (data.actualRPE == null || (data.actualRPE is number && data.actualRPE >= 1.0 && data.actualRPE <= 10.0))) &&
-             (!('substitutionNotes' in data) || (data.substitutionNotes == null || (data.substitutionNotes is string && data.substitutionNotes.size() <= 2048))) &&
-             (!('notes' in data) || (data.notes == null || (data.notes is string && data.notes.size() <= 2048))) &&
              (!('completedAt' in data) || (data.completedAt == null || data.completedAt is timestamp)) &&
              (!('updatedAt' in data) || (data.updatedAt == null || data.updatedAt is timestamp));
     }

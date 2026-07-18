@@ -54,6 +54,65 @@ function parseIntegerReps(val: string | number | null | undefined): number | nul
   return null;
 }
 
+
+function isPositiveInteger(value: unknown): boolean {
+  return Number.isInteger(value) && Number(value) > 0;
+}
+
+function validateNoForbiddenRuntimeOrUserFields(obj: any, path: string, errors: ValidationError[]): void {
+  for (const key of ['startedAt', 'pausedAt', 'elapsedSec', 'currentInterval', 'currentRound', 'currentSegment', 'completedAt', 'updatedAt', 'exerciseNotes', 'displayedTechniqueCue', 'sessionCoaching', 'legacyCoachNotes', 'notes', 'substitutionNotes']) {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, key)) {
+      errors.push({ path: `${path}.${key}`, value: obj[key], message: `Field "${key}" is not allowed in schema-4.0 GPT-authored payloads.` });
+    }
+  }
+}
+
+function validateProtocol(protocol: any, path: string, errors: ValidationError[]): boolean {
+  if (protocol === undefined || protocol === null) return false;
+  if (!protocol || typeof protocol !== 'object' || typeof protocol.type !== 'string') {
+    errors.push({ path, value: protocol, message: 'protocol must be null or a discriminated protocol object with type.' });
+    return false;
+  }
+  validateNoForbiddenRuntimeOrUserFields(protocol, path, errors);
+  const common = ['type','units','segments','intervalCount','intervalDurationSec','rounds','workDurationSec','recoveryDurationSec','durationSec','target','timeCapSec','progression'];
+  Object.keys(protocol).forEach(key => { if (!common.includes(key)) errors.push({ path: `${path}.${key}`, value: protocol[key], message: `Unknown protocol field "${key}".` }); });
+  const units = Array.isArray(protocol.units) ? protocol.units : [];
+  if (!Array.isArray(protocol.units) || units.length === 0) errors.push({ path: `${path}.units`, value: protocol.units, message: 'protocol.units must be a non-empty ordered array.' });
+  const seen = new Set<string>();
+  units.forEach((unit:any, i:number) => {
+    const up = `${path}.units[${i}]`;
+    if (!unit || typeof unit !== 'object') { errors.push({ path: up, value: unit, message: 'Protocol unit must be an object.' }); return; }
+    validateNoForbiddenRuntimeOrUserFields(unit, up, errors);
+    for (const k of Object.keys(unit)) if (!['unitId','order','exerciseRef','prescription','reps','durationSec'].includes(k)) errors.push({ path: `${up}.${k}`, value: unit[k], message: `Unknown protocol unit field "${k}".` });
+    if (typeof unit.unitId !== 'string' || unit.unitId.trim()==='') errors.push({ path: `${up}.unitId`, value: unit.unitId, message: 'unitId is required.' }); else if (seen.has(unit.unitId)) errors.push({ path: `${up}.unitId`, value: unit.unitId, message: 'unitId must be unique.' }); else seen.add(unit.unitId);
+    if (unit.order !== i + 1) errors.push({ path: `${up}.order`, value: unit.order, message: 'unit order must be sequential starting at 1.' });
+    if (typeof unit.exerciseRef !== 'string' || unit.exerciseRef.trim()==='') errors.push({ path: `${up}.exerciseRef`, value: unit.exerciseRef, message: 'exerciseRef is required.' });
+    if (typeof unit.prescription !== 'string' || unit.prescription.trim()==='') errors.push({ path: `${up}.prescription`, value: unit.prescription, message: 'prescription is required.' });
+    if (unit.durationSec != null && !isPositiveInteger(unit.durationSec)) errors.push({ path: `${up}.durationSec`, value: unit.durationSec, message: 'durationSec must be a positive integer when supplied.' });
+  });
+  const t = protocol.type;
+  if (!['RepeatingInterval','WorkRecovery','AMRAP','ForTime','FixedRounds','Ladder','Chipper'].includes(t)) errors.push({ path: `${path}.type`, value: t, message: 'Unsupported protocol type.' });
+  if (t === 'RepeatingInterval') { if (!isPositiveInteger(protocol.intervalCount)) errors.push({ path: `${path}.intervalCount`, value: protocol.intervalCount, message: 'intervalCount must be positive.' }); if (!isPositiveInteger(protocol.intervalDurationSec)) errors.push({ path: `${path}.intervalDurationSec`, value: protocol.intervalDurationSec, message: 'intervalDurationSec must be positive.' }); }
+  if (t === 'WorkRecovery') { for (const k of ['rounds','workDurationSec','recoveryDurationSec']) if (!isPositiveInteger(protocol[k])) errors.push({ path: `${path}.${k}`, value: protocol[k], message: `${k} must be positive.` }); if (!Array.isArray(protocol.segments) || protocol.segments.length === 0) errors.push({ path: `${path}.segments`, value: protocol.segments, message: 'WorkRecovery requires ordered segments.' }); }
+  if (t === 'AMRAP' && !isPositiveInteger(protocol.durationSec)) errors.push({ path: `${path}.durationSec`, value: protocol.durationSec, message: 'AMRAP durationSec must be positive.' });
+  if (t === 'ForTime' && (typeof protocol.target !== 'string' || protocol.target.trim()==='')) errors.push({ path: `${path}.target`, value: protocol.target, message: 'ForTime target is required.' });
+  if (t === 'ForTime' && protocol.timeCapSec != null && !isPositiveInteger(protocol.timeCapSec)) errors.push({ path: `${path}.timeCapSec`, value: protocol.timeCapSec, message: 'timeCapSec must be positive when supplied.' });
+  if (t === 'FixedRounds' && !isPositiveInteger(protocol.rounds)) errors.push({ path: `${path}.rounds`, value: protocol.rounds, message: 'FixedRounds rounds must be positive.' });
+  if (t === 'Ladder') { if (!isPositiveInteger(protocol.rounds)) errors.push({ path: `${path}.rounds`, value: protocol.rounds, message: 'Ladder rounds must be positive.' }); if (typeof protocol.progression !== 'string' || protocol.progression.trim()==='') errors.push({ path: `${path}.progression`, value: protocol.progression, message: 'Ladder progression is required.' }); }
+  return ['RepeatingInterval','WorkRecovery','AMRAP','ForTime'].includes(t);
+}
+
+function validateSetMethod(setMethod: any, path: string, errors: ValidationError[]): void {
+  if (setMethod === undefined || setMethod === null) return;
+  if (!setMethod || typeof setMethod !== 'object' || typeof setMethod.type !== 'string') { errors.push({ path, value: setMethod, message: 'setMethod must be null or a discriminated object.' }); return; }
+  validateNoForbiddenRuntimeOrUserFields(setMethod, path, errors);
+  const allowed = setMethod.type === 'Cluster' ? ['type','clusters','repsPerCluster','intraClusterRestSec'] : setMethod.type === 'RestPause' ? ['type','activationReps','miniSets','restPauseRestSec'] : ['type'];
+  Object.keys(setMethod).forEach(k => { if (!allowed.includes(k)) errors.push({ path: `${path}.${k}`, value: setMethod[k], message: `Unknown setMethod field "${k}".` }); });
+  if (setMethod.type === 'Cluster') for (const k of ['clusters','repsPerCluster','intraClusterRestSec']) { if (!isPositiveInteger(setMethod[k])) errors.push({ path: `${path}.${k}`, value: setMethod[k], message: `${k} must be positive.` }); }
+  else if (setMethod.type === 'RestPause') { if (typeof setMethod.activationReps !== 'string' || setMethod.activationReps.trim()==='') errors.push({ path: `${path}.activationReps`, value: setMethod.activationReps, message: 'activationReps is required.' }); for (const k of ['miniSets','restPauseRestSec']) if (!isPositiveInteger(setMethod[k])) errors.push({ path: `${path}.${k}`, value: setMethod[k], message: `${k} must be positive.` }); }
+  else errors.push({ path: `${path}.type`, value: setMethod.type, message: 'setMethod type must be Cluster or RestPause.' });
+}
+
 export function validateWorkoutImportPayloadCore(
   payload: any,
   canonicalExercises: CanonicalExercise[]
@@ -179,13 +238,13 @@ export function validateWorkoutImportPayloadCore(
     return { valid: false, errors };
   }
 const allowedBlockKeys = [
-    'blockType', 'blockOrder', 'blockLabel', 'restBetweenExercisesSec', 'restBetweenRoundsSec', 'exercises'
+    'blockType', 'blockOrder', 'blockLabel', 'restBetweenExercisesSec', 'restBetweenRoundsSec', 'protocol', 'exercises'
   ];
 
   const allowedExerciseKeys = [
     'exerciseId', 'exerciseName', 'exerciseOrderInBlock', 'targetSets', 'targetReps',
     'targetDurationSec', 'targetLoadValue', 'targetLoadUnit', 'targetLoadType',
-    'targetRPE', 'recommendedRestSec', 'restAfterExerciseSec', 'displayedTechniqueCue', 'sessionCoaching'
+    'targetRPE', 'recommendedRestSec', 'restAfterExerciseSec', 'coachingCues', 'setMethod'
   ];
 
   const blockOrders: number[] = [];
@@ -207,11 +266,11 @@ const allowedBlockKeys = [
       }
     });
 
-    if (!block.blockType || !['Straight', 'Superset', 'Circuit'].includes(block.blockType)) {
+    if (!block.blockType || !['Straight', 'Superset', 'Circuit', 'Complex'].includes(block.blockType)) {
       errors.push({
         path: `${blockPath}.blockType`,
         value: block.blockType,
-        message: 'blockType must be one of: "Straight", "Superset", "Circuit".'
+        message: 'blockType must be one of: "Straight", "Superset", "Circuit", "Complex".'
       });
     }
 
@@ -274,11 +333,11 @@ const allowedBlockKeys = [
         value: block.exercises.length,
         message: `Straight blocks must contain exactly 1 exercise. Found ${block.exercises.length}.`
       });
-    } else if (block.blockType === 'Superset' && block.exercises.length < 2) {
+    } else if (block.blockType === 'Superset' && block.exercises.length !== 2) {
       errors.push({
         path: `${blockPath}.exercises`,
         value: block.exercises.length,
-        message: `Superset blocks must contain 2 or more exercises. Found ${block.exercises.length}.`
+        message: `Schema 4.0 Superset blocks must contain exactly 2 exercises. Found ${block.exercises.length}.`
       });
     } else if (block.blockType === 'Circuit' && block.exercises.length < 3) {
       errors.push({
@@ -303,6 +362,12 @@ const allowedBlockKeys = [
           message: 'restBetweenRoundsSec cannot be set on a Straight block.'
         });
       }
+    }
+
+    const blockOwnsClock = validateProtocol(block.protocol, `${blockPath}.protocol`, errors);
+    if (block.protocol === undefined) { block.protocol = null; }
+    if (block.blockType === 'Complex' && (!block.protocol || block.protocol.type !== 'FixedRounds')) {
+      errors.push({ path: `${blockPath}.protocol`, value: block.protocol, message: 'Complex blocks require a FixedRounds protocol.' });
     }
 
     const exOrdersInBlock: number[] = [];
@@ -524,6 +589,15 @@ const allowedBlockKeys = [
         });
       }
 
+      if (typeof ex.coachingCues !== 'string' || ex.coachingCues.trim() === '') {
+        errors.push({ path: `${exPath}.coachingCues`, value: ex.coachingCues, message: 'coachingCues is required and must be non-empty.' });
+      } else if (ex.coachingCues.length > 4096) {
+        errors.push({ path: `${exPath}.coachingCues`, value: ex.coachingCues, message: 'coachingCues cannot exceed 4096 characters.' });
+      }
+      const exerciseOwnsClock = validateProtocol(ex.protocol, `${exPath}.protocol`, errors);
+      if (blockOwnsClock && exerciseOwnsClock) { errors.push({ path: `${exPath}.protocol`, value: ex.protocol, message: 'Nested clock-owning protocols are not supported.' }); }
+      validateSetMethod(ex.setMethod, `${exPath}.setMethod`, errors);
+
       if (ex.recommendedRestSec !== undefined && ex.recommendedRestSec !== null) {
         if (!Number.isInteger(ex.recommendedRestSec) || ex.recommendedRestSec < 0) {
           errors.push({
@@ -686,8 +760,7 @@ const allowedBlockKeys = [
             actualReps,
             actualDurationSec: ex.targetDurationSec ?? null,
             actualRPE: ex.targetRPE ?? null,
-            substitutionNotes: '',
-            notes: ''
+
           });
         }
 
@@ -706,8 +779,10 @@ const allowedBlockKeys = [
           targetLoadUnit: ex.targetLoadUnit ?? null,
           targetLoadType: ex.targetLoadType ?? null,
           targetRPE: ex.targetRPE ?? null,
-          displayedTechniqueCue: ex.displayedTechniqueCue ?? null,
-          sessionCoaching: ex.sessionCoaching ?? null,
+          coachingCues: ex.coachingCues,
+          exerciseNotes: '',
+          protocol: ex.protocol ?? block.protocol ?? null,
+          setMethod: ex.setMethod ?? null,
           blockLabel: block.blockLabel ?? null,
           blockType: block.blockType as ImportBlockType,
           blockOrder: block.blockOrder,

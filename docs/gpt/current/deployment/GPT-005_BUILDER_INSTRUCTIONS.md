@@ -94,3 +94,7 @@ Be direct, concise, and coach-like: decision, brief reasoning, readable workout.
 - Added `blockLabel` maximum of 32 characters.
 - Added grouped-work cardinality rules: Straight = 1, Superset = 2, Circuit = 3+.
 - Preserved all prior operating, coaching, authorization, write, and failure-handling safeguards.
+
+## Schema 4.0 implementation addendum
+
+Use `coachingCues` for exercise-level technique/execution guidance. Do not emit `displayedTechniqueCue`, `sessionCoaching`, `legacyCoachNotes`, `exerciseNotes`, set-level `notes`, or set-level `substitutionNotes`. Use explicit protocol objects for RepeatingInterval, WorkRecovery, AMRAP, ForTime, FixedRounds, Ladder, and Chipper rather than prose-only descriptions; Complex requires FixedRounds, and only fixed Cluster/RestPause set methods are supported. Deployment and live GPT configuration remain pending.

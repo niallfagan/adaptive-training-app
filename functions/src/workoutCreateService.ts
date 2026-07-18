@@ -244,7 +244,7 @@ export class WorkoutCreateService {
         warmupPlan: normalizeString(payload.warmupPlan),
         cooldownPlan: normalizeString(payload.cooldownPlan),
         source: normalizeSource(payload.source),
-        schemaVersion: '3.0',
+        schemaVersion: '4.0',
         createdAt: FieldValue.serverTimestamp(),
         updatedAt: FieldValue.serverTimestamp()
       });
@@ -284,10 +284,14 @@ export class WorkoutCreateService {
             targetLoadType:
               exercise.targetLoadType ?? null,
             targetRPE: exercise.targetRPE ?? null,
-            displayedTechniqueCue:
-              exercise.displayedTechniqueCue ?? null,
-            sessionCoaching:
-              exercise.sessionCoaching ?? null,
+            coachingCues:
+              exercise.coachingCues ?? '',
+            exerciseNotes:
+              exercise.exerciseNotes ?? '',
+            protocol:
+              exercise.protocol ?? null,
+            setMethod:
+              exercise.setMethod ?? null,
             blockLabel: exercise.blockLabel ?? null,
             blockType: exercise.blockType ?? null,
             blockOrder: exercise.blockOrder ?? null,
@@ -299,8 +303,7 @@ export class WorkoutCreateService {
               exercise.substitutedFromExerciseId ?? null,
             substitutionReason:
               exercise.substitutionReason ?? null,
-            legacyCoachNotes:
-              exercise.legacyCoachNotes ?? null
+
           });
 
           for (const set of exercise.sets ?? []) {
@@ -324,9 +327,7 @@ export class WorkoutCreateService {
               actualRPE: set.actualRPE ?? null,
               completionStatus:
                 set.completionStatus || 'Pending',
-              substitutionNotes:
-                set.substitutionNotes ?? '',
-              notes: set.notes ?? '',
+
               completedAt: null,
               updatedAt: FieldValue.serverTimestamp()
             });

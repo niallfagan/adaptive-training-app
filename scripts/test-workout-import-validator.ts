@@ -49,8 +49,7 @@ const validPayload = {
           targetLoadType: 'Total Load',
           targetRPE: 7,
           recommendedRestSec: 150,
-          displayedTechniqueCue: 'Stay tight.',
-          sessionCoaching: 'Leave three reps in reserve.'
+          coachingCues: 'Stay tight. Leave three reps in reserve.'
         }
       ]
     },
@@ -70,7 +69,8 @@ const validPayload = {
           targetLoadUnit: 'lb',
           targetLoadType: 'Cable Stack',
           targetRPE: 7,
-          recommendedRestSec: 75
+          recommendedRestSec: 75,
+          coachingCues: 'Pull elbows back.'
         }
       ]
     }
@@ -387,7 +387,8 @@ const timedExerciseResult =
               targetLoadUnit: null,
               targetLoadType: null,
               targetRPE: 5,
-              recommendedRestSec: 30
+              recommendedRestSec: 30,
+              coachingCues: 'Breathe and hold position.'
             }
           ]
         }
@@ -425,7 +426,8 @@ const missingTargetRepsExercise = {
   targetLoadUnit: null,
   targetLoadType: null,
   targetRPE: 5,
-  recommendedRestSec: 30
+  recommendedRestSec: 30,
+  coachingCues: 'Controlled effort.'
 };
 
 const missingTargetRepsResult =
@@ -510,7 +512,8 @@ const requiredPrescriptionBase = {
   targetLoadUnit: null,
   targetLoadType: null,
   targetRPE: 5,
-  recommendedRestSec: 30
+  recommendedRestSec: 30,
+  coachingCues: 'Controlled effort.'
 };
 
 const validateSingleExercise = (

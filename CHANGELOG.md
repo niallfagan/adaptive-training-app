@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Issue #9 implementation complete; deployment pending: added schema 4.0 timed/structured workout protocols, `coachingCues`, per-exercise `exerciseNotes`, strict payload validation, persistence updates, minimal Today/History rendering, and GPT contract documentation updates.
+
 ## 2026-07-16 — Remove obsolete development UI; synchronize shared sources before lint
 
 - Removed obsolete owner-only development surfaces for raw structured-workout JSON import, Milestone 6 workout fixture seeding, and Milestone 9 workout-screen diagnostics while preserving the Settings Delete Test Workout admin tool and Training Locations placement.

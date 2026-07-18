@@ -166,7 +166,7 @@ function normalizeSource(
 
 /**
  * Calculates operation count and executes an atomic multi-collection batch write for a workout.
- * 
+ *
  * totalOperations = 1 Workout + N WorkoutExercises + M SetLogs + 1 WorkoutImportReceipt
  * totalOperations = 2 + N + M
  */
@@ -263,7 +263,7 @@ export async function importWorkoutAtomics(
       warmupPlan: normalizeString(payload.warmupPlan),
       cooldownPlan: normalizeString(payload.cooldownPlan),
       source: normalizeSource(payload.source),
-      schemaVersion: '3.0',
+      schemaVersion: '4.0',
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp()
     });
@@ -289,8 +289,10 @@ export async function importWorkoutAtomics(
         targetLoadUnit: ex.targetLoadUnit ?? null,
         targetLoadType: ex.targetLoadType ?? null,
         targetRPE: ex.targetRPE ?? null,
-        displayedTechniqueCue: ex.displayedTechniqueCue ?? null,
-        sessionCoaching: ex.sessionCoaching ?? null,
+        coachingCues: ex.coachingCues ?? '',
+        exerciseNotes: ex.exerciseNotes ?? '',
+        protocol: ex.protocol ?? null,
+        setMethod: ex.setMethod ?? null,
         blockLabel: ex.blockLabel ?? null,
         blockType: ex.blockType ?? null,
         blockOrder: ex.blockOrder ?? null,
@@ -298,7 +300,7 @@ export async function importWorkoutAtomics(
         nextSessionAdjustment: ex.nextSessionAdjustment ?? null,
         substitutedFromExerciseId: ex.substitutedFromExerciseId ?? null,
         substitutionReason: ex.substitutionReason ?? null,
-        legacyCoachNotes: ex.legacyCoachNotes ?? null
+
       });
 
       // 6d. Queue Set Logs
@@ -317,8 +319,7 @@ export async function importWorkoutAtomics(
             actualDurationSec: set.actualDurationSec ?? null,
             actualRPE: set.actualRPE ?? null,
             completionStatus: set.completionStatus || 'Pending',
-            substitutionNotes: set.substitutionNotes ?? '',
-            notes: set.notes ?? '',
+
             completedAt: null,
             updatedAt: serverTimestamp()
           });
@@ -349,7 +350,7 @@ export async function importWorkoutAtomics(
       };
     } catch (batchErr: any) {
       console.warn('[workoutImporter] Batch commit failed, checking for race condition...', batchErr);
-      
+
       // Reread receipt to see if another caller won the receipt creation race
       const raceSnap = await getDoc(receiptRef);
       if (raceSnap.exists()) {
@@ -373,7 +374,7 @@ export async function importWorkoutAtomics(
           };
         }
       }
-      
+
       // If still missing, return the original batch error
       throw batchErr;
     }

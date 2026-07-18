@@ -5,18 +5,18 @@
 
 import { useState, useEffect, Fragment } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  Dumbbell, 
-  Calendar, 
-  Info, 
-  ChevronDown, 
-  ChevronUp, 
-  RefreshCw, 
+import {
+  Dumbbell,
+  Calendar,
+  Info,
+  ChevronDown,
+  ChevronUp,
+  RefreshCw,
   Activity,
-  AlertTriangle, 
-  WifiOff, 
-  CheckCircle2, 
-  Settings, 
+  AlertTriangle,
+  WifiOff,
+  CheckCircle2,
+  Settings,
   Clock,
   Play,
   HelpCircle
@@ -103,7 +103,7 @@ export default function TodayView() {
   const validateWorkoutSchema = (record: any): string[] => {
     const missing: string[] = [];
     const requiredKeys = [
-      'workoutId', 'workoutName', 'workoutDate', 'workoutType', 
+      'workoutId', 'workoutName', 'workoutDate', 'workoutType',
       'workoutStatus', 'source', 'schemaVersion'
     ];
     for (const k of requiredKeys) {
@@ -117,8 +117,8 @@ export default function TodayView() {
   const validateExerciseSchema = (record: any): string[] => {
     const missing: string[] = [];
     const requiredKeys = [
-      'workoutExerciseId', 'exerciseId', 'exerciseNameSnapshot', 
-      'exerciseOrder', 'targetSets', 'targetReps', 'blockLabel', 
+      'workoutExerciseId', 'exerciseId', 'exerciseNameSnapshot',
+      'exerciseOrder', 'targetSets', 'targetReps', 'blockLabel',
       'blockType', 'blockOrder', 'exerciseOrderInBlock'
     ];
     for (const k of requiredKeys) {
@@ -131,7 +131,7 @@ export default function TodayView() {
 
   const chooseDefaultWorkout = (eligible: WorkoutRecord[]): WorkoutRecord | null => {
     if (eligible.length === 0) return null;
-    
+
     // Selection rules:
     // 1. Exactly one 'In Progress' workout: auto-select it.
     // 2. Multiple 'In Progress' workouts: require explicit selection (do not auto-select).
@@ -142,14 +142,14 @@ export default function TodayView() {
     if (inProgress.length > 1) {
       return null;
     }
-    
+
     // 3. No 'In Progress' and exactly one 'Planned' workout: auto-select it.
     // 4. No 'In Progress' and multiple 'Planned' workouts: require explicit selection (do not auto-select).
     const planned = eligible.filter(w => w.workoutStatus === WorkoutStatus.Planned);
     if (planned.length === 1) {
       return planned[0];
     }
-    
+
     // 5. Never auto-select arbitrarily among equal-precedence workouts.
     return null;
   };
@@ -160,9 +160,9 @@ export default function TodayView() {
       const workoutRef = doc(db, 'users', user.uid, 'workouts', workoutId);
       const workoutSnap = await getDoc(workoutRef);
       if (!workoutSnap.exists()) return;
-      
+
       const workoutData = workoutSnap.data() as WorkoutRecord;
-      
+
       const exercisesRef = collection(db, 'users', user.uid, 'workouts', workoutId, 'exercises');
       const exercisesSnap = await getDocs(query(exercisesRef, orderBy('exerciseOrder', 'asc')));
       const loadedExercises: WorkoutExercise[] = [];
@@ -174,7 +174,7 @@ export default function TodayView() {
         if (exMissingFields.length > 0) {
           setSchemaErrors(prev => [...prev, `Exercise "${exData.exerciseNameSnapshot || docSnap.id}" is malformed. Missing keys: ${exMissingFields.join(', ')}`]);
         }
-        
+
         const exRecord = exData as WorkoutExercise;
         loadedExercises.push(exRecord);
 
@@ -208,12 +208,12 @@ export default function TodayView() {
       // Query workouts for the current date in Firestore
       const q = query(workoutsRef, where('workoutDate', '==', today));
       const workoutsSnap = await getDocs(q);
-      
+
       const allWorkouts = workoutsSnap.docs.map(docSnap => docSnap.data() as WorkoutRecord);
-      
+
       // Eligibility rules: only include workouts for today whose status is either 'In Progress' or 'Planned'.
       // Explicitly do not include Completed, Cancelled, or undefined "archived" states.
-      const eligible = allWorkouts.filter(w => 
+      const eligible = allWorkouts.filter(w =>
         w.workoutStatus === WorkoutStatus.InProgress || w.workoutStatus === WorkoutStatus.Planned
       );
       setEligibleWorkouts(eligible);
@@ -236,7 +236,7 @@ export default function TodayView() {
 
       if (activeWorkout) {
         setSelectedWorkoutId(activeWorkout.workoutId);
-        
+
         const workoutId = activeWorkout.workoutId;
         const workoutData = activeWorkout;
 
@@ -256,7 +256,7 @@ export default function TodayView() {
           if (exMissingFields.length > 0) {
             setSchemaErrors(prev => [...prev, `Exercise "${exData.exerciseNameSnapshot || docSnap.id}" is malformed. Missing keys: ${exMissingFields.join(', ')}`]);
           }
-          
+
           const exRecord = exData as WorkoutExercise;
           loadedExercises.push(exRecord);
 
@@ -295,10 +295,10 @@ export default function TodayView() {
     try {
       const workoutId = workout.workoutId;
       const workoutRef = doc(db, 'users', user.uid, 'workouts', workoutId);
-      
+
       const workoutSnap = await getDoc(workoutRef);
       if (!workoutSnap.exists()) return;
-      
+
       const workoutData = workoutSnap.data();
 
       const exercisesRef = collection(db, 'users', user.uid, 'workouts', workoutId, 'exercises');
@@ -374,7 +374,7 @@ export default function TodayView() {
         return { ...prev, [exId]: !currentVal };
       }
       const ex = exercises.find(e => e.workoutExerciseId === exId);
-      const hasCoaching = ex ? (!!ex.sessionCoaching && ex.sessionCoaching.trim() !== '' && ex.sessionCoaching.trim() !== (ex.displayedTechniqueCue || '').trim()) : false;
+      const hasCoaching = ex ? (!!ex.coachingCues && ex.coachingCues.trim() !== '') : false;
       return { ...prev, [exId]: !hasCoaching };
     });
   };
@@ -382,7 +382,7 @@ export default function TodayView() {
   // Group exercises by blockOrder / blockLabel
   const groupExercises = () => {
     const groups: Record<string, { label: string; type: BlockType; items: WorkoutExercise[] }> = {};
-    
+
     for (const ex of exercises) {
       const key = `${ex.blockOrder}_${ex.blockLabel}`;
       if (!groups[key]) {
@@ -394,11 +394,11 @@ export default function TodayView() {
       }
       groups[key].items.push(ex);
     }
-    
+
     for (const key of Object.keys(groups)) {
       groups[key].items.sort((a, b) => a.exerciseOrderInBlock - b.exerciseOrderInBlock);
     }
-    
+
     return Object.values(groups).sort((a, b) => {
       const idxA = exercises.findIndex(e => e.blockLabel === a.label);
       const idxB = exercises.findIndex(e => e.blockLabel === b.label);
@@ -549,7 +549,7 @@ export default function TodayView() {
     if (!workout) return;
     const allSets = Object.values(setsMap).flat();
     const pendingSets = allSets.filter(s => s.completionStatus === CompletionStatus.Pending);
-    
+
     // Try loading backup
     const backupStr = localStorage.getItem(`workout_completion_backup_${workout.workoutId}`);
     if (backupStr) {
@@ -613,7 +613,7 @@ export default function TodayView() {
 
       // 2. Prepare workout updates
       const workoutRef = doc(db, 'users', user.uid, 'workouts', workoutId);
-      
+
       const updatedWorkoutStatus = WorkoutStatus.Completed;
       const nowTimestamp = serverTimestamp();
 
@@ -644,7 +644,7 @@ export default function TodayView() {
           for (const s of exSets) {
             if (s.completionStatus === CompletionStatus.Pending) {
               const setRef = doc(db, 'users', user.uid, 'workouts', workoutId, 'exercises', ex.workoutExerciseId, 'sets', s.setId);
-              
+
               // Mark skipped
               const setPayload = {
                 completionStatus: CompletionStatus.Skipped,
@@ -846,34 +846,34 @@ export default function TodayView() {
       let actualRPE: number | null = null;
 
       if (isDurationBased) {
-        actualDurationSec = set.actualDurationSec !== null && set.actualDurationSec !== undefined 
-          ? Number(set.actualDurationSec) 
+        actualDurationSec = set.actualDurationSec !== null && set.actualDurationSec !== undefined
+          ? Number(set.actualDurationSec)
           : (exercise.targetDurationSec !== null && exercise.targetDurationSec !== undefined ? Number(exercise.targetDurationSec) : null);
-        
-        actualRPE = set.actualRPE !== null && set.actualRPE !== undefined 
-          ? Number(set.actualRPE) 
+
+        actualRPE = set.actualRPE !== null && set.actualRPE !== undefined
+          ? Number(set.actualRPE)
           : (exercise.targetRPE !== null && exercise.targetRPE !== undefined ? Number(exercise.targetRPE) : null);
 
         actualReps = set.actualReps !== null && set.actualReps !== undefined ? Number(set.actualReps) : null;
       } else {
-        actualLoadValue = set.actualLoadValue !== null && set.actualLoadValue !== undefined 
-          ? Number(set.actualLoadValue) 
+        actualLoadValue = set.actualLoadValue !== null && set.actualLoadValue !== undefined
+          ? Number(set.actualLoadValue)
           : (exercise.targetLoadValue !== null && exercise.targetLoadValue !== undefined ? Number(exercise.targetLoadValue) : null);
 
-        actualLoadUnit = set.actualLoadUnit !== null && set.actualLoadUnit !== undefined 
-          ? set.actualLoadUnit 
+        actualLoadUnit = set.actualLoadUnit !== null && set.actualLoadUnit !== undefined
+          ? set.actualLoadUnit
           : (exercise.targetLoadUnit || null);
 
-        actualLoadType = set.actualLoadType !== null && set.actualLoadType !== undefined 
-          ? set.actualLoadType 
+        actualLoadType = set.actualLoadType !== null && set.actualLoadType !== undefined
+          ? set.actualLoadType
           : (exercise.targetLoadType || null);
 
-        actualReps = set.actualReps !== null && set.actualReps !== undefined 
-          ? Number(set.actualReps) 
+        actualReps = set.actualReps !== null && set.actualReps !== undefined
+          ? Number(set.actualReps)
           : parseUnambiguousReps(exercise.targetReps);
 
-        actualRPE = set.actualRPE !== null && set.actualRPE !== undefined 
-          ? Number(set.actualRPE) 
+        actualRPE = set.actualRPE !== null && set.actualRPE !== undefined
+          ? Number(set.actualRPE)
           : (exercise.targetRPE !== null && exercise.targetRPE !== undefined ? Number(exercise.targetRPE) : null);
       }
 
@@ -887,8 +887,6 @@ export default function TodayView() {
         actualReps,
         actualDurationSec,
         actualRPE,
-        substitutionNotes: set.substitutionNotes || '',
-        notes: set.notes || '',
         completedAt: serverTimestamp(),
         updatedAt: serverTimestamp()
       };
@@ -944,7 +942,7 @@ export default function TodayView() {
         return 'success';
       }).catch((err: any) => {
         rejected = true;
-        
+
         // Log development diagnostic containing document path and Firebase error code (safe, no secrets)
         const docPath = `users/${user.uid}/workouts/${workout.workoutId}/exercises/${exercise.workoutExerciseId}/sets/${setId}`;
         console.error(`[Done Error Diagnostic] Document Path: ${docPath} | Firebase Error Code: ${err.code || 'unknown'} | Message: ${err.message || String(err)}`);
@@ -989,14 +987,14 @@ export default function TodayView() {
       return `Target: ${ex.targetDurationSec} sec`;
     } else {
       const parts: string[] = [];
-      
+
       // Load
       if (ex.targetLoadValue > 0) {
         parts.push(formatLoad({ value: ex.targetLoadValue, unit: ex.targetLoadUnit, type: ex.targetLoadType }));
       } else if (ex.targetLoadType && ex.targetLoadType.toLowerCase() !== 'time') {
         parts.push(ex.targetLoadType);
       }
-      
+
       // Reps
       if (ex.targetReps) {
         const parsed = parseUnambiguousReps(ex.targetReps);
@@ -1072,10 +1070,10 @@ export default function TodayView() {
 
   const formatPrescription = (ex: WorkoutExercise, isSupersetCard?: boolean) => {
     const isDurationBased = ex.targetDurationSec !== null && ex.targetDurationSec > 0;
-    
+
     const setsStr = `${ex.targetSets}s`;
     const repsStr = isDurationBased ? `${ex.targetDurationSec} sec` : `${ex.targetReps}r`;
-    
+
     let loadStr = '';
     if (!isDurationBased) {
       if (ex.targetLoadValue > 0) {
@@ -1084,43 +1082,67 @@ export default function TodayView() {
         loadStr = ex.targetLoadType;
       }
     }
-    
+
     const rpeStr = ex.targetRPE ? `RPE ${ex.targetRPE}` : '';
-    
+
     const isInsideSuperset = isSupersetCard || ex.blockType === BlockType.Superset;
-    
+
     let restStr = '';
     if (!isInsideSuperset && ex.recommendedRestSec !== null && ex.recommendedRestSec !== undefined) {
       restStr = formatRestBetweenSets(ex.recommendedRestSec);
     }
-    
+
     const parts = [
       `${setsStr} × ${repsStr}`,
       loadStr,
       rpeStr,
       restStr
     ].filter(Boolean);
-    
+
     return parts.join(' · ');
+  };
+
+
+  const formatProtocolSummary = (ex: WorkoutExercise): string | null => {
+    const protocol = ex.protocol;
+    if (!protocol) return null;
+    const units = protocol.units?.map(unit => `${unit.order}. ${unit.prescription}`).join(' · ');
+    switch (protocol.type) {
+      case 'RepeatingInterval': return `Repeating Interval · ${protocol.intervalCount} × ${protocol.intervalDurationSec}s${units ? ` · ${units}` : ''}`;
+      case 'WorkRecovery': return `Work/Recovery · ${protocol.rounds} rounds · ${protocol.workDurationSec}s work / ${protocol.recoveryDurationSec}s recovery${units ? ` · ${units}` : ''}`;
+      case 'AMRAP': return `AMRAP · ${protocol.durationSec}s${units ? ` · ${units}` : ''}`;
+      case 'ForTime': return `For Time · Target: ${protocol.target}${protocol.timeCapSec ? ` · Cap ${protocol.timeCapSec}s` : ''}${units ? ` · ${units}` : ''}`;
+      case 'FixedRounds': return `Fixed Rounds · ${protocol.rounds} rounds${units ? ` · ${units}` : ''}`;
+      case 'Ladder': return `Ladder · ${protocol.rounds} rounds · ${protocol.progression}${units ? ` · ${units}` : ''}`;
+      case 'Chipper': return `Chipper${units ? ` · ${units}` : ''}`;
+      default: return null;
+    }
+  };
+
+  const handleExerciseNotesChange = async (exercise: WorkoutExercise, exerciseNotes: string) => {
+    if (!user || !workout || workout.workoutStatus !== WorkoutStatus.InProgress) return;
+    setExercises(prev => prev.map(ex => ex.workoutExerciseId === exercise.workoutExerciseId ? { ...ex, exerciseNotes } : ex));
+    const exerciseRef = doc(db, 'users', user.uid, 'workouts', workout.workoutId, 'exercises', exercise.workoutExerciseId);
+    await setDoc(exerciseRef, { ...exercise, exerciseNotes }, { merge: true });
   };
 
   const renderExerciseCard = (ex: WorkoutExercise, isSuperset: boolean) => {
     const sets = setsMap[ex.workoutExerciseId] || [];
-    
-    const hasCoachingContent = !!ex.sessionCoaching && 
-      ex.sessionCoaching.trim() !== '' && 
-      ex.sessionCoaching.trim() !== (ex.displayedTechniqueCue || '').trim();
 
-    const isExpanded = expandedCoaching[ex.workoutExerciseId] !== undefined 
-      ? expandedCoaching[ex.workoutExerciseId] 
+    const hasCoachingContent = !!ex.coachingCues &&
+      ex.coachingCues.trim() !== '' &&
+      ex.coachingCues.trim() !== (ex.coachingCues || '').trim();
+
+    const isExpanded = expandedCoaching[ex.workoutExerciseId] !== undefined
+      ? expandedCoaching[ex.workoutExerciseId]
       : hasCoachingContent;
-    
+
     return (
-      <div 
-        key={ex.workoutExerciseId} 
+      <div
+        key={ex.workoutExerciseId}
         className={`bg-white dark:bg-zinc-900 rounded-2xl p-5 shadow-sm space-y-4 border ${
-          isSuperset 
-            ? 'border-zinc-150 dark:border-zinc-850/80 shadow-none hover:border-zinc-200' 
+          isSuperset
+            ? 'border-zinc-150 dark:border-zinc-850/80 shadow-none hover:border-zinc-200'
             : 'border-zinc-200 dark:border-zinc-800'
         }`}
       >
@@ -1129,7 +1151,7 @@ export default function TodayView() {
           <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
             {ex.exerciseNameSnapshot}
           </h3>
-          
+
           <div className="flex items-center gap-2">
             {workout.workoutStatus !== WorkoutStatus.Completed && (
               <button
@@ -1161,11 +1183,23 @@ export default function TodayView() {
           {formatPrescription(ex, isSuperset)}
         </p>
 
+        {formatProtocolSummary(ex) && (
+          <div className="p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 rounded-xl text-xs text-blue-900 dark:text-blue-100">
+            <strong>Protocol:</strong> {formatProtocolSummary(ex)}
+          </div>
+        )}
+
+        {ex.setMethod && (
+          <div className="p-3 bg-purple-50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900 rounded-xl text-xs text-purple-900 dark:text-purple-100">
+            <strong>Set method:</strong> {ex.setMethod.type === 'Cluster' ? `Cluster · ${ex.setMethod.clusters} × ${ex.setMethod.repsPerCluster} · ${ex.setMethod.intraClusterRestSec}s intra-cluster rest` : `Rest Pause · activation ${ex.setMethod.activationReps} · ${ex.setMethod.miniSets} mini-sets · ${ex.setMethod.restPauseRestSec}s rest`}
+          </div>
+        )}
+
         {/* Technique Cue */}
-        {ex.displayedTechniqueCue && (
+        {ex.coachingCues && (
           <div className="p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-150/50 dark:border-zinc-850 rounded-xl flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300">
             <Info className="w-4 h-4 text-zinc-400 shrink-0" />
-            <span><strong className="text-zinc-900 dark:text-zinc-100">Cue:</strong> {ex.displayedTechniqueCue}</span>
+            <span><strong className="text-zinc-900 dark:text-zinc-100">Coaching cues:</strong> {ex.coachingCues}</span>
           </div>
         )}
 
@@ -1176,10 +1210,21 @@ export default function TodayView() {
               Coaching & Execution Guidance
             </span>
             <p className="text-zinc-700 dark:text-zinc-300">
-              {ex.sessionCoaching}
+              {ex.coachingCues}
             </p>
           </div>
         )}
+
+        <div className="space-y-1">
+          <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Exercise Notes</label>
+          <textarea
+            value={ex.exerciseNotes || ''}
+            disabled={workout.workoutStatus !== WorkoutStatus.InProgress}
+            onChange={(event) => handleExerciseNotesChange(ex, event.target.value)}
+            placeholder={workout.workoutStatus === WorkoutStatus.InProgress ? 'Add notes for this exercise...' : 'No exercise notes'}
+            className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-3 text-xs text-zinc-800 dark:text-zinc-200 disabled:opacity-70"
+          />
+        </div>
 
         {/* Set / Round rows */}
         <div className="space-y-2 pt-1">
@@ -1191,7 +1236,7 @@ export default function TodayView() {
             const isOfflinePending = syncStatus[compositeKey] === 'offline_pending';
             const isSynced = syncStatus[compositeKey] === 'synced';
             const labelType = isSuperset ? 'Round' : 'Set';
-            
+
             let rowBgClass = 'bg-white border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100';
             if (isCompleted) {
               rowBgClass = 'bg-zinc-50 border-zinc-200/50 dark:bg-zinc-950/40 dark:border-zinc-800/80 text-zinc-500';
@@ -1200,7 +1245,7 @@ export default function TodayView() {
             }
 
             return (
-              <div 
+              <div
                 key={compositeKey}
                 className={`flex items-center justify-between p-3.5 rounded-xl border transition-all ${rowBgClass}`}
               >
@@ -1212,7 +1257,7 @@ export default function TodayView() {
                   ) : (
                     <div className="w-5 h-5 rounded-full border-2 border-zinc-300 dark:border-zinc-700 shrink-0" />
                   )}
-                  
+
                   <div className="space-y-0.5">
                     <span className="text-sm font-bold tracking-tight">
                       {labelType} {set.setNumber}
@@ -1290,7 +1335,7 @@ export default function TodayView() {
                         aria-label={`Mark set ${set.setNumber} of ${ex.exerciseNameSnapshot} as done`}
                         className={`py-2 px-4 rounded-xl font-bold text-xs shadow-sm transition-all focus:ring-2 focus:ring-zinc-950 active:scale-95 ${
                           syncStatus[compositeKey] === 'saving'
-                            ? 'bg-zinc-100 dark:bg-zinc-850 text-zinc-400 cursor-not-allowed' 
+                            ? 'bg-zinc-100 dark:bg-zinc-850 text-zinc-400 cursor-not-allowed'
                             : 'bg-zinc-950 text-zinc-50 hover:bg-zinc-900 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200'
                         }`}
                       >
@@ -1353,7 +1398,7 @@ export default function TodayView() {
             <div className="space-y-2">
               <h3 className="text-lg font-bold text-red-900 dark:text-red-300">Firestore Retrieval Error</h3>
               {error && <p className="text-sm font-mono text-red-800 dark:text-red-400 break-words bg-red-100/30 dark:bg-red-950/40 p-3 rounded-xl border border-red-200/40">{error}</p>}
-              
+
               {schemaErrors.length > 0 && (
                 <div className="space-y-2">
                   <p className="text-xs font-semibold text-red-700 dark:text-red-400">Strict Schema Violations Detected:</p>
@@ -1536,7 +1581,7 @@ export default function TodayView() {
               </span>
             </div>
           </div>
-          
+
           <button
             onClick={fetchTodayWorkout}
             className="self-start md:self-center py-2 px-3 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-100 rounded-xl font-medium text-xs flex items-center gap-1.5 transition-colors border border-zinc-200 dark:border-zinc-750"
@@ -1684,12 +1729,12 @@ export default function TodayView() {
       <div className="space-y-6">
         {grouped.map((group, gIdx) => {
           const isSuperset = group.type === BlockType.Superset;
-          
+
           if (isSuperset) {
             const rounds = group.items[0]?.targetSets;
             const headerText = rounds ? `Superset — ${rounds} rounds` : 'Superset';
             const includedNames = group.items.map(e => e.exerciseNameSnapshot).join(' + ');
-            
+
             // Support block-level fields on any of the exercises inside the block, validating consistency in development mode
             let restBetweenExercisesSec: number | null | undefined = undefined;
             let restBetweenRoundsSec: number | null | undefined = undefined;
@@ -1727,7 +1772,7 @@ export default function TodayView() {
 
             return (
               <Fragment key={gIdx}>
-                <div 
+                <div
                   className="bg-zinc-50/50 dark:bg-zinc-950/10 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-4 sm:p-5 md:p-6 space-y-4"
                 >
                   <div className="border-b border-zinc-200/60 dark:border-zinc-800/60 pb-3 mb-1">
@@ -1742,17 +1787,17 @@ export default function TodayView() {
                     <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 mt-1">
                       {includedNames}
                     </p>
-                    
+
                     {/* Rest Protocol Section */}
-                    {((restBetweenExercisesSec !== undefined && restBetweenExercisesSec !== null) || 
+                    {((restBetweenExercisesSec !== undefined && restBetweenExercisesSec !== null) ||
                       (restBetweenRoundsSec !== undefined && restBetweenRoundsSec !== null)) && (
                       <div className="mt-3 pt-2.5 border-t border-zinc-200/50 dark:border-zinc-800/50 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
                         {restBetweenExercisesSec !== undefined && restBetweenExercisesSec !== null && (
                           <div className="flex items-center gap-1.5">
                             <span className="text-zinc-400 dark:text-zinc-600">⚡</span>
                             <span>
-                              {restBetweenExercisesSec === 0 
-                                ? 'Move directly between exercises' 
+                              {restBetweenExercisesSec === 0
+                                ? 'Move directly between exercises'
                                 : formatTransitionBetweenExercises(restBetweenExercisesSec)}
                             </span>
                           </div>
@@ -1774,7 +1819,7 @@ export default function TodayView() {
                       return (
                         <div key={ex.workoutExerciseId} className="space-y-4">
                           {renderExerciseCard(ex, true)}
-                          
+
                           {isLast && (
                             /* After the final exercise in the block */
                             <div className="flex flex-col items-center justify-center mt-4 relative">
@@ -1979,7 +2024,7 @@ export default function TodayView() {
       {isFinishModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fadeIn">
           <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-850 rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            
+
             {/* Modal Header */}
             <div className="p-6 border-b border-zinc-150 dark:border-zinc-800 flex justify-between items-center bg-zinc-50/50 dark:bg-zinc-950/20">
               <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-50">

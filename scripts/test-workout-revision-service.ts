@@ -244,6 +244,7 @@ const replacementPayload: ImportWorkoutPayload = {
       targetLoadUnit: 'lb',
       targetLoadType: 'Stack Load',
       targetRPE: 7,
+      coachingCues: 'Brace and move with control.',
       blockLabel: 'A',
       blockType: 'Straight',
       blockOrder: 1,

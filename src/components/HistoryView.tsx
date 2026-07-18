@@ -4,45 +4,45 @@
  */
 
 import { useEffect, useState, useMemo, Fragment } from 'react';
-import { 
-  collection, 
-  getDocs, 
-  query, 
-  orderBy, 
-  doc, 
-  where, 
-  limit, 
-  startAfter, 
-  QueryDocumentSnapshot, 
+import {
+  collection,
+  getDocs,
+  query,
+  orderBy,
+  doc,
+  where,
+  limit,
+  startAfter,
+  QueryDocumentSnapshot,
   DocumentData,
   writeBatch,
   serverTimestamp
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 import { useAuth } from '../context/AuthContext';
-import { 
-  WorkoutRecord, 
-  WorkoutExercise, 
-  SetLog, 
-  WorkoutStatus, 
-  WorkoutType, 
-  BlockType, 
-  CompletionStatus 
+import {
+  WorkoutRecord,
+  WorkoutExercise,
+  SetLog,
+  WorkoutStatus,
+  WorkoutType,
+  BlockType,
+  CompletionStatus
 } from '../types';
 import { formatLoad, formatRestAfterExercise, formatRestBetweenRounds, formatRestBetweenSets, formatRestDuration, formatTransitionBetweenExercises } from '../utils/formatters';
-import { 
-  ArrowLeft, 
-  Calendar, 
-  Clock, 
-  Dumbbell, 
-  Info, 
-  CheckCircle2, 
-  AlertTriangle, 
-  ChevronDown, 
-  ChevronUp, 
-  RefreshCw, 
-  SlidersHorizontal, 
-  Activity, 
+import {
+  ArrowLeft,
+  Calendar,
+  Clock,
+  Dumbbell,
+  Info,
+  CheckCircle2,
+  AlertTriangle,
+  ChevronDown,
+  ChevronUp,
+  RefreshCw,
+  SlidersHorizontal,
+  Activity,
   Sparkles,
   Award,
   ChevronRight,
@@ -51,21 +51,21 @@ import {
 
 export default function HistoryView() {
   const { user } = useAuth();
-  
+
   // Navigation & view states
   const [view, setView] = useState<'list' | 'detail'>('list');
   const [selectedWorkoutId, setSelectedWorkoutId] = useState<string | null>(null);
-  
+
   // Data load states
   const [workouts, setWorkouts] = useState<WorkoutRecord[]>([]);
   const [loadingWorkouts, setLoadingWorkouts] = useState(true);
   const [workoutsError, setWorkoutsError] = useState<string | null>(null);
-  
+
   // Cursor pagination states
   const [lastVisible, setLastVisible] = useState<QueryDocumentSnapshot<DocumentData> | null>(null);
   const [hasMore, setHasMore] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
-  
+
   // Details cache & loading states
   const [detailsCache, setDetailsCache] = useState<Record<string, { exercises: WorkoutExercise[], setsMap: Record<string, SetLog[]> }>>({});
   const [loadingOnDemand, setLoadingOnDemand] = useState(false);
@@ -84,7 +84,7 @@ export default function HistoryView() {
   // 1. Fetch parent workouts (true cursor pagination)
   const fetchParentWorkouts = async (reset = false) => {
     if (!user) return;
-    
+
     if (reset) {
       setLoadingWorkouts(true);
       setWorkoutsError(null);
@@ -98,40 +98,40 @@ export default function HistoryView() {
     try {
       const workoutsRef = collection(db, 'users', user.uid, 'workouts');
       const constraints: any[] = [];
-      
+
       // Filter status server-side if not 'All'
       if (statusFilter !== 'All') {
         constraints.push(where('workoutStatus', '==', statusFilter));
       }
-      
+
       // Order by workoutDate desc
       constraints.push(orderBy('workoutDate', 'desc'));
-      
+
       // Cursor query
       if (!reset && lastVisible) {
         constraints.push(startAfter(lastVisible));
       }
-      
+
       // Limit to 10 elements per page
       constraints.push(limit(10));
-      
+
       const q = query(workoutsRef, ...constraints);
       const snap = await getDocs(q);
-      
+
       const list: WorkoutRecord[] = [];
       snap.forEach((d) => {
         list.push(d.data() as WorkoutRecord);
       });
-      
+
       const lastDoc = snap.docs[snap.docs.length - 1] || null;
       setLastVisible(lastDoc);
-      
+
       if (snap.docs.length < 10) {
         setHasMore(false);
       } else {
         setHasMore(true);
       }
-      
+
       if (reset) {
         setWorkouts(list);
       } else {
@@ -210,12 +210,12 @@ export default function HistoryView() {
       const now = new Date();
       // Set to local midnight
       now.setHours(0, 0, 0, 0);
-      
+
       filtered = filtered.filter(w => {
         if (!w.workoutDate) return false;
         const [yr, mo, dy] = w.workoutDate.split('-').map(Number);
         const wDate = new Date(yr, mo - 1, dy);
-        
+
         const diffMs = now.getTime() - wDate.getTime();
         const diffDays = diffMs / (1000 * 60 * 60 * 24);
 
@@ -247,7 +247,7 @@ export default function HistoryView() {
     try {
       const exercisesRef = collection(db, 'users', user.uid, 'workouts', workoutId, 'exercises');
       const exercisesSnap = await getDocs(query(exercisesRef, orderBy('exerciseOrder', 'asc')));
-      
+
       const loadedExercises: WorkoutExercise[] = [];
       const loadedSetsMap: Record<string, SetLog[]> = {};
 
@@ -445,11 +445,11 @@ export default function HistoryView() {
     if (!dateStr) return '';
     const [year, month, day] = dateStr.split('-').map(Number);
     const date = new Date(year, month - 1, day);
-    return date.toLocaleDateString([], { 
-      weekday: 'long', 
-      month: 'long', 
-      day: 'numeric', 
-      year: 'numeric' 
+    return date.toLocaleDateString([], {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric'
     });
   };
 
@@ -463,13 +463,13 @@ export default function HistoryView() {
     } else {
       d = new Date(ts);
     }
-    return d.toLocaleDateString([], { 
-      month: 'short', 
-      day: 'numeric', 
-      year: 'numeric' 
-    }) + ' at ' + d.toLocaleTimeString([], { 
-      hour: '2-digit', 
-      minute: '2-digit' 
+    return d.toLocaleDateString([], {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    }) + ' at ' + d.toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit'
     });
   };
 
@@ -487,10 +487,10 @@ export default function HistoryView() {
 
   const formatPrescription = (ex: WorkoutExercise, isSupersetCard?: boolean) => {
     const isDurationBased = ex.targetDurationSec !== null && ex.targetDurationSec > 0;
-    
+
     const setsStr = `${ex.targetSets}s`;
     const repsStr = isDurationBased ? `${ex.targetDurationSec} sec` : `${ex.targetReps}r`;
-    
+
     let loadStr = '';
     if (!isDurationBased) {
       if (ex.targetLoadValue > 0) {
@@ -499,23 +499,23 @@ export default function HistoryView() {
         loadStr = ex.targetLoadType;
       }
     }
-    
+
     const rpeStr = ex.targetRPE ? `RPE ${ex.targetRPE}` : '';
-    
+
     const isInsideSuperset = isSupersetCard || ex.blockType === BlockType.Superset;
-    
+
     let restStr = '';
     if (!isInsideSuperset && ex.recommendedRestSec !== null && ex.recommendedRestSec !== undefined) {
       restStr = formatRestBetweenSets(ex.recommendedRestSec);
     }
-    
+
     const parts = [
       `${setsStr} × ${repsStr}`,
       loadStr,
       rpeStr,
       restStr
     ].filter(Boolean);
-    
+
     return parts.join(' · ');
   };
 
@@ -553,13 +553,13 @@ export default function HistoryView() {
       return `Target: ${ex.targetDurationSec} sec`;
     } else {
       const parts: string[] = [];
-      
+
       if (ex.targetLoadValue > 0) {
         parts.push(formatLoad({ value: ex.targetLoadValue, unit: ex.targetLoadUnit, type: ex.targetLoadType }));
       } else if (ex.targetLoadType && ex.targetLoadType.toLowerCase() !== 'time') {
         parts.push(ex.targetLoadType);
       }
-      
+
       if (ex.targetReps) {
         const parsed = parseUnambiguousReps(ex.targetReps);
         if (parsed !== null) {
@@ -580,7 +580,7 @@ export default function HistoryView() {
   // Grouping logic (reused from TodayView)
   const groupExercises = (exercisesList: WorkoutExercise[]) => {
     const groups: Record<string, { label: string; type: BlockType; items: WorkoutExercise[] }> = {};
-    
+
     for (const ex of exercisesList) {
       const key = `${ex.blockOrder}_${ex.blockLabel}`;
       if (!groups[key]) {
@@ -592,11 +592,11 @@ export default function HistoryView() {
       }
       groups[key].items.push(ex);
     }
-    
+
     for (const key of Object.keys(groups)) {
       groups[key].items.sort((a, b) => a.exerciseOrderInBlock - b.exerciseOrderInBlock);
     }
-    
+
     return Object.values(groups).sort((a, b) => {
       const idxA = exercisesList.findIndex(e => e.blockLabel === a.label);
       const idxB = exercisesList.findIndex(e => e.blockLabel === b.label);
@@ -635,22 +635,39 @@ export default function HistoryView() {
     );
   };
 
+
+  const formatProtocolSummary = (ex: WorkoutExercise): string | null => {
+    const protocol = ex.protocol;
+    if (!protocol) return null;
+    const units = protocol.units?.map(unit => `${unit.order}. ${unit.prescription}`).join(' · ');
+    switch (protocol.type) {
+      case 'RepeatingInterval': return `Repeating Interval · ${protocol.intervalCount} × ${protocol.intervalDurationSec}s${units ? ` · ${units}` : ''}`;
+      case 'WorkRecovery': return `Work/Recovery · ${protocol.rounds} rounds · ${protocol.workDurationSec}s work / ${protocol.recoveryDurationSec}s recovery${units ? ` · ${units}` : ''}`;
+      case 'AMRAP': return `AMRAP · ${protocol.durationSec}s${units ? ` · ${units}` : ''}`;
+      case 'ForTime': return `For Time · Target: ${protocol.target}${protocol.timeCapSec ? ` · Cap ${protocol.timeCapSec}s` : ''}${units ? ` · ${units}` : ''}`;
+      case 'FixedRounds': return `Fixed Rounds · ${protocol.rounds} rounds${units ? ` · ${units}` : ''}`;
+      case 'Ladder': return `Ladder · ${protocol.rounds} rounds · ${protocol.progression}${units ? ` · ${units}` : ''}`;
+      case 'Chipper': return `Chipper${units ? ` · ${units}` : ''}`;
+      default: return null;
+    }
+  };
+
   // 5. Render Exercise Detail view (Card style)
   const renderExerciseCardReadOnly = (ex: WorkoutExercise, isSuperset: boolean, sets: SetLog[]) => {
-    const hasCoachingContent = !!ex.sessionCoaching && 
-      ex.sessionCoaching.trim() !== '' && 
-      ex.sessionCoaching.trim() !== (ex.displayedTechniqueCue || '').trim();
+    const hasCoachingContent = !!ex.coachingCues &&
+      ex.coachingCues.trim() !== '' &&
+      ex.coachingCues.trim() !== (ex.coachingCues || '').trim();
 
-    const isExpanded = expandedCoaching[ex.workoutExerciseId] !== undefined 
-      ? expandedCoaching[ex.workoutExerciseId] 
+    const isExpanded = expandedCoaching[ex.workoutExerciseId] !== undefined
+      ? expandedCoaching[ex.workoutExerciseId]
       : hasCoachingContent;
 
     return (
-      <div 
-        key={ex.workoutExerciseId} 
+      <div
+        key={ex.workoutExerciseId}
         className={`bg-white dark:bg-zinc-900 rounded-2xl p-5 border ${
-          isSuperset 
-            ? 'border-zinc-150 dark:border-zinc-850/80 shadow-none' 
+          isSuperset
+            ? 'border-zinc-150 dark:border-zinc-850/80 shadow-none'
             : 'border-zinc-200 dark:border-zinc-800 shadow-sm'
         } space-y-4`}
       >
@@ -683,11 +700,23 @@ export default function HistoryView() {
           {formatPrescription(ex, isSuperset)}
         </p>
 
+        {formatProtocolSummary(ex) && (
+          <div className="p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900 rounded-xl text-xs text-blue-900 dark:text-blue-100">
+            <strong>Protocol:</strong> {formatProtocolSummary(ex)}
+          </div>
+        )}
+
+        {ex.exerciseNotes && (
+          <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900 rounded-xl text-xs text-amber-900 dark:text-amber-100">
+            <strong>Exercise notes:</strong> {ex.exerciseNotes}
+          </div>
+        )}
+
         {/* Technique Cue */}
-        {ex.displayedTechniqueCue && (
+        {ex.coachingCues && (
           <div className="p-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-150/50 dark:border-zinc-850 rounded-xl flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300">
             <Info className="w-4 h-4 text-zinc-400 shrink-0" />
-            <span><strong className="text-zinc-900 dark:text-zinc-100 font-bold">Cue:</strong> {ex.displayedTechniqueCue}</span>
+            <span><strong className="text-zinc-900 dark:text-zinc-100 font-bold">Coaching cues:</strong> {ex.coachingCues}</span>
           </div>
         )}
 
@@ -698,7 +727,7 @@ export default function HistoryView() {
               Coaching & Execution Guidance
             </span>
             <p className="text-zinc-700 dark:text-zinc-300">
-              {ex.sessionCoaching}
+              {ex.coachingCues}
             </p>
           </div>
         )}
@@ -725,7 +754,7 @@ export default function HistoryView() {
             }
 
             return (
-              <div 
+              <div
                 key={set.setId || sIdx}
                 className={`flex flex-col p-3 rounded-xl border ${rowBgClass}`}
               >
@@ -762,25 +791,11 @@ export default function HistoryView() {
                   </span>
                 </div>
 
-                {/* Sub-Notes & Set Logs notes */}
-                {(set.notes || set.substitutionNotes || (!isCompleted && set.actualReps !== null)) && (
+                {isSkipped && (set.actualLoadValue !== null || set.actualReps !== null || set.actualDurationSec !== null) && (
                   <div className="mt-2 pl-6 space-y-1 border-l border-zinc-200 dark:border-zinc-800">
-                    {set.notes && (
-                      <p className="text-[11px] text-zinc-650 dark:text-zinc-350 italic">
-                        <span className="font-bold font-sans not-italic text-zinc-400">Notes:</span> {set.notes}
-                      </p>
-                    )}
-                    {set.substitutionNotes && (
-                      <p className="text-[11px] text-zinc-650 dark:text-zinc-350 italic">
-                        <span className="font-bold font-sans not-italic text-zinc-400">Sub Notes:</span> {set.substitutionNotes}
-                      </p>
-                    )}
-                    {/* Preserve and display any actual values that were saved before skipping */}
-                    {isSkipped && (set.actualLoadValue !== null || set.actualReps !== null || set.actualDurationSec !== null) && (
-                      <p className="text-[10px] text-zinc-400 font-mono italic">
-                        Pre-skip entries: {formatSetPerformed(set, ex)}
-                      </p>
-                    )}
+                    <p className="text-[10px] text-zinc-400 font-mono italic">
+                      Pre-skip entries: {formatSetPerformed(set, ex)}
+                    </p>
                   </div>
                 )}
               </div>
@@ -794,7 +809,7 @@ export default function HistoryView() {
   // Main Return
   return (
     <div className="space-y-6">
-      
+
       {/* HEADER SECTION */}
       <div className="border-b border-zinc-200 dark:border-zinc-800 pb-4">
         <div className="flex items-center gap-2">
@@ -812,7 +827,7 @@ export default function HistoryView() {
           </h1>
         </div>
         <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1.5 pl-0.5">
-          {view === 'detail' 
+          {view === 'detail'
             ? 'Fully read-only immutable record of completed exercises, coaching cues, and actual logged performance.'
             : 'Review previous sessions, filter historical logs, and track physical performance sets.'}
         </p>
@@ -826,7 +841,7 @@ export default function HistoryView() {
             <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 rounded-2xl p-6 text-center space-y-3">
               <AlertTriangle className="w-8 h-8 text-red-500 mx-auto" />
               <p className="text-sm font-bold text-red-800 dark:text-red-300">Specified workout record not found in session cache.</p>
-              <button 
+              <button
                 onClick={() => setView('list')}
                 className="py-1.5 px-4 bg-zinc-900 text-white rounded-xl text-xs font-bold"
               >
@@ -979,7 +994,7 @@ export default function HistoryView() {
                   {groupExercises(detail.exercises).map((group, gIdx) => {
                     const isSuperset = group.type === BlockType.Superset || group.type === BlockType.Circuit;
                     const headerLabel = group.type === BlockType.Superset ? 'Superset' : group.type === BlockType.Circuit ? 'Circuit' : '';
-                    
+
                     if (isSuperset) {
                       const rounds = group.items[0]?.targetSets;
                       const headerText = rounds ? `${headerLabel} — ${rounds} rounds` : headerLabel;
@@ -1013,15 +1028,15 @@ export default function HistoryView() {
                               </p>
 
                               {/* Rest instructions at group level */}
-                              {((restBetweenExercisesSec !== undefined && restBetweenExercisesSec !== null) || 
+                              {((restBetweenExercisesSec !== undefined && restBetweenExercisesSec !== null) ||
                                 (restBetweenRoundsSec !== undefined && restBetweenRoundsSec !== null)) && (
                                 <div className="mt-3 pt-2.5 border-t border-zinc-200/50 dark:border-zinc-850 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
                                   {restBetweenExercisesSec !== undefined && restBetweenExercisesSec !== null && (
                                     <div className="flex items-center gap-1.5">
                                       <span>⚡</span>
                                       <span>
-                                        {restBetweenExercisesSec === 0 
-                                          ? 'Move directly between exercises' 
+                                        {restBetweenExercisesSec === 0
+                                          ? 'Move directly between exercises'
                                           : formatTransitionBetweenExercises(restBetweenExercisesSec)}
                                       </span>
                                     </div>
@@ -1044,7 +1059,7 @@ export default function HistoryView() {
                                 return (
                                   <div key={ex.workoutExerciseId} className="space-y-4">
                                     {renderExerciseCardReadOnly(ex, true, sets)}
-                                    
+
                                     {isLast && (
                                       <div className="flex flex-col items-center justify-center mt-4 relative">
                                         <div className="relative z-10 bg-zinc-100/50 dark:bg-zinc-900/30 px-4 py-2 rounded-2xl border border-zinc-200/50 dark:border-zinc-850 text-center max-w-sm w-full">
@@ -1234,7 +1249,7 @@ export default function HistoryView() {
       {/* VIEW: WORKOUTS LIST */}
       {view === 'list' && (
         <div className="space-y-5 animate-fadeIn">
-          
+
           {/* CLIENT-SIDE FILTERS PANEL */}
           <div className="bg-zinc-50/50 dark:bg-zinc-950/10 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-4">
             <div className="flex items-center gap-2 text-zinc-800 dark:text-zinc-200 border-b border-zinc-200/50 dark:border-zinc-800 pb-2.5">

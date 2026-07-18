@@ -295,7 +295,7 @@ async function measurePayload() {
         targetLoadUnit: 'lb',
         targetLoadType: 'Barbell',
         targetRPE: 8,
-        displayedTechniqueCue: 'Keep chest high, brace core'
+        coachingCues: 'Keep chest high, brace core'
       };
 
       // Seed 3 sets for each exercise
@@ -347,7 +347,7 @@ async function measurePayload() {
         targetLoadUnit: 'lb',
         targetLoadType: 'Dumbbell',
         targetRPE: 7,
-        displayedTechniqueCue: 'Controlled tempo'
+        coachingCues: 'Controlled tempo'
       };
 
       for (let s = 1; s <= 3; s++) {
