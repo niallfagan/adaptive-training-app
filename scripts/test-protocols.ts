@@ -49,3 +49,10 @@ assert.deepEqual(validateProtocolBlock(block({kind:'WorkRecovery',workSec:30,rec
 for(const p of [{kind:'WorkRecovery',preset:'Tabata',workSec:21,recoverySec:10,rounds:8,includeFinalRecovery:true,sequenceMode:'FullBlock'},{kind:'WorkRecovery',preset:'Bad',workSec:20,recoverySec:10,rounds:1,includeFinalRecovery:true,sequenceMode:'FullBlock'},{kind:'WorkRecovery',workSec:0,recoverySec:1,rounds:1,includeFinalRecovery:'yes',sequenceMode:'Bad'},{kind:'WorkRecovery',workSec:1.5,recoverySec:.5,rounds:.5,includeFinalRecovery:true,sequenceMode:'FullBlock',x:1}]) assert.ok(validateProtocolBlock(block(p as any)).length);
 
 console.log('protocol runner checks passed');
+const manual=(protocol:any, count=1)=>({blockOrder:1,blockType:(count===1?'Straight':'Superset') as any,protocol,exercises:Array.from({length:count},(_,i)=>({exerciseOrderInBlock:i+1,targetSets:1,coachingCues:'x'}))});
+assert.deepEqual(validateProtocolBlock(manual({kind:'AMRAP',durationSec:60})),[]);
+assert.deepEqual(validateProtocolBlock(manual({kind:'ForTime',targetRounds:2,timeCapSec:null})),[]);
+assert.deepEqual(validateProtocolBlock(manual({kind:'FixedRounds',rounds:2,timeCapSec:60})),[]);
+assert.deepEqual(validateProtocolBlock(manual({kind:'Chipper',timeCapSec:null})),[]);
+const ladder={kind:'Ladder',timeCapSec:null,steps:[{targets:[{exerciseOrderInBlock:1,targetReps:2}]}]}; assert.deepEqual(validateProtocolBlock(manual(ladder)),[]);
+for(const p of [[],{kind:'Nope'},{kind:'AMRAP',durationSec:60,x:1},{kind:'ForTime',targetRounds:0,timeCapSec:null},{kind:'FixedRounds',rounds:1.5,timeCapSec:null},{kind:'Chipper',timeCapSec:0},{kind:'Ladder',timeCapSec:null,steps:[]},{kind:'Ladder',timeCapSec:null,steps:[{targets:[{exerciseOrderInBlock:2,targetReps:2}]}]}]) assert.ok(validateProtocolBlock(manual(p as any)).length);
