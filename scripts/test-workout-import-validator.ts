@@ -1,5 +1,6 @@
 import {
   validateWorkoutImportPayloadCore,
+  detectMappedPlanKind,
   type CanonicalExercise
 } from '../shared/workoutImportValidation';
 
@@ -641,3 +642,9 @@ console.log(
   '[PASS] Rep-based work accepts explicit targetDurationSec 0.'
 );
 console.log('ALL SHARED VALIDATOR TESTS PASSED.');
+
+assert(detectMappedPlanKind({blocks:[{exercises:[{}]}]}) === 'schema3', 'mapped plan detection');
+assert(detectMappedPlanKind({blocks:[{protocol:{kind:'AMRAP'},exercises:[]}]}) === 'schema4', 'mapped plan detection');
+assert(detectMappedPlanKind({blocks:[{exercises:[{coachingCues:'cue'}]}]}) === 'schema4', 'mapped plan detection');
+assert(detectMappedPlanKind({blocks:[{exercises:[{setProtocols:[]}]}]}) === 'schema4', 'mapped plan detection');
+assert(detectMappedPlanKind({blocks:[{protocol:null,exercises:[]}]}) === 'schema4', 'mapped plan detection');
