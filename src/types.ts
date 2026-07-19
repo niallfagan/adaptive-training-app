@@ -215,9 +215,13 @@ export interface WorkoutExercise {
   targetRPE: number | null;
 
   // Structured coaching guidance
-  displayedTechniqueCue: string; // single concise cue visible by default
-  sessionCoaching?: string; // effort targets, tempo, pauses for today
-  legacyCoachNotes?: string; // migration placeholder only
+  /** Schema-4 required prescription cue; legacy fields are read-only compatibility only. */
+  coachingCues?: string;
+  displayedTechniqueCue: string; // schema-3 compatibility only
+  sessionCoaching?: string; // schema-3 compatibility only
+  legacyCoachNotes?: string; // schema-3 compatibility only
+  exerciseNotes?: string; // user/app-owned; immutable after close
+  blockId?: string;
 
   // Grouping metadata
   blockLabel: string; // e.g. "A", "B", "C"
@@ -306,4 +310,14 @@ export interface TrainingSettings {
   defaultTrainingLocationId: string | null;
   schemaVersion: '1.0';
   updatedAt: Timestamp;
+}
+
+/** Schema-4 additions. Legacy cue fields above remain read-only compatibility fields. */
+export type ProtocolExecutionState = 'NotStarted' | 'Active' | 'Paused' | 'ReviewRequired' | 'Completed' | 'Stopped' | 'Skipped';
+export interface Schema4WorkoutBlock {
+  blockId: string;
+  blockOrder: number;
+  blockType: BlockType | 'Complex';
+  protocol: import('../shared/protocols').BlockProtocol | null;
+  executionState: ProtocolExecutionState;
 }

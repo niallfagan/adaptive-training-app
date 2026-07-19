@@ -185,7 +185,7 @@ const allowedBlockKeys = [
   const allowedExerciseKeys = [
     'exerciseId', 'exerciseName', 'exerciseOrderInBlock', 'targetSets', 'targetReps',
     'targetDurationSec', 'targetLoadValue', 'targetLoadUnit', 'targetLoadType',
-    'targetRPE', 'recommendedRestSec', 'restAfterExerciseSec', 'displayedTechniqueCue', 'sessionCoaching'
+    'targetRPE', 'recommendedRestSec', 'restAfterExerciseSec', 'displayedTechniqueCue', 'sessionCoaching', 'coachingCues', 'setProtocols'
   ];
 
   const blockOrders: number[] = [];
@@ -314,6 +314,12 @@ const allowedBlockKeys = [
         return;
       }
 
+      if (block.protocol !== undefined || ex.coachingCues !== undefined || ex.setProtocols !== undefined) {
+        for (const retired of ['displayedTechniqueCue', 'sessionCoaching', 'exerciseNotes', 'runtime', 'actuals', 'notes', 'substitutionNotes']) {
+          if (retired in ex) errors.push({ path: `${exPath}.${retired}`, value: ex[retired], message: `${retired} is forbidden in schema-4 GPT input.` });
+        }
+        if (typeof ex.coachingCues !== 'string' || ex.coachingCues.trim() === '') errors.push({ path: `${exPath}.coachingCues`, value: ex.coachingCues, message: 'schema-4 coachingCues is required.' });
+      }
       Object.keys(ex).forEach(key => {
         if (!allowedExerciseKeys.includes(key)) {
           errors.push({

@@ -1,3 +1,8 @@
+
+## Unreleased
+
+- Added the initial schema-4 timed-protocol discriminated union, strict prescription checks, and deterministic timestamp-derived runner primitives for Issue #9. This is implementation work only; deployment and operational acceptance are pending.
+
 # Changelog
 
 ## 2026-07-16 — Remove obsolete development UI; synchronize shared sources before lint

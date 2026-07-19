@@ -299,3 +299,12 @@ export function sanitizeAndSerializePayload(
     blocks: sortedBlocks
   });
 }
+
+/** Canonical schema-4 plan preserves authoritative block protocol attachment for hashing. */
+export function canonicalizeSchema4Plan(payload: { workoutName: unknown; workoutDate: unknown; workoutType: unknown; blocks: unknown[] }) {
+  return { schemaVersion: '4.0' as const, workoutName: normalizeString(payload.workoutName), workoutDate: normalizeString(payload.workoutDate), workoutType: normalizeString(payload.workoutType), blocks: payload.blocks.map(block => ({ ...(block as Record<string, unknown>), protocol: (block as Record<string, unknown>).protocol ?? null })) };
+}
+
+export function sanitizeAndSerializeSchema4Payload(payload: { workoutName: unknown; workoutDate: unknown; workoutType: unknown; blocks: unknown[] }): string {
+  return stableSerialize(canonicalizeSchema4Plan(payload));
+}
