@@ -763,3 +763,20 @@ const allowedBlockKeys = [
     }
   };
 }
+
+/** Chooses an internal mapped-plan branch without trusting client schemaVersion. */
+export function detectMappedPlanKind(payload: unknown): 'schema3' | 'schema4' {
+  if (!payload || typeof payload !== 'object') return 'schema3';
+  const blocks = (payload as { blocks?: unknown }).blocks;
+  if (!Array.isArray(blocks)) return 'schema3';
+  return blocks.some(block => {
+    if (!block || typeof block !== 'object') return false;
+    const record = block as { protocol?: unknown; exercises?: unknown };
+    if (record.protocol !== undefined) return true;
+    return Array.isArray(record.exercises) && record.exercises.some(exercise => {
+      if (!exercise || typeof exercise !== 'object') return false;
+      const exerciseRecord = exercise as { coachingCues?: unknown; setProtocols?: unknown };
+      return exerciseRecord.coachingCues !== undefined || exerciseRecord.setProtocols !== undefined;
+    });
+  }) ? 'schema4' : 'schema3';
+}
