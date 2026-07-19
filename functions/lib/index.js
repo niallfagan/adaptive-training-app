@@ -385,11 +385,14 @@ app.post('/api/v1/workouts/import', auth_1.authenticateApiKey, async (req, res) 
             (0, apiErrors_1.sendApiError)(res, new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', 'The workout payload failed validation.', (0, apiErrors_1.validationErrorsToDetails)(validation.errors)));
             return;
         }
-        if (!validation.mappedPayload) {
+        if (validation.mappedPlan.kind === 'schema4') {
+            throw new apiErrors_1.ApiError(501, 'WRITE_NOT_IMPLEMENTED', 'Schema-4 workout persistence is not yet implemented.');
+        }
+        if (!validation.mappedPlan.payload) {
             throw new apiErrors_1.ApiError(500, 'INTERNAL_ERROR', 'Validated workout payload was not mapped.');
         }
         const createService = new workoutCreateService_1.WorkoutCreateService(db);
-        const result = await createService.create(userId, validation.mappedPayload);
+        const result = await createService.create(userId, validation.mappedPlan.payload);
         res
             .status(result.status === 'created' ? 201 : 200)
             .json(result);
@@ -432,11 +435,14 @@ app.put('/api/v1/workouts/:workoutId/plan', auth_1.authenticateApiKey, async (re
             (0, apiErrors_1.sendApiError)(res, new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', 'The replacement workout payload failed validation.', (0, apiErrors_1.validationErrorsToDetails)(validation.errors)));
             return;
         }
-        if (!validation.mappedPayload) {
+        if (validation.mappedPlan.kind === 'schema4') {
+            throw new apiErrors_1.ApiError(501, 'WRITE_NOT_IMPLEMENTED', 'Schema-4 workout persistence is not yet implemented.');
+        }
+        if (!validation.mappedPlan.payload) {
             throw new apiErrors_1.ApiError(500, 'INTERNAL_ERROR', 'Validated replacement workout payload was not mapped.');
         }
         const revisionService = new workoutRevisionService_1.WorkoutRevisionService(db);
-        const result = await revisionService.revise(userId, req.params.workoutId, revisionRequest.revisionRequestId, revisionRequest.expectedPlanVersion, validation.mappedPayload);
+        const result = await revisionService.revise(userId, req.params.workoutId, revisionRequest.revisionRequestId, revisionRequest.expectedPlanVersion, validation.mappedPlan.payload);
         res.status(200).json(result);
     }
     catch (error) {

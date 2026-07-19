@@ -329,6 +329,21 @@ const validWorkout = {
   ]
 };
 
+const validSchema4Workout = {
+  ...validWorkout,
+  importRequestId: 'route_schema4_create_001',
+  blocks: [{
+    blockType: 'Straight', blockOrder: 1, protocol: { kind: 'FixedRounds', rounds: 3, timeCapSec: null },
+    exercises: [{
+      exerciseId: 'EX0001', exerciseName: 'Barbell Bench Press', exerciseOrderInBlock: 1,
+      targetSets: 3, targetReps: '5', targetDurationSec: 0, targetLoadValue: 135,
+      targetLoadUnit: 'lb', targetLoadType: 'Total Load', targetRPE: 7,
+      coachingCues: 'Keep your upper back tight.',
+      setProtocols: [{ setNumber: 2, protocol: { kind: 'Cluster', segmentReps: [3, 2], recoverySec: 15 } }]
+    }]
+  }]
+};
+
 async function run() {
   console.log('=== WORKOUT WRITE ROUTE INTEGRATION TESTS ===');
 
@@ -449,6 +464,14 @@ async function run() {
     console.log(
       '[PASS] Malformed creation payload returns validation details.'
     );
+
+    const schema4CreateStoreSize = store.size;
+    const schema4Create = await request(baseUrl, '/api/v1/workouts/import', {
+      method: 'POST', headers: authHeaders, body: JSON.stringify(validSchema4Workout)
+    });
+    assert(schema4Create.status === 501 && schema4Create.body.error?.code === 'WRITE_NOT_IMPLEMENTED' && schema4Create.body.error?.message === 'Schema-4 workout persistence is not yet implemented.', 'Valid schema-4 create should stop at the explicit persistence boundary.');
+    assert(store.size === schema4CreateStoreSize, 'Schema-4 create must not invoke legacy persistence or write data.');
+    console.log('[PASS] Schema-4 create is recognized but stops before legacy persistence.');
 
     const validCreate = await request(
       baseUrl,
@@ -734,6 +757,16 @@ async function run() {
       expectedPlanVersion: 1,
       workout: replacementWorkout
     };
+
+    const schema4RevisionStoreSize = store.size;
+    const schema4Revision = await request(
+      baseUrl,
+      `/api/v1/workouts/${revisionWorkoutId}/plan`,
+      { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001' } }) }
+    );
+    assert(schema4Revision.status === 501 && schema4Revision.body.error?.code === 'WRITE_NOT_IMPLEMENTED' && schema4Revision.body.error?.message === 'Schema-4 workout persistence is not yet implemented.', 'Valid schema-4 revision should stop at the explicit persistence boundary.');
+    assert(store.size === schema4RevisionStoreSize, 'Schema-4 revision must not invoke legacy persistence or write data.');
+    console.log('[PASS] Schema-4 revision is recognized but stops before legacy persistence.');
 
     const validRevision = await request(
       baseUrl,

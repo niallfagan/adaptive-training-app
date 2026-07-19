@@ -39,7 +39,26 @@ class WorkoutImportValidationService {
                     : undefined
             };
         });
-        return (0, workoutImportValidation_1.validateWorkoutImportPayloadCore)(payload, canonicalExercises);
+        if ((0, workoutImportValidation_1.detectMappedPlanKind)(payload) === 'schema4') {
+            const result = (0, workoutImportValidation_1.validateSchema4WorkoutImportPayloadCore)(payload, canonicalExercises);
+            return result.valid
+                ? {
+                    valid: true,
+                    errors: [],
+                    stats: result.stats,
+                    mappedPlan: result.mappedPlan
+                }
+                : { valid: false, errors: result.errors, stats: result.stats };
+        }
+        const result = (0, workoutImportValidation_1.validateWorkoutImportPayloadCore)(payload, canonicalExercises);
+        return result.valid
+            ? {
+                valid: true,
+                errors: [],
+                stats: result.stats,
+                mappedPlan: { kind: 'schema3', payload: result.mappedPayload }
+            }
+            : { valid: false, errors: result.errors, stats: result.stats };
     }
 }
 exports.WorkoutImportValidationService = WorkoutImportValidationService;

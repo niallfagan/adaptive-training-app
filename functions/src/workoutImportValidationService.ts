@@ -1,8 +1,26 @@
 import {
+  detectMappedPlanKind,
+  validateSchema4WorkoutImportPayloadCore,
   validateWorkoutImportPayloadCore,
   type CanonicalExercise,
-  type ValidationResult
+  type ValidationError,
+  type ValidationStats
 } from './shared/workoutImportValidation';
+import type { MappedWorkoutPlan } from './shared/workoutImportCore';
+
+export type ServerWorkoutImportValidationResult =
+  | {
+      valid: true;
+      errors: [];
+      stats: ValidationStats;
+      mappedPlan: MappedWorkoutPlan;
+    }
+  | {
+      valid: false;
+      errors: ValidationError[];
+      stats?: ValidationStats;
+      mappedPlan?: never;
+    };
 
 export interface FirestoreLike {
   collection(name: string): {
@@ -40,7 +58,7 @@ export class WorkoutImportValidationService {
   async validate(
     userId: string,
     payload: unknown
-  ): Promise<ValidationResult> {
+  ): Promise<ServerWorkoutImportValidationResult> {
     if (!userId || userId.trim() === '') {
       throw new Error('Authorized user ID is required.');
     }
@@ -72,9 +90,34 @@ export class WorkoutImportValidationService {
         };
       });
 
-    return validateWorkoutImportPayloadCore(
+    if (detectMappedPlanKind(payload) === 'schema4') {
+      const result = validateSchema4WorkoutImportPayloadCore(
+        payload,
+        canonicalExercises
+      );
+
+      return result.valid
+        ? {
+            valid: true,
+            errors: [],
+            stats: result.stats!,
+            mappedPlan: result.mappedPlan!
+          }
+        : { valid: false, errors: result.errors, stats: result.stats };
+    }
+
+    const result = validateWorkoutImportPayloadCore(
       payload,
       canonicalExercises
     );
+
+    return result.valid
+      ? {
+          valid: true,
+          errors: [],
+          stats: result.stats!,
+          mappedPlan: { kind: 'schema3', payload: result.mappedPayload! }
+        }
+      : { valid: false, errors: result.errors, stats: result.stats };
   }
 }

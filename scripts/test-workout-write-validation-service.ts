@@ -195,7 +195,8 @@ async function run() {
 
   assert(validResult.valid, 'Valid payload should pass.');
   assert(
-    validResult.mappedPayload?.exercises[0].exerciseId ===
+    validResult.mappedPlan?.kind === 'schema3' &&
+      validResult.mappedPlan.payload.exercises[0].exerciseId ===
       'EX0001',
     'Active canonical exercise should resolve.'
   );
@@ -207,6 +208,45 @@ async function run() {
   console.log(
     '[PASS] Server adapter validates and maps a valid payload.'
   );
+
+  const schema4Result = await service.validate(userId, {
+    ...validPayload,
+    importRequestId: 'server_schema4_001',
+    blocks: [
+      {
+        blockType: 'Straight',
+        blockOrder: 1,
+        protocol: { kind: 'FixedRounds', rounds: 3, timeCapSec: null },
+        exercises: [
+          {
+            exerciseId: 'EX0001',
+            exerciseName: 'Barbell Bench Press',
+            exerciseOrderInBlock: 1,
+            targetSets: 3,
+            targetReps: '5',
+            targetDurationSec: 0,
+            targetLoadValue: 135,
+            targetLoadUnit: 'lb',
+            targetLoadType: 'Total Load',
+            targetRPE: 7,
+            coachingCues: 'Keep your upper back tight.',
+            setProtocols: [{ setNumber: 2, protocol: { kind: 'Cluster', segmentReps: [3, 2], recoverySec: 15 } }]
+          }
+        ]
+      }
+    ]
+  });
+  assert(schema4Result.valid && schema4Result.mappedPlan.kind === 'schema4', 'Valid schema-4 input should produce a schema-4 mapped plan.');
+  assert(schema4Result.valid && schema4Result.mappedPlan.blocks[0].protocol?.kind === 'FixedRounds' && schema4Result.mappedPlan.blocks[0].exercises[0].coachingCues === 'Keep your upper back tight.' && schema4Result.mappedPlan.blocks[0].exercises[0].setPrescriptions[0].protocol.kind === 'Cluster', 'Schema-4 service validation should retain nested protocol prescriptions.');
+  console.log('[PASS] Server adapter returns a nested schema-4 mapped plan.');
+
+  const invalidSchema4Result = await service.validate(userId, {
+    ...validPayload,
+    importRequestId: 'server_schema4_invalid_001',
+    blocks: [{ protocol: { kind: 'AMRAP', durationSec: 60 }, exercises: [{}] }]
+  });
+  assert(!invalidSchema4Result.valid && invalidSchema4Result.errors.length > 0, 'Invalid schema-4 input should remain a validation error rather than a persistence-boundary response.');
+  console.log('[PASS] Invalid schema-4 input returns validation errors.');
 
   const mismatchResult = await service.validate(userId, {
     ...validPayload,
