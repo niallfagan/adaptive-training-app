@@ -34,6 +34,102 @@ export interface ValidationResult {
   stats?: ValidationStats;
 }
 
+export type CanonicalExerciseResolution =
+  | { resolvedExercise: CanonicalExercise; error?: never }
+  | { resolvedExercise?: never; error: Omit<ValidationError, 'path'> };
+
+/**
+ * Resolves an exercise against the canonical catalogue using the established
+ * schema-3 matching and error contract. Keeping this pure lets schema-4 map
+ * canonical identities without changing the legacy mapper's behavior.
+ */
+export function resolveCanonicalExercise(
+  exercise: Pick<ImportExercisePayload, 'exerciseId'> & {
+    exerciseName: unknown;
+  },
+  canonicalExercises: CanonicalExercise[]
+): CanonicalExerciseResolution {
+  if (exercise.exerciseId) {
+    const resolvedExercise = canonicalExercises.find(
+      candidate => candidate.exerciseId === exercise.exerciseId
+    );
+
+    if (!resolvedExercise) {
+      return {
+        error: {
+          value: exercise.exerciseId,
+          message: `Exercise ID "${exercise.exerciseId}" not found in canonical exercise library.`
+        }
+      };
+    }
+
+    if (
+      typeof exercise.exerciseName !== 'string' ||
+      resolvedExercise.exerciseName.trim() !== exercise.exerciseName.trim()
+    ) {
+      return {
+        error: {
+          value: exercise.exerciseName,
+          message: `Exercise ID "${exercise.exerciseId}" must be paired with the exact canonical name "${resolvedExercise.exerciseName}".`
+        }
+      };
+    }
+
+    return { resolvedExercise };
+  }
+
+  // The schema-3 structural validator establishes this precondition before
+  // canonical resolution. Retain the existing trim behavior and contract.
+  const suppliedNormalized = (exercise.exerciseName as string).trim();
+  const exactMatches = canonicalExercises.filter(
+    candidate =>
+      candidate.exerciseName &&
+      candidate.exerciseName.trim() === suppliedNormalized
+  );
+
+  if (exactMatches.length === 1) {
+    return { resolvedExercise: exactMatches[0] };
+  }
+
+  if (exactMatches.length > 1) {
+    return {
+      error: {
+        value: exercise.exerciseName,
+        message: `Ambiguous match: Multiple exact exercises found for "${exercise.exerciseName}".`,
+        candidates: exactMatches.map(candidate => candidate.exerciseName)
+      }
+    };
+  }
+
+  const suppliedLower = suppliedNormalized.toLowerCase();
+  const caseInsensitiveMatches = canonicalExercises.filter(
+    candidate =>
+      candidate.exerciseName &&
+      candidate.exerciseName.trim().toLowerCase() === suppliedLower
+  );
+
+  if (caseInsensitiveMatches.length === 1) {
+    return { resolvedExercise: caseInsensitiveMatches[0] };
+  }
+
+  if (caseInsensitiveMatches.length > 1) {
+    return {
+      error: {
+        value: exercise.exerciseName,
+        message: `Ambiguous match: Multiple case-insensitive exercises found for "${exercise.exerciseName}".`,
+        candidates: caseInsensitiveMatches.map(candidate => candidate.exerciseName)
+      }
+    };
+  }
+
+  return {
+    error: {
+      value: exercise.exerciseName,
+      message: `No matching exercise found in canonical library for "${exercise.exerciseName}".`
+    }
+  };
+}
+
 function isValidDateString(dateStr: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
   const [year, month, day] = dateStr.split('-').map(Number);
@@ -605,72 +701,16 @@ const allowedBlockKeys = [
       const origExIdx = block.exercises.indexOf(ex);
       const exPath = `blocks[${origBlockIdx}].exercises[${origExIdx}]`;
 
-      let resolvedEx: any = null;
-
-      if (ex.exerciseId) {
-        resolvedEx = canonicalExercises.find(c => c.exerciseId === ex.exerciseId);
-        if (!resolvedEx) {
-          errors.push({
-            path: `${exPath}.exerciseId`,
-            value: ex.exerciseId,
-            message: `Exercise ID "${ex.exerciseId}" not found in canonical exercise library.`
-          });
-          continue;
-        }
-
-        if (
-          typeof ex.exerciseName !== 'string' ||
-          resolvedEx.exerciseName.trim() !== ex.exerciseName.trim()
-        ) {
-          errors.push({
-            path: `${exPath}.exerciseName`,
-            value: ex.exerciseName,
-            message: `Exercise ID "${ex.exerciseId}" must be paired with the exact canonical name "${resolvedEx.exerciseName}".`
-          });
-          continue;
-        }
-      } else {
-        const suppliedNormalized = ex.exerciseName.trim();
-        const exactMatches = canonicalExercises.filter(
-          c => c.exerciseName && c.exerciseName.trim() === suppliedNormalized
-        );
-
-        if (exactMatches.length === 1) {
-          resolvedEx = exactMatches[0];
-        } else if (exactMatches.length > 1) {
-          errors.push({
-            path: `${exPath}.exerciseName`,
-            value: ex.exerciseName,
-            message: `Ambiguous match: Multiple exact exercises found for "${ex.exerciseName}".`,
-            candidates: exactMatches.map(c => c.exerciseName)
-          });
-          continue;
-        } else {
-          const suppliedLower = suppliedNormalized.toLowerCase();
-          const caseInsensitiveMatches = canonicalExercises.filter(
-            c => c.exerciseName && c.exerciseName.trim().toLowerCase() === suppliedLower
-          );
-
-          if (caseInsensitiveMatches.length === 1) {
-            resolvedEx = caseInsensitiveMatches[0];
-          } else if (caseInsensitiveMatches.length > 1) {
-            errors.push({
-              path: `${exPath}.exerciseName`,
-              value: ex.exerciseName,
-              message: `Ambiguous match: Multiple case-insensitive exercises found for "${ex.exerciseName}".`,
-              candidates: caseInsensitiveMatches.map(c => c.exerciseName)
-            });
-            continue;
-          } else {
-            errors.push({
-              path: `${exPath}.exerciseName`,
-              value: ex.exerciseName,
-              message: `No matching exercise found in canonical library for "${ex.exerciseName}".`
-            });
-            continue;
-          }
-        }
+      const resolution = resolveCanonicalExercise(ex, canonicalExercises);
+      if (resolution.error) {
+        errors.push({
+          path: `${exPath}.${ex.exerciseId ? 'exerciseId' : 'exerciseName'}`,
+          ...resolution.error
+        });
+        continue;
       }
+
+      const resolvedEx = resolution.resolvedExercise;
 
       if (resolvedEx) {
         exerciseNames.push(resolvedEx.exerciseName);

@@ -138,6 +138,30 @@ assert(
 
 console.log('[PASS] Valid payload maps correctly.');
 
+const externalSchemaVersionResult = validateWorkoutImportPayloadCore(
+  {
+    ...validPayload,
+    importRequestId: 'validator_external_schema_version_001',
+    schemaVersion: '4.0'
+  },
+  catalogue
+);
+
+assert(
+  !externalSchemaVersionResult.valid,
+  'An externally supplied schemaVersion should be rejected.'
+);
+assert(
+  externalSchemaVersionResult.errors.some(
+    error =>
+      error.path === 'schemaVersion' &&
+      error.message === 'Unknown top-level field "schemaVersion".'
+  ),
+  'External schemaVersion rejection should retain the unknown-field contract.'
+);
+
+console.log('[PASS] External schemaVersion is rejected.');
+
 
 
 const blockLabel31Result = validateWorkoutImportPayloadCore(
@@ -641,10 +665,10 @@ assert(
 console.log(
   '[PASS] Rep-based work accepts explicit targetDurationSec 0.'
 );
-console.log('ALL SHARED VALIDATOR TESTS PASSED.');
-
 assert(detectMappedPlanKind({blocks:[{exercises:[{}]}]}) === 'schema3', 'mapped plan detection');
 assert(detectMappedPlanKind({blocks:[{protocol:{kind:'AMRAP'},exercises:[]}]}) === 'schema4', 'mapped plan detection');
 assert(detectMappedPlanKind({blocks:[{exercises:[{coachingCues:'cue'}]}]}) === 'schema4', 'mapped plan detection');
 assert(detectMappedPlanKind({blocks:[{exercises:[{setProtocols:[]}]}]}) === 'schema4', 'mapped plan detection');
 assert(detectMappedPlanKind({blocks:[{protocol:null,exercises:[]}]}) === 'schema4', 'mapped plan detection');
+
+console.log('ALL SHARED VALIDATOR TESTS PASSED.');
