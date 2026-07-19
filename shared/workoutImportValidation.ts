@@ -315,10 +315,7 @@ const allowedBlockKeys = [
       }
 
       if (block.protocol !== undefined || ex.coachingCues !== undefined || ex.setProtocols !== undefined) {
-        for (const retired of ['displayedTechniqueCue', 'sessionCoaching', 'exerciseNotes', 'runtime', 'actuals', 'notes', 'substitutionNotes']) {
-          if (retired in ex) errors.push({ path: `${exPath}.${retired}`, value: ex[retired], message: `${retired} is forbidden in schema-4 GPT input.` });
-        }
-        if (typeof ex.coachingCues !== 'string' || ex.coachingCues.trim() === '') errors.push({ path: `${exPath}.coachingCues`, value: ex.coachingCues, message: 'schema-4 coachingCues is required.' });
+        errors.push({ path: blockPath, value: block, message: 'Schema-4 protocol input is not accepted by the schema-3 create/revise mapper; it is rejected to prevent flattening or field loss.' });
       }
       Object.keys(ex).forEach(key => {
         if (!allowedExerciseKeys.includes(key)) {
