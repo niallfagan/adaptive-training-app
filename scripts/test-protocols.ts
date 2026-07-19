@@ -9,7 +9,6 @@ assert.equal(deriveProtocolView(tabata,{state:'Active',startedAtMs:0,accumulated
 assert.deepEqual(validateProtocolBlock({blockOrder:1,blockType:'Straight',protocol:emom,exercises:[{exerciseOrderInBlock:1,targetSets:1,coachingCues:'Brace hard'}]}),[]);
 assert.ok(validateProtocolBlock({blockOrder:1,blockType:'Straight',protocol:tabata,exercises:[{exerciseOrderInBlock:1,targetSets:1,coachingCues:'x'}]}).length===0);
 assert.ok(validateProtocolBlock({blockOrder:1,blockType:'Straight',protocol:{...tabata,recoverySec:11},exercises:[{exerciseOrderInBlock:1,targetSets:1,coachingCues:'x'}]}).length>0);
-console.log('protocol runner checks passed');
 import {nextActiveProtocolOwner, transitionProtocol} from '../shared/protocols.ts';
 let execution={state:'NotStarted',accumulatedPauseMs:0} as const;
 execution=transitionProtocol(execution,'Start',1000) as typeof execution;
@@ -23,3 +22,13 @@ import {validateSchema4PrescriptionInput} from '../shared/protocols.ts';
 assert.equal(validateSchema4PrescriptionInput({blocks:[{protocol:{kind:'AMRAP',durationSec:60}}]}).length,0);
 assert.ok(validateSchema4PrescriptionInput({blocks:[{exercises:[{exerciseNotes:'user-owned'}]}]}).length>0);
 assert.ok(validateSchema4PrescriptionInput({runtime:{state:'Active'}}).length>0);
+
+const fixed=(protocol:any, extra:any={})=>({blockOrder:1,blockType:'Straight' as const,protocol:null,exercises:[{exerciseOrderInBlock:1,targetSets:2,coachingCues:'x',intraSetProtocols:[{setNumber:1,protocol,...extra}]}]});
+assert.deepEqual(validateProtocolBlock(fixed({kind:'Cluster',segmentReps:[2,2],recoverySec:20})),[]);
+assert.deepEqual(validateProtocolBlock(fixed({kind:'RestPause',initialReps:8,miniSetReps:[3],recoverySec:20})),[]);
+assert.ok(validateProtocolBlock(fixed({kind:'Cluster',segmentReps:[],recoverySec:20})).length);
+assert.ok(validateProtocolBlock(fixed({kind:'RestPause',initialReps:8,miniSetReps:[],recoverySec:20})).length);
+assert.ok(validateProtocolBlock(fixed({kind:'MyoRep',recoverySec:20})).length);
+assert.ok(validateProtocolBlock(fixed({kind:'Cluster',segmentReps:[2],recoverySec:20},{notes:'no'})).length);
+assert.ok(validateProtocolBlock({blockOrder:1,blockType:'Straight',protocol:emom,exercises:[{exerciseOrderInBlock:1,targetSets:1,coachingCues:'x',intraSetProtocols:[{setNumber:1,protocol:{kind:'Cluster',segmentReps:[2],recoverySec:20}}]}]}).length);
+console.log('protocol runner checks passed');
