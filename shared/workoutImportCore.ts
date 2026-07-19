@@ -309,8 +309,25 @@ export function sanitizeAndSerializeSchema4Payload(payload: { workoutName: unkno
   return stableSerialize(canonicalizeSchema4Plan(payload));
 }
 
+import type { BlockProtocol, IntraSetProtocol } from './protocols';
+
 export interface Schema3MappedPlan { kind: 'schema3'; payload: ImportWorkoutPayload; }
-export interface Schema4MappedExercise { exerciseId:string; exerciseNameSnapshot:string; exerciseOrderInBlock:number; coachingCues:string; targetSets:number; setProtocols: unknown[]; }
-export interface Schema4MappedBlock { blockOrder:number; blockLabel:string|null; blockType:'Straight'|'Superset'|'Circuit'|'Complex'; protocol: unknown|null; exercises:Schema4MappedExercise[]; }
-export interface Schema4MappedPlan { kind:'schema4'; schemaVersion:'4.0'; importRequestId:string; workoutName:string; workoutDate:string; workoutType:ImportWorkoutType; blocks:Schema4MappedBlock[]; }
+export interface Schema4SetPrescription { setNumber:number; protocol: IntraSetProtocol; }
+export interface Schema4MappedExercise {
+  exerciseId:string; exerciseNameSnapshot:string; exerciseOrderInBlock:number;
+  targetSets:number; targetReps:string; targetDurationSec:number|null; targetLoadValue:number|null;
+  targetLoadUnit:string|null; targetLoadType:string|null; targetRPE:number|null;
+  recommendedRestSec:number|null; restAfterExerciseSec:number|null; coachingCues:string;
+  setPrescriptions: Schema4SetPrescription[];
+}
+export interface Schema4MappedBlock {
+  blockOrder:number; blockLabel:string|null; blockType:'Straight'|'Superset'|'Circuit'|'Complex';
+  restBetweenExercisesSec:number|null; restBetweenRoundsSec:number|null; protocol:BlockProtocol|null;
+  exercises:Schema4MappedExercise[];
+}
+export interface Schema4MappedPlan {
+  kind:'schema4'; schemaVersion:'4.0'; importRequestId:string; workoutName:string; workoutDate:string;
+  workoutType:ImportWorkoutType; coachSummary:string; warmupPlan:string|null; cooldownPlan:string|null;
+  readinessId:string|null; source:ImportSource; blocks:Schema4MappedBlock[];
+}
 export type MappedWorkoutPlan = Schema3MappedPlan | Schema4MappedPlan;

@@ -8,7 +8,8 @@ const destinationDir = path.join(functionsDir, 'src', 'shared');
 
 const files = [
   'workoutImportCore.ts',
-  'workoutImportValidation.ts'
+  'workoutImportValidation.ts',
+  'protocols.ts'
 ];
 
 fs.mkdirSync(destinationDir, { recursive: true });
