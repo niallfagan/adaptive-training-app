@@ -31,4 +31,14 @@ assert.ok(validateProtocolBlock(fixed({kind:'RestPause',initialReps:8,miniSetRep
 assert.ok(validateProtocolBlock(fixed({kind:'MyoRep',recoverySec:20})).length);
 assert.ok(validateProtocolBlock(fixed({kind:'Cluster',segmentReps:[2],recoverySec:20},{notes:'no'})).length);
 assert.ok(validateProtocolBlock({blockOrder:1,blockType:'Straight',protocol:emom,exercises:[{exerciseOrderInBlock:1,targetSets:1,coachingCues:'x',intraSetProtocols:[{setNumber:1,protocol:{kind:'Cluster',segmentReps:[2],recoverySec:20}}]}]}).length);
+assert.ok(validateProtocolBlock(fixed({kind:'Cluster',segmentReps:[0],recoverySec:20})).length);
+assert.ok(validateProtocolBlock(fixed({kind:'Cluster',segmentReps:[2],recoverySec:0})).length);
+assert.ok(validateProtocolBlock(fixed({kind:'RestPause',initialReps:0,miniSetReps:[2],recoverySec:20})).length);
+assert.ok(validateProtocolBlock(fixed({kind:'RestPause',initialReps:2,miniSetReps:[0],recoverySec:20})).length);
+assert.ok(validateProtocolBlock(fixed({kind:'RestPause',initialReps:2,miniSetReps:[2],recoverySec:0})).length);
+const duplicate=fixed({kind:'Cluster',segmentReps:[2],recoverySec:20}); duplicate.exercises[0].intraSetProtocols!.push({setNumber:1,protocol:{kind:'Cluster',segmentReps:[2],recoverySec:20}}); assert.ok(validateProtocolBlock(duplicate).length);
+assert.ok(validateProtocolBlock({blockOrder:1,blockType:'Straight',protocol:null,exercises:[{exerciseOrderInBlock:1,targetSets:1,coachingCues:'x',intraSetProtocols:[{setNumber:2,protocol:{kind:'Cluster',segmentReps:[2],recoverySec:20}}]}]}).length);
+assert.ok(validateProtocolBlock(fixed({kind:'Cluster',segmentReps:[2],recoverySec:20,extra:true} as any)).length);
+assert.deepEqual(validateProtocolBlock({blockOrder:1,blockType:'Straight',protocol:{kind:'FixedRounds',rounds:2,timeCapSec:null},exercises:[{exerciseOrderInBlock:1,targetSets:1,coachingCues:'x',intraSetProtocols:[{setNumber:1,protocol:{kind:'RestPause',initialReps:2,miniSetReps:[1],recoverySec:20}}]}]}),[]);
+
 console.log('protocol runner checks passed');
