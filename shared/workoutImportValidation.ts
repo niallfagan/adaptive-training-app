@@ -848,6 +848,14 @@ export function validateSchema4WorkoutImportPayloadCore(
   }
 
   const source = payload as Record<string, unknown>;
+  const isRecord = (value: unknown): value is Record<string, unknown> =>
+    !!value && typeof value === 'object' && !Array.isArray(value);
+  const isFixedSetProtocol = (value: unknown): value is IntraSetProtocol => {
+    if (!isRecord(value) || !Number.isInteger(value.recoverySec) || (value.recoverySec as number) <= 0) return false;
+    if (value.kind === 'Cluster') return Array.isArray(value.segmentReps) && value.segmentReps.length > 0 && value.segmentReps.every(reps => Number.isInteger(reps) && reps > 0) && Object.keys(value).every(key => ['kind', 'segmentReps', 'recoverySec'].includes(key));
+    if (value.kind === 'RestPause') return Number.isInteger(value.initialReps) && (value.initialReps as number) > 0 && Array.isArray(value.miniSetReps) && value.miniSetReps.length > 0 && value.miniSetReps.every(reps => Number.isInteger(reps) && reps > 0) && Object.keys(value).every(key => ['kind', 'initialReps', 'miniSetReps', 'recoverySec'].includes(key));
+    return false;
+  };
   const allowedTopKeys = new Set(['importRequestId', 'workoutName', 'workoutDate', 'workoutType', 'coachSummary', 'warmupPlan', 'cooldownPlan', 'readinessId', 'source', 'blocks']);
   for (const key of Object.keys(source)) {
     if (!allowedTopKeys.has(key)) errors.push({ path: key, value: source[key], message: `Unknown top-level field "${key}".` });
@@ -865,6 +873,9 @@ export function validateSchema4WorkoutImportPayloadCore(
   }
   if (typeof source.workoutDate === 'string' && !isValidDateString(source.workoutDate)) {
     errors.push({ path: 'workoutDate', value: source.workoutDate, message: 'workoutDate must be a valid, real date in YYYY-MM-DD format.' });
+  }
+  if (typeof source.workoutType === 'string' && !['Strength', 'Bike', 'Mobility', 'Recovery', 'Other'].includes(source.workoutType)) {
+    errors.push({ path: 'workoutType', value: source.workoutType, message: 'workoutType must be one of: "Strength", "Bike", "Mobility", "Recovery", "Other".' });
   }
   if (typeof source.importRequestId === 'string' && (source.importRequestId.length > 128 || !/^[a-zA-Z0-9_\-]+$/.test(source.importRequestId))) {
     errors.push({ path: 'importRequestId', value: source.importRequestId, message: 'importRequestId must be alphanumeric/dash/underscore and under 128 characters.' });
@@ -915,6 +926,7 @@ export function validateSchema4WorkoutImportPayloadCore(
         return;
       }
       const exercise = rawExercise as Record<string, unknown>;
+      const errorCountBeforeExercise = errors.length;
       for (const key of Object.keys(exercise)) if (!allowedExerciseKeys.has(key)) errors.push({ path: `${exercisePath}.${key}`, value: exercise[key], message: `Unknown exercise field "${key}".` });
       if (typeof exercise.exerciseName !== 'string' || exercise.exerciseName.trim() === '') errors.push({ path: `${exercisePath}.exerciseName`, value: exercise.exerciseName, message: 'exerciseName must be a non-empty string.' });
       if (!Number.isInteger(exercise.exerciseOrderInBlock) || (exercise.exerciseOrderInBlock as number) < 1) errors.push({ path: `${exercisePath}.exerciseOrderInBlock`, value: exercise.exerciseOrderInBlock, message: 'exerciseOrderInBlock must be a positive integer.' });
@@ -930,6 +942,26 @@ export function validateSchema4WorkoutImportPayloadCore(
       for (const field of ['recommendedRestSec', 'restAfterExerciseSec'] as const) if (exercise[field] !== null && exercise[field] !== undefined && (!Number.isInteger(exercise[field]) || (exercise[field] as number) < 0)) errors.push({ path: `${exercisePath}.${field}`, value: exercise[field], message: `${field} must be a non-negative integer.` });
       if (typeof exercise.coachingCues !== 'string' || exercise.coachingCues.trim() === '') errors.push({ path: `${exercisePath}.coachingCues`, value: exercise.coachingCues, message: 'coachingCues must be a non-empty string.' });
 
+      if (exercise.setProtocols !== undefined && !Array.isArray(exercise.setProtocols)) {
+        errors.push({ path: `${exercisePath}.setProtocols`, value: exercise.setProtocols, message: 'setProtocols must be an array when supplied.' });
+      }
+      if (Array.isArray(exercise.setProtocols)) {
+        exercise.setProtocols.forEach((setProtocol, setProtocolIndex) => {
+          const setProtocolPath = `${exercisePath}.setProtocols[${setProtocolIndex}]`;
+          if (!isRecord(setProtocol)) {
+            errors.push({ path: setProtocolPath, value: setProtocol, message: 'setProtocols entries must be JSON objects.' });
+            return;
+          }
+          if (Object.keys(setProtocol).some(key => !['setNumber', 'protocol'].includes(key))) errors.push({ path: setProtocolPath, value: setProtocol, message: 'set protocol wrapper contains unknown fields.' });
+          if (!Number.isInteger(setProtocol.setNumber) || (setProtocol.setNumber as number) < 1 || (typeof exercise.targetSets === 'number' && (setProtocol.setNumber as number) > exercise.targetSets)) errors.push({ path: `${setProtocolPath}.setNumber`, value: setProtocol.setNumber, message: 'set protocol setNumber is invalid or duplicated.' });
+          if (!isFixedSetProtocol(setProtocol.protocol)) errors.push({ path: `${setProtocolPath}.protocol`, value: setProtocol.protocol, message: 'Only fixed Cluster and RestPause set protocols are supported.' });
+        });
+      }
+
+      // Never invoke the resolver or construct an internal prescription from
+      // a structurally invalid external exercise.
+      if (errors.length !== errorCountBeforeExercise) return;
+
       const resolution = resolveCanonicalExercise(exercise as { exerciseId?: unknown; exerciseName: unknown }, canonicalExercises);
       if (resolution.error) {
         const { field, ...error } = resolution.error;
@@ -944,12 +976,12 @@ export function validateSchema4WorkoutImportPayloadCore(
         targetSets: exercise.targetSets as number,
         targetReps: String(exercise.targetReps),
         targetDurationSec: exercise.targetDurationSec as number,
-        targetLoadValue: exercise.targetLoadValue as number | null,
-        targetLoadUnit: exercise.targetLoadUnit as string | null,
-        targetLoadType: exercise.targetLoadType as string | null,
+        targetLoadValue: (exercise.targetLoadValue as number | null | undefined) ?? null,
+        targetLoadUnit: (exercise.targetLoadUnit as string | null | undefined) ?? null,
+        targetLoadType: (exercise.targetLoadType as string | null | undefined) ?? null,
         targetRPE: exercise.targetRPE as number,
-        recommendedRestSec: exercise.recommendedRestSec as number | null,
-        restAfterExerciseSec: exercise.restAfterExerciseSec as number | null,
+        recommendedRestSec: (exercise.recommendedRestSec as number | null | undefined) ?? null,
+        restAfterExerciseSec: (exercise.restAfterExerciseSec as number | null | undefined) ?? null,
         coachingCues: exercise.coachingCues as string,
         setPrescriptions: setProtocols.map(set => ({ setNumber: (set as { setNumber: number }).setNumber, protocol: (set as { protocol: IntraSetProtocol }).protocol }))
       });
@@ -962,14 +994,14 @@ export function validateSchema4WorkoutImportPayloadCore(
     const protocol = block.protocol === undefined ? null : block.protocol as BlockProtocol | null;
     const protocolErrors = validateProtocolBlock({ blockOrder: block.blockOrder as number, blockType: block.blockType as BlockType4, protocol, exercises: mappedExercises.map(exercise => ({ exerciseOrderInBlock: exercise.exerciseOrderInBlock, targetSets: exercise.targetSets, coachingCues: exercise.coachingCues, intraSetProtocols: exercise.setPrescriptions })) });
     for (const message of protocolErrors) errors.push({ path: blockPath, value: rawBlock, message });
-    mappedBlocks.push({ blockOrder: block.blockOrder as number, blockLabel: block.blockLabel as string | null, blockType: block.blockType as BlockType4, restBetweenExercisesSec: block.restBetweenExercisesSec as number | null, restBetweenRoundsSec: block.restBetweenRoundsSec as number | null, protocol, exercises: mappedExercises });
+    mappedBlocks.push({ blockOrder: block.blockOrder as number, blockLabel: (block.blockLabel as string | null | undefined) ?? null, blockType: block.blockType as BlockType4, restBetweenExercisesSec: (block.restBetweenExercisesSec as number | null | undefined) ?? null, restBetweenRoundsSec: (block.restBetweenRoundsSec as number | null | undefined) ?? null, protocol, exercises: mappedExercises });
   });
   blockOrders.sort((left, right) => left - right);
   if (blockOrders.some((order, index) => order !== index + 1)) errors.push({ path: 'blocks', value: blockOrders, message: 'blockOrder values must be a sequential sequence starting at 1 (1, 2, 3...). Found gaps or duplicates.' });
   if (errors.length) return { valid: false, errors };
   mappedBlocks.sort((left, right) => left.blockOrder - right.blockOrder);
   for (const block of mappedBlocks) block.exercises.sort((left, right) => left.exerciseOrderInBlock - right.exerciseOrderInBlock);
-  return { valid: true, errors: [], mappedPlan: { kind: 'schema4', schemaVersion: '4.0', importRequestId: source.importRequestId as string, workoutName: source.workoutName as string, workoutDate: source.workoutDate as string, workoutType: source.workoutType as ImportWorkoutType, coachSummary: source.coachSummary as string, warmupPlan: source.warmupPlan as string, cooldownPlan: source.cooldownPlan as string, readinessId: source.readinessId as string | null, source: (source.source ?? 'Imported') as ImportSource, blocks: mappedBlocks }, stats: { totalBlocks: mappedBlocks.length, totalExercises, totalSets, totalOperations: 0, exerciseNames } };
+  return { valid: true, errors: [], mappedPlan: { kind: 'schema4', schemaVersion: '4.0', importRequestId: source.importRequestId as string, workoutName: source.workoutName as string, workoutDate: source.workoutDate as string, workoutType: source.workoutType as ImportWorkoutType, coachSummary: source.coachSummary as string, warmupPlan: source.warmupPlan as string, cooldownPlan: source.cooldownPlan as string, readinessId: (source.readinessId as string | null | undefined) ?? null, source: (source.source ?? 'Imported') as ImportSource, blocks: mappedBlocks }, stats: { totalBlocks: mappedBlocks.length, totalExercises, totalSets, totalOperations: 0, exerciseNames } };
 }
 
 /** Chooses an internal mapped-plan branch without trusting client schemaVersion. */

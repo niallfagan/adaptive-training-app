@@ -776,6 +776,49 @@ const schema4WithoutProtocol = structuredClone(schema4Payload);
 delete schema4WithoutProtocol.blocks[0].protocol;
 const schema4WithoutProtocolResult = validateSchema4WorkoutImportPayloadCore(schema4WithoutProtocol, catalogue);
 assert(schema4WithoutProtocolResult.valid && schema4WithoutProtocolResult.mappedPlan?.blocks[0].protocol === null, 'An omitted schema-4 block protocol should normalize to null.');
+
+const invalidSchema4ExerciseName = structuredClone(schema4Payload);
+invalidSchema4ExerciseName.blocks[0].exercises[0].exerciseName = 42 as unknown as string;
+const invalidSchema4ExerciseNameResult = validateSchema4WorkoutImportPayloadCore(invalidSchema4ExerciseName, catalogue);
+assert(!invalidSchema4ExerciseNameResult.valid && invalidSchema4ExerciseNameResult.errors.some(error => error.path === 'blocks[0].exercises[0].exerciseName' && error.message === 'exerciseName must be a non-empty string.'), 'Non-string schema-4 exerciseName should return a field error without throwing.');
+
+const objectSetProtocols = structuredClone(schema4Payload);
+objectSetProtocols.blocks[0].exercises[0].setProtocols = {} as unknown as [];
+const objectSetProtocolsResult = validateSchema4WorkoutImportPayloadCore(objectSetProtocols, catalogue);
+assert(!objectSetProtocolsResult.valid && objectSetProtocolsResult.errors.some(error => error.path === 'blocks[0].exercises[0].setProtocols' && error.message === 'setProtocols must be an array when supplied.'), 'Object setProtocols should be rejected rather than discarded.');
+
+const nullSetProtocol = structuredClone(schema4Payload);
+nullSetProtocol.blocks[0].exercises[0].setProtocols = [null] as unknown as [];
+const nullSetProtocolResult = validateSchema4WorkoutImportPayloadCore(nullSetProtocol, catalogue);
+assert(!nullSetProtocolResult.valid && nullSetProtocolResult.errors.some(error => error.path === 'blocks[0].exercises[0].setProtocols[0]' && error.message === 'setProtocols entries must be JSON objects.'), 'Null set protocol entries should be rejected without throwing.');
+
+const invalidSchema4WorkoutType = structuredClone(schema4Payload);
+invalidSchema4WorkoutType.workoutType = 'Conditioning';
+const invalidSchema4WorkoutTypeResult = validateSchema4WorkoutImportPayloadCore(invalidSchema4WorkoutType, catalogue);
+assert(!invalidSchema4WorkoutTypeResult.valid && invalidSchema4WorkoutTypeResult.errors.some(error => error.path === 'workoutType' && error.message.includes('must be one of')), 'Invalid schema-4 workoutType should be rejected.');
+
+const nullableSchema4Fields = structuredClone(schema4Payload);
+delete nullableSchema4Fields.blocks[0].blockLabel;
+delete nullableSchema4Fields.blocks[0].restBetweenExercisesSec;
+delete nullableSchema4Fields.blocks[0].restBetweenRoundsSec;
+delete nullableSchema4Fields.blocks[0].exercises[0].recommendedRestSec;
+delete nullableSchema4Fields.blocks[0].exercises[0].restAfterExerciseSec;
+nullableSchema4Fields.blocks[0].exercises[0].targetLoadValue = null;
+nullableSchema4Fields.blocks[0].exercises[0].targetLoadUnit = null;
+nullableSchema4Fields.blocks[0].exercises[0].targetLoadType = null;
+const nullableSchema4FieldsResult = validateSchema4WorkoutImportPayloadCore(nullableSchema4Fields, catalogue);
+assert(nullableSchema4FieldsResult.valid && nullableSchema4FieldsResult.mappedPlan, 'Approved nullable schema-4 fields should map.');
+const nullableSchema4Exercise = nullableSchema4FieldsResult.mappedPlan.blocks[0].exercises[0];
+assert(nullableSchema4FieldsResult.mappedPlan.readinessId === null && nullableSchema4FieldsResult.mappedPlan.blocks[0].blockLabel === null && nullableSchema4FieldsResult.mappedPlan.blocks[0].restBetweenExercisesSec === null && nullableSchema4FieldsResult.mappedPlan.blocks[0].restBetweenRoundsSec === null && nullableSchema4Exercise.recommendedRestSec === null && nullableSchema4Exercise.restAfterExerciseSec === null && nullableSchema4Exercise.targetLoadValue === null && nullableSchema4Exercise.targetLoadUnit === null && nullableSchema4Exercise.targetLoadType === null, 'Omitted optional fields should map to explicit null.');
+
+const nullRequiredTarget = structuredClone(schema4Payload);
+nullRequiredTarget.blocks[0].exercises[0].targetDurationSec = null as unknown as number;
+const nullRequiredTargetResult = validateSchema4WorkoutImportPayloadCore(nullRequiredTarget, catalogue);
+assert(!nullRequiredTargetResult.valid && nullRequiredTargetResult.errors.some(error => error.path === 'blocks[0].exercises[0].targetDurationSec'), 'targetDurationSec remains required; non-timed work uses zero.');
+const nullRequiredRpe = structuredClone(schema4Payload);
+nullRequiredRpe.blocks[0].exercises[0].targetRPE = null as unknown as number;
+const nullRequiredRpeResult = validateSchema4WorkoutImportPayloadCore(nullRequiredRpe, catalogue);
+assert(!nullRequiredRpeResult.valid && nullRequiredRpeResult.errors.some(error => error.path === 'blocks[0].exercises[0].targetRPE'), 'targetRPE remains required by the schema-4 prescription contract.');
 console.log('[PASS] Nested schema-4 plan mapping preserves prescriptions without flattening.');
 
 console.log('ALL SHARED VALIDATOR TESTS PASSED.');

@@ -315,8 +315,8 @@ export interface Schema3MappedPlan { kind: 'schema3'; payload: ImportWorkoutPayl
 export interface Schema4SetPrescription { setNumber:number; protocol: IntraSetProtocol; }
 export interface Schema4MappedExercise {
   exerciseId:string; exerciseNameSnapshot:string; exerciseOrderInBlock:number;
-  targetSets:number; targetReps:string; targetDurationSec:number|null; targetLoadValue:number|null;
-  targetLoadUnit:string|null; targetLoadType:string|null; targetRPE:number|null;
+  targetSets:number; targetReps:string; targetDurationSec:number; targetLoadValue:number|null;
+  targetLoadUnit:string|null; targetLoadType:string|null; targetRPE:number;
   recommendedRestSec:number|null; restAfterExerciseSec:number|null; coachingCues:string;
   setPrescriptions: Schema4SetPrescription[];
 }
