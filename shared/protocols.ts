@@ -29,11 +29,11 @@ export function validateProtocolBlock(block: ProtocolBlock): string[] {
  switch(p.kind) {
   case 'RepeatingInterval': if(Object.keys(p).some(k=>!['kind','preset','intervalSec','intervalCount','sequenceMode'].includes(k))||!positive(p.intervalSec)||!positive(p.intervalCount)||!['RotateExercises','FullBlock'].includes(p.sequenceMode)|| (p.preset!==undefined&&!['EMOM','E2MOM','E3MOM'].includes(p.preset))) errors.push('Invalid RepeatingInterval.'); if(p.preset && ({EMOM:60,E2MOM:120,E3MOM:180}[p.preset]!==p.intervalSec)) errors.push('RepeatingInterval preset does not match intervalSec.'); break;
   case 'WorkRecovery': if(Object.keys(p).some(k=>!['kind','preset','workSec','recoverySec','rounds','includeFinalRecovery','sequenceMode'].includes(k))||!positive(p.workSec)||!positive(p.recoverySec)||!positive(p.rounds)||typeof p.includeFinalRecovery!=='boolean'||!['RotateExercises','FullBlock'].includes(p.sequenceMode)||(p.preset!==undefined&&p.preset!=='Tabata')) errors.push('Invalid WorkRecovery.'); if(p.preset==='Tabata' && (p.workSec!==20||p.recoverySec!==10||p.rounds!==8||p.includeFinalRecovery!==true)) errors.push('Tabata must be exactly 20/10 x 8 including final recovery.'); break;
-  case 'AMRAP': if(!positive(p.durationSec)) errors.push('Invalid AMRAP duration.'); break;
-  case 'ForTime': if(!positive(p.targetRounds)||!nullableCap(p.timeCapSec)) errors.push('Invalid ForTime.'); break;
-  case 'FixedRounds': if(!positive(p.rounds)||!nullableCap(p.timeCapSec)) errors.push('Invalid FixedRounds.'); break;
+  case 'AMRAP': if(Object.keys(p).some(k=>!['kind','durationSec'].includes(k))||!positive(p.durationSec)) errors.push('Invalid AMRAP duration.'); break;
+  case 'ForTime': if(Object.keys(p).some(k=>!['kind','targetRounds','timeCapSec'].includes(k))||!positive(p.targetRounds)||!nullableCap(p.timeCapSec)) errors.push('Invalid ForTime.'); break;
+  case 'FixedRounds': if(Object.keys(p).some(k=>!['kind','rounds','timeCapSec'].includes(k))||!positive(p.rounds)||!nullableCap(p.timeCapSec)) errors.push('Invalid FixedRounds.'); break;
   case 'Ladder': if(!nullableCap(p.timeCapSec)||!p.steps.length) errors.push('Invalid Ladder.'); for(const step of p.steps) if(!step.targets.length||step.targets.some(t=>!orders.includes(t.exerciseOrderInBlock)||!positive(t.targetReps))) errors.push('Invalid Ladder target.'); break;
-  case 'Chipper': if(!nullableCap(p.timeCapSec)) errors.push('Invalid Chipper.'); break;
+  case 'Chipper': if(Object.keys(p).some(k=>!['kind','timeCapSec'].includes(k))||!nullableCap(p.timeCapSec)) errors.push('Invalid Chipper.'); break;
  }
  return errors;
 }
