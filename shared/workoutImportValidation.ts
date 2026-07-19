@@ -36,7 +36,12 @@ export interface ValidationResult {
 
 export type CanonicalExerciseResolution =
   | { resolvedExercise: CanonicalExercise; error?: never }
-  | { resolvedExercise?: never; error: Omit<ValidationError, 'path'> };
+  | {
+      resolvedExercise?: never;
+      error: Omit<ValidationError, 'path'> & {
+        field: 'exerciseId' | 'exerciseName';
+      };
+    };
 
 /**
  * Resolves an exercise against the canonical catalogue using the established
@@ -44,7 +49,8 @@ export type CanonicalExerciseResolution =
  * canonical identities without changing the legacy mapper's behavior.
  */
 export function resolveCanonicalExercise(
-  exercise: Pick<ImportExercisePayload, 'exerciseId'> & {
+  exercise: {
+    exerciseId?: unknown;
     exerciseName: unknown;
   },
   canonicalExercises: CanonicalExercise[]
@@ -57,6 +63,7 @@ export function resolveCanonicalExercise(
     if (!resolvedExercise) {
       return {
         error: {
+          field: 'exerciseId',
           value: exercise.exerciseId,
           message: `Exercise ID "${exercise.exerciseId}" not found in canonical exercise library.`
         }
@@ -69,6 +76,7 @@ export function resolveCanonicalExercise(
     ) {
       return {
         error: {
+          field: 'exerciseName',
           value: exercise.exerciseName,
           message: `Exercise ID "${exercise.exerciseId}" must be paired with the exact canonical name "${resolvedExercise.exerciseName}".`
         }
@@ -94,6 +102,7 @@ export function resolveCanonicalExercise(
   if (exactMatches.length > 1) {
     return {
       error: {
+        field: 'exerciseName',
         value: exercise.exerciseName,
         message: `Ambiguous match: Multiple exact exercises found for "${exercise.exerciseName}".`,
         candidates: exactMatches.map(candidate => candidate.exerciseName)
@@ -115,6 +124,7 @@ export function resolveCanonicalExercise(
   if (caseInsensitiveMatches.length > 1) {
     return {
       error: {
+        field: 'exerciseName',
         value: exercise.exerciseName,
         message: `Ambiguous match: Multiple case-insensitive exercises found for "${exercise.exerciseName}".`,
         candidates: caseInsensitiveMatches.map(candidate => candidate.exerciseName)
@@ -124,6 +134,7 @@ export function resolveCanonicalExercise(
 
   return {
     error: {
+      field: 'exerciseName',
       value: exercise.exerciseName,
       message: `No matching exercise found in canonical library for "${exercise.exerciseName}".`
     }
@@ -703,9 +714,10 @@ const allowedBlockKeys = [
 
       const resolution = resolveCanonicalExercise(ex, canonicalExercises);
       if (resolution.error) {
+        const { field, ...error } = resolution.error;
         errors.push({
-          path: `${exPath}.${ex.exerciseId ? 'exerciseId' : 'exerciseName'}`,
-          ...resolution.error
+          path: `${exPath}.${field}`,
+          ...error
         });
         continue;
       }

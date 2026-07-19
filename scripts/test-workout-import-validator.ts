@@ -318,8 +318,9 @@ assert(
 assert(
   unknownExerciseResult.errors.some(
     error =>
-      error.path.endsWith('.exerciseId') &&
-      error.message.includes('not found')
+      error.path === 'blocks[0].exercises[0].exerciseId' &&
+      error.value === 'EX9999' &&
+      error.message === 'Exercise ID "EX9999" not found in canonical exercise library.'
   ),
   'Unknown exercise error should identify exerciseId.'
 );
@@ -351,8 +352,50 @@ assert(
   !mismatchedPairResult.valid,
   'Mismatched canonical pair should fail.'
 );
+assert(
+  mismatchedPairResult.errors.some(
+    error =>
+      error.path === 'blocks[0].exercises[0].exerciseName' &&
+      error.value === 'Cable Row' &&
+      error.message === 'Exercise ID "EX0001" must be paired with the exact canonical name "Barbell Bench Press".'
+  ),
+  'Canonical ID/name mismatch should identify exerciseName.'
+);
 
 console.log('[PASS] Canonical ID/name mismatches are rejected.');
+
+const nameOnlyUnmatchedResult = validateWorkoutImportPayloadCore(
+  {
+    ...validPayload,
+    importRequestId: 'validator_name_only_unmatched_001',
+    blocks: [
+      {
+        ...validPayload.blocks[0],
+        exercises: [
+          {
+            ...validPayload.blocks[0].exercises[0],
+            exerciseId: undefined,
+            exerciseName: 'Imaginary Exercise'
+          }
+        ]
+      }
+    ]
+  },
+  catalogue
+);
+
+assert(!nameOnlyUnmatchedResult.valid, 'Unmatched name-only exercise should fail.');
+assert(
+  nameOnlyUnmatchedResult.errors.some(
+    error =>
+      error.path === 'blocks[0].exercises[0].exerciseName' &&
+      error.value === 'Imaginary Exercise' &&
+      error.message === 'No matching exercise found in canonical library for "Imaginary Exercise".'
+  ),
+  'Unmatched name-only exercise should identify exerciseName.'
+);
+
+console.log('[PASS] Unmatched name-only exercises identify exerciseName.');
 
 const sequencingResult =
   validateWorkoutImportPayloadCore(
