@@ -308,3 +308,9 @@ export function canonicalizeSchema4Plan(payload: { workoutName: unknown; workout
 export function sanitizeAndSerializeSchema4Payload(payload: { workoutName: unknown; workoutDate: unknown; workoutType: unknown; blocks: unknown[] }): string {
   return stableSerialize(canonicalizeSchema4Plan(payload));
 }
+
+export interface Schema3MappedPlan { kind: 'schema3'; payload: ImportWorkoutPayload; }
+export interface Schema4MappedExercise { exerciseId:string; exerciseNameSnapshot:string; exerciseOrderInBlock:number; coachingCues:string; targetSets:number; setProtocols: unknown[]; }
+export interface Schema4MappedBlock { blockOrder:number; blockLabel:string|null; blockType:'Straight'|'Superset'|'Circuit'|'Complex'; protocol: unknown|null; exercises:Schema4MappedExercise[]; }
+export interface Schema4MappedPlan { kind:'schema4'; schemaVersion:'4.0'; importRequestId:string; workoutName:string; workoutDate:string; workoutType:ImportWorkoutType; blocks:Schema4MappedBlock[]; }
+export type MappedWorkoutPlan = Schema3MappedPlan | Schema4MappedPlan;
