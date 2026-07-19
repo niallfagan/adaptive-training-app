@@ -3,8 +3,19 @@ import type {
   ImportExercisePayload,
   ImportSetPayload,
   ImportWorkoutPayload,
-  ImportWorkoutType
+  ImportWorkoutType,
+  ImportSource,
+  Schema4MappedBlock,
+  Schema4MappedExercise,
+  Schema4MappedPlan
 } from './workoutImportCore';
+import {
+  validateProtocolBlock,
+  validateSchema4PrescriptionInput,
+  type BlockProtocol,
+  type BlockType4,
+  type IntraSetProtocol
+} from './protocols';
 
 export interface CanonicalExercise {
   exerciseId: string;
@@ -31,6 +42,13 @@ export interface ValidationResult {
   valid: boolean;
   errors: ValidationError[];
   mappedPayload?: ImportWorkoutPayload;
+  stats?: ValidationStats;
+}
+
+export interface Schema4ValidationResult {
+  valid: boolean;
+  errors: ValidationError[];
+  mappedPlan?: Schema4MappedPlan;
   stats?: ValidationStats;
 }
 
@@ -814,6 +832,144 @@ const allowedBlockKeys = [
       exerciseNames
     }
   };
+}
+
+/**
+ * Validates and maps the schema-4 nested prescription shape without converting
+ * it into the legacy flattened ImportWorkoutPayload representation.
+ */
+export function validateSchema4WorkoutImportPayloadCore(
+  payload: unknown,
+  canonicalExercises: CanonicalExercise[]
+): Schema4ValidationResult {
+  const errors: ValidationError[] = [];
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return { valid: false, errors: [{ path: 'payload', value: payload, message: 'Payload must be a JSON object.' }] };
+  }
+
+  const source = payload as Record<string, unknown>;
+  const allowedTopKeys = new Set(['importRequestId', 'workoutName', 'workoutDate', 'workoutType', 'coachSummary', 'warmupPlan', 'cooldownPlan', 'readinessId', 'source', 'blocks']);
+  for (const key of Object.keys(source)) {
+    if (!allowedTopKeys.has(key)) errors.push({ path: key, value: source[key], message: `Unknown top-level field "${key}".` });
+  }
+  for (const forbiddenError of validateSchema4PrescriptionInput(payload)) {
+    errors.push({ path: 'payload', value: payload, message: forbiddenError });
+  }
+
+  const requiredText = ['importRequestId', 'workoutName', 'workoutDate', 'workoutType', 'coachSummary', 'warmupPlan', 'cooldownPlan'] as const;
+  for (const field of requiredText) {
+    const value = source[field];
+    if (typeof value !== 'string' || value.trim() === '') {
+      errors.push({ path: field, value, message: `${field} must be a non-empty string.` });
+    }
+  }
+  if (typeof source.workoutDate === 'string' && !isValidDateString(source.workoutDate)) {
+    errors.push({ path: 'workoutDate', value: source.workoutDate, message: 'workoutDate must be a valid, real date in YYYY-MM-DD format.' });
+  }
+  if (typeof source.importRequestId === 'string' && (source.importRequestId.length > 128 || !/^[a-zA-Z0-9_\-]+$/.test(source.importRequestId))) {
+    errors.push({ path: 'importRequestId', value: source.importRequestId, message: 'importRequestId must be alphanumeric/dash/underscore and under 128 characters.' });
+  }
+  if (source.readinessId !== undefined && source.readinessId !== null && (typeof source.readinessId !== 'string' || source.readinessId.length > 128)) {
+    errors.push({ path: 'readinessId', value: source.readinessId, message: 'readinessId must be a string under 128 characters.' });
+  }
+  if (source.source !== undefined && source.source !== null && !['Custom GPT', 'Manual', 'Imported', 'Other'].includes(source.source as string)) {
+    errors.push({ path: 'source', value: source.source, message: 'source must be one of: "Custom GPT", "Manual", "Imported", "Other".' });
+  }
+  if (!Array.isArray(source.blocks) || source.blocks.length === 0) {
+    errors.push({ path: 'blocks', value: source.blocks, message: 'blocks must be a non-empty array.' });
+    return { valid: false, errors };
+  }
+
+  const allowedBlockKeys = new Set(['blockType', 'blockOrder', 'blockLabel', 'restBetweenExercisesSec', 'restBetweenRoundsSec', 'protocol', 'exercises']);
+  const allowedExerciseKeys = new Set(['exerciseId', 'exerciseName', 'exerciseOrderInBlock', 'targetSets', 'targetReps', 'targetDurationSec', 'targetLoadValue', 'targetLoadUnit', 'targetLoadType', 'targetRPE', 'recommendedRestSec', 'restAfterExerciseSec', 'coachingCues', 'setProtocols']);
+  const mappedBlocks: Schema4MappedBlock[] = [];
+  const blockOrders: number[] = [];
+  const exerciseNames: string[] = [];
+  let totalExercises = 0;
+  let totalSets = 0;
+
+  source.blocks.forEach((rawBlock, blockIndex) => {
+    const blockPath = `blocks[${blockIndex}]`;
+    if (!rawBlock || typeof rawBlock !== 'object' || Array.isArray(rawBlock)) {
+      errors.push({ path: blockPath, value: rawBlock, message: 'Block must be a JSON object.' });
+      return;
+    }
+    const block = rawBlock as Record<string, unknown>;
+    for (const key of Object.keys(block)) if (!allowedBlockKeys.has(key)) errors.push({ path: `${blockPath}.${key}`, value: block[key], message: `Unknown block field "${key}".` });
+    if (!['Straight', 'Superset', 'Circuit', 'Complex'].includes(block.blockType as string)) errors.push({ path: `${blockPath}.blockType`, value: block.blockType, message: 'blockType must be one of: "Straight", "Superset", "Circuit", "Complex".' });
+    if (!Number.isInteger(block.blockOrder) || (block.blockOrder as number) < 1) errors.push({ path: `${blockPath}.blockOrder`, value: block.blockOrder, message: 'blockOrder must be a positive integer.' });
+    else blockOrders.push(block.blockOrder as number);
+    if (block.blockLabel !== undefined && block.blockLabel !== null && (typeof block.blockLabel !== 'string' || block.blockLabel.length > 32)) errors.push({ path: `${blockPath}.blockLabel`, value: block.blockLabel, message: 'blockLabel must be a string of 32 characters or fewer.' });
+    for (const field of ['restBetweenExercisesSec', 'restBetweenRoundsSec'] as const) if (block[field] !== undefined && block[field] !== null && (!Number.isInteger(block[field]) || (block[field] as number) < 0)) errors.push({ path: `${blockPath}.${field}`, value: block[field], message: `${field} must be a non-negative integer.` });
+    if (!Array.isArray(block.exercises) || block.exercises.length === 0) {
+      errors.push({ path: `${blockPath}.exercises`, value: block.exercises, message: 'exercises must be a non-empty array.' });
+      return;
+    }
+
+    const mappedExercises: Schema4MappedExercise[] = [];
+    const exerciseOrders: number[] = [];
+    block.exercises.forEach((rawExercise, exerciseIndex) => {
+      const exercisePath = `${blockPath}.exercises[${exerciseIndex}]`;
+      if (!rawExercise || typeof rawExercise !== 'object' || Array.isArray(rawExercise)) {
+        errors.push({ path: exercisePath, value: rawExercise, message: 'Exercise must be a JSON object.' });
+        return;
+      }
+      const exercise = rawExercise as Record<string, unknown>;
+      for (const key of Object.keys(exercise)) if (!allowedExerciseKeys.has(key)) errors.push({ path: `${exercisePath}.${key}`, value: exercise[key], message: `Unknown exercise field "${key}".` });
+      if (typeof exercise.exerciseName !== 'string' || exercise.exerciseName.trim() === '') errors.push({ path: `${exercisePath}.exerciseName`, value: exercise.exerciseName, message: 'exerciseName must be a non-empty string.' });
+      if (!Number.isInteger(exercise.exerciseOrderInBlock) || (exercise.exerciseOrderInBlock as number) < 1) errors.push({ path: `${exercisePath}.exerciseOrderInBlock`, value: exercise.exerciseOrderInBlock, message: 'exerciseOrderInBlock must be a positive integer.' });
+      else exerciseOrders.push(exercise.exerciseOrderInBlock as number);
+      if (!Number.isInteger(exercise.targetSets) || (exercise.targetSets as number) < 1) errors.push({ path: `${exercisePath}.targetSets`, value: exercise.targetSets, message: 'targetSets must be a positive integer.' });
+      if ((typeof exercise.targetReps !== 'string' && typeof exercise.targetReps !== 'number') || (typeof exercise.targetReps === 'string' && exercise.targetReps.trim() === '') || (typeof exercise.targetReps === 'number' && !Number.isFinite(exercise.targetReps))) errors.push({ path: `${exercisePath}.targetReps`, value: exercise.targetReps, message: 'targetReps must be a non-empty string or a finite number.' });
+      if (!Number.isInteger(exercise.targetDurationSec) || (exercise.targetDurationSec as number) < 0) errors.push({ path: `${exercisePath}.targetDurationSec`, value: exercise.targetDurationSec, message: 'targetDurationSec must be a non-negative integer.' });
+      if (exercise.targetLoadValue !== null && (typeof exercise.targetLoadValue !== 'number' || !Number.isFinite(exercise.targetLoadValue) || exercise.targetLoadValue < 0)) errors.push({ path: `${exercisePath}.targetLoadValue`, value: exercise.targetLoadValue, message: 'targetLoadValue must be null or a non-negative finite number.' });
+      for (const field of ['targetLoadUnit', 'targetLoadType'] as const) if (exercise[field] !== null && (typeof exercise[field] !== 'string' || !(exercise[field] as string).trim())) errors.push({ path: `${exercisePath}.${field}`, value: exercise[field], message: `${field} must be null or a non-empty string.` });
+      if (typeof exercise.targetLoadValue === 'number' && (typeof exercise.targetLoadUnit !== 'string' || !exercise.targetLoadUnit.trim())) errors.push({ path: `${exercisePath}.targetLoadUnit`, value: exercise.targetLoadUnit, message: 'targetLoadUnit is required when targetLoadValue is numeric.' });
+      if (typeof exercise.targetLoadValue === 'number' && (typeof exercise.targetLoadType !== 'string' || !exercise.targetLoadType.trim())) errors.push({ path: `${exercisePath}.targetLoadType`, value: exercise.targetLoadType, message: 'targetLoadType is required when targetLoadValue is numeric.' });
+      if (typeof exercise.targetRPE !== 'number' || !Number.isFinite(exercise.targetRPE) || exercise.targetRPE < 1 || exercise.targetRPE > 10) errors.push({ path: `${exercisePath}.targetRPE`, value: exercise.targetRPE, message: 'targetRPE must be a finite number between 1.0 and 10.0.' });
+      for (const field of ['recommendedRestSec', 'restAfterExerciseSec'] as const) if (exercise[field] !== null && exercise[field] !== undefined && (!Number.isInteger(exercise[field]) || (exercise[field] as number) < 0)) errors.push({ path: `${exercisePath}.${field}`, value: exercise[field], message: `${field} must be a non-negative integer.` });
+      if (typeof exercise.coachingCues !== 'string' || exercise.coachingCues.trim() === '') errors.push({ path: `${exercisePath}.coachingCues`, value: exercise.coachingCues, message: 'coachingCues must be a non-empty string.' });
+
+      const resolution = resolveCanonicalExercise(exercise as { exerciseId?: unknown; exerciseName: unknown }, canonicalExercises);
+      if (resolution.error) {
+        const { field, ...error } = resolution.error;
+        errors.push({ path: `${exercisePath}.${field}`, ...error });
+        return;
+      }
+      const setProtocols = Array.isArray(exercise.setProtocols) ? exercise.setProtocols : [];
+      mappedExercises.push({
+        exerciseId: resolution.resolvedExercise.exerciseId,
+        exerciseNameSnapshot: resolution.resolvedExercise.exerciseName,
+        exerciseOrderInBlock: exercise.exerciseOrderInBlock as number,
+        targetSets: exercise.targetSets as number,
+        targetReps: String(exercise.targetReps),
+        targetDurationSec: exercise.targetDurationSec as number,
+        targetLoadValue: exercise.targetLoadValue as number | null,
+        targetLoadUnit: exercise.targetLoadUnit as string | null,
+        targetLoadType: exercise.targetLoadType as string | null,
+        targetRPE: exercise.targetRPE as number,
+        recommendedRestSec: exercise.recommendedRestSec as number | null,
+        restAfterExerciseSec: exercise.restAfterExerciseSec as number | null,
+        coachingCues: exercise.coachingCues as string,
+        setPrescriptions: setProtocols.map(set => ({ setNumber: (set as { setNumber: number }).setNumber, protocol: (set as { protocol: IntraSetProtocol }).protocol }))
+      });
+      exerciseNames.push(resolution.resolvedExercise.exerciseName);
+      totalExercises += 1;
+      totalSets += exercise.targetSets as number;
+    });
+    exerciseOrders.sort((left, right) => left - right);
+    if (exerciseOrders.some((order, index) => order !== index + 1)) errors.push({ path: `${blockPath}.exercises`, value: exerciseOrders, message: 'exerciseOrderInBlock values must be a sequential sequence starting at 1 (1, 2, 3...). Found gaps or duplicates.' });
+    const protocol = block.protocol === undefined ? null : block.protocol as BlockProtocol | null;
+    const protocolErrors = validateProtocolBlock({ blockOrder: block.blockOrder as number, blockType: block.blockType as BlockType4, protocol, exercises: mappedExercises.map(exercise => ({ exerciseOrderInBlock: exercise.exerciseOrderInBlock, targetSets: exercise.targetSets, coachingCues: exercise.coachingCues, intraSetProtocols: exercise.setPrescriptions })) });
+    for (const message of protocolErrors) errors.push({ path: blockPath, value: rawBlock, message });
+    mappedBlocks.push({ blockOrder: block.blockOrder as number, blockLabel: block.blockLabel as string | null, blockType: block.blockType as BlockType4, restBetweenExercisesSec: block.restBetweenExercisesSec as number | null, restBetweenRoundsSec: block.restBetweenRoundsSec as number | null, protocol, exercises: mappedExercises });
+  });
+  blockOrders.sort((left, right) => left - right);
+  if (blockOrders.some((order, index) => order !== index + 1)) errors.push({ path: 'blocks', value: blockOrders, message: 'blockOrder values must be a sequential sequence starting at 1 (1, 2, 3...). Found gaps or duplicates.' });
+  if (errors.length) return { valid: false, errors };
+  mappedBlocks.sort((left, right) => left.blockOrder - right.blockOrder);
+  for (const block of mappedBlocks) block.exercises.sort((left, right) => left.exerciseOrderInBlock - right.exerciseOrderInBlock);
+  return { valid: true, errors: [], mappedPlan: { kind: 'schema4', schemaVersion: '4.0', importRequestId: source.importRequestId as string, workoutName: source.workoutName as string, workoutDate: source.workoutDate as string, workoutType: source.workoutType as ImportWorkoutType, coachSummary: source.coachSummary as string, warmupPlan: source.warmupPlan as string, cooldownPlan: source.cooldownPlan as string, readinessId: source.readinessId as string | null, source: (source.source ?? 'Imported') as ImportSource, blocks: mappedBlocks }, stats: { totalBlocks: mappedBlocks.length, totalExercises, totalSets, totalOperations: 0, exerciseNames } };
 }
 
 /** Chooses an internal mapped-plan branch without trusting client schemaVersion. */

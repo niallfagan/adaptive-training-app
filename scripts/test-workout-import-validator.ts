@@ -1,5 +1,6 @@
 import {
   validateWorkoutImportPayloadCore,
+  validateSchema4WorkoutImportPayloadCore,
   detectMappedPlanKind,
   type CanonicalExercise
 } from '../shared/workoutImportValidation';
@@ -713,5 +714,68 @@ assert(detectMappedPlanKind({blocks:[{protocol:{kind:'AMRAP'},exercises:[]}]}) =
 assert(detectMappedPlanKind({blocks:[{exercises:[{coachingCues:'cue'}]}]}) === 'schema4', 'mapped plan detection');
 assert(detectMappedPlanKind({blocks:[{exercises:[{setProtocols:[]}]}]}) === 'schema4', 'mapped plan detection');
 assert(detectMappedPlanKind({blocks:[{protocol:null,exercises:[]}]}) === 'schema4', 'mapped plan detection');
+
+const schema4Payload = {
+  importRequestId: 'validator_schema4_nested_001',
+  workoutName: 'Nested Protocol Workout',
+  workoutDate: '2026-07-04',
+  workoutType: 'Strength',
+  coachSummary: 'Follow the interval and preserve technique.',
+  warmupPlan: 'Warm up progressively.',
+  cooldownPlan: 'Walk and breathe.',
+  source: 'Custom GPT',
+  blocks: [
+    {
+      blockType: 'Straight',
+      blockOrder: 1,
+      blockLabel: 'A',
+      restBetweenExercisesSec: 0,
+      restBetweenRoundsSec: 90,
+      protocol: { kind: 'FixedRounds', rounds: 3, timeCapSec: null },
+      exercises: [
+        {
+          exerciseId: 'EX0001',
+          exerciseName: 'Barbell Bench Press',
+          exerciseOrderInBlock: 1,
+          targetSets: 3,
+          targetReps: '5',
+          targetDurationSec: 0,
+          targetLoadValue: 135,
+          targetLoadUnit: 'lb',
+          targetLoadType: 'Total Load',
+          targetRPE: 7,
+          recommendedRestSec: 120,
+          restAfterExerciseSec: 120,
+          coachingCues: 'Keep your upper back tight.',
+          setProtocols: [
+            {
+              setNumber: 2,
+              protocol: { kind: 'Cluster', segmentReps: [3, 2], recoverySec: 15 }
+            },
+            {
+              setNumber: 3,
+              protocol: { kind: 'RestPause', initialReps: 3, miniSetReps: [1, 1], recoverySec: 20 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+const schema4Result = validateSchema4WorkoutImportPayloadCore(schema4Payload, catalogue);
+assert(schema4Result.valid && schema4Result.mappedPlan, 'Valid nested schema-4 payload should map.');
+const schema4Plan = schema4Result.mappedPlan!;
+assert(schema4Plan.schemaVersion === '4.0', 'Schema-4 version must be backend-owned.');
+assert(schema4Plan.blocks.length === 1 && !('exercises' in schema4Plan), 'Schema-4 plan must remain nested, not flattened.');
+assert(schema4Plan.blocks[0].protocol?.kind === 'FixedRounds', 'Block protocol should be retained.');
+assert(schema4Plan.blocks[0].exercises[0].exerciseId === 'EX0001' && schema4Plan.blocks[0].exercises[0].exerciseNameSnapshot === 'Barbell Bench Press', 'Canonical exercise identity should be retained.');
+assert(schema4Plan.blocks[0].exercises[0].coachingCues === 'Keep your upper back tight.', 'coachingCues should be retained.');
+assert(schema4Plan.blocks[0].exercises[0].setPrescriptions.length === 2 && schema4Plan.blocks[0].exercises[0].setPrescriptions[0].protocol.kind === 'Cluster' && schema4Plan.blocks[0].exercises[0].setPrescriptions[1].protocol.kind === 'RestPause', 'Fixed set prescriptions should be retained.');
+assert(!JSON.stringify(schema4Plan).match(/exerciseNotes|actuals|displayedTechniqueCue|sessionCoaching|notes|createdAt|payloadHash|receipt|runtime/i), 'Mapped schema-4 prescription must exclude forbidden runtime and user-owned fields.');
+const schema4WithoutProtocol = structuredClone(schema4Payload);
+delete schema4WithoutProtocol.blocks[0].protocol;
+const schema4WithoutProtocolResult = validateSchema4WorkoutImportPayloadCore(schema4WithoutProtocol, catalogue);
+assert(schema4WithoutProtocolResult.valid && schema4WithoutProtocolResult.mappedPlan?.blocks[0].protocol === null, 'An omitted schema-4 block protocol should normalize to null.');
+console.log('[PASS] Nested schema-4 plan mapping preserves prescriptions without flattening.');
 
 console.log('ALL SHARED VALIDATOR TESTS PASSED.');
