@@ -37,6 +37,13 @@ export interface ApiErrorResponse {
 }
 
 export class ApiError extends Error {
+  static [Symbol.hasInstance](value: unknown): boolean {
+    return value instanceof Error &&
+      (value as { name?: unknown }).name === 'ApiError' &&
+      typeof (value as { code?: unknown }).code === 'string' &&
+      typeof (value as { statusCode?: unknown }).statusCode === 'number';
+  }
+
   constructor(
     public readonly statusCode: number,
     public readonly code: ApiErrorCode,

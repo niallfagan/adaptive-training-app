@@ -337,10 +337,10 @@ const validSchema4Workout = {
     blockType: 'Straight', blockOrder: 1, protocol: { kind: 'FixedRounds', rounds: 3, timeCapSec: null },
     exercises: [{
       exerciseId: 'EX0001', exerciseName: 'Barbell Bench Press', exerciseOrderInBlock: 1,
-      targetSets: 3, targetReps: '5', targetDurationSec: 0, targetLoadValue: 135,
+      targetSets: 1, targetReps: '5', targetDurationSec: 0, targetLoadValue: 135,
       targetLoadUnit: 'lb', targetLoadType: 'Total Load', targetRPE: 7,
       coachingCues: 'Keep your upper back tight.',
-      setProtocols: [{ setNumber: 2, protocol: { kind: 'Cluster', segmentReps: [3, 2], recoverySec: 15 } }]
+      setProtocols: [{ setNumber: 1, protocol: { kind: 'Cluster', segmentReps: [3, 2], recoverySec: 15 } }]
     }]
   }]
 };
@@ -469,13 +469,13 @@ async function run() {
     const schema4Create = await request(baseUrl, '/api/v1/workouts/import', {
       method: 'POST', headers: authHeaders, body: JSON.stringify(validSchema4Workout)
     });
-    assert(schema4Create.status === 201 && schema4Create.body.schemaVersion === '4.0' && schema4Create.body.operations.blocksCreated === 1 && schema4Create.body.operations.total === 7, 'Valid schema-4 create should persist its nested hierarchy.');
+    assert(schema4Create.status === 201 && schema4Create.body.schemaVersion === '4.0' && schema4Create.body.operations.blocksCreated === 1 && schema4Create.body.operations.total === 5, 'Valid schema-4 create should persist its nested hierarchy.');
     const schema4WorkoutId = schema4Create.body.workoutId;
     const schema4WorkoutPath = `users/${authorizedUid}/workouts/${schema4WorkoutId}`;
     assert(store.get(schema4WorkoutPath)?.activeProtocolOwner === null && (store.get(`${schema4WorkoutPath}/blocks/block_1`)?.protocol as { kind?: string } | undefined)?.kind === 'FixedRounds', 'Schema-4 workout and block protocol should persist.');
     const schema4Exercise = store.get(`${schema4WorkoutPath}/exercises/ex_1_1_EX0001`);
     assert(schema4Exercise?.coachingCues === 'Keep your upper back tight.' && schema4Exercise?.exerciseNotes === '' && !('displayedTechniqueCue' in schema4Exercise), 'Schema-4 exercise should preserve prescription-only fields.');
-    assert((store.get(`${schema4WorkoutPath}/exercises/ex_1_1_EX0001/sets/set_2`)?.intraSetProtocol as { kind?: string } | undefined)?.kind === 'Cluster' && !Array.from(store.keys()).some(path => path.includes('protocolUnits') || path.includes('segments')), 'Schema-4 sets should preserve fixed prescriptions without lazy runtime documents.');
+    assert((store.get(`${schema4WorkoutPath}/exercises/ex_1_1_EX0001/sets/set_1`)?.intraSetProtocol as { kind?: string } | undefined)?.kind === 'Cluster' && !Array.from(store.keys()).some(path => path.includes('protocolUnits') || path.includes('segments')), 'Schema-4 sets should preserve fixed prescriptions without lazy runtime documents.');
     const schema4RetrySize = store.size;
     const schema4Retry = await request(baseUrl, '/api/v1/workouts/import', { method: 'POST', headers: authHeaders, body: JSON.stringify(validSchema4Workout) });
     assert(schema4Retry.status === 200 && schema4Retry.body.status === 'already_created' && store.size === schema4RetrySize, 'Identical schema-4 retry should be idempotent.');

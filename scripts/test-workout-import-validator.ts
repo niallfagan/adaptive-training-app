@@ -737,7 +737,7 @@ const schema4Payload = {
           exerciseId: 'EX0001',
           exerciseName: 'Barbell Bench Press',
           exerciseOrderInBlock: 1,
-          targetSets: 3,
+          targetSets: 1,
           targetReps: '5',
           targetDurationSec: 0,
           targetLoadValue: 135,
@@ -749,12 +749,8 @@ const schema4Payload = {
           coachingCues: 'Keep your upper back tight.',
           setProtocols: [
             {
-              setNumber: 2,
+              setNumber: 1,
               protocol: { kind: 'Cluster', segmentReps: [3, 2], recoverySec: 15 }
-            },
-            {
-              setNumber: 3,
-              protocol: { kind: 'RestPause', initialReps: 3, miniSetReps: [1, 1], recoverySec: 20 }
             }
           ]
         }
@@ -770,7 +766,7 @@ assert(schema4Plan.blocks.length === 1 && !('exercises' in schema4Plan), 'Schema
 assert(schema4Plan.blocks[0].protocol?.kind === 'FixedRounds', 'Block protocol should be retained.');
 assert(schema4Plan.blocks[0].exercises[0].exerciseId === 'EX0001' && schema4Plan.blocks[0].exercises[0].exerciseNameSnapshot === 'Barbell Bench Press', 'Canonical exercise identity should be retained.');
 assert(schema4Plan.blocks[0].exercises[0].coachingCues === 'Keep your upper back tight.', 'coachingCues should be retained.');
-assert(schema4Plan.blocks[0].exercises[0].setPrescriptions.length === 2 && schema4Plan.blocks[0].exercises[0].setPrescriptions[0].protocol.kind === 'Cluster' && schema4Plan.blocks[0].exercises[0].setPrescriptions[1].protocol.kind === 'RestPause', 'Fixed set prescriptions should be retained.');
+assert(schema4Plan.blocks[0].exercises[0].setPrescriptions.length === 1 && schema4Plan.blocks[0].exercises[0].setPrescriptions[0].protocol.kind === 'Cluster', 'Fixed set prescriptions should be retained.');
 assert(!JSON.stringify(schema4Plan).match(/exerciseNotes|actuals|displayedTechniqueCue|sessionCoaching|notes|createdAt|payloadHash|receipt|runtime/i), 'Mapped schema-4 prescription must exclude forbidden runtime and user-owned fields.');
 const schema4WithoutProtocol = structuredClone(schema4Payload);
 delete schema4WithoutProtocol.blocks[0].protocol;

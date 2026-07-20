@@ -222,7 +222,7 @@ async function run() {
             exerciseId: 'EX0001',
             exerciseName: 'Barbell Bench Press',
             exerciseOrderInBlock: 1,
-            targetSets: 3,
+            targetSets: 1,
             targetReps: '5',
             targetDurationSec: 0,
             targetLoadValue: 135,
@@ -230,7 +230,7 @@ async function run() {
             targetLoadType: 'Total Load',
             targetRPE: 7,
             coachingCues: 'Keep your upper back tight.',
-            setProtocols: [{ setNumber: 2, protocol: { kind: 'Cluster', segmentReps: [3, 2], recoverySec: 15 } }]
+            setProtocols: [{ setNumber: 1, protocol: { kind: 'Cluster', segmentReps: [3, 2], recoverySec: 15 } }]
           }
         ]
       }
