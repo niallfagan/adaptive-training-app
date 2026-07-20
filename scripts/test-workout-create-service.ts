@@ -6,9 +6,6 @@ import {
   WorkoutCreateService
 } from '../functions/src/workoutCreateService';
 
-import {
-  ApiError
-} from '../functions/src/apiErrors';
 
 type StoredDocument = Record<string, any>;
 
@@ -180,6 +177,19 @@ function assert(
   if (!condition) {
     throw new Error(message);
   }
+}
+
+function isApiErrorLike(
+  value: unknown,
+  code: string,
+  statusCode: number,
+  message: string
+): value is Error & { name: 'ApiError'; code: string; statusCode: number; details?: Array<{ candidates?: string[] }> } {
+  return value instanceof Error &&
+    value.name === 'ApiError' &&
+    (value as { code?: unknown }).code === code &&
+    (value as { statusCode?: unknown }).statusCode === statusCode &&
+    value.message === message;
 }
 
 const userId = 'authorized-user';
@@ -410,17 +420,16 @@ async function run() {
   }
 
   assert(
-    conflict instanceof ApiError,
+    isApiErrorLike(
+      conflict,
+      'IDEMPOTENCY_CONFLICT',
+      409,
+      'This importRequestId has already been used with a different workout payload.'
+    ),
     'Different payload should throw ApiError.'
   );
-  assert(
-    conflict.code === 'IDEMPOTENCY_CONFLICT',
-    'Different payload should return IDEMPOTENCY_CONFLICT.'
-  );
-  assert(
-    conflict.statusCode === 409,
-    'Idempotency conflict should use HTTP 409.'
-  );
+  assert(conflict.code === 'IDEMPOTENCY_CONFLICT', 'Different payload should return IDEMPOTENCY_CONFLICT.');
+  assert(conflict.statusCode === 409, 'Idempotency conflict should use HTTP 409.');
 
   console.log(
     '[PASS] Same request ID and different hash conflicts.'
@@ -447,7 +456,7 @@ async function run() {
   }
 
   assert(
-    duplicateRisk instanceof ApiError,
+    isApiErrorLike(duplicateRisk, 'DUPLICATE_RISK', 409, 'A Planned workout already exists for this date. Revise the existing Planned workout instead of creating another one.'),
     'Same-day Planned workout should throw ApiError.'
   );
   assert(
@@ -521,7 +530,7 @@ async function run() {
   }
 
   assert(
-    locationError instanceof ApiError,
+    isApiErrorLike(locationError, 'LOCATION_REQUIRED', 400, 'No training location is available. Select a location in Readiness or configure a default location in Settings.'),
     'Missing location should throw ApiError.'
   );
   assert(

@@ -8,12 +8,6 @@ class ApiError extends Error {
     statusCode;
     code;
     details;
-    static [Symbol.hasInstance](value) {
-        return value instanceof Error &&
-            value.name === 'ApiError' &&
-            typeof value.code === 'string' &&
-            typeof value.statusCode === 'number';
-    }
     constructor(statusCode, code, message, details) {
         super(message);
         this.statusCode = statusCode;
