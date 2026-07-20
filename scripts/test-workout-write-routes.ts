@@ -522,6 +522,19 @@ async function run() {
     changedFixed.blocks[1].exercises[0].setProtocols[0].protocol.recoverySec = 20;
     const fixedConflict = await request(baseUrl, '/api/v1/workouts/import', { method: 'POST', headers: authHeaders, body: JSON.stringify(changedFixed) });
     assert(fixedConflict.status === 409 && store.size === multiConflictStoreSize, 'Changed schema-4 fixed prescription must conflict without writes.');
+    const overLimitSchema4: any = structuredClone(multiBlockSchema4);
+    overLimitSchema4.importRequestId = 'route_schema4_over_limit_001';
+    overLimitSchema4.workoutDate = '2026-07-12';
+    overLimitSchema4.blocks = Array.from({ length: 100 }, (_, index) => ({
+      blockType: 'Straight', blockOrder: index + 1, exercises: [{
+        exerciseId: 'EX0001', exerciseName: 'Barbell Bench Press', exerciseOrderInBlock: 1,
+        targetSets: 3, targetReps: '5', targetDurationSec: 0, targetLoadValue: 135,
+        targetLoadUnit: 'lb', targetLoadType: 'Total Load', targetRPE: 7, coachingCues: 'Stay tight.'
+      }]
+    }));
+    const overLimitSize = store.size;
+    const overLimitCreate = await request(baseUrl, '/api/v1/workouts/import', { method: 'POST', headers: authHeaders, body: JSON.stringify(overLimitSchema4) });
+    assert(overLimitCreate.status === 400 && overLimitCreate.body.error?.code === 'VALIDATION_ERROR' && store.size === overLimitSize, 'Over-limit schema-4 create must fail atomically before writes.');
     console.log('[PASS] Multi-block schema-4 document shapes and ordering are exact.');
 
     const validCreate = await request(
