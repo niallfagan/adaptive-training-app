@@ -332,6 +332,7 @@ const validWorkout = {
 const validSchema4Workout = {
   ...validWorkout,
   importRequestId: 'route_schema4_create_001',
+  workoutDate: '2026-07-03',
   blocks: [{
     blockType: 'Straight', blockOrder: 1, protocol: { kind: 'FixedRounds', rounds: 3, timeCapSec: null },
     exercises: [{
@@ -465,13 +466,20 @@ async function run() {
       '[PASS] Malformed creation payload returns validation details.'
     );
 
-    const schema4CreateStoreSize = store.size;
     const schema4Create = await request(baseUrl, '/api/v1/workouts/import', {
       method: 'POST', headers: authHeaders, body: JSON.stringify(validSchema4Workout)
     });
-    assert(schema4Create.status === 501 && schema4Create.body.error?.code === 'WRITE_NOT_IMPLEMENTED' && schema4Create.body.error?.message === 'Schema-4 workout persistence is not yet implemented.', 'Valid schema-4 create should stop at the explicit persistence boundary.');
-    assert(store.size === schema4CreateStoreSize, 'Schema-4 create must not invoke legacy persistence or write data.');
-    console.log('[PASS] Schema-4 create is recognized but stops before legacy persistence.');
+    assert(schema4Create.status === 201 && schema4Create.body.schemaVersion === '4.0' && schema4Create.body.operations.blocksCreated === 1 && schema4Create.body.operations.total === 7, 'Valid schema-4 create should persist its nested hierarchy.');
+    const schema4WorkoutId = schema4Create.body.workoutId;
+    const schema4WorkoutPath = `users/${authorizedUid}/workouts/${schema4WorkoutId}`;
+    assert(store.get(schema4WorkoutPath)?.activeProtocolOwner === null && (store.get(`${schema4WorkoutPath}/blocks/block_1`)?.protocol as { kind?: string } | undefined)?.kind === 'FixedRounds', 'Schema-4 workout and block protocol should persist.');
+    const schema4Exercise = store.get(`${schema4WorkoutPath}/exercises/ex_1_1_EX0001`);
+    assert(schema4Exercise?.coachingCues === 'Keep your upper back tight.' && schema4Exercise?.exerciseNotes === '' && !('displayedTechniqueCue' in schema4Exercise), 'Schema-4 exercise should preserve prescription-only fields.');
+    assert((store.get(`${schema4WorkoutPath}/exercises/ex_1_1_EX0001/sets/set_2`)?.intraSetProtocol as { kind?: string } | undefined)?.kind === 'Cluster' && !Array.from(store.keys()).some(path => path.includes('protocolUnits') || path.includes('segments')), 'Schema-4 sets should preserve fixed prescriptions without lazy runtime documents.');
+    const schema4RetrySize = store.size;
+    const schema4Retry = await request(baseUrl, '/api/v1/workouts/import', { method: 'POST', headers: authHeaders, body: JSON.stringify(validSchema4Workout) });
+    assert(schema4Retry.status === 200 && schema4Retry.body.status === 'already_created' && store.size === schema4RetrySize, 'Identical schema-4 retry should be idempotent.');
+    console.log('[PASS] Schema-4 create persists nested prescriptions idempotently.');
 
     const validCreate = await request(
       baseUrl,

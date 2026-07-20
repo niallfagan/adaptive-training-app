@@ -331,3 +331,27 @@ export interface Schema4MappedPlan {
   readinessId:string|null; source:ImportSource; blocks:Schema4MappedBlock[];
 }
 export type MappedWorkoutPlan = Schema3MappedPlan | Schema4MappedPlan;
+
+/** Canonical schema-4 hash input: ordered prescription only, never request/runtime state. */
+export function sanitizeAndSerializeSchema4MappedPlan(plan: Schema4MappedPlan): string {
+  return stableSerialize({
+    schemaVersion: '4.0', workoutName: plan.workoutName, workoutDate: plan.workoutDate,
+    workoutType: plan.workoutType, coachSummary: plan.coachSummary, warmupPlan: plan.warmupPlan,
+    cooldownPlan: plan.cooldownPlan, readinessId: plan.readinessId, source: plan.source,
+    blocks: [...plan.blocks].sort((a, b) => a.blockOrder - b.blockOrder).map(block => ({
+      blockOrder: block.blockOrder, blockLabel: block.blockLabel, blockType: block.blockType,
+      restBetweenExercisesSec: block.restBetweenExercisesSec, restBetweenRoundsSec: block.restBetweenRoundsSec,
+      protocol: block.protocol,
+      exercises: [...block.exercises].sort((a, b) => a.exerciseOrderInBlock - b.exerciseOrderInBlock).map(exercise => ({
+        exerciseId: exercise.exerciseId, exerciseNameSnapshot: exercise.exerciseNameSnapshot,
+        exerciseOrderInBlock: exercise.exerciseOrderInBlock, targetSets: exercise.targetSets,
+        targetReps: exercise.targetReps, targetDurationSec: exercise.targetDurationSec,
+        targetLoadValue: exercise.targetLoadValue, targetLoadUnit: exercise.targetLoadUnit,
+        targetLoadType: exercise.targetLoadType, targetRPE: exercise.targetRPE,
+        recommendedRestSec: exercise.recommendedRestSec, restAfterExerciseSec: exercise.restAfterExerciseSec,
+        coachingCues: exercise.coachingCues,
+        setPrescriptions: [...exercise.setPrescriptions].sort((a, b) => a.setNumber - b.setNumber)
+      }))
+    }))
+  });
+}

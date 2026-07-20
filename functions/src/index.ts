@@ -463,11 +463,13 @@ app.post('/api/v1/workouts/import', authenticateApiKey, async (req, res) => {
     }
 
     if (validation.mappedPlan.kind === 'schema4') {
-      throw new ApiError(
-        501,
-        'WRITE_NOT_IMPLEMENTED',
-        'Schema-4 workout persistence is not yet implemented.'
+      const createService = new WorkoutCreateService(db);
+      const result = await createService.createSchema4(
+        userId,
+        validation.mappedPlan
       );
+      res.status(result.status === 'created' ? 201 : 200).json(result);
+      return;
     }
 
     if (!validation.mappedPlan.payload) {
