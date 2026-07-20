@@ -509,6 +509,19 @@ async function run() {
     const fixedExecution = fixedSet?.intraSetExecution as { status?: string } | undefined;
     assert(ordinarySet?.intraSetExecution === undefined && fixedExecution?.status === 'NotStarted', 'Only fixed sets receive restricted intra-set execution.');
     assert(!('notes' in ordinarySet!) && !('substitutionNotes' in ordinarySet!) && !('exerciseStatus' in multiSecond!) && !Array.from(store.keys()).some(path => path.includes('protocolUnits') || path.includes('segments')), 'Schema-4 documents omit legacy fields and lazy runtime documents.');
+    const multiConflictStoreSize = store.size;
+    const changedProtocol = structuredClone(multiBlockSchema4);
+    (changedProtocol.blocks[0] as any).protocol.rounds = 4;
+    const protocolConflict = await request(baseUrl, '/api/v1/workouts/import', { method: 'POST', headers: authHeaders, body: JSON.stringify(changedProtocol) });
+    assert(protocolConflict.status === 409 && protocolConflict.body.error?.code === 'IDEMPOTENCY_CONFLICT' && store.size === multiConflictStoreSize, 'Changed schema-4 block protocol must conflict without writes.');
+    const changedCues = structuredClone(multiBlockSchema4);
+    changedCues.blocks[1].exercises[0].coachingCues = 'Changed cue.';
+    const cueConflict = await request(baseUrl, '/api/v1/workouts/import', { method: 'POST', headers: authHeaders, body: JSON.stringify(changedCues) });
+    assert(cueConflict.status === 409 && store.size === multiConflictStoreSize, 'Changed schema-4 coachingCues must conflict without writes.');
+    const changedFixed = structuredClone(multiBlockSchema4);
+    changedFixed.blocks[1].exercises[0].setProtocols[0].protocol.recoverySec = 20;
+    const fixedConflict = await request(baseUrl, '/api/v1/workouts/import', { method: 'POST', headers: authHeaders, body: JSON.stringify(changedFixed) });
+    assert(fixedConflict.status === 409 && store.size === multiConflictStoreSize, 'Changed schema-4 fixed prescription must conflict without writes.');
     console.log('[PASS] Multi-block schema-4 document shapes and ordering are exact.');
 
     const validCreate = await request(
