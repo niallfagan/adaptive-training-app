@@ -4,6 +4,7 @@ exports.WorkoutCreateService = void 0;
 const firestore_1 = require("firebase-admin/firestore");
 const workoutImportCore_1 = require("./shared/workoutImportCore");
 const apiErrors_1 = require("./apiErrors");
+const initialProtocolExecution = () => ({ state: 'NotStarted', accumulatedPauseMs: 0 });
 function normalizeString(value) {
     if (value === null || value === undefined) {
         return null;
@@ -243,17 +244,22 @@ class WorkoutCreateService {
                 throw new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', `Transaction operation count (${totalOperations}) exceeds the Firestore limit of 500.`);
             const workoutId = proposedWorkoutId;
             const workoutRef = userRef.collection('workouts').doc(workoutId);
-            transaction.set(workoutRef, { workoutId, workoutName: plan.workoutName, workoutDate: plan.workoutDate, workoutType: plan.workoutType, workoutStatus: 'Planned', planVersion: 1, startedAt: null, completedAt: null, readinessId: plan.readinessId, trainingLocationId: locationSnapshot.trainingLocationId, trainingLocationNameSnapshot: locationSnapshot.trainingLocationNameSnapshot, equipmentIdsSnapshot: locationSnapshot.equipmentIdsSnapshot, loadCapabilitiesSnapshot: locationSnapshot.loadCapabilitiesSnapshot, sessionRPE: null, howFeltPainIssues: '', workoutNotes: '', coachSummary: plan.coachSummary, warmupPlan: plan.warmupPlan, cooldownPlan: plan.cooldownPlan, source: normalizeSource(plan.source), schemaVersion: '4.0', activeProtocolOwner: null, createdAt: firestore_1.FieldValue.serverTimestamp(), updatedAt: firestore_1.FieldValue.serverTimestamp() });
+            const workoutDocument = { workoutId, workoutName: plan.workoutName, workoutDate: plan.workoutDate, workoutType: plan.workoutType, workoutStatus: 'Planned', planVersion: 1, startedAt: null, completedAt: null, readinessId: plan.readinessId, trainingLocationId: locationSnapshot.trainingLocationId, trainingLocationNameSnapshot: locationSnapshot.trainingLocationNameSnapshot, equipmentIdsSnapshot: locationSnapshot.equipmentIdsSnapshot, loadCapabilitiesSnapshot: locationSnapshot.loadCapabilitiesSnapshot, sessionRPE: null, howFeltPainIssues: '', workoutNotes: '', coachSummary: plan.coachSummary, warmupPlan: plan.warmupPlan, cooldownPlan: plan.cooldownPlan, source: normalizeSource(plan.source), schemaVersion: '4.0', activeProtocolOwner: null, createdAt: firestore_1.FieldValue.serverTimestamp(), updatedAt: firestore_1.FieldValue.serverTimestamp() };
+            transaction.set(workoutRef, workoutDocument);
+            let globalExerciseOrder = 1;
             for (const block of plan.blocks) {
                 const blockId = `block_${block.blockOrder}`;
-                transaction.set(workoutRef.collection('blocks').doc(blockId), { blockId, blockOrder: block.blockOrder, blockLabel: block.blockLabel, blockType: block.blockType, restBetweenExercisesSec: block.restBetweenExercisesSec, restBetweenRoundsSec: block.restBetweenRoundsSec, protocol: block.protocol, executionState: 'NotStarted', protocolSummary: null, createdAt: firestore_1.FieldValue.serverTimestamp(), updatedAt: firestore_1.FieldValue.serverTimestamp() });
+                const blockDocument = { blockId, blockOrder: block.blockOrder, blockLabel: block.blockLabel, blockType: block.blockType, restBetweenExercisesSec: block.restBetweenExercisesSec, restBetweenRoundsSec: block.restBetweenRoundsSec, protocol: block.protocol, protocolExecution: block.protocol ? initialProtocolExecution() : null, createdAt: firestore_1.FieldValue.serverTimestamp(), updatedAt: firestore_1.FieldValue.serverTimestamp() };
+                transaction.set(workoutRef.collection('blocks').doc(blockId), blockDocument);
                 for (const exercise of block.exercises) {
                     const workoutExerciseId = `ex_${block.blockOrder}_${exercise.exerciseOrderInBlock}_${exercise.exerciseId}`;
                     const exerciseRef = workoutRef.collection('exercises').doc(workoutExerciseId);
-                    transaction.set(exerciseRef, { workoutExerciseId, blockId, exerciseId: exercise.exerciseId, exerciseNameSnapshot: exercise.exerciseNameSnapshot, exerciseOrderInBlock: exercise.exerciseOrderInBlock, targetSets: exercise.targetSets, targetReps: exercise.targetReps, targetDurationSec: exercise.targetDurationSec, targetLoadValue: exercise.targetLoadValue, targetLoadUnit: exercise.targetLoadUnit, targetLoadType: exercise.targetLoadType, targetRPE: exercise.targetRPE, recommendedRestSec: exercise.recommendedRestSec, restAfterExerciseSec: exercise.restAfterExerciseSec, coachingCues: exercise.coachingCues, exerciseNotes: '', exerciseStatus: 'NotStarted', substitutedFromExerciseId: null, substitutionReason: null });
+                    const exerciseDocument = { workoutExerciseId, blockId, exerciseId: exercise.exerciseId, exerciseNameSnapshot: exercise.exerciseNameSnapshot, exerciseOrder: globalExerciseOrder++, exerciseOrderInBlock: exercise.exerciseOrderInBlock, targetSets: exercise.targetSets, targetReps: exercise.targetReps, targetDurationSec: exercise.targetDurationSec, targetLoadValue: exercise.targetLoadValue, targetLoadUnit: exercise.targetLoadUnit, targetLoadType: exercise.targetLoadType, targetRPE: exercise.targetRPE, recommendedRestSec: exercise.recommendedRestSec, restAfterExerciseSec: exercise.restAfterExerciseSec, coachingCues: exercise.coachingCues, exerciseNotes: '', substitutedFromExerciseId: null, substitutionReason: null };
+                    transaction.set(exerciseRef, exerciseDocument);
                     for (let setNumber = 1; setNumber <= exercise.targetSets; setNumber++) {
                         const prescription = exercise.setPrescriptions.find(item => item.setNumber === setNumber) ?? null;
-                        transaction.set(exerciseRef.collection('sets').doc(`set_${setNumber}`), { setId: `set_${setNumber}`, setNumber, intraSetProtocol: prescription?.protocol ?? null, completionStatus: 'Pending', executionState: 'NotStarted', actualLoadValue: null, actualLoadUnit: null, actualLoadType: null, actualReps: null, actualDurationSec: null, actualRPE: null, completedAt: null, updatedAt: firestore_1.FieldValue.serverTimestamp() });
+                        const setDocument = { setId: `set_${setNumber}`, setNumber, intraSetProtocol: prescription?.protocol ?? null, intraSetExecution: prescription ? initialProtocolExecution() : null, actualLoadValue: null, actualLoadUnit: null, actualLoadType: null, actualReps: null, actualDurationSec: null, actualRPE: null, updatedAt: firestore_1.FieldValue.serverTimestamp() };
+                        transaction.set(exerciseRef.collection('sets').doc(`set_${setNumber}`), setDocument);
                     }
                 }
             }
