@@ -102,6 +102,9 @@ class WorkoutRevisionService {
                 ]);
             }
             const currentWorkout = workoutSnapshot.data() ?? {};
+            if (currentWorkout.schemaVersion === '4.0') {
+                throw new apiErrors_1.ApiError(409, 'VALIDATION_ERROR', 'Schema-4 workouts must be revised with a schema-4 replacement plan.');
+            }
             if (currentWorkout.workoutStatus !== 'Planned') {
                 throw new apiErrors_1.ApiError(409, 'WORKOUT_NOT_PLANNED', 'Only Planned workouts may be revised.', [
                     {
@@ -307,6 +310,8 @@ class WorkoutRevisionService {
                 throw new apiErrors_1.ApiError(404, 'WORKOUT_NOT_FOUND', 'The workout to revise was not found.');
             const current = workout.data() ?? {};
             const version = Number(current.planVersion);
+            if (current.schemaVersion !== '4.0')
+                throw new apiErrors_1.ApiError(409, 'VALIDATION_ERROR', 'Schema-3 workouts must be revised with a schema-3 replacement plan.');
             if (current.workoutStatus !== 'Planned')
                 throw new apiErrors_1.ApiError(409, 'WORKOUT_NOT_PLANNED', 'Only Planned workouts may be revised.');
             if (version !== expectedPlanVersion)

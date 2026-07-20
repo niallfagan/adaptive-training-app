@@ -818,29 +818,29 @@ async function run() {
 
     const revisionBody = {
       revisionRequestId: 'route_revision_001',
-      expectedPlanVersion: 2,
+      expectedPlanVersion: 1,
       workout: replacementWorkout
     };
 
     const schema4RevisionStoreSize = store.size;
     const schema4Revision = await request(
       baseUrl,
-      `/api/v1/workouts/${revisionWorkoutId}/plan`,
+      `/api/v1/workouts/${schema4WorkoutId}/plan`,
       { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001', workoutDate: '2026-07-10' } }) }
     );
     assert(schema4Revision.status === 200 && schema4Revision.body.status === 'revised' && schema4Revision.body.planVersion === 2, 'Valid schema-4 revision should replace the Planned plan.');
-    assert(store.size > schema4RevisionStoreSize && store.get(`${revisionWorkoutPath}/blocks/block_1`)?.protocol !== undefined, 'Schema-4 revision should persist the nested replacement hierarchy.');
-    assert(!store.has(`${revisionWorkoutPath}/exercises/ex_EX0002_0`) && !store.has(`${revisionWorkoutPath}/exercises/ex_EX0002_0/sets/set_1`) && store.has(`${revisionWorkoutPath}/exercises/ex_1_1_EX0001/sets/set_1`), 'Schema-4 revision atomically replaces old exercises and sets with the nested replacement hierarchy.');
+    assert(store.size > schema4RevisionStoreSize && store.get(`${schema4WorkoutPath}/blocks/block_1`)?.protocol !== undefined, 'Schema-4 revision should persist the nested replacement hierarchy.');
+    assert(!store.has(`${schema4WorkoutPath}/exercises/ex_EX0002_0`) && !store.has(`${schema4WorkoutPath}/exercises/ex_EX0002_0/sets/set_1`) && store.has(`${schema4WorkoutPath}/exercises/ex_1_1_EX0001/sets/set_1`), 'Schema-4 revision atomically replaces old exercises and sets with the nested replacement hierarchy.');
     const schema4RevisionRetrySize = store.size;
-    const schema4RevisionRetry = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001', workoutDate: '2026-07-10' } }) });
+    const schema4RevisionRetry = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001', workoutDate: '2026-07-10' } }) });
     assert(schema4RevisionRetry.status === 200 && schema4RevisionRetry.body.status === 'already_revised' && schema4RevisionRetry.body.planVersion === 2 && store.size === schema4RevisionRetrySize, 'Identical schema-4 revision should be idempotent with no writes.');
-    const schema4RevisionConflict = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001', workoutDate: '2026-07-10', coachSummary: 'Changed revision prescription.' } }) });
+    const schema4RevisionConflict = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001', workoutDate: '2026-07-10', coachSummary: 'Changed revision prescription.' } }) });
     assert(schema4RevisionConflict.status === 409 && schema4RevisionConflict.body.error?.code === 'IDEMPOTENCY_CONFLICT' && store.size === schema4RevisionRetrySize, 'Changed schema-4 revision with reused request ID must conflict without writes.');
-    const staleSchema4Revision = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_stale_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_stale_payload_001', workoutDate: '2026-07-10' } }) });
+    const staleSchema4Revision = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_stale_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_stale_payload_001', workoutDate: '2026-07-10' } }) });
     assert(staleSchema4Revision.status === 409 && staleSchema4Revision.body.error?.code === 'PLAN_VERSION_CONFLICT' && store.size === schema4RevisionRetrySize, 'Stale schema-4 expectedPlanVersion must reject without writes.');
-    const revisedWorkout = store.get(revisionWorkoutPath)!;
+    const revisedWorkout = store.get(schema4WorkoutPath)!;
     revisedWorkout.workoutStatus = 'In Progress';
-    const nonPlannedSchema4Revision = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_not_planned_001', expectedPlanVersion: 2, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_not_planned_payload_001', workoutDate: '2026-07-10' } }) });
+    const nonPlannedSchema4Revision = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_not_planned_001', expectedPlanVersion: 2, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_not_planned_payload_001', workoutDate: '2026-07-10' } }) });
     assert(nonPlannedSchema4Revision.status === 409 && nonPlannedSchema4Revision.body.error?.code === 'WORKOUT_NOT_PLANNED' && store.size === schema4RevisionRetrySize, 'Non-Planned schema-4 workout must reject without writes.');
     revisedWorkout.workoutStatus = 'Planned';
     const overLimitRevision: any = structuredClone(validSchema4Workout);
@@ -848,7 +848,7 @@ async function run() {
     overLimitRevision.workoutDate = '2026-07-13';
     overLimitRevision.blocks = Array.from({ length: 100 }, (_, index) => ({ blockType: 'Straight', blockOrder: index + 1, exercises: [{ exerciseId: 'EX0001', exerciseName: 'Barbell Bench Press', exerciseOrderInBlock: 1, targetSets: 3, targetReps: '5', targetDurationSec: 0, targetLoadValue: 135, targetLoadUnit: 'lb', targetLoadType: 'Total Load', targetRPE: 7, coachingCues: 'Stay tight.' }] }));
     const beforeOverLimitRevision = JSON.stringify(Array.from(store.entries()));
-    const overLimitRevisionResponse = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_over_limit_revision_001', expectedPlanVersion: 2, workout: overLimitRevision }) });
+    const overLimitRevisionResponse = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_over_limit_revision_001', expectedPlanVersion: 2, workout: overLimitRevision }) });
     assert(overLimitRevisionResponse.status === 400 && overLimitRevisionResponse.body.error?.code === 'VALIDATION_ERROR' && JSON.stringify(Array.from(store.entries())) === beforeOverLimitRevision, 'Over-limit schema-4 revision must reject atomically without changing the hierarchy or planVersion.');
     console.log('[PASS] Schema-4 revision atomically replaces the nested plan.');
 
@@ -871,8 +871,8 @@ async function run() {
       'Valid revision request should return revised.'
     );
     assert(
-      validRevision.body.previousPlanVersion === 2 &&
-        validRevision.body.planVersion === 3,
+      validRevision.body.previousPlanVersion === 1 &&
+        validRevision.body.planVersion === 2,
       'Revision route should increment planVersion.'
     );
     assert(
