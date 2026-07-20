@@ -850,6 +850,12 @@ async function run() {
     const beforeOverLimitRevision = JSON.stringify(Array.from(store.entries()));
     const overLimitRevisionResponse = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_over_limit_revision_001', expectedPlanVersion: 2, workout: overLimitRevision }) });
     assert(overLimitRevisionResponse.status === 400 && overLimitRevisionResponse.body.error?.code === 'VALIDATION_ERROR' && JSON.stringify(Array.from(store.entries())) === beforeOverLimitRevision, 'Over-limit schema-4 revision must reject atomically without changing the hierarchy or planVersion.');
+    const beforeSchema4To3 = JSON.stringify(Array.from(store.entries()));
+    const schema4To3 = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_cross_4_to_3_001', expectedPlanVersion: 2, workout: replacementWorkout }) });
+    assert(schema4To3.status === 409 && schema4To3.body.error?.code === 'VALIDATION_ERROR' && JSON.stringify(Array.from(store.entries())) === beforeSchema4To3, 'Schema-3 replacement must not convert or mutate a stored schema-4 workout.');
+    const beforeSchema3To4 = JSON.stringify(Array.from(store.entries()));
+    const schema3To4 = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_cross_3_to_4_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_cross_3_to_4_payload_001', workoutDate: '2026-07-14' } }) });
+    assert(schema3To4.status === 409 && schema3To4.body.error?.code === 'VALIDATION_ERROR' && JSON.stringify(Array.from(store.entries())) === beforeSchema3To4, 'Schema-4 replacement must not convert or mutate a stored schema-3 workout.');
     console.log('[PASS] Schema-4 revision atomically replaces the nested plan.');
 
     const validRevision = await request(
