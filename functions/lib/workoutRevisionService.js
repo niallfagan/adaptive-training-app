@@ -302,7 +302,7 @@ class WorkoutRevisionService {
             if (receipt.exists) {
                 const data = receipt.data() ?? {};
                 if (data.payloadHash === payloadHash && data.schemaVersion === '4.0')
-                    return { success: true, status: 'already_revised', schemaVersion: '1.0', revisionRequestId: requestId, workoutId: normalizedWorkoutId, payloadHash, workoutStatus: 'Planned', previousPlanVersion: Number(data.previousPlanVersion), planVersion: Number(data.planVersion), operations: { exercisesDeleted: 0, setsDeleted: 0, exercisesCreated: 0, setsCreated: 0, revisionReceiptsCreated: 0, total: 0 }, revisedAt: toIsoString(data.revisedAt, revisedAtIso) };
+                    return { success: true, status: 'already_revised', schemaVersion: '1.0', workoutSchemaVersion: '4.0', revisionRequestId: requestId, workoutId: normalizedWorkoutId, payloadHash, workoutStatus: 'Planned', previousPlanVersion: Number(data.previousPlanVersion), planVersion: Number(data.planVersion), operations: { blocksDeleted: 0, blocksCreated: 0, exercisesDeleted: 0, setsDeleted: 0, exercisesCreated: 0, setsCreated: 0, revisionReceiptsCreated: 0, total: 0 }, revisedAt: toIsoString(data.revisedAt, revisedAtIso) };
                 throw new apiErrors_1.ApiError(409, 'IDEMPOTENCY_CONFLICT', 'This revisionRequestId has already been used with a different workout revision payload.');
             }
             const workout = await transaction.get(workoutRef);
@@ -351,7 +351,7 @@ class WorkoutRevisionService {
                 }
             }
             transaction.set(receiptRef, { revisionRequestId: requestId, workoutId: normalizedWorkoutId, payloadHash, previousPlanVersion: version, planVersion: version + 1, status: 'Completed', schemaVersion: '4.0', revisedAt: firestore_1.FieldValue.serverTimestamp() });
-            return { success: true, status: 'revised', schemaVersion: '1.0', revisionRequestId: requestId, workoutId: normalizedWorkoutId, payloadHash, workoutStatus: 'Planned', previousPlanVersion: version, planVersion: version + 1, operations: { exercisesDeleted: exercises.docs.length, setsDeleted: sets.length, exercisesCreated, setsCreated, revisionReceiptsCreated: 1, total }, revisedAt: revisedAtIso };
+            return { success: true, status: 'revised', schemaVersion: '1.0', workoutSchemaVersion: '4.0', revisionRequestId: requestId, workoutId: normalizedWorkoutId, payloadHash, workoutStatus: 'Planned', previousPlanVersion: version, planVersion: version + 1, operations: { blocksDeleted: blocks.docs.length, blocksCreated: plan.blocks.length, exercisesDeleted: exercises.docs.length, setsDeleted: sets.length, exercisesCreated, setsCreated, revisionReceiptsCreated: 1, total }, revisedAt: revisedAtIso };
         });
     }
     async resolveLocationSnapshot(transaction, userId, readinessId) {
