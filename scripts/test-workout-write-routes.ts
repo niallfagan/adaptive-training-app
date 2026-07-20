@@ -835,6 +835,13 @@ async function run() {
     assert(schema4RevisionRetry.status === 200 && schema4RevisionRetry.body.status === 'already_revised' && schema4RevisionRetry.body.planVersion === 2 && store.size === schema4RevisionRetrySize, 'Identical schema-4 revision should be idempotent with no writes.');
     const schema4RevisionConflict = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001', workoutDate: '2026-07-10', coachSummary: 'Changed revision prescription.' } }) });
     assert(schema4RevisionConflict.status === 409 && schema4RevisionConflict.body.error?.code === 'IDEMPOTENCY_CONFLICT' && store.size === schema4RevisionRetrySize, 'Changed schema-4 revision with reused request ID must conflict without writes.');
+    const staleSchema4Revision = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_stale_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_stale_payload_001', workoutDate: '2026-07-10' } }) });
+    assert(staleSchema4Revision.status === 409 && staleSchema4Revision.body.error?.code === 'PLAN_VERSION_CONFLICT' && store.size === schema4RevisionRetrySize, 'Stale schema-4 expectedPlanVersion must reject without writes.');
+    const revisedWorkout = store.get(revisionWorkoutPath)!;
+    revisedWorkout.workoutStatus = 'In Progress';
+    const nonPlannedSchema4Revision = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_not_planned_001', expectedPlanVersion: 2, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_not_planned_payload_001', workoutDate: '2026-07-10' } }) });
+    assert(nonPlannedSchema4Revision.status === 409 && nonPlannedSchema4Revision.body.error?.code === 'WORKOUT_NOT_PLANNED' && store.size === schema4RevisionRetrySize, 'Non-Planned schema-4 workout must reject without writes.');
+    revisedWorkout.workoutStatus = 'Planned';
     console.log('[PASS] Schema-4 revision atomically replaces the nested plan.');
 
     const validRevision = await request(
