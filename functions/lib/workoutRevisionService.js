@@ -284,6 +284,71 @@ class WorkoutRevisionService {
             };
         });
     }
+    /** Full-replacement revision for the authoritative nested schema-4 plan. */
+    async reviseSchema4(userId, workoutId, revisionRequestId, expectedPlanVersion, plan) {
+        const normalizedWorkoutId = normalizeString(workoutId), requestId = normalizeString(revisionRequestId);
+        if (!userId?.trim())
+            throw new apiErrors_1.ApiError(403, 'UNAUTHORIZED', 'Not authorized for this operation.');
+        if (!normalizedWorkoutId || !requestId || !Number.isInteger(expectedPlanVersion) || expectedPlanVersion < 1)
+            throw new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', 'Missing or invalid schema-4 revision request.');
+        const payloadHash = await (0, workoutImportCore_1.computeSha256)((0, workoutImportCore_1.stableSerialize)({ workoutId: normalizedWorkoutId, expectedPlanVersion, workout: (0, workoutImportCore_1.sanitizeAndSerializeSchema4MappedPlan)(plan) }));
+        const revisedAtIso = new Date().toISOString();
+        return this.db.runTransaction(async (transaction) => {
+            const userRef = this.db.collection('users').doc(userId), workoutRef = userRef.collection('workouts').doc(normalizedWorkoutId), receiptRef = userRef.collection('workoutRevisions').doc(requestId);
+            const receipt = await transaction.get(receiptRef);
+            if (receipt.exists) {
+                const data = receipt.data() ?? {};
+                if (data.payloadHash === payloadHash && data.schemaVersion === '4.0')
+                    return { success: true, status: 'already_revised', schemaVersion: '1.0', revisionRequestId: requestId, workoutId: normalizedWorkoutId, payloadHash, workoutStatus: 'Planned', previousPlanVersion: Number(data.previousPlanVersion), planVersion: Number(data.planVersion), operations: { exercisesDeleted: 0, setsDeleted: 0, exercisesCreated: 0, setsCreated: 0, revisionReceiptsCreated: 0, total: 0 }, revisedAt: toIsoString(data.revisedAt, revisedAtIso) };
+                throw new apiErrors_1.ApiError(409, 'IDEMPOTENCY_CONFLICT', 'This revisionRequestId has already been used with a different workout revision payload.');
+            }
+            const workout = await transaction.get(workoutRef);
+            if (!workout.exists)
+                throw new apiErrors_1.ApiError(404, 'WORKOUT_NOT_FOUND', 'The workout to revise was not found.');
+            const current = workout.data() ?? {};
+            const version = Number(current.planVersion);
+            if (current.workoutStatus !== 'Planned')
+                throw new apiErrors_1.ApiError(409, 'WORKOUT_NOT_PLANNED', 'Only Planned workouts may be revised.');
+            if (version !== expectedPlanVersion)
+                throw new apiErrors_1.ApiError(409, 'PLAN_VERSION_CONFLICT', 'The workout plan has changed since this revision was prepared.');
+            const others = await transaction.get(userRef.collection('workouts').where('workoutStatus', '==', 'Planned').where('workoutDate', '==', plan.workoutDate).limit(10));
+            if (others.docs.some(d => d.id !== normalizedWorkoutId))
+                throw new apiErrors_1.ApiError(409, 'DUPLICATE_RISK', 'Another Planned workout already exists for this date.');
+            const blocks = await transaction.get(workoutRef.collection('blocks')), exercises = await transaction.get(workoutRef.collection('exercises'));
+            const sets = [];
+            for (const exercise of exercises.docs) {
+                const snap = await transaction.get(exercise.ref.collection('sets'));
+                sets.push(...snap.docs);
+            }
+            const location = await this.resolveLocationSnapshot(transaction, userId, plan.readinessId);
+            const exercisesCreated = plan.blocks.reduce((n, b) => n + b.exercises.length, 0), setsCreated = plan.blocks.reduce((n, b) => n + b.exercises.reduce((m, e) => m + e.targetSets, 0), 0);
+            const total = blocks.docs.length + sets.length + exercises.docs.length + 1 + plan.blocks.length + exercisesCreated + setsCreated + 1;
+            if (total > 500)
+                throw new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', `Transaction operation count (${total}) exceeds the Firestore limit of 500.`);
+            for (const set of sets)
+                transaction.delete(set.ref);
+            for (const exercise of exercises.docs)
+                transaction.delete(exercise.ref);
+            for (const block of blocks.docs)
+                transaction.delete(block.ref);
+            transaction.set(workoutRef, { ...current, workoutName: plan.workoutName, workoutDate: plan.workoutDate, workoutType: plan.workoutType, planVersion: version + 1, readinessId: plan.readinessId, trainingLocationId: location.trainingLocationId, trainingLocationNameSnapshot: location.trainingLocationNameSnapshot, equipmentIdsSnapshot: location.equipmentIdsSnapshot, loadCapabilitiesSnapshot: location.loadCapabilitiesSnapshot, coachSummary: plan.coachSummary, warmupPlan: plan.warmupPlan, cooldownPlan: plan.cooldownPlan, source: normalizeSource(plan.source), schemaVersion: '4.0', activeProtocolOwner: null, updatedAt: firestore_1.FieldValue.serverTimestamp() });
+            let order = 1;
+            for (const block of plan.blocks) {
+                const blockId = `block_${block.blockOrder}`;
+                transaction.set(workoutRef.collection('blocks').doc(blockId), { blockId, blockOrder: block.blockOrder, blockLabel: block.blockLabel, blockType: block.blockType, restBetweenExercisesSec: block.restBetweenExercisesSec, restBetweenRoundsSec: block.restBetweenRoundsSec, protocol: block.protocol, ...(block.protocol ? { execution: { status: 'NotStarted', startedAt: null, pausedAt: null, accumulatedPausedMs: 0, reviewRequiredAt: null, endedAt: null, stopReason: null } } : {}), createdAt: firestore_1.FieldValue.serverTimestamp(), updatedAt: firestore_1.FieldValue.serverTimestamp() });
+                for (const ex of block.exercises) {
+                    const id = `ex_${block.blockOrder}_${ex.exerciseOrderInBlock}_${ex.exerciseId}`, ref = workoutRef.collection('exercises').doc(id);
+                    transaction.set(ref, { workoutExerciseId: id, blockId, exerciseId: ex.exerciseId, exerciseNameSnapshot: ex.exerciseNameSnapshot, exerciseOrder: order++, exerciseOrderInBlock: ex.exerciseOrderInBlock, targetSets: ex.targetSets, targetReps: ex.targetReps, targetDurationSec: ex.targetDurationSec, targetLoadValue: ex.targetLoadValue, targetLoadUnit: ex.targetLoadUnit, targetLoadType: ex.targetLoadType, targetRPE: ex.targetRPE, recommendedRestSec: ex.recommendedRestSec, restAfterExerciseSec: ex.restAfterExerciseSec, coachingCues: ex.coachingCues, exerciseNotes: '', lifecycle: { status: 'NotStarted' }, substitutedFromExerciseId: null, substitutionReason: null });
+                    for (let n = 1; n <= ex.targetSets; n++) {
+                        const p = ex.setPrescriptions.find(x => x.setNumber === n);
+                        transaction.set(ref.collection('sets').doc(`set_${n}`), { setId: `set_${n}`, setNumber: n, intraSetProtocol: p?.protocol ?? null, ...(p ? { intraSetExecution: { status: 'NotStarted', startedAt: null, pausedAt: null, accumulatedPausedMs: 0, reviewRequiredAt: null, endedAt: null, stopReason: null } } : {}), actualLoadValue: null, actualLoadUnit: null, actualLoadType: null, actualReps: null, actualDurationSec: null, actualRPE: null, updatedAt: firestore_1.FieldValue.serverTimestamp() });
+                    }
+                }
+            }
+            transaction.set(receiptRef, { revisionRequestId: requestId, workoutId: normalizedWorkoutId, payloadHash, previousPlanVersion: version, planVersion: version + 1, status: 'Completed', schemaVersion: '4.0', revisedAt: firestore_1.FieldValue.serverTimestamp() });
+            return { success: true, status: 'revised', schemaVersion: '1.0', revisionRequestId: requestId, workoutId: normalizedWorkoutId, payloadHash, workoutStatus: 'Planned', previousPlanVersion: version, planVersion: version + 1, operations: { exercisesDeleted: exercises.docs.length, setsDeleted: sets.length, exercisesCreated, setsCreated, revisionReceiptsCreated: 1, total }, revisedAt: revisedAtIso };
+        });
+    }
     async resolveLocationSnapshot(transaction, userId, readinessId) {
         const userRef = this.db.collection('users').doc(userId);
         let locationId = null;

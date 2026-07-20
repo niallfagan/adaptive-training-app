@@ -762,7 +762,7 @@ async function run() {
 
     const revisionBody = {
       revisionRequestId: 'route_revision_001',
-      expectedPlanVersion: 1,
+      expectedPlanVersion: 2,
       workout: replacementWorkout
     };
 
@@ -770,11 +770,11 @@ async function run() {
     const schema4Revision = await request(
       baseUrl,
       `/api/v1/workouts/${revisionWorkoutId}/plan`,
-      { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001' } }) }
+      { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001', workoutDate: '2026-07-10' } }) }
     );
-    assert(schema4Revision.status === 501 && schema4Revision.body.error?.code === 'WRITE_NOT_IMPLEMENTED' && schema4Revision.body.error?.message === 'Schema-4 workout persistence is not yet implemented.', 'Valid schema-4 revision should stop at the explicit persistence boundary.');
-    assert(store.size === schema4RevisionStoreSize, 'Schema-4 revision must not invoke legacy persistence or write data.');
-    console.log('[PASS] Schema-4 revision is recognized but stops before legacy persistence.');
+    assert(schema4Revision.status === 200 && schema4Revision.body.status === 'revised' && schema4Revision.body.planVersion === 2, 'Valid schema-4 revision should replace the Planned plan.');
+    assert(store.size > schema4RevisionStoreSize && store.get(`${revisionWorkoutPath}/blocks/block_1`)?.protocol !== undefined, 'Schema-4 revision should persist the nested replacement hierarchy.');
+    console.log('[PASS] Schema-4 revision atomically replaces the nested plan.');
 
     const validRevision = await request(
       baseUrl,
@@ -795,8 +795,8 @@ async function run() {
       'Valid revision request should return revised.'
     );
     assert(
-      validRevision.body.previousPlanVersion === 1 &&
-        validRevision.body.planVersion === 2,
+      validRevision.body.previousPlanVersion === 2 &&
+        validRevision.body.planVersion === 3,
       'Revision route should increment planVersion.'
     );
     assert(
