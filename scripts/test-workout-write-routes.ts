@@ -481,6 +481,36 @@ async function run() {
     assert(schema4Retry.status === 200 && schema4Retry.body.status === 'already_created' && store.size === schema4RetrySize, 'Identical schema-4 retry should be idempotent.');
     console.log('[PASS] Schema-4 create persists nested prescriptions idempotently.');
 
+    const multiBlockSchema4 = {
+      ...validSchema4Workout,
+      importRequestId: 'route_schema4_multiblock_001',
+      workoutDate: '2026-07-11',
+      blocks: [
+        validSchema4Workout.blocks[0],
+        { blockType: 'Straight', blockOrder: 2, blockLabel: 'B', exercises: [{
+          exerciseId: 'EX0002', exerciseName: 'Cable Row', exerciseOrderInBlock: 1,
+          targetSets: 2, targetReps: '8', targetDurationSec: 0, targetLoadValue: 80,
+          targetLoadUnit: 'lb', targetLoadType: 'Cable Stack', targetRPE: 7,
+          coachingCues: 'Drive elbows back.',
+          setProtocols: [{ setNumber: 2, protocol: { kind: 'RestPause', initialReps: 5, miniSetReps: [2, 1], recoverySec: 15 } }]
+        }]
+        }
+      ]
+    };
+    const multiBlockCreate = await request(baseUrl, '/api/v1/workouts/import', { method: 'POST', headers: authHeaders, body: JSON.stringify(multiBlockSchema4) });
+    assert(multiBlockCreate.status === 201 && multiBlockCreate.body.operations.total === 9, 'Multi-block schema-4 create should count workout, blocks, exercises, sets, and receipt.');
+    const multiPath = `users/${authorizedUid}/workouts/${multiBlockCreate.body.workoutId}`;
+    const multiFirst = store.get(`${multiPath}/exercises/ex_1_1_EX0001`), multiSecond = store.get(`${multiPath}/exercises/ex_2_1_EX0002`);
+    assert(multiFirst?.exerciseOrder === 1 && multiSecond?.exerciseOrder === 2 && multiSecond?.exerciseOrderInBlock === 1, 'Schema-4 global exerciseOrder should be sequential across blocks.');
+    const execution = store.get(`${multiPath}/blocks/block_1`)?.execution as Record<string, unknown>;
+    assert(JSON.stringify(execution) === JSON.stringify({status:'NotStarted',startedAt:null,pausedAt:null,accumulatedPausedMs:0,reviewRequiredAt:null,endedAt:null,stopReason:null}), 'Protocol block should use the exact initial execution shape.');
+    assert(store.get(`${multiPath}/blocks/block_2`)?.execution === undefined && JSON.stringify(multiSecond?.lifecycle) === JSON.stringify({status:'NotStarted'}), 'Protocol-null blocks must not receive execution and exercises use whole-exercise lifecycle.');
+    const ordinarySet = store.get(`${multiPath}/exercises/ex_2_1_EX0002/sets/set_1`), fixedSet = store.get(`${multiPath}/exercises/ex_2_1_EX0002/sets/set_2`);
+    const fixedExecution = fixedSet?.intraSetExecution as { status?: string } | undefined;
+    assert(ordinarySet?.intraSetExecution === undefined && fixedExecution?.status === 'NotStarted', 'Only fixed sets receive restricted intra-set execution.');
+    assert(!('notes' in ordinarySet!) && !('substitutionNotes' in ordinarySet!) && !('exerciseStatus' in multiSecond!) && !Array.from(store.keys()).some(path => path.includes('protocolUnits') || path.includes('segments')), 'Schema-4 documents omit legacy fields and lazy runtime documents.');
+    console.log('[PASS] Multi-block schema-4 document shapes and ordering are exact.');
+
     const validCreate = await request(
       baseUrl,
       '/api/v1/workouts/import',
