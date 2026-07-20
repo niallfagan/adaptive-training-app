@@ -15,7 +15,7 @@ import {
 import {
   ApiError
 } from './apiErrors';
-import type { BlockProtocol, IntraSetProtocol, ProtocolExecution } from './shared/protocols';
+import type { BlockProtocol, IntraSetProtocol } from './shared/protocols';
 
 export interface WorkoutCreateResult {
   success: true;
@@ -40,11 +40,17 @@ export interface Schema4WorkoutCreateResult extends Omit<WorkoutCreateResult, 's
   operations: { workoutsCreated:number; blocksCreated:number; exercisesCreated:number; setsCreated:number; receiptsCreated:number; total:number; };
 }
 
-type Schema4WorkoutDocument = Record<string, unknown>;
-type Schema4BlockDocument = { blockId:string; blockOrder:number; blockLabel:string|null; blockType:string; restBetweenExercisesSec:number|null; restBetweenRoundsSec:number|null; protocol:BlockProtocol|null; protocolExecution:ProtocolExecution|null; createdAt:unknown; updatedAt:unknown; };
-type Schema4ExerciseDocument = { workoutExerciseId:string; blockId:string; exerciseId:string; exerciseNameSnapshot:string; exerciseOrder:number; exerciseOrderInBlock:number; targetSets:number; targetReps:string; targetDurationSec:number; targetLoadValue:number|null; targetLoadUnit:string|null; targetLoadType:string|null; targetRPE:number; recommendedRestSec:number|null; restAfterExerciseSec:number|null; coachingCues:string; exerciseNotes:string; substitutedFromExerciseId:null; substitutionReason:null; };
-type Schema4SetDocument = { setId:string; setNumber:number; intraSetProtocol:IntraSetProtocol|null; intraSetExecution:ProtocolExecution|null; actualLoadValue:null; actualLoadUnit:null; actualLoadType:null; actualReps:null; actualDurationSec:null; actualRPE:null; updatedAt:unknown; };
-const initialProtocolExecution = (): ProtocolExecution => ({ state:'NotStarted', accumulatedPauseMs:0 });
+type BlockExecutionStatus = 'NotStarted'|'Active'|'Paused'|'ReviewRequired'|'Completed'|'Stopped'|'Skipped';
+type ExerciseLifecycleStatus = 'NotStarted'|'InProgress'|'Completed'|'Stopped'|'Skipped';
+type FixedIntraSetStatus = 'NotStarted'|'Active'|'Paused'|'ReviewRequired'|'Resolved'|'Stopped';
+type StoredBlockExecution = { status:BlockExecutionStatus; startedAt:null; pausedAt:null; accumulatedPausedMs:number; reviewRequiredAt:null; endedAt:null; stopReason:null; };
+type StoredFixedIntraSetExecution = { status:FixedIntraSetStatus; startedAt:null; pausedAt:null; accumulatedPausedMs:number; reviewRequiredAt:null; endedAt:null; stopReason:null; };
+type Schema4WorkoutDocument = { workoutId:string; workoutName:string; workoutDate:string; workoutType:string; workoutStatus:'Planned'; planVersion:1; startedAt:null; completedAt:null; readinessId:string|null; trainingLocationId:string; trainingLocationNameSnapshot:string; equipmentIdsSnapshot:string[]; loadCapabilitiesSnapshot:WorkoutLocationSnapshot['loadCapabilitiesSnapshot']; sessionRPE:null; howFeltPainIssues:string; workoutNotes:string; coachSummary:string; warmupPlan:string|null; cooldownPlan:string|null; source:string; schemaVersion:'4.0'; activeProtocolOwner:null; createdAt:unknown; updatedAt:unknown; };
+type Schema4BlockDocument = { blockId:string; blockOrder:number; blockLabel:string|null; blockType:string; restBetweenExercisesSec:number|null; restBetweenRoundsSec:number|null; protocol:BlockProtocol|null; execution?:StoredBlockExecution; createdAt:unknown; updatedAt:unknown; };
+type Schema4ExerciseDocument = { workoutExerciseId:string; blockId:string; exerciseId:string; exerciseNameSnapshot:string; exerciseOrder:number; exerciseOrderInBlock:number; targetSets:number; targetReps:string; targetDurationSec:number; targetLoadValue:number|null; targetLoadUnit:string|null; targetLoadType:string|null; targetRPE:number; recommendedRestSec:number|null; restAfterExerciseSec:number|null; coachingCues:string; exerciseNotes:string; lifecycle:{status:ExerciseLifecycleStatus}; substitutedFromExerciseId:null; substitutionReason:null; };
+type Schema4SetDocument = { setId:string; setNumber:number; intraSetProtocol:IntraSetProtocol|null; intraSetExecution?:StoredFixedIntraSetExecution; actualLoadValue:null; actualLoadUnit:null; actualLoadType:null; actualReps:null; actualDurationSec:null; actualRPE:null; updatedAt:unknown; };
+const initialBlockExecution = (): StoredBlockExecution => ({ status:'NotStarted', startedAt:null, pausedAt:null, accumulatedPausedMs:0, reviewRequiredAt:null, endedAt:null, stopReason:null });
+const initialFixedIntraSetExecution = (): StoredFixedIntraSetExecution => ({ status:'NotStarted', startedAt:null, pausedAt:null, accumulatedPausedMs:0, reviewRequiredAt:null, endedAt:null, stopReason:null });
 
 interface WorkoutLocationSnapshot {
   trainingLocationId: string;
@@ -408,16 +414,16 @@ export class WorkoutCreateService {
       let globalExerciseOrder = 1;
       for (const block of plan.blocks) {
         const blockId = `block_${block.blockOrder}`;
-        const blockDocument: Schema4BlockDocument = { blockId, blockOrder:block.blockOrder, blockLabel:block.blockLabel, blockType:block.blockType, restBetweenExercisesSec:block.restBetweenExercisesSec, restBetweenRoundsSec:block.restBetweenRoundsSec, protocol:block.protocol, protocolExecution:block.protocol ? initialProtocolExecution() : null, createdAt:FieldValue.serverTimestamp(), updatedAt:FieldValue.serverTimestamp() };
+        const blockDocument: Schema4BlockDocument = { blockId, blockOrder:block.blockOrder, blockLabel:block.blockLabel, blockType:block.blockType, restBetweenExercisesSec:block.restBetweenExercisesSec, restBetweenRoundsSec:block.restBetweenRoundsSec, protocol:block.protocol, ...(block.protocol ? { execution: initialBlockExecution() } : {}), createdAt:FieldValue.serverTimestamp(), updatedAt:FieldValue.serverTimestamp() };
         transaction.set(workoutRef.collection('blocks').doc(blockId), blockDocument);
         for (const exercise of block.exercises) {
           const workoutExerciseId = `ex_${block.blockOrder}_${exercise.exerciseOrderInBlock}_${exercise.exerciseId}`;
           const exerciseRef = workoutRef.collection('exercises').doc(workoutExerciseId);
-          const exerciseDocument: Schema4ExerciseDocument = { workoutExerciseId, blockId, exerciseId:exercise.exerciseId, exerciseNameSnapshot:exercise.exerciseNameSnapshot, exerciseOrder:globalExerciseOrder++, exerciseOrderInBlock:exercise.exerciseOrderInBlock, targetSets:exercise.targetSets, targetReps:exercise.targetReps, targetDurationSec:exercise.targetDurationSec, targetLoadValue:exercise.targetLoadValue, targetLoadUnit:exercise.targetLoadUnit, targetLoadType:exercise.targetLoadType, targetRPE:exercise.targetRPE, recommendedRestSec:exercise.recommendedRestSec, restAfterExerciseSec:exercise.restAfterExerciseSec, coachingCues:exercise.coachingCues, exerciseNotes:'', substitutedFromExerciseId:null, substitutionReason:null };
+          const exerciseDocument: Schema4ExerciseDocument = { workoutExerciseId, blockId, exerciseId:exercise.exerciseId, exerciseNameSnapshot:exercise.exerciseNameSnapshot, exerciseOrder:globalExerciseOrder++, exerciseOrderInBlock:exercise.exerciseOrderInBlock, targetSets:exercise.targetSets, targetReps:exercise.targetReps, targetDurationSec:exercise.targetDurationSec, targetLoadValue:exercise.targetLoadValue, targetLoadUnit:exercise.targetLoadUnit, targetLoadType:exercise.targetLoadType, targetRPE:exercise.targetRPE, recommendedRestSec:exercise.recommendedRestSec, restAfterExerciseSec:exercise.restAfterExerciseSec, coachingCues:exercise.coachingCues, exerciseNotes:'', lifecycle:{status:'NotStarted'}, substitutedFromExerciseId:null, substitutionReason:null };
           transaction.set(exerciseRef, exerciseDocument);
           for (let setNumber = 1; setNumber <= exercise.targetSets; setNumber++) {
             const prescription = exercise.setPrescriptions.find(item => item.setNumber === setNumber) ?? null;
-            const setDocument: Schema4SetDocument = { setId:`set_${setNumber}`, setNumber, intraSetProtocol:prescription?.protocol ?? null, intraSetExecution:prescription ? initialProtocolExecution() : null, actualLoadValue:null, actualLoadUnit:null, actualLoadType:null, actualReps:null, actualDurationSec:null, actualRPE:null, updatedAt:FieldValue.serverTimestamp() };
+            const setDocument: Schema4SetDocument = { setId:`set_${setNumber}`, setNumber, intraSetProtocol:prescription?.protocol ?? null, ...(prescription ? { intraSetExecution: initialFixedIntraSetExecution() } : {}), actualLoadValue:null, actualLoadUnit:null, actualLoadType:null, actualReps:null, actualDurationSec:null, actualRPE:null, updatedAt:FieldValue.serverTimestamp() };
             transaction.set(exerciseRef.collection('sets').doc(`set_${setNumber}`), setDocument);
           }
         }
