@@ -817,6 +817,11 @@ async function run() {
     );
     assert(schema4Revision.status === 200 && schema4Revision.body.status === 'revised' && schema4Revision.body.planVersion === 2, 'Valid schema-4 revision should replace the Planned plan.');
     assert(store.size > schema4RevisionStoreSize && store.get(`${revisionWorkoutPath}/blocks/block_1`)?.protocol !== undefined, 'Schema-4 revision should persist the nested replacement hierarchy.');
+    const schema4RevisionRetrySize = store.size;
+    const schema4RevisionRetry = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001', workoutDate: '2026-07-10' } }) });
+    assert(schema4RevisionRetry.status === 200 && schema4RevisionRetry.body.status === 'already_revised' && schema4RevisionRetry.body.planVersion === 2 && store.size === schema4RevisionRetrySize, 'Identical schema-4 revision should be idempotent with no writes.');
+    const schema4RevisionConflict = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001', workoutDate: '2026-07-10', coachSummary: 'Changed revision prescription.' } }) });
+    assert(schema4RevisionConflict.status === 409 && schema4RevisionConflict.body.error?.code === 'IDEMPOTENCY_CONFLICT' && store.size === schema4RevisionRetrySize, 'Changed schema-4 revision with reused request ID must conflict without writes.');
     console.log('[PASS] Schema-4 revision atomically replaces the nested plan.');
 
     const validRevision = await request(
