@@ -35,8 +35,8 @@ export interface WorkoutCreateResult {
   createdAt: string;
 }
 
-export interface Schema4WorkoutCreateResult extends Omit<WorkoutCreateResult, 'schemaVersion' | 'operations'> {
-  schemaVersion: '4.0';
+export interface Schema4WorkoutCreateResult extends Omit<WorkoutCreateResult, 'operations'> {
+  workoutSchemaVersion: '4.0';
   operations: { workoutsCreated:number; blocksCreated:number; exercisesCreated:number; setsCreated:number; receiptsCreated:number; total:number; };
 }
 
@@ -397,7 +397,7 @@ export class WorkoutCreateService {
       const receiptSnapshot = await transaction.get(receiptRef);
       if (receiptSnapshot.exists) {
         const receipt = receiptSnapshot.data() ?? {};
-        if (receipt.payloadHash === payloadHash && receipt.schemaVersion === '4.0') return { success:true, status:'already_created', schemaVersion:'4.0', importRequestId, workoutId:String(receipt.workoutId), payloadHash, workoutStatus:'Planned', operations:{workoutsCreated:0,blocksCreated:0,exercisesCreated:0,setsCreated:0,receiptsCreated:0,total:0}, createdAt: typeof receipt.createdAt?.toDate === 'function' ? receipt.createdAt.toDate().toISOString() : createdAtIso };
+        if (receipt.payloadHash === payloadHash && receipt.schemaVersion === '4.0') return { success:true, status:'already_created', schemaVersion:'1.0', workoutSchemaVersion:'4.0', importRequestId, workoutId:String(receipt.workoutId), payloadHash, workoutStatus:'Planned', operations:{workoutsCreated:0,blocksCreated:0,exercisesCreated:0,setsCreated:0,receiptsCreated:0,total:0}, createdAt: typeof receipt.createdAt?.toDate === 'function' ? receipt.createdAt.toDate().toISOString() : createdAtIso };
         throw new ApiError(409, 'IDEMPOTENCY_CONFLICT', 'This importRequestId has already been used with a different workout payload.');
       }
       const sameDay = await transaction.get(userRef.collection('workouts').where('workoutStatus', '==', 'Planned').where('workoutDate', '==', plan.workoutDate).limit(10));
@@ -429,7 +429,7 @@ export class WorkoutCreateService {
         }
       }
       transaction.set(receiptRef, { importRequestId, workoutId, payloadHash, status:'Completed', schemaVersion:'4.0', createdAt:FieldValue.serverTimestamp() });
-      return { success:true, status:'created', schemaVersion:'4.0', importRequestId, workoutId, payloadHash, workoutStatus:'Planned', operations:{workoutsCreated:1,blocksCreated:plan.blocks.length,exercisesCreated:exerciseCount,setsCreated:setCount,receiptsCreated:1,total:totalOperations}, createdAt:createdAtIso };
+      return { success:true, status:'created', schemaVersion:'1.0', workoutSchemaVersion:'4.0', importRequestId, workoutId, payloadHash, workoutStatus:'Planned', operations:{workoutsCreated:1,blocksCreated:plan.blocks.length,exercisesCreated:exerciseCount,setsCreated:setCount,receiptsCreated:1,total:totalOperations}, createdAt:createdAtIso };
     });
   }
 

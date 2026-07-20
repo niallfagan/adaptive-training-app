@@ -231,7 +231,7 @@ class WorkoutCreateService {
             if (receiptSnapshot.exists) {
                 const receipt = receiptSnapshot.data() ?? {};
                 if (receipt.payloadHash === payloadHash && receipt.schemaVersion === '4.0')
-                    return { success: true, status: 'already_created', schemaVersion: '4.0', importRequestId, workoutId: String(receipt.workoutId), payloadHash, workoutStatus: 'Planned', operations: { workoutsCreated: 0, blocksCreated: 0, exercisesCreated: 0, setsCreated: 0, receiptsCreated: 0, total: 0 }, createdAt: typeof receipt.createdAt?.toDate === 'function' ? receipt.createdAt.toDate().toISOString() : createdAtIso };
+                    return { success: true, status: 'already_created', schemaVersion: '1.0', workoutSchemaVersion: '4.0', importRequestId, workoutId: String(receipt.workoutId), payloadHash, workoutStatus: 'Planned', operations: { workoutsCreated: 0, blocksCreated: 0, exercisesCreated: 0, setsCreated: 0, receiptsCreated: 0, total: 0 }, createdAt: typeof receipt.createdAt?.toDate === 'function' ? receipt.createdAt.toDate().toISOString() : createdAtIso };
                 throw new apiErrors_1.ApiError(409, 'IDEMPOTENCY_CONFLICT', 'This importRequestId has already been used with a different workout payload.');
             }
             const sameDay = await transaction.get(userRef.collection('workouts').where('workoutStatus', '==', 'Planned').where('workoutDate', '==', plan.workoutDate).limit(10));
@@ -265,7 +265,7 @@ class WorkoutCreateService {
                 }
             }
             transaction.set(receiptRef, { importRequestId, workoutId, payloadHash, status: 'Completed', schemaVersion: '4.0', createdAt: firestore_1.FieldValue.serverTimestamp() });
-            return { success: true, status: 'created', schemaVersion: '4.0', importRequestId, workoutId, payloadHash, workoutStatus: 'Planned', operations: { workoutsCreated: 1, blocksCreated: plan.blocks.length, exercisesCreated: exerciseCount, setsCreated: setCount, receiptsCreated: 1, total: totalOperations }, createdAt: createdAtIso };
+            return { success: true, status: 'created', schemaVersion: '1.0', workoutSchemaVersion: '4.0', importRequestId, workoutId, payloadHash, workoutStatus: 'Planned', operations: { workoutsCreated: 1, blocksCreated: plan.blocks.length, exercisesCreated: exerciseCount, setsCreated: setCount, receiptsCreated: 1, total: totalOperations }, createdAt: createdAtIso };
         });
     }
     async resolveLocationSnapshot(transaction, userId, readinessId) {

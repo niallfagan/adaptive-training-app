@@ -469,7 +469,7 @@ async function run() {
     const schema4Create = await request(baseUrl, '/api/v1/workouts/import', {
       method: 'POST', headers: authHeaders, body: JSON.stringify(validSchema4Workout)
     });
-    assert(schema4Create.status === 201 && schema4Create.body.schemaVersion === '4.0' && schema4Create.body.operations.blocksCreated === 1 && schema4Create.body.operations.total === 5, 'Valid schema-4 create should persist its nested hierarchy.');
+    assert(schema4Create.status === 201 && schema4Create.body.schemaVersion === '1.0' && schema4Create.body.workoutSchemaVersion === '4.0' && schema4Create.body.operations.blocksCreated === 1 && schema4Create.body.operations.total === 5, 'Valid schema-4 create should preserve envelope and stored-workout version semantics.');
     const schema4WorkoutId = schema4Create.body.workoutId;
     const schema4WorkoutPath = `users/${authorizedUid}/workouts/${schema4WorkoutId}`;
     assert(store.get(schema4WorkoutPath)?.activeProtocolOwner === null && (store.get(`${schema4WorkoutPath}/blocks/block_1`)?.protocol as { kind?: string } | undefined)?.kind === 'FixedRounds', 'Schema-4 workout and block protocol should persist.');
