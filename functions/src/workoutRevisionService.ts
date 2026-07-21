@@ -17,6 +17,27 @@ import {
   ApiError
 } from './apiErrors';
 
+export interface LegacyWorkoutRevisionOperations {
+  exercisesDeleted: number;
+  setsDeleted: number;
+  exercisesCreated: number;
+  setsCreated: number;
+  revisionReceiptsCreated: number;
+  total: number;
+}
+
+export interface Schema4WorkoutRevisionOperations {
+  workoutsUpdated: number;
+  blocksDeleted: number;
+  blocksCreated: number;
+  exercisesDeleted: number;
+  setsDeleted: number;
+  exercisesCreated: number;
+  setsCreated: number;
+  revisionReceiptsCreated: number;
+  total: number;
+}
+
 export interface WorkoutRevisionResult {
   success: true;
   status: 'revised' | 'already_revised';
@@ -27,19 +48,16 @@ export interface WorkoutRevisionResult {
   workoutStatus: 'Planned';
   previousPlanVersion: number;
   planVersion: number;
-  operations: {
-    workoutsUpdated?: number;
-    blocksDeleted?: number;
-    blocksCreated?: number;
-    exercisesDeleted: number;
-    setsDeleted: number;
-    exercisesCreated: number;
-    setsCreated: number;
-    revisionReceiptsCreated: number;
-    total: number;
-  };
+  operations: LegacyWorkoutRevisionOperations;
   revisedAt: string;
-  workoutSchemaVersion?: '4.0';
+}
+
+export interface Schema4WorkoutRevisionResult extends Omit<
+  WorkoutRevisionResult,
+  'operations'
+> {
+  workoutSchemaVersion: '4.0';
+  operations: Schema4WorkoutRevisionOperations;
 }
 
 interface WorkoutLocationSnapshot {
@@ -172,6 +190,43 @@ export class WorkoutRevisionService {
         .collection('workoutRevisions')
         .doc(normalizedRevisionRequestId);
 
+      const workoutRef = userRef
+        .collection('workouts')
+        .doc(normalizedWorkoutId);
+
+      const workoutSnapshot =
+        await transaction.get(workoutRef);
+
+      if (!workoutSnapshot.exists) {
+        throw new ApiError(
+          404,
+          'WORKOUT_NOT_FOUND',
+          'The workout to revise was not found.',
+          [
+            {
+              path: 'workoutId',
+              message: 'Workout does not exist.',
+              value: normalizedWorkoutId
+            }
+          ]
+        );
+      }
+
+      const currentWorkout =
+        workoutSnapshot.data() ?? {};
+
+      if (currentWorkout.schemaVersion === '4.0') {
+        throw new ApiError(409, 'VALIDATION_ERROR', 'Schema-4 workouts must be revised with a schema-4 replacement plan.');
+      }
+
+      if (currentWorkout.schemaVersion !== '3.0') {
+        throw new ApiError(
+          409,
+          'VALIDATION_ERROR',
+          'Workout has an unsupported schema version and cannot be revised.'
+        );
+      }
+
       const receiptSnapshot =
         await transaction.get(receiptRef);
 
@@ -212,35 +267,6 @@ export class WorkoutRevisionService {
           'IDEMPOTENCY_CONFLICT',
           'This revisionRequestId has already been used with a different workout revision payload.'
         );
-      }
-
-      const workoutRef = userRef
-        .collection('workouts')
-        .doc(normalizedWorkoutId);
-
-      const workoutSnapshot =
-        await transaction.get(workoutRef);
-
-      if (!workoutSnapshot.exists) {
-        throw new ApiError(
-          404,
-          'WORKOUT_NOT_FOUND',
-          'The workout to revise was not found.',
-          [
-            {
-              path: 'workoutId',
-              message: 'Workout does not exist.',
-              value: normalizedWorkoutId
-            }
-          ]
-        );
-      }
-
-      const currentWorkout =
-        workoutSnapshot.data() ?? {};
-
-      if (currentWorkout.schemaVersion === '4.0') {
-        throw new ApiError(409, 'VALIDATION_ERROR', 'Schema-4 workouts must be revised with a schema-4 replacement plan.');
       }
 
       if (currentWorkout.workoutStatus !== 'Planned') {
@@ -545,7 +571,7 @@ export class WorkoutRevisionService {
   }
 
   /** Full-replacement revision for the authoritative nested schema-4 plan. */
-  async reviseSchema4(userId:string, workoutId:string, revisionRequestId:string, expectedPlanVersion:number, plan:Schema4MappedPlan): Promise<WorkoutRevisionResult> {
+  async reviseSchema4(userId:string, workoutId:string, revisionRequestId:string, expectedPlanVersion:number, plan:Schema4MappedPlan): Promise<Schema4WorkoutRevisionResult> {
     const normalizedWorkoutId=normalizeString(workoutId), requestId=normalizeString(revisionRequestId);
     if(!userId?.trim()) throw new ApiError(403,'UNAUTHORIZED','Not authorized for this operation.');
     if(!normalizedWorkoutId||!requestId||!Number.isInteger(expectedPlanVersion)||expectedPlanVersion<1) throw new ApiError(400,'VALIDATION_ERROR','Missing or invalid schema-4 revision request.');
@@ -553,9 +579,9 @@ export class WorkoutRevisionService {
     const revisedAtIso=new Date().toISOString();
     return this.db.runTransaction(async transaction=>{
       const userRef=this.db.collection('users').doc(userId), workoutRef=userRef.collection('workouts').doc(normalizedWorkoutId), receiptRef=userRef.collection('workoutRevisions').doc(requestId);
+      const workout=await transaction.get(workoutRef); if(!workout.exists) throw new ApiError(404,'WORKOUT_NOT_FOUND','The workout to revise was not found.'); const current=workout.data()??{}; const version=Number(current.planVersion); if(current.schemaVersion!=='4.0') throw new ApiError(409,'VALIDATION_ERROR','Schema-3 workouts must be revised with a schema-3 replacement plan.');
       const receipt=await transaction.get(receiptRef);
       if(receipt.exists){const data=receipt.data()??{}; if(data.payloadHash===payloadHash&&data.schemaVersion==='4.0') return {success:true,status:'already_revised',schemaVersion:'1.0',workoutSchemaVersion:'4.0',revisionRequestId:requestId,workoutId:normalizedWorkoutId,payloadHash,workoutStatus:'Planned',previousPlanVersion:Number(data.previousPlanVersion),planVersion:Number(data.planVersion),operations:{workoutsUpdated:0,blocksDeleted:0,blocksCreated:0,exercisesDeleted:0,setsDeleted:0,exercisesCreated:0,setsCreated:0,revisionReceiptsCreated:0,total:0},revisedAt:toIsoString(data.revisedAt,revisedAtIso)}; throw new ApiError(409,'IDEMPOTENCY_CONFLICT','This revisionRequestId has already been used with a different workout revision payload.');}
-      const workout=await transaction.get(workoutRef); if(!workout.exists) throw new ApiError(404,'WORKOUT_NOT_FOUND','The workout to revise was not found.'); const current=workout.data()??{}; const version=Number(current.planVersion); if(current.schemaVersion!=='4.0') throw new ApiError(409,'VALIDATION_ERROR','Schema-3 workouts must be revised with a schema-3 replacement plan.');
       if(current.workoutStatus!=='Planned') throw new ApiError(409,'WORKOUT_NOT_PLANNED','Only Planned workouts may be revised.'); if(version!==expectedPlanVersion) throw new ApiError(409,'PLAN_VERSION_CONFLICT','The workout plan has changed since this revision was prepared.');
       const others=await transaction.get(userRef.collection('workouts').where('workoutStatus','==','Planned').where('workoutDate','==',plan.workoutDate).limit(10)); if(others.docs.some(d=>d.id!==normalizedWorkoutId)) throw new ApiError(409,'DUPLICATE_RISK','Another Planned workout already exists for this date.');
       const blocks=await transaction.get(workoutRef.collection('blocks')), exercises=await transaction.get(workoutRef.collection('exercises')); const sets:any[]=[]; for(const exercise of exercises.docs){const snap=await transaction.get(exercise.ref.collection('sets')); sets.push(...snap.docs);}

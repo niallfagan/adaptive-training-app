@@ -891,6 +891,39 @@ async function run() {
     const beforeSchema3To4 = snapshotStore(store);
     const schema3To4 = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_cross_3_to_4_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_cross_3_to_4_payload_001', workoutDate: '2026-07-14' } }) });
     assert(schema3To4.status === 409 && schema3To4.body.error?.code === 'VALIDATION_ERROR' && snapshotStore(store) === beforeSchema3To4, 'Schema-4 replacement must not convert or mutate a stored schema-3 workout.');
+
+    const beforeMissingSchema4Revision = snapshotStore(store);
+    const missingSchema4Revision = await request(baseUrl, '/api/v1/workouts/missing-schema4-workout/plan', { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_missing_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_missing_payload_001', workoutDate: '2026-07-14' } }) });
+    assert(missingSchema4Revision.status === 404 && missingSchema4Revision.body.error?.code === 'WORKOUT_NOT_FOUND' && snapshotStore(store) === beforeMissingSchema4Revision, 'Missing schema-4 revision must preserve the complete persisted state.');
+
+    const schema4DuplicatePath = `users/${authorizedUid}/workouts/schema4-duplicate-risk`;
+    store.set(schema4DuplicatePath, { workoutId: 'schema4-duplicate-risk', workoutDate: '2026-07-15', workoutStatus: 'Planned', schemaVersion: '4.0' });
+    const beforeSchema4DuplicateRevision = snapshotStore(store);
+    const schema4DuplicateRevision = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_duplicate_001', expectedPlanVersion: 2, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_duplicate_payload_001', workoutDate: '2026-07-15' } }) });
+    assert(schema4DuplicateRevision.status === 409 && schema4DuplicateRevision.body.error?.code === 'DUPLICATE_RISK' && snapshotStore(store) === beforeSchema4DuplicateRevision, 'Schema-4 duplicate-date rejection must preserve the complete persisted state.');
+    store.delete(schema4DuplicatePath);
+
+    const schema4LocationPath = `users/${authorizedUid}/trainingLocations/location-shellbourne`;
+    const schema4Location = store.get(schema4LocationPath)!;
+    store.delete(schema4LocationPath);
+    const beforeSchema4InvalidLocationRevision = snapshotStore(store);
+    const schema4InvalidLocationRevision = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_invalid_location_001', expectedPlanVersion: 2, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_invalid_location_payload_001', workoutDate: '2026-07-18' } }) });
+    assert(schema4InvalidLocationRevision.status === 400 && schema4InvalidLocationRevision.body.error?.code === 'LOCATION_INVALID' && snapshotStore(store) === beforeSchema4InvalidLocationRevision, 'Schema-4 location-resolution rejection must preserve the complete persisted state.');
+    store.set(schema4LocationPath, schema4Location);
+
+    const unknownSchemaWorkoutPath = `users/${authorizedUid}/workouts/unknown-schema-workout`;
+    store.set(unknownSchemaWorkoutPath, { workoutId: 'unknown-schema-workout', workoutDate: '2026-07-17', workoutStatus: 'Planned', planVersion: 1 });
+    const beforeUnknownLegacySchemaRevision = snapshotStore(store);
+    const unknownLegacySchemaRevision = await request(baseUrl, '/api/v1/workouts/unknown-schema-workout/plan', { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_unknown_schema3_001', expectedPlanVersion: 1, workout: { ...replacementWorkout, importRequestId: 'route_unknown_schema3_payload_001' } }) });
+    assert(unknownLegacySchemaRevision.status === 409 && unknownLegacySchemaRevision.body.error?.code === 'VALIDATION_ERROR' && snapshotStore(store) === beforeUnknownLegacySchemaRevision, 'Legacy revision must reject a stored workout with no recognized schema identity without mutation.');
+    const beforeUnknownSchema4Revision = snapshotStore(store);
+    const unknownSchema4Revision = await request(baseUrl, '/api/v1/workouts/unknown-schema-workout/plan', { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_unknown_schema4_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_unknown_schema4_payload_001', workoutDate: '2026-07-17' } }) });
+    assert(unknownSchema4Revision.status === 409 && unknownSchema4Revision.body.error?.code === 'VALIDATION_ERROR' && snapshotStore(store) === beforeUnknownSchema4Revision, 'Schema-4 revision must reject a stored workout with no recognized schema identity without mutation.');
+    store.set(unknownSchemaWorkoutPath, { ...store.get(unknownSchemaWorkoutPath), schemaVersion: '5.0' });
+    const beforeUnsupportedLegacySchemaRevision = snapshotStore(store);
+    const unsupportedLegacySchemaRevision = await request(baseUrl, '/api/v1/workouts/unknown-schema-workout/plan', { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_unsupported_schema3_001', expectedPlanVersion: 1, workout: { ...replacementWorkout, importRequestId: 'route_unsupported_schema3_payload_001' } }) });
+    assert(unsupportedLegacySchemaRevision.status === 409 && unsupportedLegacySchemaRevision.body.error?.code === 'VALIDATION_ERROR' && snapshotStore(store) === beforeUnsupportedLegacySchemaRevision, 'Legacy revision must reject an unsupported stored schema identity without mutation.');
+    store.delete(unknownSchemaWorkoutPath);
     console.log('[PASS] Schema-4 revision atomically replaces the nested plan.');
 
     const validRevision = await request(
@@ -924,6 +957,39 @@ async function run() {
         validRevision.body.operations.revisionReceiptsCreated === 1,
       'Revision route should expose exact operation counts.'
     );
+
+    const schema3DuplicatePath = `users/${authorizedUid}/workouts/schema3-duplicate-risk`;
+    store.set(schema3DuplicatePath, { workoutId: 'schema3-duplicate-risk', workoutDate: '2026-07-16', workoutStatus: 'Planned', schemaVersion: '3.0' });
+    const beforeSchema3DuplicateRevision = snapshotStore(store);
+    const schema3DuplicateRevision = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema3_duplicate_001', expectedPlanVersion: 2, workout: { ...replacementWorkout, importRequestId: 'route_schema3_duplicate_payload_001', workoutDate: '2026-07-16' } }) });
+    assert(schema3DuplicateRevision.status === 409 && schema3DuplicateRevision.body.error?.code === 'DUPLICATE_RISK' && snapshotStore(store) === beforeSchema3DuplicateRevision, 'Schema-3 duplicate-date rejection must preserve the complete persisted state.');
+    store.delete(schema3DuplicatePath);
+
+    const overLimitSchema3Revision = {
+      ...replacementWorkout,
+      importRequestId: 'route_schema3_over_limit_payload_001',
+      workoutDate: '2026-07-19',
+      blocks: Array.from({ length: 167 }, (_, index) => ({
+        blockType: 'Straight',
+        blockOrder: index + 1,
+        exercises: [{
+          exerciseId: 'EX0001',
+          exerciseName: 'Barbell Bench Press',
+          exerciseOrderInBlock: 1,
+          targetSets: 3,
+          targetReps: 5,
+          targetDurationSec: 0,
+          targetLoadValue: 135,
+          targetLoadUnit: 'lb',
+          targetLoadType: 'Total Load',
+          targetRPE: 7,
+          recommendedRestSec: 150
+        }]
+      }))
+    };
+    const beforeOverLimitSchema3Revision = snapshotStore(store);
+    const overLimitSchema3RevisionResponse = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema3_over_limit_revision_001', expectedPlanVersion: 2, workout: overLimitSchema3Revision }) });
+    assert(overLimitSchema3RevisionResponse.status === 400 && overLimitSchema3RevisionResponse.body.error?.code === 'VALIDATION_ERROR' && snapshotStore(store) === beforeOverLimitSchema3Revision, 'Over-limit schema-3 revision must preserve the complete persisted state.');
 
     const revisedRouteWorkout =
       store.get(revisionWorkoutPath);

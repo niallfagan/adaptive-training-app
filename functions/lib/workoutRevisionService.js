@@ -61,6 +61,26 @@ class WorkoutRevisionService {
             const receiptRef = userRef
                 .collection('workoutRevisions')
                 .doc(normalizedRevisionRequestId);
+            const workoutRef = userRef
+                .collection('workouts')
+                .doc(normalizedWorkoutId);
+            const workoutSnapshot = await transaction.get(workoutRef);
+            if (!workoutSnapshot.exists) {
+                throw new apiErrors_1.ApiError(404, 'WORKOUT_NOT_FOUND', 'The workout to revise was not found.', [
+                    {
+                        path: 'workoutId',
+                        message: 'Workout does not exist.',
+                        value: normalizedWorkoutId
+                    }
+                ]);
+            }
+            const currentWorkout = workoutSnapshot.data() ?? {};
+            if (currentWorkout.schemaVersion === '4.0') {
+                throw new apiErrors_1.ApiError(409, 'VALIDATION_ERROR', 'Schema-4 workouts must be revised with a schema-4 replacement plan.');
+            }
+            if (currentWorkout.schemaVersion !== '3.0') {
+                throw new apiErrors_1.ApiError(409, 'VALIDATION_ERROR', 'Workout has an unsupported schema version and cannot be revised.');
+            }
             const receiptSnapshot = await transaction.get(receiptRef);
             if (receiptSnapshot.exists) {
                 const receipt = receiptSnapshot.data() ?? {};
@@ -87,23 +107,6 @@ class WorkoutRevisionService {
                     };
                 }
                 throw new apiErrors_1.ApiError(409, 'IDEMPOTENCY_CONFLICT', 'This revisionRequestId has already been used with a different workout revision payload.');
-            }
-            const workoutRef = userRef
-                .collection('workouts')
-                .doc(normalizedWorkoutId);
-            const workoutSnapshot = await transaction.get(workoutRef);
-            if (!workoutSnapshot.exists) {
-                throw new apiErrors_1.ApiError(404, 'WORKOUT_NOT_FOUND', 'The workout to revise was not found.', [
-                    {
-                        path: 'workoutId',
-                        message: 'Workout does not exist.',
-                        value: normalizedWorkoutId
-                    }
-                ]);
-            }
-            const currentWorkout = workoutSnapshot.data() ?? {};
-            if (currentWorkout.schemaVersion === '4.0') {
-                throw new apiErrors_1.ApiError(409, 'VALIDATION_ERROR', 'Schema-4 workouts must be revised with a schema-4 replacement plan.');
             }
             if (currentWorkout.workoutStatus !== 'Planned') {
                 throw new apiErrors_1.ApiError(409, 'WORKOUT_NOT_PLANNED', 'Only Planned workouts may be revised.', [
@@ -298,13 +301,6 @@ class WorkoutRevisionService {
         const revisedAtIso = new Date().toISOString();
         return this.db.runTransaction(async (transaction) => {
             const userRef = this.db.collection('users').doc(userId), workoutRef = userRef.collection('workouts').doc(normalizedWorkoutId), receiptRef = userRef.collection('workoutRevisions').doc(requestId);
-            const receipt = await transaction.get(receiptRef);
-            if (receipt.exists) {
-                const data = receipt.data() ?? {};
-                if (data.payloadHash === payloadHash && data.schemaVersion === '4.0')
-                    return { success: true, status: 'already_revised', schemaVersion: '1.0', workoutSchemaVersion: '4.0', revisionRequestId: requestId, workoutId: normalizedWorkoutId, payloadHash, workoutStatus: 'Planned', previousPlanVersion: Number(data.previousPlanVersion), planVersion: Number(data.planVersion), operations: { workoutsUpdated: 0, blocksDeleted: 0, blocksCreated: 0, exercisesDeleted: 0, setsDeleted: 0, exercisesCreated: 0, setsCreated: 0, revisionReceiptsCreated: 0, total: 0 }, revisedAt: toIsoString(data.revisedAt, revisedAtIso) };
-                throw new apiErrors_1.ApiError(409, 'IDEMPOTENCY_CONFLICT', 'This revisionRequestId has already been used with a different workout revision payload.');
-            }
             const workout = await transaction.get(workoutRef);
             if (!workout.exists)
                 throw new apiErrors_1.ApiError(404, 'WORKOUT_NOT_FOUND', 'The workout to revise was not found.');
@@ -312,6 +308,13 @@ class WorkoutRevisionService {
             const version = Number(current.planVersion);
             if (current.schemaVersion !== '4.0')
                 throw new apiErrors_1.ApiError(409, 'VALIDATION_ERROR', 'Schema-3 workouts must be revised with a schema-3 replacement plan.');
+            const receipt = await transaction.get(receiptRef);
+            if (receipt.exists) {
+                const data = receipt.data() ?? {};
+                if (data.payloadHash === payloadHash && data.schemaVersion === '4.0')
+                    return { success: true, status: 'already_revised', schemaVersion: '1.0', workoutSchemaVersion: '4.0', revisionRequestId: requestId, workoutId: normalizedWorkoutId, payloadHash, workoutStatus: 'Planned', previousPlanVersion: Number(data.previousPlanVersion), planVersion: Number(data.planVersion), operations: { workoutsUpdated: 0, blocksDeleted: 0, blocksCreated: 0, exercisesDeleted: 0, setsDeleted: 0, exercisesCreated: 0, setsCreated: 0, revisionReceiptsCreated: 0, total: 0 }, revisedAt: toIsoString(data.revisedAt, revisedAtIso) };
+                throw new apiErrors_1.ApiError(409, 'IDEMPOTENCY_CONFLICT', 'This revisionRequestId has already been used with a different workout revision payload.');
+            }
             if (current.workoutStatus !== 'Planned')
                 throw new apiErrors_1.ApiError(409, 'WORKOUT_NOT_PLANNED', 'Only Planned workouts may be revised.');
             if (version !== expectedPlanVersion)
