@@ -202,6 +202,25 @@ function assert(
   }
 }
 
+function snapshotStore(store: Map<string, StoredDocument>): string {
+  return JSON.stringify(
+    Array.from(store.entries()).sort(([left], [right]) =>
+      left.localeCompare(right)
+    )
+  );
+}
+
+function assertExactOperations(
+  actual: unknown,
+  expected: Record<string, number>,
+  message: string
+): void {
+  assert(
+    JSON.stringify(actual) === JSON.stringify(expected),
+    message
+  );
+}
+
 async function request(
   baseUrl: string,
   path: string,
@@ -469,7 +488,8 @@ async function run() {
     const schema4Create = await request(baseUrl, '/api/v1/workouts/import', {
       method: 'POST', headers: authHeaders, body: JSON.stringify(validSchema4Workout)
     });
-    assert(schema4Create.status === 201 && schema4Create.body.schemaVersion === '1.0' && schema4Create.body.workoutSchemaVersion === '4.0' && schema4Create.body.operations.blocksCreated === 1 && schema4Create.body.operations.total === 5, 'Valid schema-4 create should preserve envelope and stored-workout version semantics.');
+    assert(schema4Create.status === 201 && schema4Create.body.schemaVersion === '1.0' && schema4Create.body.workoutSchemaVersion === '4.0', 'Valid schema-4 create should preserve envelope and stored-workout version semantics.');
+    assertExactOperations(schema4Create.body.operations, { workoutsCreated: 1, blocksCreated: 1, exercisesCreated: 1, setsCreated: 1, receiptsCreated: 1, total: 5 }, 'Schema-4 create must expose exactly every required operation field and its independent value.');
     const schema4WorkoutId = schema4Create.body.workoutId;
     const schema4WorkoutPath = `users/${authorizedUid}/workouts/${schema4WorkoutId}`;
     assert(store.get(schema4WorkoutPath)?.activeProtocolOwner === null && (store.get(`${schema4WorkoutPath}/blocks/block_1`)?.protocol as { kind?: string } | undefined)?.kind === 'FixedRounds', 'Schema-4 workout and block protocol should persist.');
@@ -477,9 +497,11 @@ async function run() {
     assert(schema4Exercise?.coachingCues === 'Keep your upper back tight.' && schema4Exercise?.exerciseNotes === '' && !('displayedTechniqueCue' in schema4Exercise), 'Schema-4 exercise should preserve prescription-only fields.');
     assert((store.get(`${schema4WorkoutPath}/exercises/ex_1_1_EX0001/sets/set_1`)?.intraSetProtocol as { kind?: string } | undefined)?.kind === 'Cluster' && !Array.from(store.keys()).some(path => path.includes('protocolUnits') || path.includes('segments')), 'Schema-4 sets should preserve fixed prescriptions without lazy runtime documents.');
     const schema4RetrySize = store.size;
+    const schema4RetrySnapshot = snapshotStore(store);
     const schema4Retry = await request(baseUrl, '/api/v1/workouts/import', { method: 'POST', headers: authHeaders, body: JSON.stringify(validSchema4Workout) });
-    assert(schema4Retry.status === 200 && schema4Retry.body.status === 'already_created' && store.size === schema4RetrySize, 'Identical schema-4 retry should be idempotent.');
-    assert(schema4Retry.body.schemaVersion === '1.0' && schema4Retry.body.workoutSchemaVersion === '4.0' && schema4Retry.body.operations.blocksCreated === 0 && schema4Retry.body.operations.total === 0, 'Idempotent schema-4 create response must preserve envelope and zero operation semantics.');
+    assert(schema4Retry.status === 200 && schema4Retry.body.status === 'already_created' && store.size === schema4RetrySize && snapshotStore(store) === schema4RetrySnapshot, 'Identical schema-4 retry should be idempotent.');
+    assert(schema4Retry.body.schemaVersion === '1.0' && schema4Retry.body.workoutSchemaVersion === '4.0', 'Idempotent schema-4 create response must preserve envelope semantics.');
+    assertExactOperations(schema4Retry.body.operations, { workoutsCreated: 0, blocksCreated: 0, exercisesCreated: 0, setsCreated: 0, receiptsCreated: 0, total: 0 }, 'Idempotent schema-4 create must expose exactly every required zero operation field.');
     console.log('[PASS] Schema-4 create persists nested prescriptions idempotently.');
 
     const multiBlockSchema4 = {
@@ -699,6 +721,7 @@ async function run() {
       '[PASS] Route blocks same-day Planned workout duplicates.'
     );
 
+    const beforeMalformedRevision = snapshotStore(store);
     const malformedRevision = await request(
       baseUrl,
       '/api/v1/workouts/workout-123/plan',
@@ -721,10 +744,12 @@ async function run() {
         'VALIDATION_ERROR',
       'Malformed revision envelope should return VALIDATION_ERROR.'
     );
+    assert(snapshotStore(store) === beforeMalformedRevision, 'Malformed revision rejection must preserve the complete persisted state.');
     console.log(
       '[PASS] Malformed revision envelope is rejected.'
     );
 
+    const beforeInvalidWorkoutIdRevision = snapshotStore(store);
     const invalidWorkoutIdRevision = await request(
       baseUrl,
       '/api/v1/workouts/invalid%20workout/plan',
@@ -758,6 +783,7 @@ async function run() {
       ),
       'Invalid workout ID should return workoutId detail.'
     );
+    assert(snapshotStore(store) === beforeInvalidWorkoutIdRevision, 'Invalid workout ID rejection must preserve the complete persisted state.');
     console.log(
       '[PASS] Invalid revision workout ID is rejected.'
     );
@@ -830,35 +856,41 @@ async function run() {
       { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001', workoutDate: '2026-07-10' } }) }
     );
     assert(schema4Revision.status === 200 && schema4Revision.body.status === 'revised' && schema4Revision.body.planVersion === 2, 'Valid schema-4 revision should replace the Planned plan.');
-    assert(schema4Revision.body.schemaVersion === '1.0' && schema4Revision.body.workoutSchemaVersion === '4.0' && schema4Revision.body.operations.workoutsUpdated === 1 && schema4Revision.body.operations.blocksDeleted === 1 && schema4Revision.body.operations.blocksCreated === 1 && schema4Revision.body.operations.exercisesDeleted === 1 && schema4Revision.body.operations.setsDeleted === 1 && schema4Revision.body.operations.exercisesCreated === 1 && schema4Revision.body.operations.setsCreated === 1 && schema4Revision.body.operations.revisionReceiptsCreated === 1 && schema4Revision.body.operations.total === 8, 'Schema-4 revision response must expose a reconcilable envelope, stored schema, and operation total.');
+    assert(schema4Revision.body.schemaVersion === '1.0' && schema4Revision.body.workoutSchemaVersion === '4.0', 'Schema-4 revision response must expose the compatible envelope and stored schema.');
+    assertExactOperations(schema4Revision.body.operations, { workoutsUpdated: 1, blocksDeleted: 1, blocksCreated: 1, exercisesDeleted: 1, setsDeleted: 1, exercisesCreated: 1, setsCreated: 1, revisionReceiptsCreated: 1, total: 8 }, 'Schema-4 revision must expose exactly every required operation field and its independent value.');
     assert(store.size > schema4RevisionStoreSize && store.get(`${schema4WorkoutPath}/blocks/block_1`)?.protocol !== undefined, 'Schema-4 revision should persist the nested replacement hierarchy.');
     assert(!store.has(`${schema4WorkoutPath}/exercises/ex_EX0002_0`) && !store.has(`${schema4WorkoutPath}/exercises/ex_EX0002_0/sets/set_1`) && store.has(`${schema4WorkoutPath}/exercises/ex_1_1_EX0001/sets/set_1`), 'Schema-4 revision atomically replaces old exercises and sets with the nested replacement hierarchy.');
     const schema4RevisionRetrySize = store.size;
+    const schema4RevisionRetrySnapshot = snapshotStore(store);
     const schema4RevisionRetry = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001', workoutDate: '2026-07-10' } }) });
-    assert(schema4RevisionRetry.status === 200 && schema4RevisionRetry.body.status === 'already_revised' && schema4RevisionRetry.body.planVersion === 2 && store.size === schema4RevisionRetrySize, 'Identical schema-4 revision should be idempotent with no writes.');
-    assert(schema4RevisionRetry.body.schemaVersion === '1.0' && schema4RevisionRetry.body.workoutSchemaVersion === '4.0' && Object.values(schema4RevisionRetry.body.operations).every((value: unknown) => value === 0), 'Idempotent schema-4 revision response must expose zeroed schema-4 operation results.');
+    assert(schema4RevisionRetry.status === 200 && schema4RevisionRetry.body.status === 'already_revised' && schema4RevisionRetry.body.planVersion === 2 && store.size === schema4RevisionRetrySize && snapshotStore(store) === schema4RevisionRetrySnapshot, 'Identical schema-4 revision should be idempotent with no writes.');
+    assert(schema4RevisionRetry.body.schemaVersion === '1.0' && schema4RevisionRetry.body.workoutSchemaVersion === '4.0', 'Idempotent schema-4 revision response must preserve envelope semantics.');
+    assertExactOperations(schema4RevisionRetry.body.operations, { workoutsUpdated: 0, blocksDeleted: 0, blocksCreated: 0, exercisesDeleted: 0, setsDeleted: 0, exercisesCreated: 0, setsCreated: 0, revisionReceiptsCreated: 0, total: 0 }, 'Idempotent schema-4 revision must expose exactly every required zero operation field.');
+    const beforeSchema4RevisionConflict = snapshotStore(store);
     const schema4RevisionConflict = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_revision_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_revision_payload_001', workoutDate: '2026-07-10', coachSummary: 'Changed revision prescription.' } }) });
-    assert(schema4RevisionConflict.status === 409 && schema4RevisionConflict.body.error?.code === 'IDEMPOTENCY_CONFLICT' && store.size === schema4RevisionRetrySize, 'Changed schema-4 revision with reused request ID must conflict without writes.');
+    assert(schema4RevisionConflict.status === 409 && schema4RevisionConflict.body.error?.code === 'IDEMPOTENCY_CONFLICT' && snapshotStore(store) === beforeSchema4RevisionConflict, 'Changed schema-4 revision with reused request ID must conflict without writes.');
+    const beforeStaleSchema4Revision = snapshotStore(store);
     const staleSchema4Revision = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_stale_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_stale_payload_001', workoutDate: '2026-07-10' } }) });
-    assert(staleSchema4Revision.status === 409 && staleSchema4Revision.body.error?.code === 'PLAN_VERSION_CONFLICT' && store.size === schema4RevisionRetrySize, 'Stale schema-4 expectedPlanVersion must reject without writes.');
+    assert(staleSchema4Revision.status === 409 && staleSchema4Revision.body.error?.code === 'PLAN_VERSION_CONFLICT' && snapshotStore(store) === beforeStaleSchema4Revision, 'Stale schema-4 expectedPlanVersion must reject without writes.');
     const revisedWorkout = store.get(schema4WorkoutPath)!;
     revisedWorkout.workoutStatus = 'In Progress';
+    const beforeNonPlannedSchema4Revision = snapshotStore(store);
     const nonPlannedSchema4Revision = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_not_planned_001', expectedPlanVersion: 2, workout: { ...validSchema4Workout, importRequestId: 'route_schema4_not_planned_payload_001', workoutDate: '2026-07-10' } }) });
-    assert(nonPlannedSchema4Revision.status === 409 && nonPlannedSchema4Revision.body.error?.code === 'WORKOUT_NOT_PLANNED' && store.size === schema4RevisionRetrySize, 'Non-Planned schema-4 workout must reject without writes.');
+    assert(nonPlannedSchema4Revision.status === 409 && nonPlannedSchema4Revision.body.error?.code === 'WORKOUT_NOT_PLANNED' && snapshotStore(store) === beforeNonPlannedSchema4Revision, 'Non-Planned schema-4 workout must reject without writes.');
     revisedWorkout.workoutStatus = 'Planned';
     const overLimitRevision: any = structuredClone(validSchema4Workout);
     overLimitRevision.importRequestId = 'route_schema4_revision_over_limit_payload_001';
     overLimitRevision.workoutDate = '2026-07-13';
     overLimitRevision.blocks = Array.from({ length: 100 }, (_, index) => ({ blockType: 'Straight', blockOrder: index + 1, exercises: [{ exerciseId: 'EX0001', exerciseName: 'Barbell Bench Press', exerciseOrderInBlock: 1, targetSets: 3, targetReps: '5', targetDurationSec: 0, targetLoadValue: 135, targetLoadUnit: 'lb', targetLoadType: 'Total Load', targetRPE: 7, coachingCues: 'Stay tight.' }] }));
-    const beforeOverLimitRevision = JSON.stringify(Array.from(store.entries()));
+    const beforeOverLimitRevision = snapshotStore(store);
     const overLimitRevisionResponse = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_schema4_over_limit_revision_001', expectedPlanVersion: 2, workout: overLimitRevision }) });
-    assert(overLimitRevisionResponse.status === 400 && overLimitRevisionResponse.body.error?.code === 'VALIDATION_ERROR' && JSON.stringify(Array.from(store.entries())) === beforeOverLimitRevision, 'Over-limit schema-4 revision must reject atomically without changing the hierarchy or planVersion.');
-    const beforeSchema4To3 = JSON.stringify(Array.from(store.entries()));
+    assert(overLimitRevisionResponse.status === 400 && overLimitRevisionResponse.body.error?.code === 'VALIDATION_ERROR' && snapshotStore(store) === beforeOverLimitRevision, 'Over-limit schema-4 revision must reject atomically without changing the hierarchy or planVersion.');
+    const beforeSchema4To3 = snapshotStore(store);
     const schema4To3 = await request(baseUrl, `/api/v1/workouts/${schema4WorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_cross_4_to_3_001', expectedPlanVersion: 2, workout: replacementWorkout }) });
-    assert(schema4To3.status === 409 && schema4To3.body.error?.code === 'VALIDATION_ERROR' && JSON.stringify(Array.from(store.entries())) === beforeSchema4To3, 'Schema-3 replacement must not convert or mutate a stored schema-4 workout.');
-    const beforeSchema3To4 = JSON.stringify(Array.from(store.entries()));
+    assert(schema4To3.status === 409 && schema4To3.body.error?.code === 'VALIDATION_ERROR' && snapshotStore(store) === beforeSchema4To3, 'Schema-3 replacement must not convert or mutate a stored schema-4 workout.');
+    const beforeSchema3To4 = snapshotStore(store);
     const schema3To4 = await request(baseUrl, `/api/v1/workouts/${revisionWorkoutId}/plan`, { method: 'PUT', headers: authHeaders, body: JSON.stringify({ revisionRequestId: 'route_cross_3_to_4_001', expectedPlanVersion: 1, workout: { ...validSchema4Workout, importRequestId: 'route_cross_3_to_4_payload_001', workoutDate: '2026-07-14' } }) });
-    assert(schema3To4.status === 409 && schema3To4.body.error?.code === 'VALIDATION_ERROR' && JSON.stringify(Array.from(store.entries())) === beforeSchema3To4, 'Schema-4 replacement must not convert or mutate a stored schema-3 workout.');
+    assert(schema3To4.status === 409 && schema3To4.body.error?.code === 'VALIDATION_ERROR' && snapshotStore(store) === beforeSchema3To4, 'Schema-4 replacement must not convert or mutate a stored schema-3 workout.');
     console.log('[PASS] Schema-4 revision atomically replaces the nested plan.');
 
     const validRevision = await request(
@@ -923,6 +955,7 @@ async function run() {
       '[PASS] Valid revision request atomically replaces the plan.'
     );
 
+    const beforeIdempotentRevision = snapshotStore(store);
     const idempotentRevision = await request(
       baseUrl,
       `/api/v1/workouts/${revisionWorkoutId}/plan`,
@@ -946,11 +979,13 @@ async function run() {
       idempotentRevision.body.operations.total === 0,
       'Identical revision retry should perform no writes.'
     );
+    assert(snapshotStore(store) === beforeIdempotentRevision, 'Idempotent schema-3 revision must preserve the complete persisted state.');
 
     console.log(
       '[PASS] Identical revision retry is idempotent through the route.'
     );
 
+    const beforeRevisionIdConflict = snapshotStore(store);
     const revisionIdConflict = await request(
       baseUrl,
       `/api/v1/workouts/${revisionWorkoutId}/plan`,
@@ -976,11 +1011,13 @@ async function run() {
         'IDEMPOTENCY_CONFLICT',
       'Changed revision payload should return IDEMPOTENCY_CONFLICT.'
     );
+    assert(snapshotStore(store) === beforeRevisionIdConflict, 'Rejected schema-3 idempotency conflict must preserve the complete persisted state.');
 
     console.log(
       '[PASS] Route exposes revision idempotency conflicts.'
     );
 
+    const beforeStaleRevision = snapshotStore(store);
     const staleRevision = await request(
       baseUrl,
       `/api/v1/workouts/${revisionWorkoutId}/plan`,
@@ -1008,6 +1045,7 @@ async function run() {
         'PLAN_VERSION_CONFLICT',
       'Stale revision should return PLAN_VERSION_CONFLICT.'
     );
+    assert(snapshotStore(store) === beforeStaleRevision, 'Rejected schema-3 stale revision must preserve the complete persisted state.');
 
     console.log(
       '[PASS] Route rejects stale revision versions.'
@@ -1019,6 +1057,7 @@ async function run() {
       startedAt: 'started'
     });
 
+    const beforeStartedRevision = snapshotStore(store);
     const startedRevision = await request(
       baseUrl,
       `/api/v1/workouts/${revisionWorkoutId}/plan`,
@@ -1046,6 +1085,7 @@ async function run() {
         'WORKOUT_NOT_PLANNED',
       'In Progress revision should return WORKOUT_NOT_PLANNED.'
     );
+    assert(snapshotStore(store) === beforeStartedRevision, 'Rejected non-Planned schema-3 revision must preserve the complete persisted state.');
 
     store.set(revisionWorkoutPath, {
       ...store.get(revisionWorkoutPath),
@@ -1057,6 +1097,7 @@ async function run() {
       '[PASS] Route blocks revision after workout start.'
     );
 
+    const beforeMissingRevision = snapshotStore(store);
     const missingRevision = await request(
       baseUrl,
       '/api/v1/workouts/missing-workout/plan',
@@ -1084,6 +1125,7 @@ async function run() {
         'WORKOUT_NOT_FOUND',
       'Missing workout revision should return WORKOUT_NOT_FOUND.'
     );
+    assert(snapshotStore(store) === beforeMissingRevision, 'Rejected missing schema-3 revision must preserve the complete persisted state.');
 
     console.log(
       '[PASS] Route returns stable missing-workout error.'
