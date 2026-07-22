@@ -6,8 +6,9 @@
 
 - Draft pull request: [#20](https://github.com/niallfagan/adaptive-training-app/pull/20)
 - Reviewed head branch: `codex/update-governance-and-owner-workflow-documentation`
-- Reviewed head SHA: `c4f750bed710e998667f83c835654422fa3cf20a`
-- GitHub Actions pull-request validation run: [#69](https://github.com/niallfagan/adaptive-training-app/actions/runs/69), concluded **success**.
+- Initial reviewed, pre-correction head SHA: `c4f750bed710e998667f83c835654422fa3cf20a`
+- Corresponding initial, pre-correction GitHub Actions pull-request validation run: [#69](https://github.com/niallfagan/adaptive-training-app/actions/runs/69), concluded **success**.
+- PR #20 remains the durable live review reference. The final published head and its successful checks must be verified during repository acceptance against the corrected diff; do not treat this initial SHA or run as evidence that the later safeguards were present.
 
 ## Acceptance criteria and results
 
@@ -26,12 +27,12 @@
 | Whitespace and patch integrity | `git diff --check` | Passed; no whitespace errors. |
 | TypeScript documentation-adjacent repository validation | `npm run lint` | Passed; `prelint` synchronized Functions shared sources and `tsc --noEmit` succeeded. |
 | Changed-document links | Python Markdown relative-link check over the changed documents | Passed; all relative links resolved. |
-| Pull-request validation | GitHub Actions run #69 | Passed successfully; read-only validation only. |
+| Initial pull-request validation | GitHub Actions run #69 for the pre-correction head | Passed successfully; read-only validation only. It does not validate the later evidence-label correction or final-v9 safeguards. |
 | Scope review | Complete PR diff review | Passed; only the listed governance and milestone-documentation files changed. |
 
 ## Limitations and test gaps
 
-This documentation-only change has no runtime behavior, API, schema, catalog, Firebase, deployment-workflow, or locked Strength AI GPT source change. No unit, integration, emulator, browser, deployment, production, or live-data test was applicable. GitHub Actions run #69 validates the pull request but does not establish repository acceptance, merge, deployment, or production state.
+This documentation-only change has no runtime behavior, API, schema, catalog, Firebase, deployment-workflow, or locked Strength AI GPT source change. No unit, integration, emulator, browser, deployment, production, or live-data test was applicable. The initial GitHub Actions run #69 does not establish repository acceptance, merge, deployment, production state, or validation of later corrections; repository acceptance must verify the corrected PR head and its checks.
 
 ## Exclusions verified by diff review
 
