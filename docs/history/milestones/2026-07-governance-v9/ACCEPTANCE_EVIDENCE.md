@@ -7,7 +7,7 @@
 - Draft pull request: [#20](https://github.com/niallfagan/adaptive-training-app/pull/20)
 - Reviewed head branch: `codex/update-governance-and-owner-workflow-documentation`
 - Initial reviewed, pre-correction head SHA: `c4f750bed710e998667f83c835654422fa3cf20a`
-- Corresponding initial, pre-correction GitHub Actions pull-request validation run: [#69](https://github.com/niallfagan/adaptive-training-app/actions/runs/69), concluded **success**.
+- Corresponding initial, pre-correction GitHub Actions pull-request validation run: [#69](https://github.com/niallfagan/adaptive-training-app/actions/runs/29929928160), concluded **success**.
 - PR #20 remains the durable live review reference. The final published head and its successful checks must be verified during repository acceptance against the corrected diff; do not treat this initial SHA or run as evidence that the later safeguards were present.
 
 ## Acceptance criteria and results
