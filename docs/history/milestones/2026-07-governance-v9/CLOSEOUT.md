@@ -1,6 +1,6 @@
 # Governance v9 alignment closeout
 
-**Status:** Implementation complete; repository acceptance pending
+**Status:** Implementation complete and ready for review; repository acceptance pending
 
 ## Scope
 
@@ -8,14 +8,15 @@ This milestone aligns repository governance and owner-workflow documentation wit
 
 ## Delivery
 
-- Branch: `docs/governance-v9-workflow`
+- Branch: `codex/update-governance-and-owner-workflow-documentation`
 - Base SHA: `caee7eb66f75bb34bb4f051bea88f2c6da9fea9b`
-- Pull request: pending confirmed publication
+- Pull request: [#20](https://github.com/niallfagan/adaptive-training-app/pull/20) (draft)
+- Reviewed published head SHA: `c4f750bed710e998667f83c835654422fa3cf20a`
 - Deployment disposition: no deployment required
 
 ## Closeout state
 
-The implementation is ready for independent review after validation and draft-PR publication. Repository acceptance requires explicit approval and merge. Operational closure may then coincide with repository acceptance because this documentation-only change requires no deployment.
+The implementation is in a published draft pull request and ready for independent review. Repository acceptance requires explicit approval and merge. Operational closure may then coincide with repository acceptance because this documentation-only change requires no deployment.
 
 ## Documentation and follow-up disposition
 

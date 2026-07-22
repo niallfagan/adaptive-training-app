@@ -18,6 +18,8 @@ Instructions for the product owner must be plain, safe, concise, and copy-paste 
 
 GitHub is authoritative for code, repository documentation, milestone records, backlog and current state, and other durable technical truth. Codex tasks and ChatGPT conversations are working environments, not the permanent task list.
 
+When access is available, the ChatGPT Project independently reviews the actual published pull-request diff, checks, and acceptance evidence against the intended outcome rather than relying solely on Codex’s completion report. Any accepted decision affecting durable product behavior, governance, architecture, or operations must be incorporated into the appropriate authoritative GitHub documentation, Issue, or pull request; it must not remain authoritative only in conversation.
+
 ## Proportional launch and autonomous execution
 
 The normal pattern is: understand the outcome and present a work plan → obtain launch approval when required → execute autonomously → return with completion proof.
