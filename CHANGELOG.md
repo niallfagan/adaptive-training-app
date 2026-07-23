@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-07-22 — Align repository governance with Strength AI Project Workflow v9
+
+- Clarified the distinct authority of the product owner, ChatGPT Project, Codex, and Strength AI GPT; locked GPT behavior remains a product constraint rather than repository-engineering instruction.
+- Added the proportional launch model, approved authorization phrases, Codex’s autonomous engineering loop, and the limited owner-governed escalation boundary.
+- Separated launch classification from patch/feature/milestone classification and defined implementation-ready, repository-accepted, and operationally-closed states without changing merge, deployment, production, security, or live-data controls.
+- Confirmed that roadmap, backlog, deferred-work, and historical context do not authorize or prioritize implementation by themselves.
+
 ## 2026-07-16 — Remove obsolete development UI; synchronize shared sources before lint
 
 - Removed obsolete owner-only development surfaces for raw structured-workout JSON import, Milestone 6 workout fixture seeding, and Milestone 9 workout-screen diagnostics while preserving the Settings Delete Test Workout admin tool and Training Locations placement.

@@ -4,13 +4,44 @@
 
 ## Roles and approvals
 
-The product owner leads product direction, architecture decisions, implementation scope, prioritization, acceptance, merge approval, and deployment approval. Codex implements approved work, validates it, performs proportional closeout, and identifies documentation, Issue-tracking, repository-governance, and deployment consequences. Architecture and review happen in ChatGPT project chats; implementation happens in Codex.
+The product owner owns product outcome, priorities, scope, acceptance, consequential tradeoffs, merge authority, and deployment authority—not routine architecture, implementation sequencing, debugging, file selection, or test selection.
+
+The **ChatGPT Project** helps define and protect the product outcome, preserves continuity, advises the owner on consequential decisions, coaches Codex’s reasoning, and independently reviews completed work. It does not ordinarily act as repository engineer, technical planner, engineering manager, or micromanager.
+
+**Codex** is the repository-informed engineering agent. Within the approved outcome, it owns investigation, technical planning and architecture, implementation, validation, debugging, necessary documentation, proportional closeout, and confirmed draft-PR delivery. It does not make product-scope decisions, merge, deploy, or change live data without the applicable owner authority.
+
+**Strength AI GPT** is the private workout-coaching and approved-Action layer. It is not a repository engineering agent or project-governance authority. Locked Strength AI GPT behavior is a product constraint Codex preserves, not an instruction for Codex to behave as the coaching GPT. Avoid an unqualified “GPT” when the actor could be ambiguous.
 
 Routine Codex repository work uses the installed GitHub-connected cloud/API integration. It does not require a local repository checkout, local Git, GitHub CLI, `gh` authentication, or Cloud Shell. If that integration is unavailable, Codex reports the connector limitation instead of instructing the product owner to create another GitHub credential. Local tooling may still be used when the product owner explicitly chooses a local-development task. Cloud Shell remains available only for exceptional IAM, secret, billing, architecture, or emergency operations.
 
 Instructions for the product owner must be plain, safe, concise, and copy-paste ready. Separate review from execution, group safe commands, identify the expected result, and stop before deployments, destructive operations, secret changes, or material scope changes unless the product owner explicitly authorizes them. Merge and deployment are separate approved actions.
 
 GitHub is authoritative for code, repository documentation, milestone records, backlog and current state, and other durable technical truth. Codex tasks and ChatGPT conversations are working environments, not the permanent task list.
+
+When access is available, the ChatGPT Project independently reviews the actual published pull-request diff, checks, and acceptance evidence against the intended outcome rather than relying solely on Codex’s completion report. Any accepted decision affecting durable product behavior, governance, architecture, or operations must be incorporated into the appropriate authoritative GitHub documentation, Issue, or pull request; it must not remain authoritative only in conversation.
+
+## Proportional launch and autonomous execution
+
+The normal pattern is: understand the outcome and present a work plan → obtain launch approval when required → execute autonomously → return with completion proof.
+
+| Launch path | When it applies | Codex action |
+|---|---|---|
+| Small and clear | Outcome is unambiguous, effects are bounded and reversible, an existing pattern and objective verification exist, and no protected boundary is affected. | Briefly state understanding, work plan, and verification, then proceed without waiting. |
+| Substantial but clear | Outcome and owner-governed boundaries are clear, but the work needs a fuller repository-informed plan or carries material technical breadth or risk. | Present outcome understanding and engineering work plan together; wait for one launch approval. |
+| Materially uncertain outcome | Desired outcome, scope, acceptance boundary, or another owner-governed consequence remains unsettled. | Stop at a separate Project Understanding Gate before definitive engineering planning. |
+| Read-only investigation | The requested work is investigation only. | Investigate and report without inventing an implementation gate. |
+
+Small-and-clear is a launch decision, not a patch/feature/milestone classification. A one-line security or schema change can be substantial; a mechanical wording correction across several files can be small and clear.
+
+Use only these canonical authorizations when their stated condition applies:
+
+- **“Outcome approved. Proceed with repository investigation and prepare your engineering work plan. Do not begin implementation yet.”** authorizes investigation and planning after a Project Understanding Gate, not implementation.
+- **“Launch approved. Proceed to completion.”** authorizes implementation, testing, debugging, technical-plan revision, required documentation, final-diff review, and confirmed draft-PR publication.
+- **“If your repository inspection confirms that this qualifies as small, clear work, briefly state your understanding, work plan, and verification, then proceed to completion without waiting. If it does not qualify, present the combined understanding and work plan and wait for launch approval.”** supplies the conditional small-and-clear path.
+- **“Decision: [state decision]. Resume autonomous execution to completion under the approved outcome.”** resumes after a genuine owner-governed decision.
+- **“Continue in the same task and branch. Correct the identified deficiencies and return only when the result is complete and validated. Do not repeat the launch review.”** authorizes review corrections.
+
+After launch approval or a valid small-and-clear classification, Codex works autonomously. Ordinary technical discoveries, failed checks, bugs, dependent changes, and plan revisions are Codex’s responsibility. Interrupt only for a genuine owner-governed decision, separately controlled authority, or actual external blocker; identify the decision, options, consequences, and recommendation without asking the owner to engineer the solution. Do not invent additional mandatory canonical phrases: merge, deployment, production, live-data, destructive, and security-sensitive actions remain separately controlled.
 
 ## ChatGPT Library and downloadable handoffs
 
@@ -20,11 +51,11 @@ When Library is unavailable, Codex provides downloadable local output files and 
 
 ## Work classification and proportional closeout
 
-Classify every meaningful task before implementation. Codex may recommend reclassification if the work grows, but the product owner decides.
+Classify every meaningful task before implementation as a patch, feature/enhancement, or milestone. This classification describes significance and closeout burden; it does not determine the launch path or let the ChatGPT Project pre-plan Codex’s engineering. Codex may recommend reclassification when repository evidence changes significance; the product owner decides when it changes scope, governance, closeout burden, or release significance.
 
 ### Patch
 
-A small, bounded correction. Closeout normally includes focused tests or checks, relevant documentation review, follow-up capture, changelog review, and deployment disposition. A milestone folder is not required by default.
+A bounded correction that restores intended behavior without a new feature or major release boundary. It may still require substantial-work launch review and extensive validation. Closeout normally includes focused tests or checks, relevant documentation review, follow-up capture, changelog review, and deployment disposition. A milestone folder is not required by default.
 
 ### Feature or enhancement
 
@@ -37,6 +68,8 @@ A major release, migration, architecture change, locked baseline, or independent
 Detailed milestone expectations are in [docs/history/README.md](history/README.md).
 
 ## Documentation and operational closeout timing
+
+Keep three states distinct. **Implementation complete and ready for review** means validated work, required documentation, and a confirmed draft pull request. **Repository accepted** means required corrections are complete and the pull request has explicit approval and is merged; merge alone does not prove deployment or production state. **Operationally closed** means any required deployment was separately authorized and proportionally verified, with production evidence and durable follow-up reconciled. Repository acceptance and operational closure may coincide only when deployment is not required.
 
 Implementation pull requests update the specifications, security guidance, operating instructions, and other documents required to review the implementation accurately. If deployment remains necessary, the changelog and milestone record must say `implementation complete; deployment pending` or use equally explicit wording.
 
@@ -78,6 +111,8 @@ A useful Issue explains:
 The Issue should preserve the durable requirement; exact implementation prompts are usually temporary.
 
 Use [docs/BACKLOG.md](BACKLOG.md) for enduring product or architecture context. Use GitHub Issues for actionable work. When a backlog topic becomes actionable, link or create an approved Issue rather than maintaining two independent descriptions that can drift.
+
+Roadmap, backlog, deferred-work, and historical context do not themselves authorize, prioritize, or become an automatic next implementation task.
 
 ## Documentation upkeep
 

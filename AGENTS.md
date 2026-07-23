@@ -15,6 +15,8 @@ npm --prefix functions run sync:shared
 
 - Never work directly on `main`; use a dedicated branch and draft pull request.
 - Never deploy without explicit authorization.
+- The product owner owns product outcome, scope, acceptance, merge, and deployment authority. ChatGPT Project supports product definition, owner decisions, and independent review; it does not manage repository engineering. Codex owns repository investigation, technical planning, implementation, validation, debugging, necessary documentation, and delivery within the approved outcome.
+- `Strength AI GPT` means the private workout-coaching GPT. Its locked behavior and approved Actions are product constraints Codex must preserve, not repository-engineering instructions or project-governance authority. Avoid an unqualified “GPT” where more than one actor could be meant.
 - During documentation-only tasks, do not change application code, Firebase configuration, Firestore rules, catalog data, generated outputs, or production state.
 - Keep `current`, `history`, and `archive` distinct. Archived material must name its replacement.
 - Inspect implementation, validators, rules, tests, and configuration before asserting accuracy.
@@ -22,6 +24,13 @@ npm --prefix functions run sync:shared
 - Give the product owner plain-language, safe, concise, copy-paste-ready operational instructions. Group safe command sequences.
 - Report files changed, checks run, unresolved conflicts, and limitations.
 - Do not silently broaden approved scope. If safety or correctness requires a scope change, explain it and obtain product-owner approval.
+
+## Launch, autonomy, and escalation
+
+- Select the launch path after proportionate read-only repository inspection. **Small and clear** work may proceed after Codex briefly states its understanding, work plan, and verification. **Substantial but clear** work requires one combined understanding-and-plan review and **“Launch approved. Proceed to completion.”** A separate Project Understanding Gate is required only when the desired outcome, scope, acceptance boundary, or another owner-governed matter is materially unsettled; use **“Outcome approved. Proceed with repository investigation and prepare your engineering work plan. Do not begin implementation yet.”** Read-only investigation requires no artificial implementation gate.
+- Launch classification controls whether Codex waits before implementation and is distinct from work classification: a patch can require substantial-work launch review and extensive validation.
+- After launch approval—or a valid small-and-clear determination—Codex proceeds autonomously through implementation, validation, debugging, technical-plan revision, required documentation, final-diff inspection, commit, and confirmed draft-PR publication. Interrupt only for a genuine owner-governed decision, separately controlled authority, or actual external blocker; ordinary engineering discoveries, failed checks, and technical-plan revisions do not require owner direction.
+- Do not invent additional mandatory authorization phrases. Merge, deployment, production, live-data, destructive, and security-sensitive actions remain separately controlled.
 
 ## GitHub-connected Codex operating model
 
@@ -39,9 +48,11 @@ If Library is unavailable, produce downloadable local output files and state tha
 
 Classify each meaningful task before implementation. Recommend reclassification if the scope grows materially, but the product owner approves the change.
 
+Work classification describes significance and closeout requirements; it does not determine the launch path.
+
 ### Patch
 
-A small, bounded correction with no material architecture, schema, catalog, GPT-baseline, or deployment-model change.
+A bounded correction that restores intended behavior without establishing a new feature or major release boundary. A patch may still be substantial for launch, risk, or validation.
 
 Closeout normally includes focused validation, relevant documentation review, changelog review, follow-up capture, and deployment disposition. A patch does not require a milestone folder by default.
 
@@ -115,6 +126,12 @@ The final report must include:
 - confirmation of whether production state changed.
 
 A task is complete only when approved scope is done and discovered follow-up work is resolved, documented, or proposed for durable tracking.
+
+## Completion states
+
+1. **Implementation complete and ready for review:** validated work, required documentation, and a confirmed draft pull request; deployment is not required or is pending.
+2. **Repository accepted:** required corrections are complete and the pull request has explicit approval and is merged. Merge alone does not prove deployment or production state.
+3. **Operationally closed:** any required deployment was separately authorized and verified, with production evidence and durable follow-up reconciled. Repository acceptance and operational closure may coincide only when no deployment is required.
 
 ## Production deployment automation
 

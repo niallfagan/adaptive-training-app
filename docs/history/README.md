@@ -4,11 +4,11 @@
 
 ## Work classification and proportional closeout
 
-Apply closeout requirements proportionately. Codex may recommend reclassification when scope grows materially, but the product owner approves it.
+Apply closeout requirements proportionately. Launch classification is separate: the small-and-clear determination controls whether Codex waits before implementation, while patch, feature/enhancement, and milestone describe significance and closeout burden. A patch may require substantial-work launch review and extensive validation. Codex may recommend reclassification when scope grows materially, but the product owner approves it when governance, scope, closeout burden, or release significance changes.
 
 ### Patch
 
-A small, bounded correction with no material architecture, schema, catalog, GPT-baseline, or deployment-model change. It normally requires focused validation, relevant documentation review, Issue or follow-up capture, changelog review, and deployment disposition. A patch normally does not require a milestone folder.
+A bounded correction that restores intended behavior without a new feature or major release boundary. It normally requires focused validation, relevant documentation review, Issue or follow-up capture, changelog review, and deployment disposition. A patch normally does not require a milestone folder.
 
 ### Feature or enhancement
 
@@ -20,7 +20,7 @@ A major release, migration, architecture change, locked baseline, or independent
 
 ## Definition of Done and closeout checklist
 
-Use this checklist for every material milestone and adapt it proportionately for smaller changes. Implementation alone does not close a milestone; repository state, documentation, Issue tracking, validation evidence, and deployment disposition must also be reconciled.
+Use this checklist for every material milestone and adapt it proportionately for smaller changes. Keep three states distinct: **implementation complete and ready for review** (validated work in a confirmed draft pull request); **repository accepted** (explicitly approved and merged); and **operationally closed** (any required deployment separately authorized and verified, with final evidence and durable follow-up reconciled). Merge alone does not establish production state. For work without a deployment requirement, repository acceptance and operational closure may coincide.
 
 ### 1. Scope and implementation record
 
