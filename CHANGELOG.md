@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased — Strength AI initial navigation enhancement (implementation complete; deployment pending)
+## 2026-07-23 — Close Strength AI initial-navigation production rollout
 
 - The base application URL now waits for the authenticated local-date workout query, opening Today for Planned or In Progress workouts and Readiness Check-In when no actionable workout exists. Completed and Cancelled workouts do not qualify.
 - Removed the redundant no-workout Today-card action for Settings; Settings remains available through normal application navigation.
+- Firebase Hosting deployment completed successfully for main SHA `c81d3776886d0d610beae21aa219ece48a5404e2` in [run 30038379979](https://github.com/niallfagan/adaptive-training-app/actions/runs/30038379979). The owner accepted the production rollout on 2026-07-23: actionable workouts open Today, no-actionable-workout states open Readiness Check-In, the empty Today page no longer shows “Go to Settings,” and Settings remains reachable through normal navigation.
+- This rollout deployed Firebase Hosting only; Cloud Functions, Firestore rules, Firestore indexes, catalog data, and production data were not changed.
 
 ## 2026-07-22 — Align repository governance with Strength AI Project Workflow v9
 
