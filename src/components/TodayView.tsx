@@ -16,7 +16,6 @@ import {
   AlertTriangle, 
   WifiOff, 
   CheckCircle2, 
-  Settings, 
   Clock,
   Play,
   HelpCircle
@@ -27,6 +26,7 @@ import { useAuth } from '../context/AuthContext';
 import { WorkoutRecord, WorkoutExercise, SetLog, BlockType, CompletionStatus, WorkoutStatus } from '../types';
 import ExerciseEditModal from './ExerciseEditModal';
 import { formatLoad, formatRestAfterExercise, formatRestBetweenRounds, formatRestBetweenSets, formatRestDuration, formatTransitionBetweenExercises } from '../utils/formatters';
+import { getLocalDateString, isActionableWorkoutStatus } from '../utils/workoutNavigation';
 
 export default function TodayView() {
   const { user } = useAuth();
@@ -91,14 +91,6 @@ export default function TodayView() {
     const intervalId = window.setInterval(() => setElapsedNow(Date.now()), 1000);
     return () => window.clearInterval(intervalId);
   }, [workout?.workoutStatus, workout?.startedAt]);
-
-  const getLocalDateString = () => {
-    const d = new Date();
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
-  };
 
   const validateWorkoutSchema = (record: any): string[] => {
     const missing: string[] = [];
@@ -213,9 +205,7 @@ export default function TodayView() {
       
       // Eligibility rules: only include workouts for today whose status is either 'In Progress' or 'Planned'.
       // Explicitly do not include Completed, Cancelled, or undefined "archived" states.
-      const eligible = allWorkouts.filter(w => 
-        w.workoutStatus === WorkoutStatus.InProgress || w.workoutStatus === WorkoutStatus.Planned
-      );
+      const eligible = allWorkouts.filter(w => isActionableWorkoutStatus(w.workoutStatus));
       setEligibleWorkouts(eligible);
 
       if (eligible.length === 0) {
@@ -1461,13 +1451,6 @@ export default function TodayView() {
               className="py-2.5 px-4 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-100 rounded-xl font-medium text-xs transition-colors border border-zinc-200 dark:border-zinc-750"
             >
               Go to Readiness Check-In
-            </button>
-            <button
-              onClick={() => navigate('/settings')}
-              className="py-2.5 px-4 bg-zinc-950 hover:bg-zinc-900 dark:bg-zinc-50 dark:hover:bg-zinc-200 text-zinc-50 dark:text-zinc-950 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm"
-            >
-              <Settings className="w-3.5 h-3.5" />
-              <span>Go to Settings</span>
             </button>
           </div>
         </div>

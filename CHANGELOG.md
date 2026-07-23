@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-07-23 — Close Strength AI initial-navigation enhancement in production
+
+- PR #21 was merged and Firebase Hosting deployed at main SHA `c81d3776886d0d610beae21aa219ece48a5404e2` through [Hosting run 30038379979](https://github.com/niallfagan/adaptive-training-app/actions/runs/30038379979). Cloud Functions, Firestore rules, Firestore indexes, GPT configuration, and production data were not changed.
+- The base application URL now opens Today when the authenticated local-date workout query finds a Planned or In Progress workout, otherwise opens Readiness Check-In. Completed and Cancelled workouts do not qualify.
+- On 2026-07-23, the product owner accepted production behavior: active workouts open Today; no active workout opens Readiness Check-In; the empty Today page no longer shows `Go to Settings`; and Settings remains accessible through normal navigation.
+
 ## 2026-07-22 — Align repository governance with Strength AI Project Workflow v9
 
 - Clarified the distinct authority of the product owner, ChatGPT Project, Codex, and Strength AI GPT; locked GPT behavior remains a product constraint rather than repository-engineering instruction.

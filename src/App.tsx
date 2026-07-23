@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { collection, getDocs, query, where } from 'firebase/firestore';
 import LayoutShell from './components/LayoutShell';
 import TodayView from './components/TodayView';
 import ReadinessView from './components/ReadinessView';
@@ -14,6 +15,9 @@ import SettingsView from './components/SettingsView';
 import LoginView from './components/LoginView';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { db } from './firebase';
+import { WorkoutRecord } from './types';
+import { getLocalDateString, isActionableWorkoutStatus } from './utils/workoutNavigation';
 
 function NeutralLoader({ message }: { message: string }) {
   return (
@@ -61,6 +65,66 @@ function PublicRoute({ children }: { children: React.ReactNode }) {
   }
 
   return <>{children}</>;
+}
+
+function DefaultDestination() {
+  const { authState, user } = useAuth();
+  const location = useLocation();
+  const [destination, setDestination] = useState<'/today' | '/readiness' | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (authState !== 'authorized' || !user) return;
+
+    let cancelled = false;
+    setDestination(null);
+    setError(null);
+
+    const resolveDestination = async () => {
+      try {
+        const workoutsRef = collection(db, 'users', user.uid, 'workouts');
+        const todayWorkouts = await getDocs(query(
+          workoutsRef,
+          where('workoutDate', '==', getLocalDateString()),
+        ));
+        const hasActionableWorkout = todayWorkouts.docs.some((workoutDoc) =>
+          isActionableWorkoutStatus((workoutDoc.data() as WorkoutRecord).workoutStatus),
+        );
+
+        if (!cancelled) {
+          setDestination(hasActionableWorkout ? '/today' : '/readiness');
+        }
+      } catch (err) {
+        console.error('Failed to resolve the initial destination:', err);
+        if (!cancelled) {
+          setError('Unable to load today\'s workout. Check your connection and reload to continue.');
+        }
+      }
+    };
+
+    void resolveDestination();
+    return () => {
+      cancelled = true;
+    };
+  }, [authState, user]);
+
+  if (authState === 'initializing' || (authState === 'authorized' && !user)) {
+    return <NeutralLoader message="Loading today’s training destination..." />;
+  }
+
+  if (authState !== 'authorized') {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  if (error) {
+    return <NeutralLoader message={error} />;
+  }
+
+  if (!destination) {
+    return <NeutralLoader message="Loading today’s training destination..." />;
+  }
+
+  return <Navigate to={destination} replace />;
 }
 
 function AppContent() {
@@ -135,8 +199,8 @@ function AppContent() {
           } 
         />
 
-        {/* Redirect / and any unmatched route */}
-        <Route path="/" element={<Navigate to="/today" replace />} />
+        {/* The base URL resolves after today's authenticated workout state loads. */}
+        <Route path="/" element={<DefaultDestination />} />
         <Route path="*" element={<Navigate to="/today" replace />} />
       </Routes>
     </LayoutShell>
