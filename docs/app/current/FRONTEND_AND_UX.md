@@ -6,7 +6,7 @@ The React/Vite PWA is optimized for the product owner's readiness, workout execu
 
 ## Implemented navigation and views
 
-The application provides Today/workout, readiness, history, and settings/location experiences behind Firebase Authentication. Navigation preserves a focused private-app workflow rather than exposing administration or tenant selection.
+The application provides Today/workout, readiness, history, and settings/location experiences behind Firebase Authentication. On a base-URL open, it waits for the authenticated local-date workout query, then opens Today when any Planned or In Progress workout exists; otherwise it opens Readiness Check-In. Direct destinations and normal navigation remain available after that initial decision. Navigation preserves a focused private-app workflow rather than exposing administration or tenant selection.
 
 ## Workout overview
 

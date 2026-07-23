@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Strength AI initial navigation enhancement (implementation complete; deployment pending)
+
+- The base application URL now waits for the authenticated local-date workout query, opening Today for Planned or In Progress workouts and Readiness Check-In when no actionable workout exists. Completed and Cancelled workouts do not qualify.
+- Removed the redundant no-workout Today-card action for Settings; Settings remains available through normal application navigation.
+
 ## 2026-07-22 — Align repository governance with Strength AI Project Workflow v9
 
 - Clarified the distinct authority of the product owner, ChatGPT Project, Codex, and Strength AI GPT; locked GPT behavior remains a product constraint rather than repository-engineering instruction.
