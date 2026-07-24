@@ -18,6 +18,22 @@ A meaningful change within one or more subsystems. It normally requires a full d
 
 A major release, migration, architecture change, locked baseline, or independently significant body of work. It normally requires the complete checklist below, including `CLOSEOUT.md`, `ACCEPTANCE_EVIDENCE.md`, `ARTIFACT_MANIFEST.md`, exact SHA and pull request, deployment status, checksums where meaningful, supersession review, Issue and backlog reconciliation, current-state and changelog updates, repository-structure review, and a tag or release where appropriate.
 
+## Evidence chronology and final-head verification
+
+Keep evidence in the order it was actually established:
+
+1. initial review or validation;
+2. corrections;
+3. post-correction validation;
+4. repository acceptance;
+5. merge;
+6. deployment, when required; and
+7. operational acceptance and closeout.
+
+Evidence proves only the state that existed when it was gathered. Pre-correction checks, reviews, screenshots, or reports cannot validate later corrections; rerun or repeat the relevant verification after the change.
+
+Do not require a file inside a commit to contain that same commit's final published SHA. The final commit does not exist until the file content is fixed. Record final-head verification in the published pull request's acceptance evidence, a later repository-acceptance record, or post-merge closeout evidence. When a source and platform rematerialize equivalent commit content under different SHAs, preserve both identities and the verified relationship rather than rewriting chronology.
+
 ## Definition of Done and closeout checklist
 
 Use this checklist for every material milestone and adapt it proportionately for smaller changes. Keep three states distinct: **implementation complete and ready for review** (validated work in a confirmed draft pull request); **repository accepted** (explicitly approved and merged); and **operationally closed** (any required deployment separately authorized and verified, with final evidence and durable follow-up reconciled). Merge alone does not establish production state. For work without a deployment requirement, repository acceptance and operational closure may coincide.

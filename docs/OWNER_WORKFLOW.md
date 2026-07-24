@@ -1,6 +1,6 @@
 # Owner workflow
 
-**Status: Current — Reference**
+**Status: Current — Normative**
 
 ## Roles and approvals
 
@@ -19,6 +19,31 @@ Instructions for the product owner must be plain, safe, concise, and copy-paste 
 GitHub is authoritative for code, repository documentation, milestone records, backlog and current state, and other durable technical truth. Codex tasks and ChatGPT conversations are working environments, not the permanent task list.
 
 When access is available, the ChatGPT Project independently reviews the actual published pull-request diff, checks, and acceptance evidence against the intended outcome rather than relying solely on Codex’s completion report. Any accepted decision affecting durable product behavior, governance, architecture, or operations must be incorporated into the appropriate authoritative GitHub documentation, Issue, or pull request; it must not remain authoritative only in conversation.
+
+## Capability preflight and actor-explicit handoffs
+
+Early in repository work, determine which available actor and environment can perform and verify each likely external action:
+
+- inspect the private repository and verify the current `main` SHA;
+- create, publish, or update a pull request;
+- inspect the published diff, metadata, checks, reviews, threads, and mergeability;
+- merge a pull request;
+- create, edit, or close Issues;
+- dispatch a deployment workflow;
+- verify a workflow run and deployed SHA; and
+- perform any exceptional Google Cloud or live-data action.
+
+Do not route an action back to an environment already known to lack the required capability merely because that environment completed the preceding step. If no safe capable route exists, state the exact blocker.
+
+Every external handoff identifies:
+
+- **Actor:** ChatGPT Project, Codex, or product owner;
+- **Action:** the exact operation;
+- **Authority:** what is authorized and what remains separately controlled;
+- **Target:** repository, pull request, Issue, workflow, branch, and SHA as applicable; and
+- **Evidence:** what must be returned or independently verified.
+
+Every repository-writing Codex launch identifies the exact repository, verified starting branch or SHA, whether the task is fresh or continuing, the dedicated task-branch expectation, and whether the pull request must be draft or ready for review. Detailed repository baseline and pre-publication checks are governed by [AGENTS.md](../AGENTS.md); do not duplicate them in the task brief.
 
 ## Proportional launch and autonomous execution
 
@@ -67,6 +92,12 @@ A major release, migration, architecture change, locked baseline, or independent
 
 Detailed milestone expectations are in [docs/history/README.md](history/README.md).
 
+## Task and branch continuity
+
+Use one Codex task, one task branch, and one draft pull request for one substantial unmerged workstream. Keep implementation, debugging, plan revisions, validation, and review corrections together while that task retains the required baseline and capabilities.
+
+After a merge changes the repository baseline, any new repository-writing lifecycle phase—especially post-deployment documentation closeout—must begin in a fresh Codex task from the latest verified `main`. The launch handoff must name the repository, verified `main` SHA, fresh-task requirement, dedicated branch expectation, and required pull-request draft state.
+
 ## Documentation and operational closeout timing
 
 Keep three states distinct. **Implementation complete and ready for review** means validated work, required documentation, and a confirmed draft pull request. **Repository accepted** means required corrections are complete and the pull request has explicit approval and is merged; merge alone does not prove deployment or production state. **Operationally closed** means any required deployment was separately authorized and proportionally verified, with production evidence and durable follow-up reconciled. Repository acceptance and operational closure may coincide only when deployment is not required.
@@ -77,19 +108,24 @@ After the implementation is merged, deployment is separately approved, and produ
 
 Merge approval, deployment approval, and final closeout are separate steps. A documentation-only post-deployment closeout pull request does not itself require deployment.
 
-## Standard closeout flow
+## Standard closeout and lifecycle flow
 
-1. Codex completes the approved work and validation.
-2. Codex reviews documentation and governance impact.
-3. Codex updates affected current documents within scope.
-4. Codex identifies newly discovered bugs, enhancements, cleanup, deferred decisions, architecture concerns, documentation gaps, security concerns, and future work.
-5. Codex classifies each item and proposes GitHub Issues for actionable out-of-scope work.
-6. The product owner approves, rejects, combines, postpones, or reprioritizes those proposals.
-7. Codex creates only explicitly approved Issues, with appropriate labels and links.
-8. Codex updates implementation-facing documentation and marks deployment-dependent records as pending when applicable.
-9. The draft implementation pull request is reviewed and merged only after separate approval.
-10. Deployment occurs only after its own approval.
-11. When deployment is required, Codex completes final production-state and milestone evidence in a separate post-deployment documentation task and draft pull request.
+1. Codex completes the approved work, proportional validation, documentation-impact review, and follow-up classification.
+2. Codex verifies its required-base ancestry, intended changed-file scope, and validation, then publishes a confirmed draft pull request.
+3. When access is available, the ChatGPT Project independently inspects the actual published pull request: repository, base, published head, ancestry, changed files, diff scope, title/body, draft state, checks, reviews, unresolved threads, mergeability, acceptance evidence, and newly introduced external links.
+4. Review deficiencies are corrected in the same task, branch, and pull request while that task remains valid.
+5. Once the published result is accepted, the product owner separately authorizes the exact merge action. Merge authority is not implied by launch approval.
+6. Verify the merge and new `main` SHA, reconcile the implementation Issue as appropriate, and immediately determine deployment disposition.
+7. If no deployment is required and no durable closeout remains, repository acceptance and operational closure may coincide.
+8. If deployment is required, preserve an explicit pending status. The manual handoff must identify the owner as actor, exact workflow, branch, expected current-`main` SHA, approved deployment boundary, excluded boundaries, and the run or other evidence to return.
+9. The product owner deliberately dispatches only the separately authorized workflow. ChatGPT Project or Codex must not claim dispatch or success without confirmation.
+10. Verify the completed run, deployed SHA, approved boundary, failures or skipped boundaries, and relevant deployment evidence.
+11. Obtain proportional product-owner production acceptance; deployment success alone is not product acceptance.
+12. If production-state or milestone records remain, launch a fresh documentation-only closeout task from the latest verified `main`.
+13. Independently review and, after separate approval, merge the closeout pull request.
+14. Reconcile Issues, backlog, follow-up, supersession, and final handoff, then declare the project operationally closed.
+
+Detailed repository execution checks live in [AGENTS.md](../AGENTS.md). Evidence-record standards live in [docs/history/README.md](history/README.md).
 
 ## GitHub Issues and the backlog
 

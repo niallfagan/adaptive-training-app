@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-07-24 — Strengthen repository-governance execution safeguards
+
+- Clarified authority ownership: Project sources govern ChatGPT Project behavior; `AGENTS.md` governs repository-agent execution; `docs/OWNER_WORKFLOW.md` governs cross-system owner procedure; and `docs/history/README.md` governs closeout evidence.
+- Added verified-baseline, fresh-task, pre-publication, published-state, actor-handoff, governing-document traceability, and evidence-chronology safeguards.
+- This was a documentation-only governance change. It did not change application code, Firebase configuration, Firestore rules, catalog data, deployment state, production behavior, or live data.
+
 ## 2026-07-23 — Close Strength AI initial-navigation production rollout
 
 - The base application URL now waits for the authenticated local-date workout query, opening Today for Planned or In Progress workouts and Readiness Check-In when no actionable workout exists. Completed and Cancelled workouts do not qualify.
