@@ -25,6 +25,13 @@ npm --prefix functions run sync:shared
 - Report files changed, checks run, unresolved conflicts, and limitations.
 - Do not silently broaden approved scope. If safety or correctness requires a scope change, explain it and obtain product-owner approval.
 
+## Repository identity and baseline gate
+
+- Before any repository write, verify the repository identity, default branch, and exact required starting commit. New work normally begins from the latest verified `main` SHA unless the approved task names another baseline.
+- Use a dedicated task branch rooted in that verified commit. A task-local branch may be named `work` or another environment-provided name; it does not need to be literally named `main` if its commit and ancestry are correct.
+- Compatible combined baseline evidence is acceptable when one environment cannot perform every check: an authenticated GitHub-capable environment may verify the current `main` SHA while Codex verifies that its clean task checkout is at the identical SHA. Report both evidence sources and any limitation.
+- Do not edit when repository identity, starting ancestry, or working-tree scope is materially unavailable, stale, dirty, or ambiguous. Resolve the baseline or report the precise blocker first.
+
 ## Launch, autonomy, and escalation
 
 - Select the launch path after proportionate read-only repository inspection. **Small and clear** work may proceed after Codex briefly states its understanding, work plan, and verification. **Substantial but clear** work requires one combined understanding-and-plan review and **“Launch approved. Proceed to completion.”** A separate Project Understanding Gate is required only when the desired outcome, scope, acceptance boundary, or another owner-governed matter is materially unsettled; use **“Outcome approved. Proceed with repository investigation and prepare your engineering work plan. Do not begin implementation yet.”** Read-only investigation requires no artificial implementation gate.
@@ -37,6 +44,16 @@ npm --prefix functions run sync:shared
 Routine Codex repository work should use the installed GitHub-connected cloud/API integration. It should not require a local repository checkout, local Git, GitHub CLI, `gh` authentication, or Cloud Shell. If the GitHub integration is unavailable, report that connector limitation instead of instructing the product owner to create another GitHub credential. Local tooling remains available when the product owner explicitly chooses a local-development task.
 
 Cloud Shell is reserved for exceptional IAM, secret, billing, architecture, or emergency operations and is not the routine repository operating path.
+
+## Task continuity, publication, and governing-document checks
+
+- Keep one task, one task branch, and one draft pull request for one substantial unmerged workstream. Perform implementation, debugging, plan revision, validation, and review correction there while the task retains the required baseline and capabilities.
+- After a merge changes the repository baseline, begin every new repository-writing lifecycle phase—including post-deployment documentation closeout—in a fresh task rooted in the latest verified `main`. Do not direct a stale pre-merge task to create post-merge work.
+- Before publication or PR update, verify required-base ancestry, the exact changed-file list and diff scope, absence of already-merged or unrelated work, and proportional validation.
+- Distinguish task-local identity from published GitHub identity. Report a branch, commit, push, or pull request as published only after GitHub confirms it; include the confirmed PR number and URL, published head, and base branch. The published pull request is authoritative for its actual diff, metadata, checks, reviews, threads, draft state, and mergeability.
+- Validate every newly introduced external link, especially links to GitHub Actions runs, pull requests, Issues, releases, deployment evidence, and external specifications.
+- For governing-document changes, map every material source requirement to one final authoritative destination or record why it was not adopted. Then sweep the affected hierarchy for contradiction, avoidable duplication, misplaced authority, broken or stale cross-references, terminology/status inconsistency, and missing supersession.
+- Include source-to-destination coverage and the results of that governance sweep in the completion report. Evidence-chronology and final-head-recording rules are governed by [docs/history/README.md](docs/history/README.md).
 
 ## Codex-to-ChatGPT handoff
 
