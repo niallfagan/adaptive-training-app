@@ -172,7 +172,8 @@ function normalizeSource(
  */
 export async function importWorkoutAtomics(
   userId: string,
-  payload: ImportWorkoutPayload
+  payload: ImportWorkoutPayload,
+  options: { isTestWorkout?: boolean } = {}
 ): Promise<ImportResult> {
   const importRequestId = payload.importRequestId;
 
@@ -196,6 +197,12 @@ export async function importWorkoutAtomics(
     if (receiptSnap.exists()) {
       const existingData = receiptSnap.data();
       if (existingData.payloadHash === payloadHash) {
+        if (options.isTestWorkout === true) {
+          const existingWorkout = await getDoc(doc(db, 'users', userId, 'workouts', String(existingData.workoutId)));
+          if (!existingWorkout.exists() || existingWorkout.data().isTestWorkout !== true) {
+            return { success: false, alreadyImported: false, importRequestId, payloadHash, errorMessage: 'Idempotency Conflict: This request ID belongs to a workout that is not explicitly marked as a test workout.' };
+          }
+        }
         return {
           success: true,
           alreadyImported: true,
@@ -243,7 +250,7 @@ export async function importWorkoutAtomics(
     const workoutRef = doc(db, 'users', userId, 'workouts', workoutId);
 
     // 6b. Queue Parent Workout Document
-    batch.set(workoutRef, {
+    const workoutRecord: Record<string, unknown> = {
       workoutId,
       workoutName: payload.workoutName,
       workoutDate: payload.workoutDate,
@@ -266,7 +273,9 @@ export async function importWorkoutAtomics(
       schemaVersion: '3.0',
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp()
-    });
+    };
+    if (options.isTestWorkout === true) workoutRecord.isTestWorkout = true;
+    batch.set(workoutRef, workoutRecord);
 
     // 6c. Queue Workout Exercises
     payload.exercises.forEach((ex, exIndex) => {
@@ -355,6 +364,12 @@ export async function importWorkoutAtomics(
       if (raceSnap.exists()) {
         const raceData = raceSnap.data();
         if (raceData.payloadHash === payloadHash) {
+          if (options.isTestWorkout === true) {
+            const raceWorkout = await getDoc(doc(db, 'users', userId, 'workouts', String(raceData.workoutId)));
+            if (!raceWorkout.exists() || raceWorkout.data().isTestWorkout !== true) {
+              return { success: false, alreadyImported: false, importRequestId, payloadHash, errorMessage: 'Idempotency Conflict: This request ID belongs to a workout that is not explicitly marked as a test workout.' };
+            }
+          }
           return {
             success: true,
             alreadyImported: true,
@@ -446,4 +461,3 @@ export async function validateWorkoutImportPayload(
     canonicalExercises
   );
 }
-

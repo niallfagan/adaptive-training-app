@@ -236,6 +236,7 @@ async function runTests() {
         weightPlates: { maxTotalLoadLb: null }
       },
       source: "Imported",
+      isTestWorkout: true,
       schemaVersion: "3.0",
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp()
@@ -515,6 +516,54 @@ async function runTests() {
       deleteDoc(existingReceiptRef),
       "Receipt deletion succeeds when the linked workout is deletable"
     );
+
+    // ----------------------------------------------------
+    // TEST 10A: Explicit marker schema and deletion identity
+    // ----------------------------------------------------
+    console.log("\n10A. Testing explicit test-workout marker enforcement...");
+    const markerBase = {
+      workoutName: "Marker rules check",
+      workoutDate: "2026-07-03",
+      workoutType: "Strength",
+      workoutStatus: "Planned",
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    const invalidMarkerRef = doc(db, 'users', userId, 'workouts', 'invalid_marker_workout');
+    await assertFails(setDoc(invalidMarkerRef, {
+      ...markerBase,
+      workoutId: 'invalid_marker_workout',
+      isTestWorkout: null
+    }), 'Present null isTestWorkout is rejected');
+
+    const genuineImportedRef = doc(db, 'users', userId, 'workouts', 'genuine_imported_workout');
+    await assertSucceeds(setDoc(genuineImportedRef, {
+      ...markerBase,
+      workoutId: 'genuine_imported_workout'
+    }), 'An unmarked Imported workout remains valid');
+    await assertFails(deleteDoc(genuineImportedRef), 'Imported source alone does not grant deletion eligibility');
+    await assertFails(updateDoc(genuineImportedRef, {
+      isTestWorkout: true,
+      updatedAt: serverTimestamp()
+    }), 'Ordinary updates cannot add the test marker');
+
+    const explicitFalseRef = doc(db, 'users', userId, 'workouts', 'explicit_false_workout');
+    await assertSucceeds(setDoc(explicitFalseRef, {
+      ...markerBase,
+      workoutId: 'explicit_false_workout',
+      isTestWorkout: false
+    }), 'Explicit boolean false test marker is accepted as non-test');
+    await assertFails(deleteDoc(explicitFalseRef), 'Explicit false does not grant deletion eligibility');
+
+    const markedTestRef = doc(db, 'users', userId, 'workouts', 'explicit_test_workout');
+    await assertSucceeds(setDoc(markedTestRef, {
+      ...markerBase,
+      workoutId: 'explicit_test_workout',
+      isTestWorkout: true
+    }), 'Explicit boolean true test marker is accepted');
+    await assertSucceeds(deleteDoc(markedTestRef), 'Explicitly marked test workout deletion is allowed');
 
     // ----------------------------------------------------
     // TEST 11: Invalid SetLog causes full atomic rollback

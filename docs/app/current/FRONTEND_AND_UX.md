@@ -12,6 +12,8 @@ The application provides Today/workout, readiness, history, and settings/locatio
 
 Planned and in-progress workouts show workout identity, date/type, coach summary, warm-up, ordered exercise blocks, and cooldown. Warm-up is presented before session work and cooldown after it. Workout-level guidance remains read-only.
 
+An explicitly marked test workout displays a prominent `TEST` indicator beside its workout identity so it cannot be mistaken for the genuine scheduled session.
+
 Exercises use compact cards with expandable detail. Compact content emphasizes canonical name and prescription; expanded content exposes technique/session coaching, set rows, load/reps/RPE detail, and applicable actions. Straight exercises and grouped Superset/Circuit blocks use different rest presentation.
 
 ## Prescription display
@@ -37,9 +39,17 @@ Readiness captures the implemented scales, time, notes, and location. Location s
 
 The UI must present actionable, non-secret errors for authentication failures, Firestore permission failures, validation details, unknown equipment IDs, import/revision conflicts, stale plan versions, and network/service failures. Raw credentials, stack traces, and internal identifiers are not user-facing guidance.
 
+## Owner test-workout tools
+
+Developer & Admin Tools includes an owner-only structured JSON loader with example loading, explicit validation status, a separate insertion action, and a persistent result containing the created workout ID. It reuses the shared current-schema validator and atomic importer and assigns the test marker itself.
+
+The cleanup view globally lists only explicitly marked test workouts. Individual deletion uses `DELETE`; global deletion previews count, name, date, and status and requires `DELETE ALL TEST WORKOUTS`. Cleanup deletes owned sets, exercises, import receipts, and parents in bounded batches, verifies results, and reports partial failures without claiming success. These stable labels and states support possible future browser operation, but no browser automation or production access is implemented.
+
+Test workouts are intentionally **not** excluded from history, coaching context, recommendations, progression calculations, or other training reads. The owner must delete them promptly after testing.
+
 ## Implementation status distinctions
 
-**Implemented:** readiness/location workflows, compact/expanded workout cards, start/log/complete/cancel lifecycle, history, warm-up/cooldown placement, explicit rest labels, per-hand display, and set/RPE editing supported by current components and formatters.
+**Implemented:** readiness/location workflows, compact/expanded workout cards, start/log/complete/cancel lifecycle, history, warm-up/cooldown placement, explicit rest labels, per-hand display, set/RPE editing, and owner test-workout loading/cleanup supported by current components and formatters.
 
 **Accepted but not necessarily exposed as a dedicated editor:** backend-owned snapshots/receipts, GPT plan fields, and stored compatibility fields. Their presence in types or Firestore is not proof of a direct control.
 

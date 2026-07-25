@@ -1502,6 +1502,11 @@ export default function TodayView() {
             <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
               {workout.workoutName}
             </h1>
+            {workout.isTestWorkout === true && (
+              <div data-testid="test-workout-indicator" className="mt-2 inline-flex items-center rounded-lg border-2 border-red-600 bg-red-100 px-3 py-1 text-sm font-black tracking-[0.2em] text-red-800 dark:border-red-400 dark:bg-red-950/60 dark:text-red-200">
+                TEST
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-3 mt-1.5 text-xs text-zinc-500 dark:text-zinc-400 font-mono">
               <span className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded text-zinc-700 dark:text-zinc-300 font-bold">
                 <Calendar className="w-3 h-3 text-zinc-400" />

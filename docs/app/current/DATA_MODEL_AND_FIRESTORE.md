@@ -36,6 +36,8 @@ Readiness uses a local `YYYY-MM-DD` identity/date plus implemented scales, time,
 
 Important fields include workout identity/name/date/type/status; lifecycle timestamps; readiness link; training-location/equipment/load-capability snapshots; session RPE/feedback/notes; coach summary; warm-up/cooldown; source/schema version; creation/update timestamps; and backend `planVersion` where present.
 
+`isTestWorkout` is optional persisted boolean metadata. Only explicit boolean `true` identifies a test workout; missing or `false` means non-test. Firestore rejects a present null or non-boolean value. The owner-only loader assigns `true`; it is not part of the pasted workout payload, and existing workouts require no migration.
+
 Stored frontend types tolerate historical nullable warm-up/cooldown values. Current GPT create/revise validation requires non-empty strings.
 
 ## Workout exercises and sets
@@ -58,7 +60,7 @@ Client-rule timestamp invariants use `request.time` where defined. Backend write
 
 ## Indexes
 
-Two collection-scoped workout indexes support `workoutStatus` with ascending and descending `workoutDate`. Any query change requiring a new composite index must update and deploy `firestore.indexes.json` separately.
+Two collection-scoped workout indexes support `workoutStatus` with ascending and descending `workoutDate`. Test-workout cleanup uses Firestore's automatic single-field index for `isTestWorkout == true`; no new composite index is required. Any query change requiring a new composite index must update and deploy `firestore.indexes.json` separately.
 
 ## `firebase-blueprint.json`
 
