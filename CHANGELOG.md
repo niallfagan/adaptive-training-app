@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-07-26 — Clarify local browser-validation operating guidance
+
+- Defined proportionate browser-validation selection and acceptance evidence, including ordinary one-run versus repeatability-focused two-run expectations, direct rendered inspection, semantic repeatability, runtime mismatch disclosure, teardown, and transient-artifact handling.
+- Clarified that production-isolation failures are hard stops and documented the narrow conditions for treating credential-free Firebase metadata lookup as a non-fatal warning. Technical commands and the browser/emulator capability are unchanged.
+- This documentation-only governance enhancement did not change application code, Firebase configuration, Firestore rules, catalog data, deployment state, production behavior, or live data.
+
 ## 2026-07-26 — Production-isolated local Firebase and browser foundation
 
 - Added one repeatable command that builds Functions, launches Auth/Firestore/Functions emulators and Vite, resets and seeds deterministic synthetic state, runs a focused Playwright Chromium workflow, captures failure evidence, and tears the stack down.

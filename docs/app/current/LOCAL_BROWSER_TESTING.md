@@ -20,7 +20,9 @@ npx playwright install-deps chromium # only when browser libraries are missing
 
 The browser-install script uses Playwright's Microsoft download service because some controlled environments block its legacy CDN hostname. Browser binaries are host-local cache content and are not committed. The emulator command resolves the explicitly pinned Firebase CLI 14.22.0 through `npx`; it is not added to the application dependency graph.
 
-Java is required by the Firestore emulator. Functions declare Node.js 22; use a Node 22 host where available. Firebase CLI reports the actual local Functions runtime when it starts, so a mismatch is visible rather than hidden.
+Java is required by the Firestore emulator. Functions declare Node.js 22. Node 22 is required for acceptance-grade browser or emulator testing when the task changes Functions behavior, Functions runtime parity is materially relevant, the task changes Functions-local safeguards or initialization, or the acceptance claim depends on Node 22 Functions behavior. Firebase CLI reports the actual local Functions runtime when it starts; do not hide a mismatch.
+
+A disclosed Node 20 fallback is acceptable only for frontend-only browser validation when the task does not change Functions behavior, the Functions emulator initializes successfully, the complete browser workflow passes, relevant repository tests and builds pass, the clean pull-request workflow passes in its Node 22 environment, and the completion report states the mismatch and limits the claim accordingly. Node 20 is not generally equivalent to Node 22 and cannot support an acceptance claim that depends on Node 22 Functions behavior.
 
 ## Proven commands
 
@@ -43,7 +45,9 @@ npm run test:browser
 7. fails on unexpected console errors, uncaught page failures, failed requests, or non-loopback browser requests; and
 8. stops Vite and every emulator even after a test failure.
 
-Every run resets first. Run the same command again for a predictable clean rerun; no emulator export is required or retained.
+Every run resets first; no emulator export is required or retained. An ordinary relevant application change normally requires at least one clean complete run after the final correction. Run twice from reset when changing or accepting this browser/emulator capability, fixture reset or deterministic seeding, or production-isolation safeguards; when specifically evaluating repeatability or flakiness; or when the first run gives reason to doubt deterministic behavior. Also rerun after correcting a browser-discovered defect or when an earlier result was unstable or incomplete. Two runs are not mandatory for every ordinary UI change.
+
+Judge repeatability by stable semantic evidence: the synthetic identity and seeded record identity, essential rendered content, expected state transitions, navigation and persistence assertions, browser-failure results, and teardown. Pixel-identical screenshots or matching screenshot hashes are not required because timers, timestamps, animations, and similar runtime values may legitimately change screenshot bytes.
 
 ## Production-isolation safeguards
 
@@ -58,12 +62,16 @@ Isolation is independently enforced at several boundaries:
 - Playwright aborts any browser request outside `127.0.0.1`/`localhost` and records it as a test failure.
 - `npm run test:local:isolation` directly verifies expected failures—before fetch or Firebase initialization—for production, remote, incomplete, credentialed, disabled, userinfo-injected, scheme-prefixed, path/query/fragment-suffixed, extra/incorrect-port, malformed, and non-loopback configurations.
 
-Do not bypass a failed guard, replace the demo project ID, supply cloud credentials, remove an emulator from the command, or redirect the browser base URL. A safety failure is a stop condition, never a reason to use production.
+Do not bypass a failed guard, replace the demo project ID, supply cloud credentials, remove an emulator from the command, redirect the browser base URL, use genuine identity or browser state, or bypass browser network monitoring. A failed guard or uncertainty about routing, credentials, required emulators, or unexpected network traffic is a hard stop, never a reason to use production or staging. Resolve the uncertainty locally or report it as a blocker.
 
 ## Evidence and troubleshooting
 
-Playwright writes its transient HTML report to `playwright-report/`, failure screenshots/traces/video to `test-results/`, and the successful synthetic workout screenshot to `artifacts/browser/phase-1-local-workout.png`. These paths are ignored because traces and browser artifacts can contain session material; inspect them locally, do not commit them.
+Playwright writes its transient HTML report to `playwright-report/`, failure screenshots/traces/video to `test-results/`, and the successful synthetic workout screenshot to `artifacts/browser/phase-1-local-workout.png`. Installed dependency trees, host-local browser binaries, reports, screenshots, traces, videos, emulator/debug logs, and disposable emulator state are permitted local artifacts but must remain ignored and uncommitted. Browser artifacts may contain session-like material; inspect them directly and locally, and do not publish them casually. Commit an artifact only when separately approved, redacted, and appropriate to a durable milestone record.
+
+A blocked Firebase metadata-lookup warning in a credential-free environment is a known non-fatal warning only when the explicit project remains `demo-strength-ai-local`, every required emulator route is validated and loopback-only, `npm run test:local:isolation` passes, all expected emulators initialize, the complete browser workflow passes, browser monitoring reports no unexpected non-loopback request, and no credential or genuine identity is present. The warning alone is not evidence of production access. Treat it as a stop condition if it accompanies routing ambiguity, a missing emulator, credentials, guard failure, or unexpected network traffic.
 
 Useful failure output appears directly in the combined command: emulator readiness and logs, Functions initialization, fixture reset/seed status, Vite startup, browser assertions, console/page/request failures, and teardown. Firebase debug logs are also ignored.
+
+After each run, confirm that Vite and all Auth, Firestore, and Functions emulator processes stopped and that the required documented ports are closed. Confirm the final tracked working-tree scope separately; ignored transient evidence must not enter the commit.
 
 If direct TypeScript validation reports missing generated Functions shared modules, run `npm --prefix functions run sync:shared` before retrying. The standard browser and lint commands already synchronize them.
