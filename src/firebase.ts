@@ -4,16 +4,47 @@
  */
 
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
+import { connectAuthEmulator, getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { connectFirestoreEmulator } from 'firebase/firestore';
 import firebaseConfig from './firebase-applet-config.json';
+import {
+  assertSafeLocalFirebaseEnvironment,
+  LOCAL_AUTH_PORT,
+  LOCAL_FIREBASE_HOST,
+  LOCAL_FIREBASE_PROJECT_ID,
+  LOCAL_FIRESTORE_PORT,
+  LOCAL_FUNCTIONS_PORT,
+} from './localFirebaseSafety';
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+const viteEnvironment = import.meta.env ?? {};
+export const isLocalFirebaseMode = viteEnvironment.VITE_LOCAL_FIREBASE_MODE === 'true';
+const activeFirebaseConfig = isLocalFirebaseMode
+  ? {...firebaseConfig, projectId: LOCAL_FIREBASE_PROJECT_ID, authDomain: `${LOCAL_FIREBASE_PROJECT_ID}.firebaseapp.com`}
+  : firebaseConfig;
+
+if (isLocalFirebaseMode) {
+  assertSafeLocalFirebaseEnvironment({
+    enabled: true,
+    projectId: activeFirebaseConfig.projectId,
+    hostname: window.location.hostname,
+    authHost: viteEnvironment.VITE_FIREBASE_AUTH_EMULATOR_HOST || '',
+    firestoreHost: viteEnvironment.VITE_FIRESTORE_EMULATOR_HOST || '',
+    functionsHost: viteEnvironment.VITE_FIREBASE_FUNCTIONS_EMULATOR_HOST || '',
+  });
+}
+
+const app = initializeApp(activeFirebaseConfig);
 
 // Initialize Cloud Firestore with real-time synchronization and offline persistence
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId || '(default)');
 export const auth = getAuth(app);
+
+if (isLocalFirebaseMode) {
+  connectAuthEmulator(auth, `http://${LOCAL_FIREBASE_HOST}:${LOCAL_AUTH_PORT}`, {disableWarnings: true});
+  connectFirestoreEmulator(db, LOCAL_FIREBASE_HOST, LOCAL_FIRESTORE_PORT);
+  console.info(`Local Firebase isolation active for ${LOCAL_FIREBASE_PROJECT_ID}; Auth, Firestore, and Functions are loopback-only (${LOCAL_FUNCTIONS_PORT}).`);
+}
 
 // Strict diagnostic operations error handling
 export enum OperationType {

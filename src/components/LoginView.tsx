@@ -5,9 +5,10 @@
 
 import { ShieldAlert, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { isLocalFirebaseMode } from '../firebase';
 
 export default function LoginView() {
-  const { authState, signInWithGoogle, error, unauthorizedEmail, clearError } = useAuth();
+  const { authState, signInWithGoogle, signInLocally, error, unauthorizedEmail, clearError } = useAuth();
 
   const handleSignIn = async () => {
     try {
@@ -15,6 +16,10 @@ export default function LoginView() {
     } catch (e) {
       console.error('Sign-in trigger error:', e);
     }
+  };
+
+  const handleLocalSignIn = async () => {
+    await signInLocally();
   };
 
   return (
@@ -87,8 +92,14 @@ export default function LoginView() {
 
         {/* Action Button */}
         <div className="space-y-4">
+          {isLocalFirebaseMode && (
+            <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-3 text-center dark:border-emerald-900 dark:bg-emerald-950/30" data-testid="local-isolation-banner">
+              <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">Production-isolated local test mode</p>
+            </div>
+          )}
           <button
-            onClick={handleSignIn}
+            onClick={isLocalFirebaseMode ? handleLocalSignIn : handleSignIn}
+            data-testid={isLocalFirebaseMode ? 'local-sign-in' : 'google-sign-in'}
             disabled={authState === 'initializing'}
             className="w-full flex items-center justify-center space-x-3 py-3.5 bg-zinc-950 dark:bg-zinc-50 hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:bg-zinc-100 disabled:dark:bg-zinc-850 text-white dark:text-zinc-950 disabled:text-zinc-400 rounded-2xl font-semibold transition-all shadow-md active:scale-[0.985] duration-200 cursor-pointer disabled:cursor-not-allowed"
           >
@@ -109,7 +120,7 @@ export default function LoginView() {
                   <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05" />
                   <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 6.09l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
                 </svg>
-                <span>Sign in with Google</span>
+                <span>{isLocalFirebaseMode ? 'Sign in with synthetic local user' : 'Sign in with Google'}</span>
               </>
             )}
           </button>

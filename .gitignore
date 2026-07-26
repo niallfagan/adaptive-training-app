@@ -9,6 +9,10 @@ coverage/
 .secret*
 
 .firebase/
+playwright-report/
+test-results/
+artifacts/browser/
+*.webm
 
 # Generated from root shared/ before Functions build
 functions/src/shared/
