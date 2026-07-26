@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-07-26 — Correct test-workout example and confirmation UX
+
+- Corrected the loader's shared valid example to use the current canonical `EX0001` / `Barbell Back Squat` pair and protected that exact UI payload with authoritative-validator regression coverage.
+- Replaced typed deletion phrases with explicit two-step button confirmations for individual and global test-workout cleanup. The individual confirmation identifies the workout and owned-record counts; the global preview continues to show total count, names, dates, and statuses.
+- Marker-only eligibility, runtime marker rechecks, bounded child-first deletion, verification, retry behavior, and per-workout failure reporting are unchanged. Implementation is complete; Hosting deployment is pending separate authorization. No production data was changed.
+
 ## 2026-07-25 — Add explicit test-workout loading and cleanup
 
 - Added an owner-only structured test-workout loader that reuses the current shared validator and atomic browser importer, always creates Planned workouts, and assigns `isTestWorkout: true` outside the pasted payload.

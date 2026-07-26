@@ -1,6 +1,5 @@
 import { validateWorkoutImportPayloadCore } from '../shared/workoutImportValidation';
 import {
-  DELETE_ALL_TEST_WORKOUTS_PHRASE,
   chunkForFirestore,
   executeGlobalTestWorkoutDeletion,
   executeTestWorkoutDeletion,
@@ -51,9 +50,11 @@ async function run() {
 
   const exactUiExample = JSON.parse(createTestWorkoutExamplePayload(new Date(2026, 6, 25, 12, 0, 0)));
   const exampleValidation = validateWorkoutImportPayloadCore(exactUiExample, [
-    { exerciseId: 'EX0001', exerciseName: 'Back Squat', active: true }
+    { exerciseId: 'EX0001', exerciseName: 'Barbell Back Squat', active: true }
   ]);
   assert(exampleValidation.valid, `The exact UI example must validate: ${JSON.stringify(exampleValidation.errors)}`);
+  assert(exactUiExample.blocks[0].exercises[0].exerciseId === 'EX0001', 'The UI example must use canonical exercise ID EX0001.');
+  assert(exactUiExample.blocks[0].exercises[0].exerciseName === 'Barbell Back Squat', 'The UI example must use the current canonical exercise name.');
   assert(!('schemaVersion' in exactUiExample), 'The UI example must not add unsupported top-level fields.');
   console.log('[PASS] The exact payload factory used by Load valid example passes the authoritative validator.');
 
@@ -117,8 +118,7 @@ async function run() {
 
   const chunks = chunkForFirestore(Array.from({ length: 1001 }, (_, index) => index));
   assert(chunks.length === 3 && chunks.every(chunk => chunk.length <= 450), 'Generic chunk contract changed.');
-  assert(DELETE_ALL_TEST_WORKOUTS_PHRASE === 'DELETE ALL TEST WORKOUTS', 'Bulk confirmation phrase changed unexpectedly.');
-  console.log('[PASS] Chunk and deterministic confirmation contracts remain stable.');
+  console.log('[PASS] The deletion chunk contract remains stable.');
   console.log('=== ALL TEST WORKOUT LOADER AND CLEANUP REGRESSIONS PASSED ===');
 }
 

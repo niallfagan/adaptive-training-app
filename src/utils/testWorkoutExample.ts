@@ -17,7 +17,7 @@ export function createTestWorkoutExamplePayload(now = new Date()): string {
     blocks: [{
       blockType: 'Straight', blockOrder: 1, blockLabel: 'A',
       exercises: [{
-        exerciseId: 'EX0001', exerciseName: 'Back Squat', exerciseOrderInBlock: 1,
+        exerciseId: 'EX0001', exerciseName: 'Barbell Back Squat', exerciseOrderInBlock: 1,
         targetSets: 3, targetReps: '5', targetDurationSec: 0,
         targetLoadValue: 45, targetLoadUnit: 'lb', targetLoadType: 'Total Load',
         targetRPE: 6, recommendedRestSec: 90,
