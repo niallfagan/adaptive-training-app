@@ -185,6 +185,7 @@ export interface WorkoutRecord {
   source: 'Custom GPT' | 'Manual' | 'Imported' | 'Other';
   schemaVersion: string;
   planVersion?: number;
+  isTestWorkout?: boolean;
   createdAt: any;
   updatedAt: any;
 }

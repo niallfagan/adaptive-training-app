@@ -182,6 +182,17 @@ function assert(
   }
 }
 
+function isApiErrorLike(error: unknown): error is ApiError {
+  // tsx can evaluate the service and test through distinct module identities,
+  // so an equivalent ApiError may not satisfy cross-instance instanceof.
+  return error instanceof ApiError || (
+    typeof error === 'object' &&
+    error !== null &&
+    typeof (error as { statusCode?: unknown }).statusCode === 'number' &&
+    typeof (error as { code?: unknown }).code === 'string'
+  );
+}
+
 const userId = 'authorized-user';
 
 const payload: ImportWorkoutPayload = {
@@ -410,8 +421,8 @@ async function run() {
   }
 
   assert(
-    conflict instanceof ApiError,
-    'Different payload should throw ApiError.'
+    isApiErrorLike(conflict),
+    'Different payload should throw an ApiError-shaped error.'
   );
   assert(
     conflict.code === 'IDEMPOTENCY_CONFLICT',
@@ -447,8 +458,8 @@ async function run() {
   }
 
   assert(
-    duplicateRisk instanceof ApiError,
-    'Same-day Planned workout should throw ApiError.'
+    isApiErrorLike(duplicateRisk),
+    'Same-day Planned workout should throw an ApiError-shaped error.'
   );
   assert(
     duplicateRisk.code === 'DUPLICATE_RISK',
@@ -521,8 +532,8 @@ async function run() {
   }
 
   assert(
-    locationError instanceof ApiError,
-    'Missing location should throw ApiError.'
+    isApiErrorLike(locationError),
+    'Missing location should throw an ApiError-shaped error.'
   );
   assert(
     locationError.code === 'LOCATION_REQUIRED',

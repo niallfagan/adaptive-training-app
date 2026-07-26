@@ -1,7 +1,7 @@
 # Strength AI current project state
 
 **Status: Current — Reference**  
-**Last updated: 2026-07-24**
+**Last updated: 2026-07-25**
 
 ## Purpose and authority
 
@@ -23,7 +23,9 @@ The application is effectively single-user. The current athlete is the product o
 
 ## Current application assumptions
 
-Implemented capabilities include readiness capture; training locations/equipment; coaching-context and canonical-library reads; planned-workout create and full-replacement revise; workout start, completion, and cancellation; set logging and history; and warm-up/cooldown display when present. Current UI and lifecycle behavior must be verified in source before an individual accepted design item is described as implemented.
+Implemented repository capabilities include readiness capture; training locations/equipment; coaching-context and canonical-library reads; planned-workout create and full-replacement revise; workout start, completion, and cancellation; set logging and history; warm-up/cooldown display when present; and owner-only explicit test-workout loading, identification, and verified cleanup. The test-workout implementation requires a future separately authorized Hosting and Firestore-rules deployment before it changes production. Current UI and lifecycle behavior must be verified in source before an individual accepted design item is described as implemented.
+
+Test workouts use optional boolean `isTestWorkout`; only strict true identifies one, and no existing-data migration is required. They intentionally remain visible to ordinary coaching/history/progression reads until promptly deleted by the owner.
 
 The current React/Firebase application is production-deployed, but repository documents are not live-state telemetry. Verify repository, Firebase, and deployment records before changing production.
 

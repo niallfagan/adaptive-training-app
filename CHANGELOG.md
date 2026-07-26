@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-07-25 — Add explicit test-workout loading and cleanup
+
+- Added an owner-only structured test-workout loader that reuses the current shared validator and atomic browser importer, always creates Planned workouts, and assigns `isTestWorkout: true` outside the pasted payload.
+- Added a prominent TEST indicator to workout execution and replaced source/date-based cleanup eligibility with strict marker-based discovery, individual deletion, and a strongly confirmed global purge with bounded batches and verification.
+- Extended Firestore rules for the optional boolean marker and marker-only parent, child, set, and import-receipt deletion authorization. Existing unmarked workouts remain valid and non-test; no migration is required.
+- Test workouts intentionally remain in coaching, history, recommendation, and progression reads until the owner deletes them. Implementation is complete; Hosting and Firestore-rules deployment are pending separate authorization. No production data was changed.
+- Corrected the loader's shared example factory so its exact output passes the authoritative validator, expanded deletion-flow regression coverage across batching, verification, partial failure, retry, receipts, and global outcomes, and made the create-service test robust to equivalent `ApiError` instances loaded through separate `tsx` module identities.
+- Replaced Today set logging's complete parent-document rewrite with a partial timestamp update so true, false, and absent test markers—and all other immutable workout metadata—survive ordinary execution. Added emulator coverage for marked start, set logging, completion, cancellation, unmarked/false preservation, and rejected marker removal or mutation.
+
 ## 2026-07-24 — Strengthen repository-governance execution safeguards
 
 - Clarified authority ownership: Project sources govern ChatGPT Project behavior; `AGENTS.md` governs repository-agent execution; `docs/OWNER_WORKFLOW.md` governs cross-system owner procedure; and `docs/history/README.md` governs closeout evidence.

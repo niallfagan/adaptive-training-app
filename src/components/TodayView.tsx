@@ -20,7 +20,7 @@ import {
   Play,
   HelpCircle
 } from 'lucide-react';
-import { collection, getDocs, doc, getDoc, query, orderBy, setDoc, serverTimestamp, writeBatch, where, runTransaction } from 'firebase/firestore';
+import { collection, getDocs, doc, getDoc, query, orderBy, setDoc, updateDoc, serverTimestamp, writeBatch, where, runTransaction } from 'firebase/firestore';
 import { db } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import { WorkoutRecord, WorkoutExercise, SetLog, BlockType, CompletionStatus, WorkoutStatus } from '../types';
@@ -481,60 +481,6 @@ export default function TodayView() {
     }
   };
 
-  const cleanWorkoutPayload = (w: any, status?: string, startedAt?: any) => {
-    const payload: any = {
-      workoutId: w.workoutId,
-      workoutName: w.workoutName,
-      workoutDate: w.workoutDate,
-      workoutType: w.workoutType,
-      workoutStatus: status || w.workoutStatus,
-      source: w.source,
-      schemaVersion: w.schemaVersion,
-      createdAt: w.createdAt,
-      updatedAt: serverTimestamp(),
-    };
-
-    if (startedAt !== undefined) {
-      payload.startedAt = startedAt;
-    } else if (w.startedAt !== undefined && w.startedAt !== null) {
-      payload.startedAt = w.startedAt;
-    }
-
-    if (w.completedAt !== undefined && w.completedAt !== null) {
-      payload.completedAt = w.completedAt;
-    }
-    if (w.readinessId !== undefined && w.readinessId !== null) {
-      payload.readinessId = w.readinessId;
-    }
-    if (w.sessionRPE !== undefined && w.sessionRPE !== null) {
-      payload.sessionRPE = w.sessionRPE;
-    }
-    if (w.howFeltPainIssues !== undefined && w.howFeltPainIssues !== null) {
-      payload.howFeltPainIssues = w.howFeltPainIssues;
-    } else {
-      payload.howFeltPainIssues = '';
-    }
-    if (w.workoutNotes !== undefined && w.workoutNotes !== null) {
-      payload.workoutNotes = w.workoutNotes;
-    } else {
-      payload.workoutNotes = '';
-    }
-    if (w.coachSummary !== undefined && w.coachSummary !== null) {
-      payload.coachSummary = w.coachSummary;
-    }
-    if (w.warmupPlan !== undefined && w.warmupPlan !== null) {
-      payload.warmupPlan = w.warmupPlan;
-    }
-    if (w.cooldownPlan !== undefined && w.cooldownPlan !== null) {
-      payload.cooldownPlan = w.cooldownPlan;
-    }
-    if (w.planVersion !== undefined && w.planVersion !== null) {
-      payload.planVersion = w.planVersion;
-    }
-
-    return payload;
-  };
-
   const openFinishWorkout = () => {
     if (!workout) return;
     const allSets = Object.values(setsMap).flat();
@@ -609,7 +555,6 @@ export default function TodayView() {
 
       // Prepare workout payload with our new completion fields
       const workoutPayload: any = {
-        ...cleanWorkoutPayload(workout, updatedWorkoutStatus),
         workoutStatus: updatedWorkoutStatus,
         completedAt: workout.completedAt || nowTimestamp, // Idempotence check: preserve existing completedAt if already Completed
         sessionRPE: sessionRPE !== null ? Number(sessionRPE) : null,
@@ -918,9 +863,12 @@ export default function TodayView() {
       // Perform set update promise
       const setWritePromise = setDoc(setRef, setLogPayload);
 
-      // Keep the parent workout's updatedAt current without changing its start timestamp or status.
-      const workoutPayload = cleanWorkoutPayload(workout);
-      const workoutWritePromise = setDoc(workoutRef, workoutPayload);
+      // A partial parent update preserves immutable metadata, including an
+      // absent, false, or true isTestWorkout marker, without reconstructing
+      // the complete workout document.
+      const workoutWritePromise = updateDoc(workoutRef, {
+        updatedAt: serverTimestamp()
+      });
 
       const savePromise = Promise.all([workoutWritePromise, setWritePromise]);
 
@@ -1502,6 +1450,11 @@ export default function TodayView() {
             <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
               {workout.workoutName}
             </h1>
+            {workout.isTestWorkout === true && (
+              <div data-testid="test-workout-indicator" className="mt-2 inline-flex items-center rounded-lg border-2 border-red-600 bg-red-100 px-3 py-1 text-sm font-black tracking-[0.2em] text-red-800 dark:border-red-400 dark:bg-red-950/60 dark:text-red-200">
+                TEST
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-3 mt-1.5 text-xs text-zinc-500 dark:text-zinc-400 font-mono">
               <span className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded text-zinc-700 dark:text-zinc-300 font-bold">
                 <Calendar className="w-3 h-3 text-zinc-400" />

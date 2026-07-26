@@ -236,6 +236,7 @@ async function runTests() {
         weightPlates: { maxTotalLoadLb: null }
       },
       source: "Imported",
+      isTestWorkout: true,
       schemaVersion: "3.0",
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp()
@@ -515,6 +516,54 @@ async function runTests() {
       deleteDoc(existingReceiptRef),
       "Receipt deletion succeeds when the linked workout is deletable"
     );
+
+    // ----------------------------------------------------
+    // TEST 10A: Explicit marker schema and deletion identity
+    // ----------------------------------------------------
+    console.log("\n10A. Testing explicit test-workout marker enforcement...");
+    const markerBase = {
+      workoutName: "Marker rules check",
+      workoutDate: "2026-07-03",
+      workoutType: "Strength",
+      workoutStatus: "Planned",
+      source: "Imported",
+      schemaVersion: "3.0",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    const invalidMarkerRef = doc(db, 'users', userId, 'workouts', 'invalid_marker_workout');
+    await assertFails(setDoc(invalidMarkerRef, {
+      ...markerBase,
+      workoutId: 'invalid_marker_workout',
+      isTestWorkout: null
+    }), 'Present null isTestWorkout is rejected');
+
+    const genuineImportedRef = doc(db, 'users', userId, 'workouts', 'genuine_imported_workout');
+    await assertSucceeds(setDoc(genuineImportedRef, {
+      ...markerBase,
+      workoutId: 'genuine_imported_workout'
+    }), 'An unmarked Imported workout remains valid');
+    await assertFails(deleteDoc(genuineImportedRef), 'Imported source alone does not grant deletion eligibility');
+    await assertFails(updateDoc(genuineImportedRef, {
+      isTestWorkout: true,
+      updatedAt: serverTimestamp()
+    }), 'Ordinary updates cannot add the test marker');
+
+    const explicitFalseRef = doc(db, 'users', userId, 'workouts', 'explicit_false_workout');
+    await assertSucceeds(setDoc(explicitFalseRef, {
+      ...markerBase,
+      workoutId: 'explicit_false_workout',
+      isTestWorkout: false
+    }), 'Explicit boolean false test marker is accepted as non-test');
+    await assertFails(deleteDoc(explicitFalseRef), 'Explicit false does not grant deletion eligibility');
+
+    const markedTestRef = doc(db, 'users', userId, 'workouts', 'explicit_test_workout');
+    await assertSucceeds(setDoc(markedTestRef, {
+      ...markerBase,
+      workoutId: 'explicit_test_workout',
+      isTestWorkout: true
+    }), 'Explicit boolean true test marker is accepted');
+    await assertSucceeds(deleteDoc(markedTestRef), 'Explicitly marked test workout deletion is allowed');
 
     // ----------------------------------------------------
     // TEST 11: Invalid SetLog causes full atomic rollback
@@ -886,11 +935,13 @@ async function runTests() {
       updatedAt: serverTimestamp()
     });
 
-    const seedWorkoutWithSets = async (id: string, status: string, planVersion: any = 1) => {
+    const seedWorkoutWithSets = async (id: string, status: string, planVersion: any = 1, marker?: boolean) => {
       const workoutRef = doc(db, 'users', userId, 'workouts', id);
       const exerciseRef = doc(db, 'users', userId, 'workouts', id, 'exercises', 'ex_1');
       const seedBatch = writeBatch(db);
-      seedBatch.set(workoutRef, baseWorkout(id, 'Planned', planVersion));
+      const workoutData = baseWorkout(id, 'Planned', planVersion);
+      if (marker !== undefined) workoutData.isTestWorkout = marker;
+      seedBatch.set(workoutRef, workoutData);
       seedBatch.set(exerciseRef, exercisePayload('ex_1'));
       seedBatch.set(doc(db, 'users', userId, 'workouts', id, 'exercises', 'ex_1', 'sets', 'set_pending'), setPayload('set_pending', 1, 'Pending'));
       seedBatch.set(doc(db, 'users', userId, 'workouts', id, 'exercises', 'ex_1', 'sets', 'set_completed'), setPayload('set_completed', 2, 'Completed'));
@@ -989,6 +1040,65 @@ async function runTests() {
       startedAt: serverTimestamp(),
       updatedAt: serverTimestamp()
     }), 'Existing start workout transition remains valid with planVersion');
+
+    // Marked workout lifecycle uses the same partial parent-write pattern as TodayView.
+    const markedLifecycleRef = await seedWorkoutWithSets('marked_lifecycle', 'Planned', 1, true);
+    await assertSucceeds(updateDoc(markedLifecycleRef, {
+      workoutStatus: 'In Progress',
+      startedAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    }), 'Explicitly marked test workout can start');
+    const markedSetRef = doc(db, 'users', userId, 'workouts', 'marked_lifecycle', 'exercises', 'ex_1', 'sets', 'set_pending');
+    await assertSucceeds(Promise.all([
+      setDoc(markedSetRef, setPayload('set_pending', 1, 'Completed')),
+      updateDoc(markedLifecycleRef, { updatedAt: serverTimestamp() })
+    ]), 'Set logging plus the actual partial parent touch succeeds for a marked workout');
+    let markedLifecycle = await getDoc(markedLifecycleRef);
+    assert(markedLifecycle.data()?.isTestWorkout === true, 'Set logging must preserve explicit true marker.');
+    await assertSucceeds(updateDoc(markedLifecycleRef, {
+      workoutStatus: 'Completed',
+      completedAt: serverTimestamp(),
+      sessionRPE: 7,
+      howFeltPainIssues: '',
+      workoutNotes: '',
+      updatedAt: serverTimestamp()
+    }), 'Explicitly marked test workout can complete');
+    markedLifecycle = await getDoc(markedLifecycleRef);
+    assert(markedLifecycle.data()?.isTestWorkout === true, 'Completion must preserve explicit true marker.');
+
+    await seedWorkoutWithSets('marked_cancel', 'Planned', 1, true);
+    await assertSucceeds(cancelWorkoutBatch('marked_cancel'), 'Explicitly marked test workout can cancel');
+    const markedCancelled = await getDoc(doc(db, 'users', userId, 'workouts', 'marked_cancel'));
+    assert(markedCancelled.data()?.isTestWorkout === true, 'Cancellation must preserve explicit true marker.');
+
+    const unmarkedLifecycleRef = await seedWorkoutWithSets('unmarked_lifecycle', 'Planned', 1);
+    await assertSucceeds(updateDoc(unmarkedLifecycleRef, {
+      workoutStatus: 'In Progress',
+      startedAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    }), 'Unmarked workout can start without acquiring a marker');
+    const unmarkedLifecycle = await getDoc(unmarkedLifecycleRef);
+    assert(!('isTestWorkout' in (unmarkedLifecycle.data() ?? {})), 'Ordinary unmarked workout must remain unmarked.');
+
+    const falseMarkerRef = await seedWorkoutWithSets('false_marker_lifecycle', 'Planned', 1, false);
+    await assertSucceeds(updateDoc(falseMarkerRef, {
+      workoutStatus: 'In Progress',
+      startedAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    }), 'Explicit false marker survives an ordinary lifecycle update');
+    const falseMarkerWorkout = await getDoc(falseMarkerRef);
+    assert(falseMarkerWorkout.data()?.isTestWorkout === false, 'Explicit false marker must remain false.');
+
+    const markedBeforeMutation = markedCancelled.data()!;
+    await assertFails(updateDoc(doc(db, 'users', userId, 'workouts', 'marked_cancel'), {
+      isTestWorkout: false,
+      updatedAt: serverTimestamp()
+    }), 'Lifecycle update cannot toggle a true test marker to false');
+    const { isTestWorkout: _removedMarker, ...replacementWithoutMarker } = markedBeforeMutation;
+    await assertFails(setDoc(doc(db, 'users', userId, 'workouts', 'marked_cancel'), {
+      ...replacementWithoutMarker,
+      updatedAt: serverTimestamp()
+    }), 'Replacement-style parent write cannot remove a true test marker');
 
     await seedWorkoutWithSets('block_label_rules', 'Planned', 1);
     await assertSucceeds(setDoc(doc(db, 'users', userId, 'workouts', 'block_label_rules', 'exercises', 'label_31'), exercisePayload('label_31', 'A'.repeat(31))), 'Firestore accepts 31-character blockLabel');

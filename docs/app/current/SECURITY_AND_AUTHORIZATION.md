@@ -24,18 +24,22 @@ The repository must not reproduce unnecessary personal identifiers in documentat
 | Exercises | Authorized get/list/create/update; deletion forbidden; shape/canonical fields validated |
 | Exercise alternatives | Authorized get/list/create/update; deletion forbidden |
 | Readiness | Authorized get/list/create/update; deletion forbidden; date, scale, location, and timestamp fields validated |
-| Workouts | Authorized get/list/create/update; deletion limited to safe Planned-workout cases |
-| Workout exercises/sets | Authorized nested access with parent/path validation and strict record shapes |
+| Workouts | Authorized get/list/create/update; deletion requires explicit `isTestWorkout == true` |
+| Workout exercises/sets | Authorized nested access with parent/path validation and strict record shapes; deletion requires an existing explicitly marked test parent |
 | Training locations | Authorized get/list/create/update; deletion forbidden; supported schema versions and canonical equipment IDs enforced structurally |
 | Training settings | Only the `training` document is directly accessible; list/delete forbidden |
 | Program state | Authorized get/list/create/update; deletion forbidden |
-| Import receipts | Authorized get/create/list; update forbidden; deletion limited by rule conditions |
+| Import receipts | Authorized get/create/list; update forbidden; deletion requires an existing explicitly marked test parent |
 
 Firestore rules validate stored shapes and transitions. They do not query the canonical exercise collection to cross-check an exact `exerciseId`/`exerciseName` pair.
 
 ## Workout transitions
 
 Rules and application logic distinguish Planned, In Progress, Completed, and Cancelled. Client updates must preserve immutable identity/creation fields and follow allowed lifecycle shapes. Starting a Planned workout records the transition to In Progress. Completion/cancellation close a session through the implemented UI/service flows. GPT write routes are narrower: create produces Planned, and revision requires the workout to remain Planned.
+
+The optional `isTestWorkout` field must be boolean when present and cannot be added, removed, or changed by ordinary lifecycle updates. Only strict true authorizes cleanup; source, name, date, status, and a missing/false marker never do. The cleanup implementation keeps the marked parent present while deleting owned children and receipts, chunks large operations below Firestore limits, then deletes and verifies the parent.
+
+Frontend workout execution uses partial parent updates for lifecycle transitions and set-log timestamp touches. It does not reconstruct or replace the workout root, so a true, false, or absent test marker and other immutable root metadata remain unchanged.
 
 No documentation statement overrides the deployed rules or backend transaction checks.
 
@@ -68,6 +72,7 @@ Admin SDK access bypasses Firestore client rules, so route/service code is the a
 | Invalid readiness enum/range/date | Denied |
 | Invalid workout status or transition | Denied |
 | Unsafe workout/exercise/set deletion | Denied |
+| Null/non-boolean test marker or deletion based only on Imported/Custom GPT source | Denied |
 | Missing/malformed/invalid API bearer token | `401 UNAUTHENTICATED` |
 | Caller-supplied UID attempt | Ignored/not supported; configured UID remains authoritative |
 | Unknown Action field or malformed envelope | `400 VALIDATION_ERROR` or `INVALID_REQUEST` |

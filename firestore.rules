@@ -60,15 +60,11 @@ service cloud.firestore {
              incomingData.updatedAt == request.time;
     }
 
-    // Helper to check if a parent workout exists, is not manual, and not a seeded workout
+    // Nested records are deletable only while their explicitly marked test parent exists.
     function isParentWorkoutDeletable(userId, workoutId) {
       let workoutPath = /databases/$(database)/documents/users/$(userId)/workouts/$(workoutId);
       return exists(workoutPath) &&
-             (
-               get(workoutPath).data.source == 'Imported' ||
-               get(workoutPath).data.source == 'Custom GPT'
-             ) &&
-             !isSeededWorkoutId(workoutId);
+             get(workoutPath).data.isTestWorkout == true;
     }
 
     // --- SCHEMAS VALIDATION FUNCTIONS ---
@@ -198,6 +194,12 @@ service cloud.firestore {
              (data.planVersion is int && data.planVersion >= 1);
     }
 
+    function preservesTestWorkoutMarker(existingData, incomingData) {
+      return (!('isTestWorkout' in existingData) && !('isTestWorkout' in incomingData)) ||
+             (('isTestWorkout' in existingData) && ('isTestWorkout' in incomingData) &&
+              incomingData.isTestWorkout == existingData.isTestWorkout);
+    }
+
     function isWorkoutCancellationUpdate() {
       return (existing().workoutStatus == 'Planned' || existing().workoutStatus == 'In Progress') &&
              incoming().workoutStatus == 'Cancelled' &&
@@ -214,7 +216,7 @@ service cloud.firestore {
 
     function isValidWorkout(data) {
       return data.keys().hasAll(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'source', 'schemaVersion', 'createdAt', 'updatedAt']) &&
-             data.keys().hasOnly(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'startedAt', 'completedAt', 'readinessId', 'trainingLocationId', 'trainingLocationNameSnapshot', 'equipmentIdsSnapshot', 'loadCapabilitiesSnapshot', 'sessionRPE', 'howFeltPainIssues', 'workoutNotes', 'coachSummary', 'warmupPlan', 'cooldownPlan', 'source', 'schemaVersion', 'planVersion', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'startedAt', 'completedAt', 'readinessId', 'trainingLocationId', 'trainingLocationNameSnapshot', 'equipmentIdsSnapshot', 'loadCapabilitiesSnapshot', 'sessionRPE', 'howFeltPainIssues', 'workoutNotes', 'coachSummary', 'warmupPlan', 'cooldownPlan', 'source', 'schemaVersion', 'planVersion', 'isTestWorkout', 'createdAt', 'updatedAt']) &&
              data.workoutId is string && data.workoutId.size() <= 128 &&
              data.workoutName is string && data.workoutName.size() <= 256 &&
              data.workoutDate is string && data.workoutDate.size() == 10 &&
@@ -222,6 +224,7 @@ service cloud.firestore {
              data.workoutStatus is string && (data.workoutStatus == 'Planned' || data.workoutStatus == 'In Progress' || data.workoutStatus == 'Completed' || data.workoutStatus == 'Cancelled') &&
              data.source is string && (data.source == 'Custom GPT' || data.source == 'Manual' || data.source == 'Imported' || data.source == 'Other') &&
              data.schemaVersion is string && data.schemaVersion.size() <= 32 &&
+             (!('isTestWorkout' in data) || data.isTestWorkout is bool) &&
              isValidPlanVersion(data) &&
              data.createdAt is timestamp &&
              data.updatedAt is timestamp &&
@@ -486,6 +489,7 @@ service cloud.firestore {
                            isValidWorkout(incoming()) &&
                            incoming().workoutId == existing().workoutId &&
                            incoming().createdAt == existing().createdAt &&
+                           preservesTestWorkoutMarker(existing(), incoming()) &&
                            incoming().updatedAt == request.time &&
                            (
                             existing().workoutStatus == 'Planned' ||
@@ -497,11 +501,7 @@ service cloud.firestore {
                        );
       allow delete: if isAuthorizedUser(userId) &&
                        isValidId(workoutId) &&
-                       (
-                         existing().source == 'Imported' ||
-                         existing().source == 'Custom GPT'
-                       ) &&
-                       !isSeededWorkoutId(workoutId);
+                       existing().isTestWorkout == true;
     }
 
     // 6. Workout Exercises
