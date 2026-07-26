@@ -39,6 +39,8 @@ Rules and application logic distinguish Planned, In Progress, Completed, and Can
 
 The optional `isTestWorkout` field must be boolean when present and cannot be added, removed, or changed by ordinary lifecycle updates. Only strict true authorizes cleanup; source, name, date, status, and a missing/false marker never do. The cleanup implementation keeps the marked parent present while deleting owned children and receipts, chunks large operations below Firestore limits, then deletes and verifies the parent.
 
+Frontend workout execution uses partial parent updates for lifecycle transitions and set-log timestamp touches. It does not reconstruct or replace the workout root, so a true, false, or absent test marker and other immutable root metadata remain unchanged.
+
 No documentation statement overrides the deployed rules or backend transaction checks.
 
 ## Coaching API boundary
