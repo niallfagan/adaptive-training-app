@@ -18,6 +18,7 @@ The work began from task branch `work` at recorded GitHub `main` SHA `428ce08fdf
 - Added direct unsafe-configuration tests and browser monitoring for console errors, page errors, failed requests, and non-local requests.
 - Added focused rendered interaction covering authentication, Today state, workout start, History navigation, return navigation, and persisted state.
 - Added current operating documentation and ignored transient browser/session artifacts.
+- Corrected the clean Node 22 TypeScript environment typing surfaced by PR validation and reduced the lockfile delta to the Playwright dependency only; Firebase CLI remains reproducibly pinned in the command without entering the application graph.
 
 Out of scope remained GitHub Actions browser execution, staging or preview environments, production smoke tests, Firefox/WebKit, broad regression, accessibility/performance auditing, production access, deployment, merge, cloud infrastructure, catalog changes, and locked Strength AI GPT changes.
 

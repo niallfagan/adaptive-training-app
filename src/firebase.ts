@@ -17,7 +17,7 @@ import {
   LOCAL_FUNCTIONS_PORT,
 } from './localFirebaseSafety';
 
-const viteEnvironment = import.meta.env ?? {};
+const viteEnvironment = (import.meta.env ?? {}) as ImportMetaEnv;
 export const isLocalFirebaseMode = viteEnvironment.VITE_LOCAL_FIREBASE_MODE === 'true';
 const activeFirebaseConfig = isLocalFirebaseMode
   ? {...firebaseConfig, projectId: LOCAL_FIREBASE_PROJECT_ID, authDomain: `${LOCAL_FIREBASE_PROJECT_ID}.firebaseapp.com`}

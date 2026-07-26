@@ -18,7 +18,7 @@ npm run test:browser:install
 npx playwright install-deps chromium # only when browser libraries are missing
 ```
 
-The browser-install script uses Playwright's Microsoft download service because some controlled environments block its legacy CDN hostname. Browser binaries are host-local cache content and are not committed.
+The browser-install script uses Playwright's Microsoft download service because some controlled environments block its legacy CDN hostname. Browser binaries are host-local cache content and are not committed. The emulator command resolves the explicitly pinned Firebase CLI 14.22.0 through `npx`; it is not added to the application dependency graph.
 
 Java is required by the Firestore emulator. Functions declare Node.js 22; use a Node 22 host where available. Firebase CLI reports the actual local Functions runtime when it starts, so a mismatch is visible rather than hidden.
 

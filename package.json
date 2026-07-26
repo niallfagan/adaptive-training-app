@@ -13,7 +13,7 @@
     "test:local:isolation": "tsx scripts/local/test-isolation.ts",
     "test:browser:inside": "tsx scripts/local/seed-emulators.ts && playwright test",
     "pretest:browser": "npm --prefix functions run build",
-    "test:browser": "LOCAL_FIREBASE_MODE=true FIREBASE_FUNCTIONS_EMULATOR_HOST=127.0.0.1:5001 firebase emulators:exec --project demo-strength-ai-local --only auth,firestore,functions \"npm run test:browser:inside\"",
+    "test:browser": "LOCAL_FIREBASE_MODE=true FIREBASE_FUNCTIONS_EMULATOR_HOST=127.0.0.1:5001 npx --yes firebase-tools@14.22.0 emulators:exec --project demo-strength-ai-local --only auth,firestore,functions \"npm run test:browser:inside\"",
     "test:browser:install": "PLAYWRIGHT_DOWNLOAD_HOST=https://playwright.download.prss.microsoft.com/dbazure/download/playwright playwright install chromium"
   },
   "dependencies": {
@@ -42,7 +42,6 @@
     "@types/react-dom": "^19.2.3",
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
-    "firebase-tools": "^14.22.0",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",

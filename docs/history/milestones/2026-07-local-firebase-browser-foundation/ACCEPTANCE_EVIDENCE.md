@@ -42,8 +42,10 @@ No production record, credential, cookie, token, storage state, or genuine accou
 - `npm run lint` — pass after adding Vite environment typing.
 - `npm run build` — pass.
 - `npm --prefix functions run build` — pass and incorporated into browser preflight.
-- Firebase CLI warned that the host Node 20 differs from the Functions-declared Node 22. The function loaded and initialized for this browser foundation; production remains Node 22 and unchanged.
+- An earlier local run warned that the then-active Node 20 host differed from the Functions-declared Node 22. Final correction validation ran the exact clean workflow and complete browser command with Node 22; Firebase confirmed `Using node@22 from host`, and the function loaded and initialized. Production remains unchanged.
 - Firebase tooling emitted a blocked metadata lookup warning in this credential-free environment. The local guard rejects credential variables, all fixture/browser service traffic is loopback-only, and the run remained on the explicit demo project.
 - The first current Playwright package resolved from npm, but its Chromium artifact selected a blocked CDN. The repository uses Playwright 1.55.0 and its supported Microsoft download mirror, which downloaded and executed successfully.
+- PR validation initially exposed that Node 22/its clean dependency graph inferred the `import.meta.env ?? {}` fallback as a union containing `{}`, while the earlier local dependency graph accepted the accesses. The environment value now has an explicit `ImportMetaEnv` type, and the exact Node 22 workflow sequence passes without weakening TypeScript validation.
+- The originally generated lockfile had broad unrelated dependency re-resolution from adding Firebase CLI as a root dependency. Firebase CLI is now version-pinned in the command through `npx`; the lockfile retains only 64 Playwright-related added lines and preserves every pre-existing resolution.
 
 No acceptance criterion remains unproven within the approved local Phase 1 boundary.
