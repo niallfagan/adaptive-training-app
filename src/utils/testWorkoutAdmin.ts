@@ -32,6 +32,17 @@ export interface TestWorkoutDeletionResult {
   error?: string;
 }
 
+export interface TestWorkoutDeletionAdapter {
+  workoutId: string;
+  isMarkedParent(): Promise<boolean>;
+  collectOwnedRecordIds(): Promise<string[]>;
+  deleteOwnedRecordBatch(recordIds: string[]): Promise<void>;
+  findExistingOwnedRecordIds(recordIds: string[]): Promise<string[]>;
+  deleteParent(): Promise<void>;
+  parentExists(): Promise<boolean>;
+  findReceiptIds(): Promise<string[]>;
+}
+
 export function isExplicitTestWorkout(data: Record<string, unknown>): boolean {
   return data.isTestWorkout === true;
 }
@@ -72,56 +83,118 @@ export async function listTestWorkouts(userId: string): Promise<TestWorkoutSumma
   return summaries.sort((a, b) => b.workoutDate.localeCompare(a.workoutDate) || a.workoutName.localeCompare(b.workoutName));
 }
 
-async function collectOwnedReferences(userId: string, workoutId: string): Promise<DocumentReference[]> {
-  const owned: DocumentReference[] = [];
-  const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises'));
-  for (const exercise of exercises.docs) {
-    const sets = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises', exercise.id, 'sets'));
-    owned.push(...sets.docs.map(item => item.ref), exercise.ref);
-  }
-  const receipts = await getDocs(query(collection(db, 'users', userId, 'workoutImports'), where('workoutId', '==', workoutId)));
-  owned.push(...receipts.docs.map(item => item.ref));
-  return owned;
+function createFirestoreDeletionAdapter(userId: string, workoutId: string): TestWorkoutDeletionAdapter {
+  const parentRef = doc(db, 'users', userId, 'workouts', workoutId);
+  const references = new Map<string, DocumentReference>();
+
+  const receiptQuery = () => query(collection(db, 'users', userId, 'workoutImports'), where('workoutId', '==', workoutId));
+
+  return {
+    workoutId,
+    async isMarkedParent() {
+      const parent = await getDoc(parentRef);
+      return parent.exists() && isExplicitTestWorkout(parent.data());
+    },
+    async collectOwnedRecordIds() {
+      references.clear();
+      const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises'));
+      for (const exercise of exercises.docs) {
+        const sets = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises', exercise.id, 'sets'));
+        for (const item of sets.docs) references.set(item.ref.path, item.ref);
+        references.set(exercise.ref.path, exercise.ref);
+      }
+      const receipts = await getDocs(receiptQuery());
+      for (const item of receipts.docs) references.set(item.ref.path, item.ref);
+      return [...references.keys()];
+    },
+    async deleteOwnedRecordBatch(recordIds) {
+      const batch = writeBatch(db);
+      for (const recordId of recordIds) {
+        const reference = references.get(recordId);
+        if (!reference) throw new Error(`Deletion manifest reference is missing: ${recordId}`);
+        batch.delete(reference);
+      }
+      await batch.commit();
+    },
+    async findExistingOwnedRecordIds(recordIds) {
+      const snapshots = await Promise.all(recordIds.map(recordId => {
+        const reference = references.get(recordId);
+        if (!reference) throw new Error(`Verification reference is missing: ${recordId}`);
+        return getDoc(reference);
+      }));
+      return recordIds.filter((_, index) => snapshots[index].exists());
+    },
+    async deleteParent() {
+      const batch = writeBatch(db);
+      batch.delete(parentRef);
+      await batch.commit();
+    },
+    async parentExists() {
+      return (await getDoc(parentRef)).exists();
+    },
+    async findReceiptIds() {
+      return (await getDocs(receiptQuery())).docs.map(item => item.id);
+    }
+  };
 }
 
-export async function deleteTestWorkout(userId: string, workoutId: string): Promise<TestWorkoutDeletionResult> {
-  const parentRef = doc(db, 'users', userId, 'workouts', workoutId);
+export async function executeTestWorkoutDeletion(adapter: TestWorkoutDeletionAdapter): Promise<TestWorkoutDeletionResult> {
+  let deletedDocuments = 0;
   try {
-    const parent = await getDoc(parentRef);
-    if (!parent.exists() || !isExplicitTestWorkout(parent.data())) {
+    if (!await adapter.isMarkedParent()) {
       throw new Error('Deletion refused: the workout is missing or is not explicitly marked as a test workout.');
     }
 
-    const owned = await collectOwnedReferences(userId, workoutId);
-    for (const chunk of chunkForFirestore(owned)) {
-      const batch = writeBatch(db);
-      chunk.forEach(reference => batch.delete(reference));
-      await batch.commit();
+    const ownedRecordIds = await adapter.collectOwnedRecordIds();
+    for (const chunk of chunkForFirestore(ownedRecordIds)) {
+      await adapter.deleteOwnedRecordBatch(chunk);
+      deletedDocuments += chunk.length;
     }
 
-    const remainingOwned = await Promise.all(owned.map(reference => getDoc(reference)));
-    if (remainingOwned.some(snapshot => snapshot.exists())) {
-      throw new Error('Verification failed: one or more owned records remain; the parent workout was not deleted. Retry cleanup.');
+    const remainingOwned = await adapter.findExistingOwnedRecordIds(ownedRecordIds);
+    if (remainingOwned.length > 0) {
+      throw new Error(`Verification failed: ${remainingOwned.length} owned record(s) remain; the parent workout was not deleted. Retry cleanup.`);
     }
 
-    const parentBatch = writeBatch(db);
-    parentBatch.delete(parentRef);
-    await parentBatch.commit();
-    const [remainingParent, remainingReceipts] = await Promise.all([
-      getDoc(parentRef),
-      getDocs(query(collection(db, 'users', userId, 'workoutImports'), where('workoutId', '==', workoutId)))
+    await adapter.deleteParent();
+    deletedDocuments += 1;
+    const [parentStillExists, remainingReceipts] = await Promise.all([
+      adapter.parentExists(),
+      adapter.findReceiptIds()
     ]);
-    if (remainingParent.exists() || !remainingReceipts.empty) {
-      throw new Error('Verification failed: the workout or an associated import receipt remains. Retry cleanup.');
+    if (parentStillExists || remainingReceipts.length > 0) {
+      throw new Error(`Verification failed: ${parentStillExists ? 'the workout remains' : 'the workout is gone'} and ${remainingReceipts.length} associated import receipt(s) remain. Retry cleanup.`);
     }
-    return { workoutId, success: true, deletedDocuments: owned.length + 1 };
+    return { workoutId: adapter.workoutId, success: true, deletedDocuments };
   } catch (error) {
-    return { workoutId, success: false, deletedDocuments: 0, error: error instanceof Error ? error.message : String(error) };
+    return {
+      workoutId: adapter.workoutId,
+      success: false,
+      deletedDocuments,
+      error: error instanceof Error ? error.message : String(error)
+    };
   }
 }
 
-export async function deleteAllTestWorkouts(userId: string, workoutIds: string[]): Promise<TestWorkoutDeletionResult[]> {
+export async function deleteTestWorkout(userId: string, workoutId: string): Promise<TestWorkoutDeletionResult> {
+  return executeTestWorkoutDeletion(createFirestoreDeletionAdapter(userId, workoutId));
+}
+
+export async function executeGlobalTestWorkoutDeletion(
+  workoutIds: string[],
+  deleteOne: (workoutId: string) => Promise<TestWorkoutDeletionResult>
+): Promise<TestWorkoutDeletionResult[]> {
   const results: TestWorkoutDeletionResult[] = [];
-  for (const workoutId of workoutIds) results.push(await deleteTestWorkout(userId, workoutId));
+  for (const workoutId of workoutIds) {
+    try {
+      results.push(await deleteOne(workoutId));
+    } catch (error) {
+      results.push({ workoutId, success: false, deletedDocuments: 0, error: error instanceof Error ? error.message : String(error) });
+    }
+  }
   return results;
+}
+
+export async function deleteAllTestWorkouts(userId: string, workoutIds: string[]): Promise<TestWorkoutDeletionResult[]> {
+  return executeGlobalTestWorkoutDeletion(workoutIds, workoutId => deleteTestWorkout(userId, workoutId));
 }

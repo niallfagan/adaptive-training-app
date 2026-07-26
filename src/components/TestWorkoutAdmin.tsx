@@ -15,33 +15,7 @@ import {
   listTestWorkouts,
   type TestWorkoutSummary
 } from '../utils/testWorkoutAdmin';
-
-function examplePayload(): string {
-  const today = new Date().toLocaleDateString('en-CA');
-  return JSON.stringify({
-    schemaVersion: '3.0',
-    importRequestId: `test_loader_${today.replaceAll('-', '')}_${Date.now()}`,
-    workoutName: 'TEST — EMOM Execution',
-    workoutDate: today,
-    workoutType: 'Strength',
-    coachSummary: 'Test the workout execution flow and remove this workout immediately afterward.',
-    warmupPlan: 'Complete a brief progressive warm-up.',
-    cooldownPlan: 'Finish with easy breathing and mobility.',
-    readinessId: null,
-    source: 'Imported',
-    blocks: [{
-      blockType: 'Straight', blockOrder: 1, blockLabel: 'A',
-      exercises: [{
-        exerciseId: 'EX0001', exerciseName: 'Back Squat', exerciseOrderInBlock: 1,
-        targetSets: 3, targetReps: '5', targetDurationSec: 0,
-        targetLoadValue: 45, targetLoadUnit: 'lb', targetLoadType: 'Total Load',
-        targetRPE: 6, recommendedRestSec: 90,
-        displayedTechniqueCue: 'Brace before each rep.',
-        sessionCoaching: 'Keep every repetition controlled.'
-      }]
-    }]
-  }, null, 2);
-}
+import { createTestWorkoutExamplePayload } from '../utils/testWorkoutExample';
 
 export default function TestWorkoutAdmin() {
   const [json, setJson] = useState('');
@@ -131,7 +105,7 @@ export default function TestWorkoutAdmin() {
       <label htmlFor="test-workout-json" className="block text-xs font-bold">Structured workout JSON</label>
       <textarea id="test-workout-json" data-testid="test-workout-json" value={json} onChange={event => { setJson(event.target.value); setMappedPayload(null); setValidatedText(null); }} rows={14} spellCheck={false} className="w-full rounded-xl border border-zinc-300 bg-zinc-50 p-3 font-mono text-xs dark:border-zinc-700 dark:bg-zinc-950" placeholder="Paste a supported structured workout JSON payload" />
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => { setJson(examplePayload()); setMappedPayload(null); setValidatedText(null); setLoaderStatus('Example loaded. Validate it before insertion.'); }} className="rounded-lg border px-3 py-2 text-xs font-bold">Load valid example</button>
+        <button type="button" onClick={() => { setJson(createTestWorkoutExamplePayload()); setMappedPayload(null); setValidatedText(null); setLoaderStatus('Example loaded. Validate it before insertion.'); }} className="rounded-lg border px-3 py-2 text-xs font-bold">Load valid example</button>
         <button type="button" data-testid="validate-test-workout" onClick={validate} disabled={!json.trim() || validating} className="rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{validating ? 'Validating…' : 'Validate test workout'}</button>
         <button type="button" data-testid="insert-test-workout" onClick={insert} disabled={!canInsert} className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-40">{inserting ? 'Inserting…' : 'Insert validated test workout'}</button>
       </div>
