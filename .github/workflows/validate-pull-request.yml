@@ -194,7 +194,7 @@ jobs:
             }
           }
           if (checkoutInvocations === 0) fail('expected at least one checkout invocation');
-          if (uploadInvocations !== 2) fail(`expected 2 reviewed upload-artifact invocations, found ${uploadInvocations}`);
+          if (uploadInvocations !== 3) fail(`expected 3 reviewed upload-artifact invocations, found ${uploadInvocations}`);
           const install = action.indexOf('npm install --global firebase-tools@14.22.0');
           const authenticate = action.indexOf('google-github-actions/auth@');
           const deploy = action.indexOf('run: firebase deploy --project');
@@ -224,6 +224,20 @@ jobs:
           const executableLines = validator.split('\n').filter(line => /^\s*-?\s*(?:uses|run):/.test(line));
           if (executableLines.some(line => line.includes('google-github-actions/' + 'auth@'))) fail('PR validation must not authenticate to Google');
           if (executableLines.some(line => /firebase\s+deploy/.test(line))) fail('PR validation must not deploy Firebase');
+
+          const browserEvidence = fs.readFileSync('.github/workflows/browser-evidence.yml', 'utf8');
+          if (!/permissions:\s*\n\s+contents: read/m.test(browserEvidence)) fail('browser evidence must use contents: read permission');
+          const browserHeader = browserEvidence.slice(0, browserEvidence.indexOf('\njobs:'));
+          if (browserHeader.includes('id-token:')) fail('browser evidence must not request OIDC permission');
+          if (!browserHeader.includes('pull_request:') || !browserHeader.includes('paths:')) fail('browser evidence must be automatic and path-scoped');
+          if (!browserHeader.includes('.github/workflows/browser-evidence.yml')) fail('browser evidence workflow changes must trigger self-validation');
+          if (!/node-version:\s*22/.test(browserEvidence)) fail('browser evidence must use Node 22');
+          if (!/retention-days:\s*3/.test(browserEvidence)) fail('browser evidence must use three-day retention');
+          if (!/if:\s*always\(\)[\s\S]*actions\/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a/.test(browserEvidence)) fail('browser evidence must always upload with the reviewed action');
+          const browserExecutableLines = browserEvidence.split('\n').filter(line => /^\s*-?\s*(?:uses|run):/.test(line));
+          if (browserExecutableLines.some(line => line.includes('google-github-actions/' + 'auth@'))) fail('browser evidence must not authenticate to Google');
+          if (browserExecutableLines.some(line => /firebase\s+deploy/.test(line))) fail('browser evidence must not deploy Firebase');
+          if (/pull_request_target:|workflow_dispatch:/.test(browserHeader)) fail('browser evidence must not use privileged or manual triggers');
 
           if (process.exitCode) process.exit(process.exitCode);
           console.log('Deployment safety invariants passed.');

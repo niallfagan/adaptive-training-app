@@ -31,6 +31,8 @@ npm run test:browser
 
 `test:browser` builds Functions, starts the Auth, Firestore, and Functions emulators against the dedicated `demo-strength-ai-local` project, resets and seeds synthetic data, starts Vite, runs Chromium, and tears the stack down. It must never be pointed at production. See [local browser testing](docs/app/current/LOCAL_BROWSER_TESTING.md) for safeguards, evidence, reset behavior, and troubleshooting.
 
+Pull requests that change an integrated browser-runtime dependency automatically run the same foundation on Node 22 and publish a private, three-day GitHub Actions evidence artifact. Documentation-only and other ineligible changes do not run it. The artifact is a temporary review handoff, not repository content or production evidence; the technical authority documents its exact trigger and handling boundary.
+
 ## Production deployment
 
 Production deploys are separate from merge and run only through the manual GitHub Actions workflows documented in [deployment operations](docs/app/current/DEPLOYMENT_AND_OPERATIONS.md). They use an approved current-main SHA and short-lived Workload Identity Federation credentials; Codex tasks, pushes, pull requests, merges, and schedules do not deploy.

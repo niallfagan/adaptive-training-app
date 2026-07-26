@@ -1,0 +1,129 @@
+name: Browser evidence
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/browser-evidence.yml
+      - .github/workflows/validate-pull-request.yml
+      - package.json
+      - package-lock.json
+      - functions/package.json
+      - functions/package-lock.json
+      - functions/tsconfig.json
+      - functions/src/**
+      - src/**
+      - shared/**
+      - catalog/generated/v1.2/exerciseCatalog.json
+      - public/**
+      - index.html
+      - vite.config.ts
+      - tsconfig.json
+      - firebase.json
+      - .firebaserc
+      - firestore.rules
+      - firestore.indexes.json
+      - playwright.config.ts
+      - tests/browser/**
+      - scripts/local/**
+
+permissions:
+  contents: read
+
+jobs:
+  browser-evidence:
+    name: Production-isolated browser acceptance
+    runs-on: ubuntu-latest
+    env:
+      BROWSER_EVIDENCE_ARTIFACT: browser-evidence-pr-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install application and Functions dependencies
+        run: |
+          set -euo pipefail
+          npm ci
+          npm --prefix functions ci
+
+      - name: Install Chromium and system dependencies
+        run: |
+          set -euo pipefail
+          npm run test:browser:install
+          npx playwright install-deps chromium
+
+      - name: Run direct production-isolation checks
+        id: isolation
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/browser-evidence
+          npm run test:local:isolation 2>&1 | tee artifacts/browser-evidence/isolation.log
+
+      - name: Run complete browser workflow
+        id: browser
+        if: steps.isolation.outcome == 'success'
+        continue-on-error: true
+        run: npm run test:browser:evidence
+
+      - name: Write evidence manifest
+        if: always()
+        env:
+          ISOLATION_OUTCOME: ${{ steps.isolation.outcome }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mkdir -p artifacts/browser-evidence
+          npm run test:browser:manifest
+
+      - name: Add evidence identity to job summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Browser evidence"
+            echo "- Artifact: \`$BROWSER_EVIDENCE_ARTIFACT\`"
+            echo "- Tested PR head: \`${{ github.event.pull_request.head.sha }}\`"
+            echo "- Run: [${{ github.run_id }} attempt ${{ github.run_attempt }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+            echo "- Retention: 3 days"
+            echo "- Contents: final rendered screenshot and HTML report on success; failure screenshots, traces, video, and diagnostic logs when available; machine-readable manifest."
+            echo "- Boundary: private synthetic local-emulator evidence only; this is not production or deployment evidence."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload private temporary browser evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: ${{ env.BROWSER_EVIDENCE_ARTIFACT }}
+          path: |
+            artifacts/browser/
+            artifacts/browser-evidence/
+            playwright-report/
+            test-results/
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Enforce acceptance result
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test '${{ steps.isolation.outcome }}' = success
+          test '${{ steps.browser.outcome }}' = success
+          node - <<'NODE'
+          const summary = require('./artifacts/browser-evidence/run-summary.json');
+          if (summary.browserTestOutcome !== 'passed') throw new Error('Browser workflow did not pass.');
+          if (!summary.requiredEmulatorsInitialized) throw new Error('Required emulator initialization was not confirmed.');
+          if (!summary.teardownCompleted) throw new Error('Clean teardown was not confirmed.');
+          const monitoring = require('./artifacts/browser-evidence/browser-monitoring.json');
+          if (monitoring.outcome !== 'passed') throw new Error('Browser monitoring did not pass.');
+          NODE
