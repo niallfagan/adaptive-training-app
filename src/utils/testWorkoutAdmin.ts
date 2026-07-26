@@ -11,7 +11,6 @@ import {
 
 import { db } from '../firebase';
 
-export const DELETE_ALL_TEST_WORKOUTS_PHRASE = 'DELETE ALL TEST WORKOUTS';
 const DELETE_CHUNK_SIZE = 450;
 
 export interface TestWorkoutSummary {

@@ -9,7 +9,6 @@ import {
   type ValidationError
 } from '../utils/workoutImporter';
 import {
-  DELETE_ALL_TEST_WORKOUTS_PHRASE,
   deleteAllTestWorkouts,
   deleteTestWorkout,
   listTestWorkouts,
@@ -28,9 +27,7 @@ export default function TestWorkoutAdmin() {
   const [workouts, setWorkouts] = useState<TestWorkoutSummary[]>([]);
   const [loading, setLoading] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
-  const [deletePhrase, setDeletePhrase] = useState('');
   const [bulkPreview, setBulkPreview] = useState(false);
-  const [bulkPhrase, setBulkPhrase] = useState('');
   const [deleteStatus, setDeleteStatus] = useState<string | null>(null);
 
   const canInsert = mappedPayload !== null && validatedText === json && !inserting;
@@ -80,22 +77,23 @@ export default function TestWorkoutAdmin() {
   };
 
   const removeOne = async (workout: TestWorkoutSummary) => {
-    if (!auth.currentUser || deletePhrase !== 'DELETE') return;
+    if (!auth.currentUser || deleteTarget !== workout.workoutId || loading) return;
+    setLoading(true);
     setDeleteStatus(`Deleting ${workout.workoutId}…`);
     const result = await deleteTestWorkout(auth.currentUser.uid, workout.workoutId);
     setDeleteStatus(result.success ? `Deleted test workout ${workout.workoutId} and ${result.deletedDocuments - 1} owned records; verification passed.` : `Cleanup incomplete for ${workout.workoutId}: ${result.error}`);
-    setDeleteTarget(null); setDeletePhrase(''); await refresh();
+    setDeleteTarget(null); await refresh(); setLoading(false);
   };
 
   const removeAll = async () => {
-    if (!auth.currentUser || bulkPhrase !== DELETE_ALL_TEST_WORKOUTS_PHRASE) return;
+    if (!auth.currentUser || !bulkPreview || loading || workouts.length === 0) return;
     setLoading(true); setDeleteStatus(`Deleting ${workouts.length} test workouts…`);
     const results = await deleteAllTestWorkouts(auth.currentUser.uid, workouts.map(item => item.workoutId));
     const failures = results.filter(item => !item.success);
     setDeleteStatus(failures.length === 0
       ? `Deleted all ${results.length} test workouts and verified that their records are gone.`
       : `Cleanup incomplete: ${failures.length} of ${results.length} workouts failed verification or deletion. ${failures.map(item => `${item.workoutId}: ${item.error}`).join(' | ')}`);
-    setBulkPhrase(''); setBulkPreview(false); await refresh(); setLoading(false);
+    setBulkPreview(false); await refresh(); setLoading(false);
   };
 
   return <div className="space-y-8">
@@ -120,8 +118,16 @@ export default function TestWorkoutAdmin() {
       {deleteStatus && <div role="status" className={`rounded-xl border p-3 text-xs ${hasFailures ? 'border-red-400 bg-red-50 text-red-900' : 'border-blue-300 bg-blue-50 text-blue-900'}`}>{deleteStatus}</div>}
       <p className="text-xs font-bold">Explicitly marked test workouts ({workouts.length})</p>
       {workouts.length === 0 && !loading && <p className="rounded-xl border border-dashed p-4 text-center text-xs text-zinc-500">No explicitly marked test workouts found.</p>}
-      <div className="space-y-2">{workouts.map(workout => <article key={workout.workoutId} className="rounded-xl border p-3 text-xs"><div className="flex flex-wrap justify-between gap-2"><div><strong>{workout.workoutName}</strong><div className="mt-1 text-zinc-500">{workout.workoutDate} · {workout.workoutStatus} · {workout.source}</div><div className="font-mono text-[10px]">{workout.workoutId} · {workout.exerciseCount} exercises · {workout.setCount} sets · {workout.receiptCount} receipts</div></div><button type="button" onClick={() => { setDeleteTarget(workout.workoutId); setDeletePhrase(''); }} className="rounded-lg border border-red-300 px-3 py-1 font-bold text-red-700">Delete this test workout</button></div>{deleteTarget === workout.workoutId && <div className="mt-3 flex flex-wrap gap-2 border-t pt-3"><input aria-label={`Confirmation for ${workout.workoutName}`} value={deletePhrase} onChange={event => setDeletePhrase(event.target.value)} placeholder='Type "DELETE"' className="rounded-lg border px-2 py-1 font-mono" /><button type="button" onClick={() => removeOne(workout)} disabled={deletePhrase !== 'DELETE'} className="rounded-lg bg-red-700 px-3 py-1 font-bold text-white disabled:opacity-40">Permanently delete</button></div>}</article>)}</div>
-      {bulkPreview && <div data-testid="delete-all-test-workouts-preview" className="space-y-3 rounded-xl border-2 border-red-500 bg-red-50 p-4 text-xs text-red-950 dark:bg-red-950/30 dark:text-red-100"><div className="flex items-center gap-2 font-black"><AlertTriangle className="h-4 w-4" />Delete all test workouts — {workouts.length} total</div><ul className="max-h-52 space-y-1 overflow-auto">{workouts.map(item => <li key={item.workoutId}>{item.workoutName} — {item.workoutDate} — {item.workoutStatus}</li>)}</ul><label htmlFor="delete-all-test-workouts-confirmation" className="block font-bold">Type exactly {DELETE_ALL_TEST_WORKOUTS_PHRASE}</label><input id="delete-all-test-workouts-confirmation" value={bulkPhrase} onChange={event => setBulkPhrase(event.target.value)} className="w-full rounded-lg border px-2 py-2 font-mono text-zinc-950" /><div className="flex gap-2"><button type="button" onClick={removeAll} disabled={bulkPhrase !== DELETE_ALL_TEST_WORKOUTS_PHRASE || loading} className="rounded-lg bg-red-700 px-3 py-2 font-bold text-white disabled:opacity-40">Confirm global purge</button><button type="button" onClick={() => { setBulkPreview(false); setBulkPhrase(''); }} className="rounded-lg border px-3 py-2 font-bold">Cancel</button></div></div>}
+      <div className="space-y-2">{workouts.map(workout => <article key={workout.workoutId} className="rounded-xl border p-3 text-xs">
+        <div className="flex flex-wrap justify-between gap-2"><div><strong>{workout.workoutName}</strong><div className="mt-1 text-zinc-500">{workout.workoutDate} · {workout.workoutStatus} · {workout.source}</div><div className="font-mono text-[10px]">{workout.workoutId} · {workout.exerciseCount} exercises · {workout.setCount} sets · {workout.receiptCount} receipts</div></div><button type="button" data-testid={`preview-delete-test-workout-${workout.workoutId}`} onClick={() => setDeleteTarget(workout.workoutId)} disabled={loading} className="rounded-lg border border-red-300 px-3 py-1 font-bold text-red-700 disabled:opacity-40">Delete this test workout</button></div>
+        {deleteTarget === workout.workoutId && <div data-testid={`delete-test-workout-confirmation-${workout.workoutId}`} className="mt-3 space-y-3 border-t border-red-300 pt-3">
+          <div className="flex items-center gap-2 font-black text-red-800 dark:text-red-200"><AlertTriangle className="h-4 w-4" />Permanently delete this test workout?</div>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1"><dt className="font-bold">Workout</dt><dd>{workout.workoutName}</dd><dt className="font-bold">Date</dt><dd>{workout.workoutDate}</dd><dt className="font-bold">Status</dt><dd>{workout.workoutStatus}</dd><dt className="font-bold">Workout ID</dt><dd className="font-mono text-[10px]">{workout.workoutId}</dd><dt className="font-bold">Owned records</dt><dd>{workout.exerciseCount} exercises · {workout.setCount} sets · {workout.receiptCount} receipts</dd></dl>
+          <p className="font-bold text-red-800 dark:text-red-200">This deletion is permanent and cannot be undone.</p>
+          <div className="flex gap-2"><button type="button" data-testid={`cancel-delete-test-workout-${workout.workoutId}`} onClick={() => setDeleteTarget(null)} disabled={loading} className="rounded-lg border px-3 py-2 font-bold">Cancel</button><button type="button" data-testid={`confirm-delete-test-workout-${workout.workoutId}`} onClick={() => void removeOne(workout)} disabled={loading} className="rounded-lg bg-red-700 px-3 py-2 font-bold text-white disabled:opacity-40">Yes, permanently delete</button></div>
+        </div>}
+      </article>)}</div>
+      {bulkPreview && <div data-testid="delete-all-test-workouts-preview" className="space-y-3 rounded-xl border-2 border-red-500 bg-red-50 p-4 text-xs text-red-950 dark:bg-red-950/30 dark:text-red-100"><div className="flex items-center gap-2 font-black"><AlertTriangle className="h-4 w-4" />Delete all test workouts — {workouts.length} total</div><ul className="max-h-52 space-y-1 overflow-auto">{workouts.map(item => <li key={item.workoutId}>{item.workoutName} — {item.workoutDate} — {item.workoutStatus}</li>)}</ul><p className="font-bold">This deletion is permanent and cannot be undone.</p><div className="flex gap-2"><button type="button" data-testid="cancel-delete-all-test-workouts" onClick={() => setBulkPreview(false)} disabled={loading} className="rounded-lg border px-3 py-2 font-bold">Cancel</button><button type="button" data-testid="confirm-delete-all-test-workouts" onClick={() => void removeAll()} disabled={loading || workouts.length === 0} className="rounded-lg bg-red-700 px-3 py-2 font-bold text-white disabled:opacity-40">Yes, delete all test workouts</button></div></div>}
     </section>
   </div>;
 }

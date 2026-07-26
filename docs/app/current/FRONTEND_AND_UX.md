@@ -41,9 +41,9 @@ The UI must present actionable, non-secret errors for authentication failures, F
 
 ## Owner test-workout tools
 
-Developer & Admin Tools includes an owner-only structured JSON loader with example loading, explicit validation status, a separate insertion action, and a persistent result containing the created workout ID. It reuses the shared current-schema validator and atomic importer and assigns the test marker itself.
+Developer & Admin Tools includes an owner-only structured JSON loader with example loading, explicit validation status, a separate insertion action, and a persistent result containing the created workout ID. Its shared example uses the current canonical `EX0001` / `Barbell Back Squat` pair and is regression-tested against the authoritative validator. The loader reuses the shared current-schema validator and atomic importer and assigns the test marker itself.
 
-The cleanup view globally lists only explicitly marked test workouts. Individual deletion uses `DELETE`; global deletion previews count, name, date, and status and requires `DELETE ALL TEST WORKOUTS`. Cleanup deletes owned sets, exercises, import receipts, and parents in bounded batches, verifies results, and reports partial failures without claiming success. These stable labels and states support possible future browser operation, but no browser automation or production access is implemented.
+The cleanup view globally lists only explicitly marked test workouts. Individual deletion requires an intervening confirmation panel that identifies the workout and offers **Cancel** or **Yes, permanently delete**. Global deletion retains its preview of count, names, dates, and statuses, then offers **Cancel** or **Yes, delete all test workouts**. Cleanup deletes owned sets, exercises, import receipts, and parents in bounded batches, verifies results, and reports partial failures without claiming success. Stable labels and test IDs support future browser automation, but no browser automation or production access is implemented.
 
 Test workouts are intentionally **not** excluded from history, coaching context, recommendations, progression calculations, or other training reads. The owner must delete them promptly after testing.
 
