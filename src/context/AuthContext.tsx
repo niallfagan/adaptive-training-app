@@ -9,10 +9,11 @@ import {
   signInWithPopup, 
   signOut, 
   GoogleAuthProvider, 
+  signInWithEmailAndPassword,
   User 
 } from 'firebase/auth';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { auth, db, handleFirestoreError, OperationType } from '../firebase';
+import { auth, db, handleFirestoreError, isLocalFirebaseMode, OperationType } from '../firebase';
 
 export type AuthState = 
   | 'initializing' 
@@ -27,6 +28,7 @@ export interface AuthContextType {
   error: string | null;
   unauthorizedEmail: string | null;
   signInWithGoogle: () => Promise<void>;
+  signInLocally: () => Promise<void>;
   logOut: () => Promise<void>;
   clearError: () => void;
 }
@@ -159,6 +161,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const signInLocally = async () => {
+    if (!isLocalFirebaseMode) throw new Error('Synthetic sign-in is available only in guarded local Firebase mode.');
+    setError(null);
+    setAuthState('initializing');
+    try {
+      await signInWithEmailAndPassword(auth, AUTHORIZED_EMAIL, 'local-emulator-only');
+    } catch (err) {
+      console.error('Synthetic emulator sign-in failed:', err);
+      setError('Local emulator authentication failed. Reset the local test stack and retry.');
+      setAuthState('error');
+    }
+  };
+
   const logOut = async () => {
     try {
       setAuthState('initializing');
@@ -186,6 +201,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       error,
       unauthorizedEmail,
       signInWithGoogle,
+      signInLocally,
       logOut,
       clearError
     }}>

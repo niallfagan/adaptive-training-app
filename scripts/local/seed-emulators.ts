@@ -1,0 +1,97 @@
+import {deleteApp, initializeApp} from 'firebase-admin/app';
+import {getAuth} from 'firebase-admin/auth';
+import {getFirestore, Timestamp} from 'firebase-admin/firestore';
+import {assertSafeAdminEmulatorEnvironment} from './assert-emulator-environment';
+import {LOCAL_FIREBASE_PROJECT_ID, ValidatedLocalFirebaseEnvironment} from '../../src/localFirebaseSafety';
+
+const USER_ID = 'local-strength-ai-user';
+const EMAIL = 'njfagan@gmail.com';
+
+function localDate(): string {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+async function resetEmulators(routing: ValidatedLocalFirebaseEnvironment): Promise<void> {
+  const firestoreResponse = await fetch(`${routing.firestore.origin}/emulator/v1/projects/${LOCAL_FIREBASE_PROJECT_ID}/databases/(default)/documents`, {method: 'DELETE'});
+  if (!firestoreResponse.ok) throw new Error(`Firestore reset failed: ${firestoreResponse.status}`);
+  const authResponse = await fetch(`${routing.auth.origin}/emulator/v1/projects/${LOCAL_FIREBASE_PROJECT_ID}/accounts`, {method: 'DELETE'});
+  if (!authResponse.ok) throw new Error(`Auth reset failed: ${authResponse.status}`);
+}
+
+async function main(): Promise<void> {
+  const routing = assertSafeAdminEmulatorEnvironment();
+  process.env.FIREBASE_AUTH_EMULATOR_HOST = routing.auth.authority;
+  process.env.FIRESTORE_EMULATOR_HOST = routing.firestore.authority;
+  process.env.FIREBASE_FUNCTIONS_EMULATOR_HOST = routing.functions.authority;
+  await resetEmulators(routing);
+
+  const app = initializeApp({projectId: LOCAL_FIREBASE_PROJECT_ID}, 'local-fixture');
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  await auth.createUser({uid: USER_ID, email: EMAIL, emailVerified: true, password: 'local-emulator-only', displayName: 'Synthetic Local Athlete'});
+
+  const now = Timestamp.now();
+  const date = localDate();
+  const workoutId = `local_workout_${date}`;
+  const user = db.doc(`users/${USER_ID}`);
+  const batch = db.batch();
+  batch.set(user, {userId: USER_ID, email: EMAIL, displayName: 'Synthetic Local Athlete', schemaVersion: '3.0', createdAt: now, updatedAt: now});
+  batch.set(db.doc(`users/${USER_ID}/workouts/${workoutId}`), {
+    workoutId,
+    workoutName: 'Local Foundation Strength Session',
+    workoutDate: date,
+    workoutType: 'Strength',
+    workoutStatus: 'Planned',
+    source: 'Manual',
+    schemaVersion: '3.0',
+    planVersion: 1,
+    isTestWorkout: true,
+    coachSummary: 'Synthetic emulator-only session for browser inspection.',
+    createdAt: now,
+    updatedAt: now,
+  });
+  batch.set(db.doc(`users/${USER_ID}/workouts/${workoutId}/exercises/local_squat`), {
+    workoutExerciseId: 'local_squat',
+    exerciseId: 'EX0001',
+    exerciseNameSnapshot: 'Barbell Back Squat',
+    exerciseOrder: 0,
+    targetSets: 2,
+    targetReps: '5',
+    targetLoadValue: 40,
+    targetLoadUnit: 'kg',
+    targetLoadType: 'Total',
+    recommendedRestSec: 120,
+    targetRPE: 7,
+    blockLabel: 'A',
+    blockType: 'Straight Sets',
+    blockOrder: 0,
+    exerciseOrderInBlock: 0,
+  });
+  for (const setNumber of [1, 2]) {
+    batch.set(db.doc(`users/${USER_ID}/workouts/${workoutId}/exercises/local_squat/sets/set_${setNumber}`), {
+      setId: `set_${setNumber}`,
+      setNumber,
+      completionStatus: 'Planned',
+      actualReps: null,
+      actualLoadValue: null,
+      actualLoadUnit: 'kg',
+      actualRPE: null,
+      notes: '',
+      completedAt: null,
+      createdAt: now,
+      updatedAt: now,
+    });
+  }
+  await batch.commit();
+  await deleteApp(app);
+  console.log(`Reset complete; seeded synthetic user ${USER_ID} and workout ${workoutId}.`);
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+});

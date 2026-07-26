@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-07-26 — Production-isolated local Firebase and browser foundation
+
+- Added one repeatable command that builds Functions, launches Auth/Firestore/Functions emulators and Vite, resets and seeds deterministic synthetic state, runs a focused Playwright Chromium workflow, captures failure evidence, and tears the stack down.
+- Added fail-closed frontend and Admin/fixture safeguards that reject production-like, remote, credentialed, missing, or incomplete emulator configuration, plus direct negative tests and browser network monitoring.
+- Added an emulator-only synthetic sign-in affordance; production Google Authentication behavior and Firebase configuration remain unchanged.
+- Added current operating guidance and milestone evidence. No deployment is required or performed.
+
 ## 2026-07-26 — Close owner-only test-workout operations rollout
 
 - Deployed the owner-only current-schema JSON loader, strict-marker TEST badge and cleanup eligibility, lifecycle-safe marker preservation, and verified individual/global deletion from PR #25 to Firebase Hosting and Firestore rules. Initial production acceptance passed validation, insertion, Today visibility, TEST identification, the full start/log/refresh/complete/History lifecycle, individual deletion, a two-workout global deletion, and protection of genuine workouts.

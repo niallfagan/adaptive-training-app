@@ -27,7 +27,7 @@ async function runTests() {
   console.log("=== STARTING FIRESTORE SECURITY RULES UNIT TESTS ===");
 
   const testEnv = await initializeTestEnvironment({
-    projectId: "adaptive-training-app-48892",
+    projectId: "demo-strength-ai-rules",
     firestore: {
       rules: readFileSync('firestore.rules', 'utf8'),
       host: '127.0.0.1',

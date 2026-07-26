@@ -26,6 +26,7 @@ import {
 import type {
   ImportWorkoutPayload
 } from '../shared/workoutImportCore';
+import {LOCAL_FIRESTORE_PORT, parseLocalEmulatorAuthority} from '../src/localFirebaseSafety';
 
 function assert(
   condition: unknown,
@@ -34,6 +35,14 @@ function assert(
   if (!condition) {
     throw new Error(message);
   }
+}
+
+function isApiError(error: unknown): error is ApiError {
+  return error instanceof ApiError || (
+    error instanceof Error &&
+    typeof (error as Partial<ApiError>).code === 'string' &&
+    typeof (error as Partial<ApiError>).statusCode === 'number'
+  );
 }
 
 function makePayload(
@@ -106,16 +115,17 @@ async function run() {
     '=== FIRESTORE EMULATOR WORKOUT CREATE TRANSACTION TESTS ==='
   );
 
-  if (!process.env.FIRESTORE_EMULATOR_HOST) {
-    throw new Error(
-      'FIRESTORE_EMULATOR_HOST is missing. Run through firebase emulators:exec.'
-    );
-  }
+  const firestoreRouting = parseLocalEmulatorAuthority(
+    process.env.FIRESTORE_EMULATOR_HOST || '',
+    'Firestore emulator',
+    LOCAL_FIRESTORE_PORT
+  );
+  process.env.FIRESTORE_EMULATOR_HOST = firestoreRouting.authority;
 
   const projectId =
     process.env.GCLOUD_PROJECT ||
     process.env.GOOGLE_CLOUD_PROJECT ||
-    'adaptive-training-app-48892';
+    'demo-strength-ai-local';
 
   const appName = `workout-create-emulator-${randomUUID()}`;
   const app = initializeApp({ projectId }, appName);
@@ -277,7 +287,7 @@ async function run() {
   }
 
   assert(
-    conflict instanceof ApiError,
+    isApiError(conflict),
     'Changed payload should throw ApiError.'
   );
   assert(
@@ -347,7 +357,7 @@ async function run() {
     'Concurrent different requests for one date should reject exactly one request.'
   );
   assert(
-    rejected[0].reason instanceof ApiError &&
+    isApiError(rejected[0].reason) &&
       rejected[0].reason.code === 'DUPLICATE_RISK',
     'The losing concurrent request should receive DUPLICATE_RISK.'
   );

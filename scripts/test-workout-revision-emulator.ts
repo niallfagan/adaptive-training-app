@@ -30,6 +30,7 @@ import {
 import type {
   ImportWorkoutPayload
 } from '../shared/workoutImportCore';
+import {LOCAL_FIRESTORE_PORT, parseLocalEmulatorAuthority} from '../src/localFirebaseSafety';
 
 function assert(
   condition: unknown,
@@ -38,6 +39,14 @@ function assert(
   if (!condition) {
     throw new Error(message);
   }
+}
+
+function isApiError(error: unknown): error is ApiError {
+  return error instanceof ApiError || (
+    error instanceof Error &&
+    typeof (error as Partial<ApiError>).code === 'string' &&
+    typeof (error as Partial<ApiError>).statusCode === 'number'
+  );
 }
 
 function makeReplacementPayload(
@@ -221,16 +230,17 @@ async function run() {
     '=== FIRESTORE EMULATOR WORKOUT REVISION TRANSACTION TESTS ==='
   );
 
-  if (!process.env.FIRESTORE_EMULATOR_HOST) {
-    throw new Error(
-      'FIRESTORE_EMULATOR_HOST is missing. Run through firebase emulators:exec.'
-    );
-  }
+  const firestoreRouting = parseLocalEmulatorAuthority(
+    process.env.FIRESTORE_EMULATOR_HOST || '',
+    'Firestore emulator',
+    LOCAL_FIRESTORE_PORT
+  );
+  process.env.FIRESTORE_EMULATOR_HOST = firestoreRouting.authority;
 
   const projectId =
     process.env.GCLOUD_PROJECT ||
     process.env.GOOGLE_CLOUD_PROJECT ||
-    'adaptive-training-app-48892';
+    'demo-strength-ai-local';
 
   const app = initializeApp(
     { projectId },
@@ -406,7 +416,7 @@ async function run() {
   }
 
   assert(
-    changedPayloadConflict instanceof ApiError,
+    isApiError(changedPayloadConflict),
     'Changed revision payload should throw ApiError.'
   );
 
@@ -474,7 +484,7 @@ async function run() {
   );
 
   assert(
-    rejected[0].reason instanceof ApiError &&
+    isApiError(rejected[0].reason) &&
       rejected[0].reason.code ===
         'PLAN_VERSION_CONFLICT',
     'Losing concurrent revision should return PLAN_VERSION_CONFLICT.'

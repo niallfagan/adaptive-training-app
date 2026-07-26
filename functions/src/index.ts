@@ -17,12 +17,14 @@ import {
   validateWorkoutId,
   validateWorkoutRevisionEnvelope
 } from './workoutRevisionValidation';
+import { assertSafeFunctionsEmulatorEnvironment } from './localEmulatorSafety';
 
 // Define secrets to be securely managed by GCP Secret Manager in production
 const coachApiKey = defineSecret('COACH_API_KEY');
 const authorizedUserUid = defineSecret('AUTHORIZED_USER_UID');
 
 // Initialize Firebase Admin SDK
+assertSafeFunctionsEmulatorEnvironment(process.env);
 if (admin.apps.length === 0) {
   admin.initializeApp();
 }
