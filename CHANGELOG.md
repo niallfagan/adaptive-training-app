@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-07-26 — Add private GitHub browser-evidence handoff
+
+- Added an automatic, positive-path-scoped Node 22 pull-request workflow that runs direct production-isolation checks and the complete Firebase emulator/Playwright workflow for changes that can materially affect the integrated rendered result.
+- Added always-run private evidence upload with three-day retention, exact PR-head/run identity, success and failure diagnostics, structured browser monitoring and teardown results, and a machine-readable manifest.
+- Documented the no-owner-courier boundary, proportionate ChatGPT Project inspection, autonomous local iteration, and the rule that transient GitHub browser evidence is neither committed nor treated as deployment or production evidence.
+- This testing-infrastructure enhancement did not change product UI, application behavior, catalog data, Strength AI GPT behavior, Firebase production configuration, deployment state, production behavior, or live data.
+- Corrected ANSI-formatted Firebase log parsing so successful emulator initialization is recognized without weakening the required Auth, Firestore, Functions/coachingApi, and browser-script evidence; also aligned the manifest inventory with GitHub artifact uploads by excluding hidden files.
+
 ## 2026-07-26 — Clarify local browser-validation operating guidance
 
 - Defined proportionate browser-validation selection and acceptance evidence, including ordinary one-run versus repeatability-focused two-run expectations, direct rendered inspection, semantic repeatability, runtime mismatch disclosure, teardown, and transient-artifact handling.

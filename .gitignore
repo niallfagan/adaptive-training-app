@@ -12,6 +12,7 @@ coverage/
 playwright-report/
 test-results/
 artifacts/browser/
+artifacts/browser-evidence/
 *.webm
 
 # Generated from root shared/ before Functions build

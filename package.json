@@ -14,6 +14,9 @@
     "test:browser:inside": "tsx scripts/local/seed-emulators.ts && playwright test",
     "pretest:browser": "npm --prefix functions run build",
     "test:browser": "LOCAL_FIREBASE_MODE=true FIREBASE_FUNCTIONS_EMULATOR_HOST=127.0.0.1:5001 npx --yes firebase-tools@14.22.0 emulators:exec --project demo-strength-ai-local --only auth,firestore,functions \"npm run test:browser:inside\"",
+    "test:browser:evidence": "bash scripts/local/run-browser-evidence.sh",
+    "test:browser:manifest": "tsx scripts/local/write-browser-evidence-manifest.ts",
+    "test:browser:evidence-regression": "tsx scripts/local/test-browser-evidence.ts",
     "test:browser:install": "PLAYWRIGHT_DOWNLOAD_HOST=https://playwright.download.prss.microsoft.com/dbazure/download/playwright playwright install chromium"
   },
   "dependencies": {

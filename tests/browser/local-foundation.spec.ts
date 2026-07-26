@@ -1,10 +1,26 @@
-import {mkdir} from 'node:fs/promises';
+import {mkdir, writeFile} from 'node:fs/promises';
 import {expect, test} from '@playwright/test';
 
 const allowedHosts = new Set(['127.0.0.1', 'localhost']);
+let browserFailures: string[] = [];
+
+test.afterEach(async ({}, testInfo) => {
+  await mkdir('artifacts/browser-evidence', {recursive: true});
+  const categories = {
+    consoleErrors: browserFailures.filter((failure) => failure.startsWith('console:')).length,
+    pageErrors: browserFailures.filter((failure) => failure.startsWith('pageerror:')).length,
+    failedRequests: browserFailures.filter((failure) => failure.startsWith('requestfailed:')).length,
+    nonLoopbackTraffic: browserFailures.filter((failure) => failure.startsWith('non-local request')).length,
+  };
+  await writeFile('artifacts/browser-evidence/browser-monitoring.json', `${JSON.stringify({
+    outcome: testInfo.status === testInfo.expectedStatus && browserFailures.length === 0 ? 'passed' : 'failed',
+    categories,
+    failures: browserFailures,
+  }, null, 2)}\n`);
+});
 
 test('synthetic athlete can inspect and operate the seeded workout', async ({page}) => {
-  const browserFailures: string[] = [];
+  browserFailures = [];
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url());
     if ((url.protocol === 'http:' || url.protocol === 'https:') && !allowedHosts.has(url.hostname)) {
