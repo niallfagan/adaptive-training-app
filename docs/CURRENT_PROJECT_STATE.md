@@ -1,13 +1,13 @@
 # Strength AI current project state
 
 **Status: Current — Reference**  
-**Last updated: 2026-07-25**
+**Last updated: 2026-07-26**
 
 ## Purpose and authority
 
 Strength AI, also called the Adaptive Training System, is a private adaptive strength-training application and coaching system in `niallfagan/adaptive-training-app`. GitHub is the durable source of truth for implementation, current documentation, GPT source documents, catalog artifacts, milestone history, and tracked follow-up work. Read GitHub directly for current branches, pull requests, and commits; do not copy transient task state here.
 
-The currently verified Firebase Hosting production application baseline is main SHA `c81d3776886d0d610beae21aa219ece48a5404e2`, deployed to `https://adaptive-training-app-48892.web.app` for the initial-navigation enhancement. Firestore rules remain verified at workout-stabilization SHA `1fe614e164ed6b99055f4a28a4e053eaff31de24`, while Cloud Functions and Firestore indexes remain on their prior accepted deployments. Current executable behavior and deployment state must still be verified before consequential work.
+The currently verified Firebase Hosting production application baseline is main SHA `d5cdc377c8681d0cdbf4bf65412c3a4f9f318a6f`, deployed to `https://adaptive-training-app-48892.web.app` for the owner-only test-workout loader and cleanup correction. Firestore rules include the strict test-marker protections deployed for PR #25, while Cloud Functions and Firestore indexes remain on their prior accepted deployments. Current executable behavior and deployment state must still be verified before consequential work.
 
 ## Current system
 
@@ -23,7 +23,7 @@ The application is effectively single-user. The current athlete is the product o
 
 ## Current application assumptions
 
-Implemented repository capabilities include readiness capture; training locations/equipment; coaching-context and canonical-library reads; planned-workout create and full-replacement revise; workout start, completion, and cancellation; set logging and history; warm-up/cooldown display when present; and owner-only explicit test-workout loading, identification, and verified cleanup. The test-workout implementation requires a future separately authorized Hosting and Firestore-rules deployment before it changes production. Current UI and lifecycle behavior must be verified in source before an individual accepted design item is described as implemented.
+Implemented and production-accepted capabilities include readiness capture; training locations/equipment; coaching-context and canonical-library reads; planned-workout create and full-replacement revise; workout start, completion, and cancellation; set logging and history; warm-up/cooldown display when present; and owner-only explicit test-workout loading, identification, and verified cleanup. Current UI and lifecycle behavior must be verified in source before an individual accepted design item is described as implemented.
 
 Test workouts use optional boolean `isTestWorkout`; only strict true identifies one, and no existing-data migration is required. They intentionally remain visible to ordinary coaching/history/progression reads until promptly deleted by the owner.
 
@@ -47,9 +47,9 @@ For repository-dependent work read `README.md`, `AGENTS.md`, `docs/START_HERE.md
 
 ## Deployment automation baseline
 
-The manual-only, current-main-SHA-guarded GitHub Actions workflows for Hosting, Functions, Firestore rules, Firestore indexes, and the boundary-separated full release are operationally accepted. Hosting currently serves main SHA `c81d3776886d0d610beae21aa219ece48a5404e2` in project `adaptive-training-app-48892`; the Hosting-only deployment completed successfully in [run 30038379979](https://github.com/niallfagan/adaptive-training-app/actions/runs/30038379979). Product-owner production acceptance passed on 2026-07-23: an active Planned or In Progress workout opens Today; otherwise the app opens Readiness Check-In; the empty Today page no longer shows “Go to Settings”; and Settings remains available through normal navigation.
+The manual-only, current-main-SHA-guarded GitHub Actions workflows for Hosting, Functions, Firestore rules, Firestore indexes, and the boundary-separated full release are operationally accepted. Hosting currently serves main SHA `d5cdc377c8681d0cdbf4bf65412c3a4f9f318a6f` in project `adaptive-training-app-48892`. PR #25's Hosting and Firestore-rules deployment introduced the owner-only test-workout capability and strict marker protections; PR #26's correction was then deployed Hosting-only from that current main SHA. Cloud Functions and Firestore indexes remain on their prior accepted deployments.
 
-Firestore rules remain verified at workout-stabilization SHA `1fe614e164ed6b99055f4a28a4e053eaff31de24`, deployed through the `firestore:rules` boundary from 2026-07-16T19:38:08Z to 2026-07-16T19:39:21Z. Cloud Functions and Firestore indexes remain on their prior accepted deployments. The initial-navigation enhancement intentionally deployed Firebase Hosting only; it required no Functions source-behavior, Firestore rules, index, catalog, or production-data change.
+Owner production acceptance verified the loader, Today TEST badge, marker preservation across start/set logging/refresh/completion/History, individual and global verified deletion, and protection of genuine workouts. After PR #26 corrected the canonical example and confirmation UI, final acceptance loaded two different workouts without errors and deleted both through the new confirmation buttons. No known functional blocker remains, and no test workouts were intentionally left behind. Repository documentation remains a record rather than live-state telemetry.
 
 Owner-approved deployment remains a separate manual GitHub workflow dispatch. The deferred Codex dispatch feasibility investigation created no production capability, service, GitHub App, Auth0 configuration, cloud project, credential, or permission; any future revisit requires then-current capability review and fresh authorization.
 

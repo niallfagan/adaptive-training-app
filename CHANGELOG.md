@@ -1,10 +1,10 @@
 # Changelog
 
-## 2026-07-26 — Correct test-workout example and confirmation UX
+## 2026-07-26 — Close owner-only test-workout operations rollout
 
-- Corrected the loader's shared valid example to use the current canonical `EX0001` / `Barbell Back Squat` pair and protected that exact UI payload with authoritative-validator regression coverage.
-- Replaced typed deletion phrases with explicit two-step button confirmations for individual and global test-workout cleanup. The individual confirmation identifies the workout and owned-record counts; the global preview continues to show total count, names, dates, and statuses.
-- Marker-only eligibility, runtime marker rechecks, bounded child-first deletion, verification, retry behavior, and per-workout failure reporting are unchanged. Implementation is complete; Hosting deployment is pending separate authorization. No production data was changed.
+- Deployed the owner-only current-schema JSON loader, strict-marker TEST badge and cleanup eligibility, lifecycle-safe marker preservation, and verified individual/global deletion from PR #25 to Firebase Hosting and Firestore rules. Initial production acceptance passed validation, insertion, Today visibility, TEST identification, the full start/log/refresh/complete/History lifecycle, individual deletion, a two-workout global deletion, and protection of genuine workouts.
+- Initial acceptance also found that the built-in example used `EX0001` / `Back Squat` instead of the live canonical `EX0001` / `Barbell Back Squat` pair. PR #26 corrected the example and replaced typed individual and global deletion phrases with previewed two-step button confirmations without changing deletion eligibility or backend orchestration.
+- Deployed PR #26 Hosting-only from main SHA `d5cdc377c8681d0cdbf4bf65412c3a4f9f318a6f`. Final owner production acceptance loaded two different workouts without errors and deleted both with the new confirmation buttons. No known functional blocker remains, no test workouts were intentionally left behind, and the correction did not redeploy Cloud Functions, Firestore rules, or Firestore indexes.
 
 ## 2026-07-25 — Add explicit test-workout loading and cleanup
 
