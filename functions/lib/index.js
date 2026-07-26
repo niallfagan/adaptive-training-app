@@ -49,10 +49,12 @@ const workoutCreateService_1 = require("./workoutCreateService");
 const workoutRevisionService_1 = require("./workoutRevisionService");
 const apiErrors_1 = require("./apiErrors");
 const workoutRevisionValidation_1 = require("./workoutRevisionValidation");
+const localEmulatorSafety_1 = require("./localEmulatorSafety");
 // Define secrets to be securely managed by GCP Secret Manager in production
 const coachApiKey = (0, params_1.defineSecret)('COACH_API_KEY');
 const authorizedUserUid = (0, params_1.defineSecret)('AUTHORIZED_USER_UID');
 // Initialize Firebase Admin SDK
+(0, localEmulatorSafety_1.assertSafeFunctionsEmulatorEnvironment)(process.env);
 if (admin.apps.length === 0) {
     admin.initializeApp();
 }

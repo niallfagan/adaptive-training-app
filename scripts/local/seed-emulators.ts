@@ -2,7 +2,7 @@ import {deleteApp, initializeApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 import {getFirestore, Timestamp} from 'firebase-admin/firestore';
 import {assertSafeAdminEmulatorEnvironment} from './assert-emulator-environment';
-import {LOCAL_FIREBASE_PROJECT_ID} from '../../src/localFirebaseSafety';
+import {LOCAL_FIREBASE_PROJECT_ID, ValidatedLocalFirebaseEnvironment} from '../../src/localFirebaseSafety';
 
 const USER_ID = 'local-strength-ai-user';
 const EMAIL = 'njfagan@gmail.com';
@@ -15,16 +15,19 @@ function localDate(): string {
   return `${year}-${month}-${day}`;
 }
 
-async function resetEmulators(): Promise<void> {
-  const firestoreResponse = await fetch(`http://${process.env.FIRESTORE_EMULATOR_HOST}/emulator/v1/projects/${LOCAL_FIREBASE_PROJECT_ID}/databases/(default)/documents`, {method: 'DELETE'});
+async function resetEmulators(routing: ValidatedLocalFirebaseEnvironment): Promise<void> {
+  const firestoreResponse = await fetch(`${routing.firestore.origin}/emulator/v1/projects/${LOCAL_FIREBASE_PROJECT_ID}/databases/(default)/documents`, {method: 'DELETE'});
   if (!firestoreResponse.ok) throw new Error(`Firestore reset failed: ${firestoreResponse.status}`);
-  const authResponse = await fetch(`http://${process.env.FIREBASE_AUTH_EMULATOR_HOST}/emulator/v1/projects/${LOCAL_FIREBASE_PROJECT_ID}/accounts`, {method: 'DELETE'});
+  const authResponse = await fetch(`${routing.auth.origin}/emulator/v1/projects/${LOCAL_FIREBASE_PROJECT_ID}/accounts`, {method: 'DELETE'});
   if (!authResponse.ok) throw new Error(`Auth reset failed: ${authResponse.status}`);
 }
 
 async function main(): Promise<void> {
-  assertSafeAdminEmulatorEnvironment();
-  await resetEmulators();
+  const routing = assertSafeAdminEmulatorEnvironment();
+  process.env.FIREBASE_AUTH_EMULATOR_HOST = routing.auth.authority;
+  process.env.FIRESTORE_EMULATOR_HOST = routing.firestore.authority;
+  process.env.FIREBASE_FUNCTIONS_EMULATOR_HOST = routing.functions.authority;
+  await resetEmulators(routing);
 
   const app = initializeApp({projectId: LOCAL_FIREBASE_PROJECT_ID}, 'local-fixture');
   const auth = getAuth(app);

@@ -19,6 +19,7 @@ The work began from task branch `work` at recorded GitHub `main` SHA `428ce08fdf
 - Added focused rendered interaction covering authentication, Today state, workout start, History navigation, return navigation, and persisted state.
 - Added current operating documentation and ignored transient browser/session artifacts.
 - Corrected the clean Node 22 TypeScript environment typing surfaced by PR validation and reduced the lockfile delta to the Playwright dependency only; Firebase CLI remains reproducibly pinned in the command without entering the application graph.
+- Replaced ambiguous string host checks with strict authority parsing and normalized endpoint use across the frontend, fixture reset/Admin environment, standalone emulator scripts, and emulated Functions; expanded pre-network negative coverage for all reviewed parser-bypass classes.
 
 Out of scope remained GitHub Actions browser execution, staging or preview environments, production smoke tests, Firefox/WebKit, broad regression, accessibility/performance auditing, production access, deployment, merge, cloud infrastructure, catalog changes, and locked Strength AI GPT changes.
 

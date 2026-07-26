@@ -10,11 +10,8 @@ import { connectFirestoreEmulator } from 'firebase/firestore';
 import firebaseConfig from './firebase-applet-config.json';
 import {
   assertSafeLocalFirebaseEnvironment,
-  LOCAL_AUTH_PORT,
-  LOCAL_FIREBASE_HOST,
   LOCAL_FIREBASE_PROJECT_ID,
-  LOCAL_FIRESTORE_PORT,
-  LOCAL_FUNCTIONS_PORT,
+  ValidatedLocalFirebaseEnvironment,
 } from './localFirebaseSafety';
 
 const viteEnvironment = (import.meta.env ?? {}) as ImportMetaEnv;
@@ -23,8 +20,9 @@ const activeFirebaseConfig = isLocalFirebaseMode
   ? {...firebaseConfig, projectId: LOCAL_FIREBASE_PROJECT_ID, authDomain: `${LOCAL_FIREBASE_PROJECT_ID}.firebaseapp.com`}
   : firebaseConfig;
 
+let localFirebaseRouting: ValidatedLocalFirebaseEnvironment | null = null;
 if (isLocalFirebaseMode) {
-  assertSafeLocalFirebaseEnvironment({
+  localFirebaseRouting = assertSafeLocalFirebaseEnvironment({
     enabled: true,
     projectId: activeFirebaseConfig.projectId,
     hostname: window.location.hostname,
@@ -40,10 +38,10 @@ const app = initializeApp(activeFirebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId || '(default)');
 export const auth = getAuth(app);
 
-if (isLocalFirebaseMode) {
-  connectAuthEmulator(auth, `http://${LOCAL_FIREBASE_HOST}:${LOCAL_AUTH_PORT}`, {disableWarnings: true});
-  connectFirestoreEmulator(db, LOCAL_FIREBASE_HOST, LOCAL_FIRESTORE_PORT);
-  console.info(`Local Firebase isolation active for ${LOCAL_FIREBASE_PROJECT_ID}; Auth, Firestore, and Functions are loopback-only (${LOCAL_FUNCTIONS_PORT}).`);
+if (localFirebaseRouting) {
+  connectAuthEmulator(auth, localFirebaseRouting.auth.origin, {disableWarnings: true});
+  connectFirestoreEmulator(db, localFirebaseRouting.firestore.hostname, localFirebaseRouting.firestore.port);
+  console.info(`Local Firebase isolation active for ${LOCAL_FIREBASE_PROJECT_ID}; Auth, Firestore, and Functions are loopback-only (${localFirebaseRouting.functions.authority}).`);
 }
 
 // Strict diagnostic operations error handling

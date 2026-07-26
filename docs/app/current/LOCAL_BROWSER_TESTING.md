@@ -49,13 +49,14 @@ Every run resets first. Run the same command again for a predictable clean rerun
 
 Isolation is independently enforced at several boundaries:
 
-- `src/localFirebaseSafety.ts` requires explicit local mode, the exact demo project, a loopback app origin, and exact loopback routes for Auth, Firestore, and Functions.
+- `src/localFirebaseSafety.ts` requires explicit local mode, the exact demo project, a loopback app origin, and strictly parsed host-only authorities for Auth, Firestore, and Functions. It rejects schemes, userinfo, paths, queries, fragments, malformed syntax, remote hosts, and extra or incorrect ports.
 - `src/firebase.ts` validates the entire contract before Firebase initialization and only then connects Auth and Firestore emulators. Missing or partial routing throws instead of falling back to production.
 - `scripts/local/assert-emulator-environment.ts` separately protects Admin fixture tooling. It rejects the production project, non-loopback routes, absent services, disabled local mode, `GOOGLE_APPLICATION_CREDENTIALS`, and `FIREBASE_TOKEN`.
-- Fixture reset URLs are constructed only from the validated emulator hosts and demo project.
+- Fixture reset URLs and Firebase Admin emulator environment values are constructed only from normalized parsed authorities, never the ambiguous raw environment strings.
+- Emulated Functions independently validate and normalize required Auth/Firestore authorities before Admin SDK initialization and validate the Functions authority when that value is exposed inside the Functions process; standalone workout emulator scripts strictly parse and normalize Firestore routing before their Admin clients initialize.
 - Firebase CLI is invoked with the explicit demo project and all required emulators.
 - Playwright aborts any browser request outside `127.0.0.1`/`localhost` and records it as a test failure.
-- `npm run test:local:isolation` directly verifies expected failures for production, remote, incomplete, credentialed, disabled, and non-loopback configurations.
+- `npm run test:local:isolation` directly verifies expected failures—before fetch or Firebase initialization—for production, remote, incomplete, credentialed, disabled, userinfo-injected, scheme-prefixed, path/query/fragment-suffixed, extra/incorrect-port, malformed, and non-loopback configurations.
 
 Do not bypass a failed guard, replace the demo project ID, supply cloud credentials, remove an emulator from the command, or redirect the browser base URL. A safety failure is a stop condition, never a reason to use production.
 
