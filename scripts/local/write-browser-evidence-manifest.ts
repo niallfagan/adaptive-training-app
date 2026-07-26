@@ -1,5 +1,6 @@
 import {readdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {isUploadedEvidencePath} from './browser-evidence';
 
 type Outcome = 'passed' | 'failed' | 'not_run' | 'unknown';
 
@@ -69,7 +70,7 @@ const manifest = {
     filesUnder('artifacts/browser-evidence'),
     filesUnder('playwright-report'),
     filesUnder('test-results'),
-  ])).flat().filter((file) => !file.endsWith('evidence-manifest.json')), `${evidenceDirectory}/evidence-manifest.json`].sort(),
+  ])).flat().filter((file) => !file.endsWith('evidence-manifest.json') && isUploadedEvidencePath(file)), `${evidenceDirectory}/evidence-manifest.json`].sort(),
   warning: 'This private temporary artifact may contain session-like synthetic browser material. Do not commit or republish it casually. It contains no approved production evidence.',
 };
 

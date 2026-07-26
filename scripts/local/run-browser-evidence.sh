@@ -11,9 +11,7 @@ browser_status=${PIPESTATUS[0]}
 set -e
 
 emulators_initialized=false
-if grep -q "Starting emulators: auth, functions, firestore" "$log_file" &&
-   grep -q "functions\[us-central1-coachingApi\]: http function initialized" "$log_file" &&
-   grep -q "Running script: npm run test:browser:inside" "$log_file"; then
+if [[ "$(npx tsx scripts/local/check-emulator-initialization.ts "$log_file")" == true ]]; then
   emulators_initialized=true
 fi
 

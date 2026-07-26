@@ -69,6 +69,11 @@ jobs:
           mkdir -p artifacts/browser-evidence
           npm run test:local:isolation 2>&1 | tee artifacts/browser-evidence/isolation.log
 
+      - name: Run evidence parser and inventory regression checks
+        id: evidence-regression
+        continue-on-error: true
+        run: npm run test:browser:evidence-regression
+
       - name: Run complete browser workflow
         id: browser
         if: steps.isolation.outcome == 'success'
@@ -118,6 +123,7 @@ jobs:
         run: |
           set -euo pipefail
           test '${{ steps.isolation.outcome }}' = success
+          test '${{ steps.evidence-regression.outcome }}' = success
           test '${{ steps.browser.outcome }}' = success
           node - <<'NODE'
           const summary = require('./artifacts/browser-evidence/run-summary.json');

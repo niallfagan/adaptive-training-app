@@ -41,6 +41,7 @@ jobs:
           set -euo pipefail
           npm run lint
           npm run build
+          npm run test:browser:evidence-regression
 
       - name: Build Functions
         shell: bash
