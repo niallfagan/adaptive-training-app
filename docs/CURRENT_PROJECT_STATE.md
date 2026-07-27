@@ -1,13 +1,13 @@
 # Strength AI current project state
 
 **Status: Current — Reference**  
-**Last updated: 2026-07-26**
+**Last updated: 2026-07-27**
 
 ## Purpose and authority
 
 Strength AI, also called the Adaptive Training System, is a private adaptive strength-training application and coaching system in `niallfagan/adaptive-training-app`. GitHub is the durable source of truth for implementation, current documentation, GPT source documents, catalog artifacts, milestone history, and tracked follow-up work. Read GitHub directly for current branches, pull requests, and commits; do not copy transient task state here.
 
-The currently verified Firebase Hosting production application baseline is main SHA `d5cdc377c8681d0cdbf4bf65412c3a4f9f318a6f`, deployed to `https://adaptive-training-app-48892.web.app` for the owner-only test-workout loader and cleanup correction. Firestore rules include the strict test-marker protections deployed for PR #25, while Cloud Functions and Firestore indexes remain on their prior accepted deployments. Current executable behavior and deployment state must still be verified before consequential work.
+The currently verified Firebase Hosting production application baseline is main SHA `7d6f2ec0cd319668f6f6b417dc03ba4a0932be82`, deployed to `https://adaptive-training-app-48892.web.app` for the Mobile Navigation Pilot. Firestore rules include the strict test-marker protections deployed for PR #25, while Cloud Functions and Firestore indexes remain on their prior accepted deployments. Current executable behavior and deployment state must still be verified before consequential work.
 
 ## Current system
 
@@ -24,7 +24,7 @@ The local browser foundation resets and seeds a fixed synthetic authenticated us
 
 Materially relevant pull requests also run the foundation on Node 22 through the path-scoped **Browser evidence** workflow. It places final or review-candidate screenshots, reports, failure diagnostics, logs, and a run/head-specific manifest in a private three-day GitHub Actions artifact for proportionate independent review. The workflow uses no production credentials or services, does not make the owner an evidence courier, does not run for every pull request, and does not turn browser evidence into deployment or production evidence.
 
-The repository implementation now includes the Mobile Navigation Pilot: every authenticated width has a persistent `More | Check In | Workout` bottom bar, comfortably wide desktops retain the complementary sidebar, More opens the Exercises/Locations/History/Settings drawer, and `/locations` directly reuses the existing location-management component. Repository implementation and full production-isolated local browser acceptance are complete; deployment is pending. Production remains on the previously accepted navigation until a separate authorized deployment and owner acceptance.
+The Mobile Navigation Pilot is implemented, merged through PR #31, Hosting-deployed, and production-accepted: every authenticated width has a persistent `More | Check In | Workout` bottom bar, comfortably wide desktops retain the complementary sidebar, More opens the Exercises/Locations/History/Settings drawer, and `/locations` directly reuses the existing location-management component. The product owner accepted the production result on 2026-07-27 with no known functional blocker.
 
 The application is effectively single-user. The current athlete is the product owner. Multi-user identity, tenancy, roles, profile storage, and coach/admin access are deferred; current user-specific assumptions therefore remain in configuration, rules, GPT material, and the athlete profile.
 
@@ -54,9 +54,9 @@ For repository-dependent work read `README.md`, `AGENTS.md`, `docs/START_HERE.md
 
 ## Deployment automation baseline
 
-The manual-only, current-main-SHA-guarded GitHub Actions workflows for Hosting, Functions, Firestore rules, Firestore indexes, and the boundary-separated full release are operationally accepted. Hosting currently serves main SHA `d5cdc377c8681d0cdbf4bf65412c3a4f9f318a6f` in project `adaptive-training-app-48892`. PR #25's Hosting and Firestore-rules deployment introduced the owner-only test-workout capability and strict marker protections; PR #26's correction was then deployed Hosting-only from that current main SHA. Cloud Functions and Firestore indexes remain on their prior accepted deployments.
+The manual-only, current-main-SHA-guarded GitHub Actions workflows for Hosting, Functions, Firestore rules, Firestore indexes, and the boundary-separated full release are operationally accepted. Hosting currently serves main SHA `7d6f2ec0cd319668f6f6b417dc03ba4a0932be82` in project `adaptive-training-app-48892`. The latest Hosting-only deployment, **Deploy Hosting to production** [run 30300994653](https://github.com/niallfagan/adaptive-training-app/actions/runs/30300994653), deployed PR #31's Mobile Navigation Pilot successfully; artifact `deployment-record-hosting-30300994653-deploy` (ID `8666571456`, digest `sha256:91c29604805e3a9e43fe491aa08540aeb00835a97cdb48e5e5f5e2e16836127c`) records the run. Cloud Functions, Firestore rules, Firestore indexes, catalog data, and live data were unchanged and remain on their separately deployed or stored baselines.
 
-Owner production acceptance verified the loader, Today TEST badge, marker preservation across start/set logging/refresh/completion/History, individual and global verified deletion, and protection of genuine workouts. After PR #26 corrected the canonical example and confirmation UI, final acceptance loaded two different workouts without errors and deleted both through the new confirmation buttons. No known functional blocker remains, and no test workouts were intentionally left behind. Repository documentation remains a record rather than live-state telemetry.
+Owner production acceptance for the Mobile Navigation Pilot passed on 2026-07-27 and covered the deployed three-item navigation, More drawer, direct Locations context, responsive desktop/mobile behavior, and ordinary navigation operation. No production defect or functional blocker was identified, and no further deployment is required for this enhancement. Earlier owner acceptance for the test-workout capability remains unchanged. Repository documentation remains a record rather than live-state telemetry.
 
 Owner-approved deployment remains a separate manual GitHub workflow dispatch. The deferred Codex dispatch feasibility investigation created no production capability, service, GitHub App, Auth0 configuration, cloud project, credential, or permission; any future revisit requires then-current capability review and fresh authorization.
 

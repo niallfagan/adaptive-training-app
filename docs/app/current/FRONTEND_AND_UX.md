@@ -53,7 +53,9 @@ Test workouts are intentionally **not** excluded from history, coaching context,
 
 ## Implementation status distinctions
 
-**Implemented in the repository; deployment pending:** persistent three-item bottom navigation, complementary wide-desktop sidebar, accessible More drawer, direct Locations context, readiness/location workflows, compact/expanded workout cards, start/log/complete/cancel lifecycle, history, warm-up/cooldown placement, explicit rest labels, per-hand display, set/RPE editing, and owner test-workout loading/cleanup supported by current components and formatters.
+**Implemented, Hosting-deployed, and production-accepted:** persistent three-item bottom navigation, complementary wide-desktop sidebar, accessible More drawer, and direct Locations context.
+
+**Implemented and previously production-accepted:** readiness/location workflows, compact/expanded workout cards, start/log/complete/cancel lifecycle, history, warm-up/cooldown placement, explicit rest labels, per-hand display, set/RPE editing, and owner test-workout loading/cleanup supported by current components and formatters.
 
 **Accepted but not necessarily exposed as a dedicated editor:** backend-owned snapshots/receipts, GPT plan fields, and stored compatibility fields. Their presence in types or Firestore is not proof of a direct control.
 
