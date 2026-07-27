@@ -20,6 +20,17 @@ npx playwright install-deps chromium # only when browser libraries are missing
 
 The browser-install script uses Playwright's Microsoft download service because some controlled environments block its legacy CDN hostname. Browser binaries are host-local cache content and are not committed. The emulator command resolves the explicitly pinned Firebase CLI 14.22.0 through `npx`; it is not added to the application dependency graph.
 
+On Windows PowerShell, use the equivalent existing Git for Windows Bash shell for the repository's POSIX npm wrappers:
+
+```powershell
+$env:PLAYWRIGHT_DOWNLOAD_HOST='https://playwright.download.prss.microsoft.com/dbazure/download/playwright'
+npx playwright install chromium
+$env:npm_config_script_shell='C:\Program Files\Git\bin\bash.exe'
+& 'C:\Program Files\Git\bin\bash.exe' scripts/local/run-browser-evidence.sh
+```
+
+The Playwright Vite command itself selects Windows or POSIX environment syntax without changing the guarded demo project, loopback hosts, or required ports.
+
 Java is required by the Firestore emulator. Functions declare Node.js 22. Node 22 is required for acceptance-grade browser or emulator testing when the task changes Functions behavior, Functions runtime parity is materially relevant, the task changes Functions-local safeguards or initialization, or the acceptance claim depends on Node 22 Functions behavior. Firebase CLI reports the actual local Functions runtime when it starts; do not hide a mismatch.
 
 A disclosed Node 20 fallback is acceptable only for frontend-only browser validation when the task does not change Functions behavior, the Functions emulator initializes successfully, the complete browser workflow passes, relevant repository tests and builds pass, the clean pull-request workflow passes in its Node 22 environment, and the completion report states the mismatch and limits the claim accordingly. Node 20 is not generally equivalent to Node 22 and cannot support an acceptance claim that depends on Node 22 Functions behavior.
