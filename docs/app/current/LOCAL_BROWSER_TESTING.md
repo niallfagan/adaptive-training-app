@@ -41,7 +41,7 @@ npm run test:browser
 3. deletes only emulator Auth and Firestore state;
 4. recreates fixed synthetic user `local-strength-ai-user` and a current-date synthetic workout;
 5. starts Vite on `127.0.0.1:3000` with the complete guarded emulator configuration;
-6. launches Chromium, signs in through the emulator-only affordance, inspects the seeded Today view, starts the workout, navigates to History and back, and verifies persisted rendered state;
+6. launches Chromium, signs in through the emulator-only affordance, inspects the seeded Workout view, exercises the three-item navigation and More drawer across phone, portrait-tablet, wide-desktop, and larger-text layouts, opens the direct Locations context, verifies initial routing for every workout status, and verifies persisted In Progress state;
 7. fails on unexpected console errors, uncaught page failures, failed requests, or non-loopback browser requests; and
 8. stops Vite and every emulator even after a test failure.
 
@@ -66,7 +66,7 @@ Do not bypass a failed guard, replace the demo project ID, supply cloud credenti
 
 ## Evidence and troubleshooting
 
-Playwright writes its transient HTML report to `playwright-report/`, failure screenshots/traces/video to `test-results/`, and the successful synthetic workout screenshot to `artifacts/browser/phase-1-local-workout.png`. Installed dependency trees, host-local browser binaries, reports, screenshots, traces, videos, emulator/debug logs, and disposable emulator state are permitted local artifacts but must remain ignored and uncommitted. Browser artifacts may contain session-like material; inspect them directly and locally, and do not publish them casually. Commit an artifact only when separately approved, redacted, and appropriate to a durable milestone record.
+Playwright writes its transient HTML report to `playwright-report/`, failure screenshots/traces/video to `test-results/`, and successful rendered navigation screenshots to `artifacts/browser/`. Browser request monitoring ignores only `net::ERR_ABORTED` failures on the exact local Firestore emulator Listen/Write long-poll channels; every other failed request remains an acceptance failure. Installed dependency trees, host-local browser binaries, reports, screenshots, traces, videos, emulator/debug logs, and disposable emulator state are permitted local artifacts but must remain ignored and uncommitted. Browser artifacts may contain session-like material; inspect them directly and locally, and do not publish them casually. Commit an artifact only when separately approved, redacted, and appropriate to a durable milestone record.
 
 A blocked Firebase metadata-lookup warning in a credential-free environment is a known non-fatal warning only when the explicit project remains `demo-strength-ai-local`, every required emulator route is validated and loopback-only, `npm run test:local:isolation` passes, all expected emulators initialize, the complete browser workflow passes, browser monitoring reports no unexpected non-loopback request, and no credential or genuine identity is present. The warning alone is not evidence of production access. Treat it as a stop condition if it accompanies routing ambiguity, a missing emulator, credentials, guard failure, or unexpected network traffic.
 

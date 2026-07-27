@@ -24,6 +24,8 @@ The local browser foundation resets and seeds a fixed synthetic authenticated us
 
 Materially relevant pull requests also run the foundation on Node 22 through the path-scoped **Browser evidence** workflow. It places final or review-candidate screenshots, reports, failure diagnostics, logs, and a run/head-specific manifest in a private three-day GitHub Actions artifact for proportionate independent review. The workflow uses no production credentials or services, does not make the owner an evidence courier, does not run for every pull request, and does not turn browser evidence into deployment or production evidence.
 
+The repository implementation now includes the Mobile Navigation Pilot: every authenticated width has a persistent `More | Check In | Workout` bottom bar, comfortably wide desktops retain the complementary sidebar, More opens the Exercises/Locations/History/Settings drawer, and `/locations` directly reuses the existing location-management component. Repository implementation is complete; full local browser acceptance and deployment are pending. Production remains on the previously accepted navigation until a separate authorized deployment and owner acceptance.
+
 The application is effectively single-user. The current athlete is the product owner. Multi-user identity, tenancy, roles, profile storage, and coach/admin access are deferred; current user-specific assumptions therefore remain in configuration, rules, GPT material, and the athlete profile.
 
 ## Current application assumptions

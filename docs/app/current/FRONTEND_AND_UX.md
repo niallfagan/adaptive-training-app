@@ -6,7 +6,11 @@ The React/Vite PWA is optimized for the product owner's readiness, workout execu
 
 ## Implemented navigation and views
 
-The application provides Today/workout, readiness, history, and settings/location experiences behind Firebase Authentication. On a base-URL open, it waits for the authenticated local-date workout query, then opens Today when any Planned or In Progress workout exists; otherwise it opens Readiness Check-In. Direct destinations and normal navigation remain available after that initial decision. Navigation preserves a focused private-app workflow rather than exposing administration or tenant selection.
+The application provides workout, readiness, exercises, history, locations, and settings experiences behind Firebase Authentication. Every authenticated width displays a persistent bottom navigation in the fixed order `More | Check In | Workout`; comfortably wide desktops retain the complementary sidebar as well. Check In opens `/readiness`, Workout opens `/today`, and More opens a left drawer whose exact destination order is Exercises, Locations, History, Settings.
+
+The More drawer is modal to the application content: focus enters and remains in the drawer, background content is inert, Check In and Workout are unavailable, and close, Escape, More toggle, outside activation, destination selection, and browser Back dismiss it. Back dismisses the drawer before changing the underlying route, and ordinary dismissal restores focus to More. Active routes use assistive-technology semantics and a non-color-only visual treatment; More remains active for drawer destinations and identifies the current destination inside the drawer.
+
+On a base-URL open, the application waits for the authenticated local-date workout query, then opens Workout when any Planned or In Progress workout exists; otherwise it opens Check In. Completed and Cancelled workouts are not actionable for this initial decision. Direct destinations and normal navigation remain available afterward, and navigation does not mutate workout state.
 
 ## Workout overview
 
@@ -33,7 +37,7 @@ The Start control belongs with the workout opening context. Complete and Cancel 
 
 ## Readiness and locations
 
-Readiness captures the implemented scales, time, notes, and location. Location settings use canonical equipment IDs while presenting owner-friendly labels and Location View grouping/order. Floor/wall access is implicit; unavailable/retired equipment IDs must not appear as selectable current records.
+Readiness captures the implemented scales, time, notes, and location. The protected `/locations` destination provides a direct, refresh-safe Locations context and reuses the same `TrainingLocationsSettings` component exposed by Settings; it does not duplicate persistence or validation behavior. Location settings use canonical equipment IDs while presenting owner-friendly labels and Location View grouping/order. Floor/wall access is implicit; unavailable/retired equipment IDs must not appear as selectable current records.
 
 ## User-facing errors
 
@@ -49,7 +53,7 @@ Test workouts are intentionally **not** excluded from history, coaching context,
 
 ## Implementation status distinctions
 
-**Implemented:** readiness/location workflows, compact/expanded workout cards, start/log/complete/cancel lifecycle, history, warm-up/cooldown placement, explicit rest labels, per-hand display, set/RPE editing, and owner test-workout loading/cleanup supported by current components and formatters.
+**Implemented in the repository; deployment pending:** persistent three-item bottom navigation, complementary wide-desktop sidebar, accessible More drawer, direct Locations context, readiness/location workflows, compact/expanded workout cards, start/log/complete/cancel lifecycle, history, warm-up/cooldown placement, explicit rest labels, per-hand display, set/RPE editing, and owner test-workout loading/cleanup supported by current components and formatters.
 
 **Accepted but not necessarily exposed as a dedicated editor:** backend-owned snapshots/receipts, GPT plan fields, and stored compatibility fields. Their presence in types or Firestore is not proof of a direct control.
 

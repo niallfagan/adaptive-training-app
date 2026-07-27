@@ -11,6 +11,7 @@ import TodayView from './components/TodayView';
 import ReadinessView from './components/ReadinessView';
 import HistoryView from './components/HistoryView';
 import ExercisesView from './components/ExercisesView';
+import LocationsView from './components/LocationsView';
 import SettingsView from './components/SettingsView';
 import LoginView from './components/LoginView';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -197,6 +198,14 @@ function AppContent() {
               />
             </ProtectedRoute>
           } 
+        />
+        <Route
+          path="/locations"
+          element={
+            <ProtectedRoute>
+              <LocationsView />
+            </ProtectedRoute>
+          }
         />
 
         {/* The base URL resolves after today's authenticated workout state loads. */}
