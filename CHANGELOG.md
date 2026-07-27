@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-07-27 — Implement three-item mobile navigation pilot
+
+- Replaced the authenticated five-item mobile bar with a persistent `More | Check In | Workout` bottom navigation at every width, while retaining the complementary sidebar on comfortably wide desktops.
+- Added an accessible More drawer for Exercises, Locations, History, and Settings, including route-derived current states, focus containment and restoration, inert background behavior, Escape/outside/toggle/destination dismissal, and browser-Back-first closure.
+- Added a protected, direct, refresh-safe `/locations` context that reuses the existing training-location component and persistence contracts; Settings continues to expose the same component.
+- Expanded production-isolated browser acceptance for phone, portrait-tablet, wide-desktop, and larger-text navigation; drawer order and focus; Locations context; initial routing across workout statuses; and In Progress state preservation.
+- Made the guarded Playwright Vite launch command select equivalent Windows or POSIX environment syntax; project, hosts, ports, and production-isolation checks are unchanged.
+- Repository implementation and full production-isolated local browser acceptance are complete. Deployment is pending separate authorization, and production remains on the previous navigation until separately deployed and accepted.
+
 ## 2026-07-26 — Add private GitHub browser-evidence handoff
 
 - Added an automatic, positive-path-scoped Node 22 pull-request workflow that runs direct production-isolation checks and the complete Firebase emulator/Playwright workflow for changes that can materially affect the integrated rendered result.

@@ -20,6 +20,17 @@ npx playwright install-deps chromium # only when browser libraries are missing
 
 The browser-install script uses Playwright's Microsoft download service because some controlled environments block its legacy CDN hostname. Browser binaries are host-local cache content and are not committed. The emulator command resolves the explicitly pinned Firebase CLI 14.22.0 through `npx`; it is not added to the application dependency graph.
 
+On Windows PowerShell, use the equivalent existing Git for Windows Bash shell for the repository's POSIX npm wrappers:
+
+```powershell
+$env:PLAYWRIGHT_DOWNLOAD_HOST='https://playwright.download.prss.microsoft.com/dbazure/download/playwright'
+npx playwright install chromium
+$env:npm_config_script_shell='C:\Program Files\Git\bin\bash.exe'
+& 'C:\Program Files\Git\bin\bash.exe' scripts/local/run-browser-evidence.sh
+```
+
+The Playwright Vite command itself selects Windows or POSIX environment syntax without changing the guarded demo project, loopback hosts, or required ports.
+
 Java is required by the Firestore emulator. Functions declare Node.js 22. Node 22 is required for acceptance-grade browser or emulator testing when the task changes Functions behavior, Functions runtime parity is materially relevant, the task changes Functions-local safeguards or initialization, or the acceptance claim depends on Node 22 Functions behavior. Firebase CLI reports the actual local Functions runtime when it starts; do not hide a mismatch.
 
 A disclosed Node 20 fallback is acceptable only for frontend-only browser validation when the task does not change Functions behavior, the Functions emulator initializes successfully, the complete browser workflow passes, relevant repository tests and builds pass, the clean pull-request workflow passes in its Node 22 environment, and the completion report states the mismatch and limits the claim accordingly. Node 20 is not generally equivalent to Node 22 and cannot support an acceptance claim that depends on Node 22 Functions behavior.
@@ -41,7 +52,7 @@ npm run test:browser
 3. deletes only emulator Auth and Firestore state;
 4. recreates fixed synthetic user `local-strength-ai-user` and a current-date synthetic workout;
 5. starts Vite on `127.0.0.1:3000` with the complete guarded emulator configuration;
-6. launches Chromium, signs in through the emulator-only affordance, inspects the seeded Today view, starts the workout, navigates to History and back, and verifies persisted rendered state;
+6. launches Chromium, signs in through the emulator-only affordance, inspects the seeded Workout view, exercises the three-item navigation and More drawer across phone, portrait-tablet, wide-desktop, and larger-text layouts, opens the direct Locations context, verifies initial routing for every workout status, and verifies persisted In Progress state;
 7. fails on unexpected console errors, uncaught page failures, failed requests, or non-loopback browser requests; and
 8. stops Vite and every emulator even after a test failure.
 
@@ -66,7 +77,7 @@ Do not bypass a failed guard, replace the demo project ID, supply cloud credenti
 
 ## Evidence and troubleshooting
 
-Playwright writes its transient HTML report to `playwright-report/`, failure screenshots/traces/video to `test-results/`, and the successful synthetic workout screenshot to `artifacts/browser/phase-1-local-workout.png`. Installed dependency trees, host-local browser binaries, reports, screenshots, traces, videos, emulator/debug logs, and disposable emulator state are permitted local artifacts but must remain ignored and uncommitted. Browser artifacts may contain session-like material; inspect them directly and locally, and do not publish them casually. Commit an artifact only when separately approved, redacted, and appropriate to a durable milestone record.
+Playwright writes its transient HTML report to `playwright-report/`, failure screenshots/traces/video to `test-results/`, and successful rendered navigation screenshots to `artifacts/browser/`. Browser request monitoring ignores only `net::ERR_ABORTED` failures on the exact local Firestore emulator Listen/Write long-poll channels; every other failed request remains an acceptance failure. Installed dependency trees, host-local browser binaries, reports, screenshots, traces, videos, emulator/debug logs, and disposable emulator state are permitted local artifacts but must remain ignored and uncommitted. Browser artifacts may contain session-like material; inspect them directly and locally, and do not publish them casually. Commit an artifact only when separately approved, redacted, and appropriate to a durable milestone record.
 
 A blocked Firebase metadata-lookup warning in a credential-free environment is a known non-fatal warning only when the explicit project remains `demo-strength-ai-local`, every required emulator route is validated and loopback-only, `npm run test:local:isolation` passes, all expected emulators initialize, the complete browser workflow passes, browser monitoring reports no unexpected non-loopback request, and no credential or genuine identity is present. The warning alone is not evidence of production access. Treat it as a stop condition if it accompanies routing ambiguity, a missing emulator, credentials, guard failure, or unexpected network traffic.
 

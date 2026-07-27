@@ -1,8 +1,60 @@
 import {mkdir, writeFile} from 'node:fs/promises';
-import {expect, test} from '@playwright/test';
+import {deleteApp, getApps, initializeApp} from 'firebase-admin/app';
+import {getFirestore} from 'firebase-admin/firestore';
+import {expect, Page, test} from '@playwright/test';
 
 const allowedHosts = new Set(['127.0.0.1', 'localhost']);
+const projectId = 'demo-strength-ai-local';
+const userId = 'local-strength-ai-user';
 let browserFailures: string[] = [];
+
+function isExpectedFirestoreAbort(requestUrl: string, errorText?: string): boolean {
+  if (errorText !== 'net::ERR_ABORTED') return false;
+  const url = new URL(requestUrl);
+  return url.hostname === '127.0.0.1'
+    && url.port === '8080'
+    && /\/google\.firestore\.v1\.Firestore\/(?:Listen|Write)\/channel$/.test(url.pathname);
+}
+
+async function monitorBrowser(page: Page) {
+  browserFailures = [];
+  await page.route('**/*', async (route) => {
+    const url = new URL(route.request().url());
+    if ((url.protocol === 'http:' || url.protocol === 'https:') && !allowedHosts.has(url.hostname)) {
+      browserFailures.push(`non-local request blocked by test policy: ${route.request().url()}`);
+      await route.abort('blockedbyclient');
+      return;
+    }
+    await route.continue();
+  });
+  page.on('console', (message) => {
+    if (message.type() === 'error') browserFailures.push(`console: ${message.text()}`);
+  });
+  page.on('pageerror', (error) => browserFailures.push(`pageerror: ${error.message}`));
+  page.on('requestfailed', (request) => {
+    const errorText = request.failure()?.errorText;
+    if (!isExpectedFirestoreAbort(request.url(), errorText)) {
+      browserFailures.push(`requestfailed: ${request.method()} ${request.url()} (${errorText})`);
+    }
+  });
+}
+
+async function setSyntheticWorkoutStatus(status: 'Planned' | 'In Progress' | 'Completed' | 'Cancelled') {
+  process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
+  const appName = `browser-status-${status.replace(/\s/g, '-').toLowerCase()}`;
+  const existing = getApps().find((app) => app.name === appName);
+  const app = existing ?? initializeApp({projectId}, appName);
+  const date = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Chicago',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+  await getFirestore(app)
+    .doc(`users/${userId}/workouts/local_workout_${date}`)
+    .update({workoutStatus: status});
+  await deleteApp(app);
+}
 
 test.afterEach(async ({}, testInfo) => {
   await mkdir('artifacts/browser-evidence', {recursive: true});
@@ -19,43 +71,113 @@ test.afterEach(async ({}, testInfo) => {
   }, null, 2)}\n`);
 });
 
-test('synthetic athlete can inspect and operate the seeded workout', async ({page}) => {
-  browserFailures = [];
-  await page.route('**/*', async (route) => {
-    const url = new URL(route.request().url());
-    if ((url.protocol === 'http:' || url.protocol === 'https:') && !allowedHosts.has(url.hostname)) {
-      browserFailures.push(`non-local request blocked by test policy: ${route.request().url()}`);
-      await route.abort('blockedbyclient');
-      return;
-    }
-    await route.continue();
-  });
-  page.on('console', (message) => {
-    if (message.type() === 'error') browserFailures.push(`console: ${message.text()}`);
-  });
-  page.on('pageerror', (error) => browserFailures.push(`pageerror: ${error.message}`));
-  page.on('requestfailed', (request) => browserFailures.push(`requestfailed: ${request.method()} ${request.url()} (${request.failure()?.errorText})`));
-
+test('synthetic athlete can use the mobile navigation and preserve an active workout', async ({page}) => {
+  await monitorBrowser(page);
+  await page.setViewportSize({width: 390, height: 844});
   await page.goto('/login');
   await expect(page.getByTestId('local-isolation-banner')).toContainText('Production-isolated');
   await page.getByTestId('local-sign-in').click();
 
-  await expect(page).toHaveURL(/\/today$/);
+  const primaryNavigation = page.getByRole('navigation', {name: 'Primary navigation'});
+  await expect(primaryNavigation.getByRole('button')).toHaveText(['More', 'Check In', 'Workout']);
+  await expect(primaryNavigation.getByRole('button', {name: 'Workout'})).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('heading', {name: 'Local Foundation Strength Session'})).toBeVisible();
   await expect(page.getByTestId('test-workout-indicator')).toHaveText('TEST');
   await expect(page.getByText('Barbell Back Squat', {exact: true})).toBeVisible();
-  await expect(page.getByText('Status: Planned')).toBeVisible();
 
   await page.getByRole('button', {name: 'Start Workout'}).click();
   await expect(page.getByText('Workout in progress')).toBeVisible();
   await expect(page.getByText('Status: In Progress')).toBeVisible();
 
-  await page.getByRole('link', {name: 'History'}).first().click();
-  await expect(page).toHaveURL(/\/history$/);
-  await page.getByRole('link', {name: 'Today'}).first().click();
+  const more = primaryNavigation.getByRole('button', {name: 'More'});
+  await more.click();
+  const drawer = page.getByRole('dialog', {name: 'More'});
+  await expect(drawer).toBeVisible();
+  await expect(drawer.locator('nav button')).toHaveText([
+    'Exercises',
+    'Locations',
+    'History',
+    'Settings',
+  ]);
+  await expect(page.getByTestId('application-background')).toHaveAttribute('inert', '');
+  await expect(primaryNavigation.getByRole('button', {name: 'Check In'})).toBeDisabled();
+  await expect(primaryNavigation.getByRole('button', {name: 'Workout'})).toBeDisabled();
+  await expect(drawer.getByRole('button', {name: 'Close More menu'})).toBeFocused();
+
+  await page.keyboard.press('Shift+Tab');
+  await expect(drawer.locator('nav button').last()).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(drawer.getByRole('button', {name: 'Close More menu'})).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(drawer).toBeHidden();
+  await expect(more).toBeFocused();
+
+  await more.click();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/today$/);
+  await expect(drawer).toBeHidden();
+  await expect(more).toBeFocused();
+
+  await more.click();
+  await drawer.getByRole('button', {name: 'Locations'}).click();
+  await expect(page).toHaveURL(/\/locations$/);
+  await expect(page.getByRole('heading', {name: 'Locations', exact: true})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Training Locations'})).toBeVisible();
+  await expect(more).toHaveAttribute('aria-current', 'page');
+
+  await more.click();
+  await expect(drawer.getByRole('button', {name: /Locations/})).toHaveAttribute('aria-current', 'page');
+  await expect(drawer.getByRole('button', {name: /Locations/})).toContainText('Current');
+  await more.click();
+  await expect(drawer).toBeHidden();
+
+  await primaryNavigation.getByRole('button', {name: 'Workout'}).click();
+  await expect(page).toHaveURL(/\/today$/);
   await expect(page.getByText('Workout in progress')).toBeVisible();
 
   await mkdir('artifacts/browser', {recursive: true});
-  await page.screenshot({path: 'artifacts/browser/phase-1-local-workout.png', fullPage: true});
+  await page.screenshot({path: 'artifacts/browser/mobile-navigation-workout.png', fullPage: true});
+  await more.click();
+  await page.screenshot({path: 'artifacts/browser/mobile-navigation-more-drawer.png', fullPage: true});
+  await drawer.getByRole('button', {name: 'Locations'}).click();
+  await page.screenshot({path: 'artifacts/browser/mobile-navigation-locations.png', fullPage: true});
+  expect(browserFailures, browserFailures.join('\n')).toEqual([]);
+});
+
+test('navigation remains consistent across tablet, wide desktop, zoom, and initial states', async ({page}) => {
+  await monitorBrowser(page);
+  await page.setViewportSize({width: 820, height: 1180});
+  await page.goto('/login');
+  await page.getByTestId('local-sign-in').click();
+
+  const primaryNavigation = page.getByRole('navigation', {name: 'Primary navigation'});
+  await expect(primaryNavigation).toBeVisible();
+  await expect(page.getByRole('navigation', {name: 'Sidebar navigation'})).toBeHidden();
+  await page.screenshot({path: 'artifacts/browser/portrait-tablet-navigation.png', fullPage: true});
+
+  await page.setViewportSize({width: 1440, height: 1000});
+  await expect(primaryNavigation).toBeVisible();
+  await expect(page.getByRole('navigation', {name: 'Sidebar navigation'})).toBeVisible();
+  await page.screenshot({path: 'artifacts/browser/wide-desktop-navigation.png', fullPage: true});
+
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '20px';
+  });
+  await expect(primaryNavigation.getByRole('button', {name: 'Check In'})).toBeVisible();
+  await expect(primaryNavigation.getByRole('button', {name: 'Workout'})).toBeVisible();
+  await page.screenshot({path: 'artifacts/browser/larger-text-navigation.png', fullPage: true});
+
+  await setSyntheticWorkoutStatus('Completed');
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/readiness$/);
+  await setSyntheticWorkoutStatus('Cancelled');
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/readiness$/);
+  await setSyntheticWorkoutStatus('Planned');
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/today$/);
+  await setSyntheticWorkoutStatus('In Progress');
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/today$/);
   expect(browserFailures, browserFailures.join('\n')).toEqual([]);
 });
