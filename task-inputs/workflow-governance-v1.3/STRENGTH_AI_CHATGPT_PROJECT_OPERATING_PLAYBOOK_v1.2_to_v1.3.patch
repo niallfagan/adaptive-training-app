@@ -1,0 +1,102 @@
+--- a/STRENGTH_AI_CHATGPT_PROJECT_OPERATING_PLAYBOOK.md
++++ b/STRENGTH_AI_CHATGPT_PROJECT_OPERATING_PLAYBOOK.md
+@@ -1,6 +1,6 @@
+ # Strength AI ChatGPT Project Operating Playbook
+ 
+-**Version:** 1.2  
++**Version:** 1.3  
+ **Updated:** July 28, 2026  
+ **Status:** Current ChatGPT Project source  
+ **Companion source:** `STRENGTH_AI_PROJECT_ORIENTATION.md`  
+@@ -175,20 +175,75 @@
+ 
+ ### Non-image source-file handoff
+ 
+-Whenever a Codex handoff requires a non-image source file that is not already available on the starting repository branch, use a temporary private GitHub reference branch.
++Whenever a Codex handoff requires a non-image source file that is not already available on the starting repository branch, the ChatGPT Project publishes the input to a temporary private GitHub reference branch. The product owner should not ordinarily attach files to Codex or perform the GitHub publication work. The owner’s normal action is limited to pasting the complete Codex prompt and later returning the requested result.
++
++#### 1. Prepare and classify the inputs
++
++Before publication, the ChatGPT Project must verify that every required input is current, approved, safe for the private repository, and actually necessary. Classify each file in the manifest and prompt as exactly one of:
++
++- **Reference only:** Codex inspects, renders, or consults the file, but does not copy it into the implementation branch.
++- **Migration or decision source:** Codex extracts and reconciles approved requirements into the proper repository authorities or implementation; it does not copy the source wholesale unless explicitly directed.
++- **Intended durable repository artifact:** Codex copies the exact file, or an explicitly approved revision, into the stated final repository destination.
++
++This disposition is mandatory task context. Codex must not have to infer whether a source file belongs in the final pull request.
++
++#### 2. Publish the temporary reference package
+ 
+ The ChatGPT Project should:
+ 
+-1. verify current `main`;
+-2. create the temporary branch from that exact baseline as a routine reversible setup action;
+-3. place only the required files under a clearly marked `task-inputs/...` path;
+-4. record the exact branch, commit, paths, and file identities or hashes where useful;
+-5. tell Codex how the task brief and source artifacts relate in authority;
+-6. require implementation to root directly at the verified parent `main`, not the reference-only commit;
+-7. keep the reference commit and files outside the implementation branch ancestry, diff, and pull request; and
+-8. delete the temporary branch after merge or abandonment.
++1. verify the repository, current `main`, and exact baseline SHA;
++2. create a uniquely named temporary private reference branch directly from that exact `main` commit as a routine reversible setup action;
++3. place only the required files under a clearly marked `task-inputs/<task-name>/` path;
++4. create a manifest recording:
++   - the base `main` SHA;
++   - reference branch and pinned reference-head SHA;
++   - exact filenames and paths;
++   - file identities or hashes where useful;
++   - the authority relationship among the task brief and inputs;
++   - the required disposition of each file;
++   - the prohibition against merging or inheriting from the reference branch; and
++   - the retention and deletion rule;
++5. verify the published branch, paths, and file identities; and
++6. treat the pinned reference head as immutable after the Codex task is launched. A correction requires an explicitly updated reference head and prompt, or a replacement task when the change is material.
++
++Do not create a pull request from the reference branch. Never put secrets, credentials, private authentication evidence, production data, or other GitHub-inappropriate material on it.
++
++#### 3. Write the complete Codex prompt
++
++The prompt must separately identify:
++
++- **Implementation baseline:** repository, starting branch, exact starting SHA, fresh-or-continuing task state, and dedicated implementation-branch expectation.
++- **Reference source:** temporary branch, pinned head SHA, manifest path, exact file paths and identities, authority hierarchy, and disposition of each file.
++
++Include explicit instructions substantially equivalent to:
++
++> Fetch and verify the reference inputs, but do not merge, rebase, cherry-pick, or base implementation work on the reference branch or its commits.
++
++> Create the implementation branch directly from the verified starting `main`. The reference branch, its commits, and `task-inputs/` paths must remain outside the implementation ancestry, diff, and pull request.
++
++> Use each input according to its stated disposition: inspect reference-only material, translate migration or decision sources into the proper authorities or implementation, and copy only artifacts explicitly designated for durable repository inclusion.
++
++Do not instruct the owner to attach the files to Codex when the ChatGPT Project can publish them through this procedure.
++
++#### 4. Codex retrieval and implementation
++
++Codex should fetch and verify the pinned reference head, read the manifest, verify required file identities, and inspect or render the inputs as appropriate before relying on them. It may use Git object reads, a separate temporary worktree, or another safe local mechanism.
++
++After the applicable launch approval, Codex creates its implementation branch directly from the verified starting `main`, not from the reference branch. It then consults, translates, or copies each input according to the stated disposition. It must not merge, rebase, cherry-pick, or otherwise import the reference branch’s commit ancestry merely to obtain the files.
++
++#### 5. Publication, review, and cleanup
++
++Before publishing the implementation pull request, Codex must verify and report:
++
++- the implementation merge base is the required `main` commit;
++- no reference-branch commit appears in implementation ancestry;
++- no unintended `task-inputs/` path appears in the changed-file list or diff;
++- every input has a documented final disposition; and
++- every promoted requirement has an authoritative destination or an explicit reason for exclusion.
++
++The ChatGPT Project independently checks those points when reviewing the published pull request. After the implementation is accepted and merged, or the task is abandoned, the temporary reference branch may be deleted through the appropriate authorized route.
+ 
+-Images may use the normal image handoff. Secrets, credentials, private authentication evidence, or other material inappropriate for GitHub must never be placed on a reference branch.
++Images may use the normal image handoff when appropriate. The product owner should still not be made a routine file courier when the Project or another available capability can prepare the required handoff directly.
+ 
+ ### UI reference artifacts
+ 
+@@ -531,4 +586,4 @@
+ 
+ At final closure, state that the project is operationally closed, summarize the authoritative result, identify any durable follow-up, and name the next substantive project when known.
+ 
+-Version 1.2 establishes the Codex Desktop default and three Cloud-only exceptions; simplifies owner-facing handoffs; requires full prompt rewrites for substantial revisions; adopts temporary non-image reference branches and HTML-first UI artifacts; separates emulator fixtures from owner production test workouts; adds early durable publication guidance; and establishes the scalable GitHub workflow-improvement and chat-working-delta process.
++Version 1.3 adds the complete Project-to-Codex reference-input protocol: Project-owned publication, mandatory input classification, pinned manifest and branch identities, explicit prompt instructions, clean implementation ancestry, independent review, and controlled cleanup. It preserves the v1.2 Desktop default, limited Cloud roles, concise handoffs, full-prompt rewrites, HTML-first UI artifacts, test-data separation, early durable publication, and scalable workflow-improvement process.
