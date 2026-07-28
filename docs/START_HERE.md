@@ -8,6 +8,8 @@ Read in this order: [current project state](CURRENT_PROJECT_STATE.md), [authorit
 
 For production-isolated local application inspection, use [local browser testing](app/current/LOCAL_BROWSER_TESTING.md). It is the command and safety authority for the Firebase Emulator Suite and Playwright foundation.
 
+Historical milestone standards and records begin at [docs/history/README.md](history/README.md). The canonical non-controlling workflow-improvement process is discoverable there but is not part of ordinary repository task reading.
+
 Current documents define intended behavior. Implementation, validators, deployed rules, and runtime configuration must be checked before changes. Historical ZIP packages are captured through milestone records and manifests; they are not required to orient or operate the repository.
 
 The latest documentation-only checks and known verification limits are in [VALIDATION_REPORT.md](VALIDATION_REPORT.md).

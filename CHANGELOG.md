@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-07-28 — Promote workflow improvements and canonical governance
+
+- Established `docs/history/workflow-improvements/` as GitHub's canonical non-controlling workflow-improvement family, with a targeted chat-working-delta process, an empty active register, and all six approved observations archived as implemented/adopted.
+- Made Codex Desktop the ordinary Strength AI repository-writing environment, limited Codex Cloud to three non-publication roles, and added durable branch or draft-PR checkpoints before unusually long or risky validation when practical.
+- Added Project-owned classified reference-input branches with pinned manifests and clean-ancestry verification; runnable HTML/CSS-first UI references; complete-prompt and concise owner-handoff rules; and a strict separation between synthetic emulator fixtures and owner-created production test workouts.
+- This documentation-only governance enhancement does not change application code, Firebase configuration, Firestore rules or indexes, catalog data, Strength AI GPT behavior, deployment state, production behavior, or live data. No deployment is required.
+
 ## 2026-07-27 — Implement three-item mobile navigation pilot
 
 - Replaced the authenticated five-item mobile bar with a persistent `More | Check In | Workout` bottom navigation at every width, while retaining the complementary sidebar on comfortably wide desktops.

@@ -12,7 +12,11 @@ The **ChatGPT Project** helps define and protect the product outcome, preserves 
 
 **Strength AI GPT** is the private workout-coaching and approved-Action layer. It is not a repository engineering agent or project-governance authority. Locked Strength AI GPT behavior is a product constraint Codex preserves, not an instruction for Codex to behave as the coaching GPT. Avoid an unqualified “GPT” when the actor could be ambiguous.
 
-Routine Codex repository work uses the installed GitHub-connected cloud/API integration. It does not require a local repository checkout, local Git, GitHub CLI, `gh` authentication, or Cloud Shell. If that integration is unavailable, Codex reports the connector limitation instead of instructing the product owner to create another GitHub credential. Local tooling may still be used when the product owner explicitly chooses a local-development task. Cloud Shell remains available only for exceptional IAM, secret, billing, architecture, or emergency operations.
+Codex Desktop in `local-adaptive-training-app` is the ordinary Strength AI execution environment, especially for repository-writing work, debugging, emulator or Playwright validation, repeated test-fix cycles, and work that depends on a durable branch or pull request. The owner may assume that default unless the ChatGPT Project explicitly states an exception.
+
+Codex Cloud is limited to read-only repository investigations, independent clean-environment verification, and parallel disposable analysis where no publication is required. When one of those exceptions applies, the owner-facing handoff must state **USE CODEX CLOUD FOR THIS TASK** and briefly explain why. Environment selection follows durability, iteration, and validation needs rather than apparent task size.
+
+Use the installed GitHub integration for authenticated repository and pull-request operations it supports. If a local GitHub tool is unavailable, Codex uses the available connector or reports the exact capability limitation rather than asking the owner to create another credential. Cloud Shell remains available only for exceptional IAM, secret, billing, architecture, or emergency operations.
 
 Instructions for the product owner must be plain, safe, concise, and copy-paste ready. Separate review from execution, group safe commands, identify the expected result, and stop before deployments, destructive operations, secret changes, or material scope changes unless the product owner explicitly authorizes them. Merge and deployment are separate approved actions.
 
@@ -43,7 +47,39 @@ Every external handoff identifies:
 - **Target:** repository, pull request, Issue, workflow, branch, and SHA as applicable; and
 - **Evidence:** what must be returned or independently verified.
 
-Every repository-writing Codex launch identifies the exact repository, verified starting branch or SHA, whether the task is fresh or continuing, the dedicated task-branch expectation, and whether the pull request must be draft or ready for review. Detailed repository baseline and pre-publication checks are governed by [AGENTS.md](../AGENTS.md); do not duplicate them in the task brief.
+Every repository-writing Codex launch identifies the exact repository, verified starting branch or SHA, whether the task is fresh or continuing, the dedicated task-branch expectation, and whether the pull request must be draft or ready for review. Every owner-facing Codex handoff states the starting branch and any manual action the owner must take. Omit the ordinary Desktop project from the owner-facing handoff; name an environment only when it is an exception.
+
+For a tiny, unmistakable one-sentence prompt change, a precise patch may be sufficient. When changes are substantial, affect multiple places, alter task setup or authority, or require additions and deletions, return the complete rewritten prompt exactly as the owner should paste it. Keep Codex execution and publication instructions inside that prompt. Mention GitHub publication outside it only when the owner must personally inspect, approve, perform, or return something.
+
+Detailed repository baseline and pre-publication checks are governed by [AGENTS.md](../AGENTS.md); do not duplicate them in the task brief.
+
+## Temporary non-image reference inputs
+
+When a Codex handoff requires a non-image file that is not already present on the implementation baseline, the ChatGPT Project—not the product owner—normally publishes the file to a temporary private GitHub reference branch rooted at verified current `main`. The owner should not ordinarily attach the file to Codex or perform the GitHub publication work.
+
+The Project must:
+
+1. verify the implementation baseline and create a uniquely named temporary reference branch from it;
+2. place only required inputs under `task-inputs/<task-name>/`;
+3. classify every input as **reference only**, **migration or decision source**, or **intended durable repository artifact**;
+4. create a manifest recording the baseline, reference branch, paths, file identities, authority relationship, required dispositions, ancestry prohibition, and cleanup rule;
+5. finish and verify the package, then pin its final reference-head SHA in the complete Codex prompt; and
+6. instruct Codex to create its implementation branch directly from verified `main`, retrieve the inputs without importing reference ancestry, and prove clean ancestry and final input disposition before acceptance.
+
+The reference branch is an immutable input shelf after launch. Do not create its pull request, merge it, rebase onto it, cherry-pick it, or inherit from it. Before acceptance, Codex and the ChatGPT Project verify that reference commits and unintended `task-inputs/` paths are absent from the implementation ancestry, diff, and pull request. The branch may be deleted only after implementation acceptance and merge, or abandonment, through an appropriately authorized route. Images may use the normal image handoff. Never place secrets, credentials, production data, private authentication evidence, or other GitHub-inappropriate material on a reference branch.
+
+## UI reference artifacts
+
+For UI work, the normal reference artifact is a runnable HTML/CSS prototype with any required assets. The approved decision document governs behavior, scope, accessibility, constraints, exceptions, and unresolved boundaries; the runnable prototype governs demonstrated layout, spatial relationships, responsive behavior, and interaction intent; and the Codex brief states the authority hierarchy and implementation boundary.
+
+Screenshots may supplement the prototype or serve as an explicitly justified practical alternative when no usable source prototype exists, the relevant state is not reasonably reproducible in standalone HTML, the reference is small or purely illustrative, or producing a prototype would be disproportionate. When both exist, the runnable source prototype outranks derivative screenshots. Final application screenshots are implementation evidence, not substitutes for the maintained decision document or source prototype.
+
+## Test-data pathways
+
+Keep two pathways strictly separate:
+
+- **Codex implementation testing** uses only repository-approved synthetic emulator fixtures and never production. Detailed fixture identity, marker, reset, reuse, isolation, and teardown rules are in [local Firebase and browser testing](app/current/LOCAL_BROWSER_TESTING.md).
+- **Owner production acceptance** requires separate authorization and uses the owner-only Test Workout Loader and cleanup UI. A normal Strength AI GPT or submitted workout payload must not include or infer `isTestWorkout`; only the trusted loader assigns strict boolean `true`. A marked production test workout may remain across a bounded set of closely related acceptance iterations when reuse avoids unnecessary setup, but the owner must delete it through the strict-marker cleanup path when that cycle ends and before production acceptance or task closeout is declared complete. Cleanup eligibility is based only on strict `isTestWorkout === true`, never name, source, status, or date heuristics.
 
 ## Browser-validation acceptance
 

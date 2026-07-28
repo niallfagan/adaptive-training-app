@@ -2,6 +2,8 @@
 
 **Status: Current — Normative**
 
+This file governs work classification, milestone records, closeout evidence, chronology, and final-head recording. The separate [workflow-improvement family](workflow-improvements/README.md) is GitHub's canonical but non-controlling record of reusable process observations and promotion rationale. Ordinary implementation, testing, deployment, and closeout tasks do not read that family unless explicitly scoped to workflow improvement, material recurrence, or governance promotion.
+
 ## Work classification and proportional closeout
 
 Apply closeout requirements proportionately. Launch classification is separate: the small-and-clear determination controls whether Codex waits before implementation, while patch, feature/enhancement, and milestone describe significance and closeout burden. A patch may require substantial-work launch review and extensive validation. Codex may recommend reclassification when scope grows materially, but the product owner approves it when governance, scope, closeout burden, or release significance changes.
