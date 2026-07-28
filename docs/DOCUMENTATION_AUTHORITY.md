@@ -13,7 +13,7 @@ Each source has one governing domain. Cross-references may summarize another sou
 | [docs/OWNER_WORKFLOW.md](OWNER_WORKFLOW.md) | Cross-system owner procedure: roles, approvals, capability routing, actor handoffs, lifecycle transitions, deployment handoff, acceptance, and operational closure. |
 | [docs/history/README.md](history/README.md) | Work classification, milestone and closeout evidence, evidence chronology, and final-head recording standards. |
 | Current app, catalog, and GPT documents | Intended behavior within their named subsystem. |
-| Observation logs and governance retrospectives | Non-controlling evidence, rationale, friction history, and promotion status. They do not govern ordinary repository work after a rule is promoted. |
+| [Workflow improvements](history/workflow-improvements/README.md) | Canonical, non-controlling process-analysis records: observation procedure, active register, promotion rationale, authoritative destinations, and yearly archive history. They do not govern ordinary repository work after a rule is promoted. |
 | Milestone and archive records | Historical evidence. They are not automatically current authority. |
 
 When approved Project-source requirements are being promoted into repository governance, treat them as migration inputs only. Map each requirement to its final repository authority; do not preserve the Project source as a parallel engineering authority.

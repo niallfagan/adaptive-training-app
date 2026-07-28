@@ -28,6 +28,8 @@ npm --prefix functions run sync:shared
 ## Repository identity and baseline gate
 
 - Before any repository write, verify the repository identity, default branch, and exact required starting commit. New work normally begins from the latest verified `main` SHA unless the approved task names another baseline.
+- After fetching current remote state, compare local `main`, `origin/main`, and the independently verified GitHub `main`. If the working tree is clean and local `main` is strictly behind `origin/main`—with no local-only commits and no divergence—Codex must automatically fast-forward local `main` using a fast-forward-only operation, then rerun repository identity, default-branch, ancestry, required-SHA, `HEAD`, and clean-working-tree verification. Continue without asking the product owner; a clean local `main` being behind is not by itself a blocker.
+- Stop and report the precise blocker when the working tree is dirty; local `main` contains commits absent from `origin/main`; local and remote histories have diverged; GitHub `main` or `origin/main` does not equal the required starting SHA; repository identity or ancestry is uncertain; or the fast-forward-only operation fails. Do not use reset, rebase, force update, a non-fast-forward merge, or manual file modification as a substitute for safe normalization.
 - Use a dedicated task branch rooted in that verified commit. A task-local branch may be named `work` or another environment-provided name; it does not need to be literally named `main` if its commit and ancestry are correct.
 - Compatible combined baseline evidence is acceptable when one environment cannot perform every check: an authenticated GitHub-capable environment may verify the current `main` SHA while Codex verifies that its clean task checkout is at the identical SHA. Report both evidence sources and any limitation.
 - Do not edit when repository identity, starting ancestry, or working-tree scope is materially unavailable, stale, dirty, or ambiguous. Resolve the baseline or report the precise blocker first.
@@ -50,11 +52,28 @@ npm --prefix functions run sync:shared
 - After launch approval—or a valid small-and-clear determination—Codex proceeds autonomously through implementation, validation, debugging, technical-plan revision, required documentation, final-diff inspection, commit, and confirmed draft-PR publication. Interrupt only for a genuine owner-governed decision, separately controlled authority, or actual external blocker; ordinary engineering discoveries, failed checks, and technical-plan revisions do not require owner direction.
 - Do not invent additional mandatory authorization phrases. Merge, deployment, production, live-data, destructive, and security-sensitive actions remain separately controlled.
 
-## GitHub-connected Codex operating model
+## Codex execution environment and durable checkpoints
 
-Routine Codex repository work should use the installed GitHub-connected cloud/API integration. It should not require a local repository checkout, local Git, GitHub CLI, `gh` authentication, or Cloud Shell. If the GitHub integration is unavailable, report that connector limitation instead of instructing the product owner to create another GitHub credential. Local tooling remains available when the product owner explicitly chooses a local-development task.
+Codex Desktop in the existing local Strength AI project is the ordinary environment for repository-writing work, debugging, emulator or Playwright validation, repeated test-fix cycles, and work whose value depends on durable publication. Codex Cloud is limited to read-only repository investigations, independent clean-environment verification, and parallel disposable analysis where no publication is required.
+
+For repository-writing work, keep the task branch durable and publish a draft pull request before the longest or riskiest validation phase when the task structure reasonably permits. Early publication is a resilience checkpoint, not evidence that validation, review, or acceptance is complete.
+
+Use the installed GitHub integration for authenticated repository and pull-request operations it supports. Do not instruct the product owner to create another GitHub credential merely because a local GitHub tool is unavailable.
 
 Cloud Shell is reserved for exceptional IAM, secret, billing, architecture, or emergency operations and is not the routine repository operating path.
+
+## Temporary reference inputs
+
+When an approved task names a temporary private reference branch for non-image inputs:
+
+- verify the pinned reference head, manifest, paths, file identities, authority relationship, and disposition of every input before use;
+- create the implementation branch directly from the verified implementation baseline, never from the reference branch or its commits;
+- retrieve reference-only material without merging, rebasing, cherry-picking, or otherwise importing the reference ancestry;
+- treat each input according to its manifest classification: reference only, migration or decision source, or intended durable repository artifact;
+- never copy a migration or decision source wholesale unless the approved outcome separately requires that exact durable artifact; and
+- before publication, report the implementation merge base, prove that reference-input commits are absent from implementation ancestry, verify that unintended `task-inputs/` paths are absent from the diff, and record the final disposition of every input.
+
+Do not delete a reference branch unless the product owner separately authorizes that cleanup.
 
 ## Task continuity, publication, and governing-document checks
 
@@ -65,6 +84,7 @@ Cloud Shell is reserved for exceptional IAM, secret, billing, architecture, or e
 - Validate every newly introduced external link, especially links to GitHub Actions runs, pull requests, Issues, releases, deployment evidence, and external specifications.
 - For governing-document changes, map every material source requirement to one final authoritative destination or record why it was not adopted. Then sweep the affected hierarchy for contradiction, avoidable duplication, misplaced authority, broken or stale cross-references, terminology/status inconsistency, and missing supersession.
 - Include source-to-destination coverage and the results of that governance sweep in the completion report. Evidence-chronology and final-head-recording rules are governed by [docs/history/README.md](docs/history/README.md).
+- Workflow-improvement records under `docs/history/workflow-improvements/` are non-controlling process-analysis history. Do not read them for ordinary implementation, testing, deployment, or closeout tasks unless the task explicitly concerns workflow improvement, material recurrence, or governance promotion.
 
 ## Codex-to-ChatGPT handoff
 
