@@ -1,8 +1,6 @@
 # Workflow improvements
 
-**Status: Historical evidence**
-
-**Authority:** Non-controlling process analysis
+**Status: Current — Non-controlling process**
 
 ## Purpose and scope
 
