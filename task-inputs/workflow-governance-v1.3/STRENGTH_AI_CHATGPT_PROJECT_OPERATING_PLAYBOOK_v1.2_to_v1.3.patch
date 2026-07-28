@@ -8,7 +8,7 @@
  **Updated:** July 28, 2026  
  **Status:** Current ChatGPT Project source  
  **Companion source:** `STRENGTH_AI_PROJECT_ORIENTATION.md`  
-@@ -175,20 +175,75 @@
+@@ -175,20 +175,76 @@
  
  ### Non-image source-file handoff
  
@@ -42,15 +42,16 @@
 +3. place only the required files under a clearly marked `task-inputs/<task-name>/` path;
 +4. create a manifest recording:
 +   - the base `main` SHA;
-+   - reference branch and pinned reference-head SHA;
++   - the reference branch and, when practical, the content-package commit SHA;
 +   - exact filenames and paths;
 +   - file identities or hashes where useful;
 +   - the authority relationship among the task brief and inputs;
 +   - the required disposition of each file;
 +   - the prohibition against merging or inheriting from the reference branch; and
 +   - the retention and deletion rule;
-+5. verify the published branch, paths, and file identities; and
-+6. treat the pinned reference head as immutable after the Codex task is launched. A correction requires an explicitly updated reference head and prompt, or a replacement task when the change is material.
++5. verify the published branch, paths, and file identities;
++6. after the package is complete, pin the final reference-head SHA in the Codex prompt and handoff report rather than requiring a file inside that commit to contain its own SHA; and
++7. treat that pinned reference head as immutable after the Codex task is launched. A correction requires an explicitly updated reference head and prompt, or a replacement task when the change is material.
 +
 +Do not create a pull request from the reference branch. Never put secrets, credentials, private authentication evidence, production data, or other GitHub-inappropriate material on it.
 +
@@ -94,7 +95,7 @@
  
  ### UI reference artifacts
  
-@@ -531,4 +586,4 @@
+@@ -531,4 +587,4 @@
  
  At final closure, state that the project is operationally closed, summarize the authoritative result, identify any durable follow-up, and name the next substantive project when known.
  
