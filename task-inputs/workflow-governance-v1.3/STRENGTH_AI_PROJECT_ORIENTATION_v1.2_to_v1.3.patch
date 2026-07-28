@@ -1,0 +1,27 @@
+--- a/STRENGTH_AI_PROJECT_ORIENTATION.md
++++ b/STRENGTH_AI_PROJECT_ORIENTATION.md
+@@ -1,6 +1,6 @@
+ # Strength AI Project Orientation
+ 
+-**Version:** 1.2  
++**Version:** 1.3  
+ **Updated:** July 28, 2026  
+ **Status:** Current ChatGPT Project source  
+ **Companion source:** `STRENGTH_AI_CHATGPT_PROJECT_OPERATING_PLAYBOOK.md`  
+@@ -257,7 +257,9 @@
+ 
+ Even then, provide only the relevant approved requirements, not the full Project sources by default.
+ 
+-When a Codex handoff requires a non-image source file that is not already available on the starting repository branch, place it on a temporary private GitHub reference branch rooted at verified current `main`. Keep the reference-only commit outside the implementation branch ancestry, diff, and pull request. Images may use the normal image handoff. Secrets and material inappropriate for GitHub must never be placed on a reference branch. Detailed procedure belongs in the Operating Playbook and repository owner workflow.
++When a Codex handoff requires a non-image source file that is not already available on the starting repository branch, the ChatGPT Project—not the product owner—publishes the required file on a temporary private GitHub reference branch rooted at verified current `main`. The owner should not ordinarily attach files to Codex or perform the GitHub input-publication work. The Project gives Codex the pinned reference head, exact paths, file identities, authority relationship, and intended disposition of each input in the full task prompt.
++
++Treat the reference branch as an input shelf, never as implementation ancestry. Codex may retrieve and verify the inputs, but it must not merge, rebase, cherry-pick, or base implementation work on the reference branch or its commits. The implementation branch must begin directly from the verified starting `main`. Each input must be classified as reference-only, a migration or decision source, or an intended durable repository artifact so Codex knows whether to inspect, translate, or copy it. The Project independently verifies before acceptance that the reference commits and `task-inputs/` paths are absent from the implementation ancestry, diff, and pull request. Images may use the normal image handoff. Secrets and material inappropriate for GitHub must never be placed on a reference branch. Detailed procedure belongs in the Operating Playbook and repository owner workflow.
+ 
+ For UI work, aim to provide a runnable HTML/CSS prototype with required assets as the normal reference artifact. The approved decision document governs behavior, scope, accessibility, constraints, and acceptance; the runnable prototype governs demonstrated layout, spatial relationships, responsive behavior, and interaction intent. Screenshots may supplement the prototype or serve as an explicitly justified practical alternative. When both exist, the source prototype outranks derivative screenshots.
+ 
+@@ -277,4 +279,4 @@
+ 
+ Update this Orientation only for stable project identity, actor definitions, authority boundaries, source-of-truth rules, owner context, or the high-level ChatGPT Project–Codex relationship. Put operational procedure in the Playbook and repository-execution rules in repository governance.
+ 
+-Version 1.2 establishes Codex Desktop as the default Strength AI execution environment, limits Codex Cloud to three analytical exceptions, simplifies owner-facing handoffs, adopts temporary non-image reference branches and HTML-first UI references, separates emulator fixtures from owner production test workouts, and establishes the scalable GitHub workflow-improvement and chat-working-delta model.
++Version 1.3 clarifies the Project-to-Codex reference-input protocol: the ChatGPT Project publishes required non-image files, classifies their intended disposition, pins their GitHub identities in the task prompt, and requires Codex to retrieve them without merging or inheriting from the reference branch. It preserves the v1.2 Codex Desktop default, limited Cloud roles, concise owner handoffs, HTML-first UI references, test-data separation, and scalable workflow-improvement model.
