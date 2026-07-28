@@ -1,6 +1,8 @@
 # Active workflow-improvement observations
 
-**Status: Historical evidence — No active observations**
+**Status: Historical evidence**
+
+**Active observations:** None
 
 There are currently no unresolved workflow-improvement observations.
 
