@@ -163,6 +163,7 @@ test('synthetic athlete can use the mobile navigation and preserve an active wor
   await expect(page.getByRole('link', {name: /Search Google Images/})).toHaveCount(0);
   await primaryNavigation.getByRole('button', {name: 'Workout'}).click();
   await expect(page).toHaveURL(/\/today$/);
+  await expect(page.getByRole('link', {name: 'Search Google Images for Barbell Back Squat exercise'})).toBeVisible();
 
   await mkdir('artifacts/browser', {recursive: true});
   await page.screenshot({path: 'artifacts/browser/mobile-navigation-workout.png', fullPage: true});

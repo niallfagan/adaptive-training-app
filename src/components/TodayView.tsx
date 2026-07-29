@@ -42,7 +42,7 @@ function renderSearchablePlan(plan: string) {
         aria-label={`Search Google Images for ${query}`}
         className="font-semibold text-slate-700 dark:text-slate-200 underline decoration-dotted decoration-slate-400 underline-offset-4 rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500"
       >
-        {segment.text}<span aria-hidden="true"> ↗</span>
+        {segment.text}<span aria-hidden="true" className="[font-family:Arial,sans-serif]"> ↗</span>
       </a>
     );
   });
@@ -1093,7 +1093,7 @@ export default function TodayView() {
               aria-label={`Search Google Images for ${buildExerciseSearchQuery(ex.exerciseNameSnapshot, 'exercise')}`}
               className="inline-flex ml-[0.5em] py-2 pr-2 align-baseline text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 underline-offset-4 hover:underline"
             >
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true" className="[font-family:Arial,sans-serif]">↗</span>
             </a>
           </h3>
           
