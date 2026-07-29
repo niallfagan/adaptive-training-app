@@ -11,6 +11,19 @@
 npm --prefix functions run sync:shared
 ```
 
+## Codex Outcome and Execution Standards
+
+The rules in this file collectively form the **Codex Outcome and Execution Standards**. Ordinary task prompts invoke the standards once and supply the task-specific outcome, authority, variables, overrides, exclusions, launch stage, and delivery expectation; they do not restate standard procedure. The categories below are navigation aids, not new task phases, mandatory report headings, authorization gates, or a second checklist:
+
+- **Authorized and Verified Start:** repository identity, baseline, ancestry, working-tree scope, task branch, and applicable launch authorization.
+- **Correct and Bounded Result:** approved outcome, role and authority boundaries, implementation autonomy, scope control, and protected systems or data.
+- **Proportionate Proof:** risk-appropriate validation, direct inspection where relevant, evidence limits, and subsystem-specific safeguards.
+- **Durable and Accurate Publication:** task continuity, final-diff and ancestry checks, intentional commit and push, and confirmed pull-request identity.
+- **Accurate Documentation and Material Follow-up:** documentation impact, governing-source traceability, contradiction and duplication review, and durable classification of actionable follow-up.
+- **Controlled Completion:** completion-state accuracy and separate authority for merge, deployment, production, live data, destructive actions, and security-sensitive actions.
+
+Apply **Reference-Input Integrity** only when a task uses temporary reference inputs. Detailed mechanics remain in the narrow authorities named below; the category names do not relocate or duplicate those mechanics.
+
 ## Core safety and operating rules
 
 - Never work directly on `main`; use a dedicated branch and draft pull request.
@@ -62,14 +75,14 @@ Use the installed GitHub integration for authenticated repository and pull-reque
 
 Cloud Shell is reserved for exceptional IAM, secret, billing, architecture, or emergency operations and is not the routine repository operating path.
 
-## Temporary reference inputs
+## Reference-Input Integrity — conditional addendum
 
 When an approved task names a temporary private reference branch for non-image inputs:
 
-- verify the pinned reference head, manifest, paths, file identities, authority relationship, and disposition of every input before use;
+- verify the pinned reference head, exact named paths, file identities, authority relationship, and disposition of every input before use, plus the manifest when the package includes one;
 - create the implementation branch directly from the verified implementation baseline, never from the reference branch or its commits;
 - retrieve reference-only material without merging, rebasing, cherry-picking, or otherwise importing the reference ancestry;
-- treat each input according to its manifest classification: reference only, migration or decision source, or intended durable repository artifact;
+- treat each input according to the classification stated in the authoritative prompt or manifest: reference only, migration or decision source, or intended durable repository artifact;
 - never copy a migration or decision source wholesale unless the approved outcome separately requires that exact durable artifact; and
 - before publication, report the implementation merge base, prove that reference-input commits are absent from implementation ancestry, verify that unintended `task-inputs/` paths are absent from the diff, and record the final disposition of every input.
 
