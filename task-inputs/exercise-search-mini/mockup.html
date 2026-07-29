@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exercise Search Mini Mockup v0.3</title>
+  <style>
+    :root{
+      --bg:#F5F6F8; --card:#FFFFFF; --text:#111827; --muted:#6B7280;
+      --line:#D1D5DB; --line2:#9CA3AF; --orange:#F97316; --green:#15803D;
+      --link:#334155; --linkUnderline:#94A3B8;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#E5E7EB;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text)}
+    .wrap{min-height:100vh;display:flex;gap:32px;align-items:flex-start;justify-content:center;padding:32px;flex-wrap:wrap}
+    .mock{width:390px}
+    .label{font-size:14px;font-weight:900;margin:0 0 8px 4px;color:#111827}
+    .phone{width:390px;height:844px;background:var(--bg);border:1px solid #CBD5E1;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.18);position:relative;display:flex;flex-direction:column}
+    .statusbar{height:26px;padding:7px 18px 0;font-size:11px;color:#374151;display:flex;justify-content:space-between}
+    .apphead{height:52px;padding:10px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#fff}
+    .brand{font-weight:850}.online{font-size:12px;color:var(--green);font-weight:800}
+    .content{padding:16px 14px 78px;overflow:hidden;flex:1}.section-title{font-size:22px;font-weight:950;letter-spacing:-.04em;margin:2px 2px 12px}.subtle{font-size:13px;color:var(--muted);font-weight:750;margin-top:-6px;margin-bottom:12px}
+    .box,.exercise{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+    .box-title{font-size:17px;font-weight:950;margin-bottom:8px}.box-body{font-size:14px;line-height:1.45;color:#374151}
+    .exercise{position:relative}.ex-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.ex-title-group{min-width:0;flex:1}.ex-name{font-size:19px;font-weight:950;letter-spacing:-.02em;display:inline-flex;align-items:baseline;gap:0}.title-search-arrow{display:inline;margin-left:.5em;color:#374151;text-decoration:none;font-size:18px;font-weight:850;line-height:1;vertical-align:baseline}.title-search-arrow:hover,.title-search-arrow:focus{color:#111827;text-decoration:underline;text-underline-offset:3px;outline:none}.rx{font-size:30px;font-weight:950;letter-spacing:-.055em;margin-top:14px;line-height:1.04}.load{color:var(--orange)}.rx-sub{margin-top:9px;display:flex;justify-content:space-between;color:#4B5563;font-size:13px;font-weight:850}
+    .complete-circle{width:28px;height:28px;border-radius:999px;border:2px solid #9CA3AF;flex:none;margin-left:8px;margin-top:1px}
+    .movement-link{color:var(--link);text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--linkUnderline);text-underline-offset:3px;font-weight:850;white-space:nowrap}.movement-link:after{content:' ↗';font-size:.85em;color:#64748B}.movement-link:hover,.movement-link:focus{background:#F1F5F9;outline:1px solid #CBD5E1;border-radius:4px}
+    .note{font-size:12px;color:#6B7280;background:#F9FAFB;border:1px dashed #CBD5E1;border-radius:12px;padding:10px;margin-top:12px;line-height:1.35}
+    .nav{height:64px;background:#fff;border-top:1px solid var(--line);position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr)}.navitem{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:#4B5563;font-weight:750}.navitem.active{color:var(--orange)}.navicon{height:22px;display:flex;align-items:center;justify-content:center}.navicon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.navlabel{font-size:11px}
+    .rule-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;width:390px}.rule-card h2{font-size:20px;margin:0 0 10px}.rule-card ul{margin:0 0 0 19px;padding:0}.rule-card li{margin:8px 0;line-height:1.35;color:#374151}.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px;margin-top:10px;color:#334155;overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section class="mock">
+    <div class="label">Mockup 1: exercise card + warm-up/cool-down links v0.3</div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>Strength AI</span></div>
+      <div class="apphead"><div class="brand">Strength AI</div><div class="online">Online</div></div>
+      <main class="content">
+        <div class="section-title">Today’s Workout</div>
+        <div class="subtle">Search icons are learn-more links only.</div>
+
+        <div class="box" aria-label="Warm-Up text box">
+          <div class="box-title">Warm-Up</div>
+          <div class="box-body">
+            Start with 8–10 minutes very easy elliptical. Then complete
+            <a class="movement-link" href="https://www.google.com/search?tbm=isch&q=90%2F90%20Breathing%20exercise" target="_blank" rel="noopener noreferrer">90/90 Breathing</a>
+            and
+            <a class="movement-link" href="https://www.google.com/search?tbm=isch&q=gentle%20hip%20mobility%20movement" target="_blank" rel="noopener noreferrer">gentle hip mobility</a>.
+          </div>
+        </div>
+
+        <div class="exercise" aria-label="Compact exercise card">
+          <div class="ex-row">
+            <div class="ex-title-group">
+              <div class="ex-name">Kettlebell Swing
+                <a class="title-search-arrow" href="https://www.google.com/search?tbm=isch&q=Kettlebell%20Swing%20exercise" target="_blank" rel="noopener noreferrer" aria-label="Search Google Images for Kettlebell Swing exercise">↗</a>
+              </div>
+            </div>
+            <div class="complete-circle" aria-hidden="true"></div>
+          </div>
+          <div class="rx">3s × 10r @ <span class="load">20 kg</span></div>
+          <div class="rx-sub"><span>RPE 7</span><span>Set Rest 90 sec</span></div>
+        </div>
+
+        <div class="box" aria-label="Cool-Down text box">
+          <div class="box-title">Cool-Down</div>
+          <div class="box-body">
+            Walk until breathing settles, then finish with
+            <a class="movement-link" href="https://www.google.com/search?tbm=isch&q=child%27s%20pose%20stretch" target="_blank" rel="noopener noreferrer">child’s pose</a>
+            and
+            <a class="movement-link" href="https://www.google.com/search?tbm=isch&q=thoracic%20rotation%20stretch" target="_blank" rel="noopener noreferrer">thoracic rotation</a>.
+          </div>
+        </div>
+
+        <div class="note">Only the small non-contained ↗ opens Google Images. The rest of the card preserves the current workout UI behavior.</div>
+      </main>
+      <nav class="nav" aria-label="Bottom navigation">
+        <div class="navitem"><div class="navicon"><svg viewBox="0 0 24 24"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg></div><div class="navlabel">More</div></div>
+        <div class="navitem"><div class="navicon"><svg viewBox="0 0 24 24"><path d="M12 20s-6.7-4.3-8.6-8.2C1.6 8.1 4.1 4.5 8 4.5c2.1 0 3.3 1 4 2 0.7-1 1.9-2 4-2 3.9 0 6.4 3.6 4.6 7.3C18.7 15.7 12 20 12 20z"></path><path d="M9 12.2l2 2 4-4"></path></svg></div><div class="navlabel">Check In</div></div>
+        <div class="navitem active"><div class="navicon"><svg viewBox="0 0 24 24"><path d="M3 10v4"></path><path d="M6 8v8"></path><path d="M10 10v4"></path><path d="M14 10v4"></path><path d="M18 8v8"></path><path d="M21 10v4"></path><path d="M6 12h12"></path></svg></div><div class="navlabel">Workout</div></div>
+      </nav>
+    </div>
+  </section>
+
+  <section class="rule-card">
+    <h2>Behavior summary</h2>
+    <ul>
+      <li>Main exercise arrow searches canonical exercise name plus “exercise”.</li>
+      <li>Warm-up/cool-down links add “stretch”, “movement”, or fallback “exercise”.</li>
+      <li>No orange underline for text links.</li>
+      <li>Main exercise arrow sits two character spaces after the exercise name, with no box or circle.</li>
+      <li>No backend write and no embedded images.</li>
+    </ul>
+    <div class="code">Google Images URL:<br>https://www.google.com/search?tbm=isch&amp;q=&lt;encoded-query&gt;</div>
+  </section>
+</div>
+</body>
+</html>
