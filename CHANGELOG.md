@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-07-29 — Organize Codex outcome and execution governance
+
+- Organized existing repository-agent requirements under the **Codex Outcome and Execution Standards** umbrella and six concise navigation categories, with **Reference-Input Integrity** retained as a conditional addendum rather than a universal checklist.
+- Defined complete but non-duplicative prompt invocation; owner DOCX-to-Codex Markdown publication; and native, minimal reference packages verified through their pinned consumer path, with manifests, hashes, and reconstruction steps required only when materially useful.
+- Archived WI-2026-07 through WI-2026-10 as implemented/adopted while preserving the existing authority boundaries, launch model, Codex engineering ownership, subsystem mechanics, and empty active-observation register.
+- This documentation-only governance enhancement does not change application code, Firebase configuration, Firestore rules or indexes, catalog data, Strength AI GPT behavior, deployment state, production behavior, or live data. No deployment is required.
+
 ## 2026-07-28 — Promote workflow improvements and canonical governance
 
 - Established `docs/history/workflow-improvements/` as GitHub's canonical non-controlling workflow-improvement family, with a targeted chat-working-delta process, an empty active register, and all six approved observations archived as implemented/adopted.

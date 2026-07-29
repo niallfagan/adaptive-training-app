@@ -53,18 +53,37 @@ For a tiny, unmistakable one-sentence prompt change, a precise patch may be suff
 
 Detailed repository baseline and pre-publication checks are governed by [AGENTS.md](../AGENTS.md); do not duplicate them in the task brief.
 
+## Invoking the Codex Outcome and Execution Standards
+
+Ordinary repository-writing prompts invoke the repository-defined **Codex Outcome and Execution Standards** once rather than restating standard engineering procedure. Name an individual category or conditional addendum only when a non-default pathway, exception, unusual risk, or task-specific variable makes it useful. In particular, name **Reference-Input Integrity** when temporary reference inputs are used.
+
+The prompt still provides the complete task-specific handoff:
+
+- the approved outcome, scope, acceptance boundary, and exclusions;
+- repository, fresh-or-continuing task state, starting branch, and verified baseline SHA;
+- named reference branch, pinned head, input paths, authority hierarchy, classifications, and dispositions when applicable;
+- owner overrides, qualifications, unresolved decisions, and deviations from repository defaults;
+- requested launch stage and draft-versus-ready pull-request expectation; and
+- any task-specific evidence requirement or exception to controlled merge, deployment, production, live-data, destructive-action, or security-sensitive boundaries.
+
+When a named decision source already contains detailed approved requirements, the prompt identifies that source and remains complete in outcome, authority, variables, overrides, boundaries, and evidence without copying the decision source wholesale. Repeat source detail only when needed to resolve ambiguity, conflict, or material safety risk. The named standards do not reduce Codex's ownership of repository investigation, architecture, implementation, debugging, necessary documentation, or proportionate test selection.
+
 ## Temporary non-image reference inputs
 
 When a Codex handoff requires a non-image file that is not already present on the implementation baseline, the ChatGPT Project—not the product owner—normally publishes the file to a temporary private GitHub reference branch rooted at verified current `main`. The owner should not ordinarily attach the file to Codex or perform the GitHub publication work.
 
+Publish only the native inputs Codex genuinely needs under `task-inputs/<task-name>/`. Publish text as text and binaries as their original binary objects; do not convert a binary into chunked text merely to fit a text-only publication route. Owner-facing product or UX work may be developed and approved in DOCX, but the ChatGPT Project normally publishes a faithful Markdown decision source for Codex. That Markdown is the functional authority for the implementation task; the working DOCX is not a parallel Codex authority unless the prompt identifies a native-office-document exception because comments, tracked revisions, substantive formatting, embedded objects, or direct office-document editing materially matter. When a runnable UI reference is also supplied, the authority relationship in the UI reference section below still applies.
+
 The Project must:
 
 1. verify the implementation baseline and create a uniquely named temporary reference branch from it;
-2. place only required inputs under `task-inputs/<task-name>/`;
-3. classify every input as **reference only**, **migration or decision source**, or **intended durable repository artifact**;
-4. create a manifest recording the baseline, reference branch, paths, file identities, authority relationship, required dispositions, ancestry prohibition, and cleanup rule;
-5. finish and verify the package, then pin its final reference-head SHA in the complete Codex prompt; and
+2. publish only the required native inputs and classify each as **reference only**, **migration or decision source**, or **intended durable repository artifact**;
+3. add a manifest only when package complexity makes a technical inventory materially useful—for example, multiple classifications, binary assets, subdirectories, reconstruction instructions, differing dispositions, or integrity requirements not adequately expressed in the prompt;
+4. fetch the final files from the pinned published head through the same durable consumer path Codex will use, verify their paths and identities, and open, render, operate, or reconstruct them as applicable;
+5. confirm the prompt's branch, head, paths, authority, classifications, and dispositions against that verified package before launch; and
 6. instruct Codex to create its implementation branch directly from verified `main`, retrieve the inputs without importing reference ancestry, and prove clean ancestry and final input disposition before acceptance.
+
+Git commit and blob identity are normally sufficient for an ordinary text-native package. Require independent hashes, reconstruction steps, or a manifest only when package complexity makes them materially useful. A manifest may carry a fuller technical inventory, but it is never the sole location of essential task setup or authority.
 
 The reference branch is an immutable input shelf after launch. Do not create its pull request, merge it, rebase onto it, cherry-pick it, or inherit from it. Before acceptance, Codex and the ChatGPT Project verify that reference commits and unintended `task-inputs/` paths are absent from the implementation ancestry, diff, and pull request. The branch may be deleted only after implementation acceptance and merge, or abandonment, through an appropriately authorized route. Images may use the normal image handoff. Never place secrets, credentials, production data, private authentication evidence, or other GitHub-inappropriate material on a reference branch.
 
