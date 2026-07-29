@@ -27,6 +27,26 @@ import { WorkoutRecord, WorkoutExercise, SetLog, BlockType, CompletionStatus, Wo
 import ExerciseEditModal from './ExerciseEditModal';
 import { formatLoad, formatRestAfterExercise, formatRestBetweenRounds, formatRestBetweenSets, formatRestDuration, formatTransitionBetweenExercises } from '../utils/formatters';
 import { getLocalDateString, isActionableWorkoutStatus } from '../utils/workoutNavigation';
+import { buildExerciseSearchQuery, buildGoogleImagesUrl, splitSearchablePlanText } from '../utils/exerciseSearch';
+
+function renderSearchablePlan(plan: string) {
+  return splitSearchablePlanText(plan).map((segment, index) => {
+    if (!segment.suffix) return <Fragment key={index}>{segment.text}</Fragment>;
+    const query = buildExerciseSearchQuery(segment.text, segment.suffix);
+    return (
+      <a
+        key={index}
+        href={buildGoogleImagesUrl(segment.text, segment.suffix)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Search Google Images for ${query}`}
+        className="font-semibold text-slate-700 dark:text-slate-200 underline decoration-dotted decoration-slate-400 underline-offset-4 rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500"
+      >
+        {segment.text}<span aria-hidden="true" className="[font-family:Arial,sans-serif]"> ↗</span>
+      </a>
+    );
+  });
+}
 
 export default function TodayView() {
   const { user } = useAuth();
@@ -1065,7 +1085,16 @@ export default function TodayView() {
         {/* Exercise Header */}
         <div className="flex justify-between items-start gap-3">
           <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
-            {ex.exerciseNameSnapshot}
+            <span>{ex.exerciseNameSnapshot}</span>
+            <a
+              href={buildGoogleImagesUrl(ex.exerciseNameSnapshot, 'exercise')}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Search Google Images for ${buildExerciseSearchQuery(ex.exerciseNameSnapshot, 'exercise')}`}
+              className="inline-flex ml-[0.5em] py-2 pr-2 align-baseline text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500 underline-offset-4 hover:underline"
+            >
+              <span aria-hidden="true" className="[font-family:Arial,sans-serif]">↗</span>
+            </a>
           </h3>
           
           <div className="flex items-center gap-2">
@@ -1610,7 +1639,7 @@ export default function TodayView() {
               Warm-Up
             </h2>
             <p className="text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed whitespace-pre-wrap">
-              {workout.warmupPlan}
+              {renderSearchablePlan(workout.warmupPlan)}
             </p>
           </div>
         </div>
@@ -1785,7 +1814,7 @@ export default function TodayView() {
               Cooldown
             </h2>
             <p className="text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed whitespace-pre-wrap">
-              {workout.cooldownPlan}
+              {renderSearchablePlan(workout.cooldownPlan)}
             </p>
           </div>
         </div>

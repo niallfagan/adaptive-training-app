@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-07-29 — Add Workout exercise-search learn-more links
+
+- Added a small, accessible, uncontained `↗` link beside canonical exercise names in the current Workout view, opening a safe external Google Images query for the displayed exercise name.
+- Added conservative inline links for recognizable warm-up and cooldown movement phrases, with context-appropriate `stretch`, `movement`, or `exercise` query suffixes.
+- Kept the feature informational and Workout-only: History, workout/set state, backend writes, Firestore contracts, catalog data, and stored or embedded exercise images are unchanged.
+- Added focused query/parser coverage and production-isolated browser acceptance for link semantics, phone rendering, workout-state preservation, and History exclusion.
+- Implementation is complete; Hosting deployment is pending separate authorization. Production and live data were not changed.
+
 ## 2026-07-29 — Organize Codex outcome and execution governance
 
 - Organized existing repository-agent requirements under the **Codex Outcome and Execution Standards** umbrella and six concise navigation categories, with **Reference-Input Integrity** retained as a conditional addendum rather than a universal checklist.

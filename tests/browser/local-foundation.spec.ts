@@ -84,6 +84,28 @@ test('synthetic athlete can use the mobile navigation and preserve an active wor
   await expect(page.getByRole('heading', {name: 'Local Foundation Strength Session'})).toBeVisible();
   await expect(page.getByTestId('test-workout-indicator')).toHaveText('TEST');
   await expect(page.getByText('Barbell Back Squat', {exact: true})).toBeVisible();
+  const exerciseSearch = page.getByRole('link', {name: 'Search Google Images for Barbell Back Squat exercise'});
+  await expect(exerciseSearch).toHaveText('↗');
+  await expect(exerciseSearch).toHaveAttribute(
+    'href',
+    'https://www.google.com/search?tbm=isch&q=Barbell%20Back%20Squat%20exercise',
+  );
+  await expect(exerciseSearch).toHaveAttribute('target', '_blank');
+  await expect(exerciseSearch).toHaveAttribute('rel', 'noopener noreferrer');
+
+  const breathingSearch = page.getByRole('link', {name: 'Search Google Images for 90/90 Breathing exercise'});
+  const mobilitySearch = page.getByRole('link', {name: 'Search Google Images for gentle hip mobility movement'});
+  const poseSearch = page.getByRole('link', {name: 'Search Google Images for child’s pose stretch'});
+  const couchSearch = page.getByRole('link', {name: 'Search Google Images for couch stretch'});
+  await expect(breathingSearch).toHaveAttribute('href', /q=90%2F90%20Breathing%20exercise$/);
+  await expect(mobilitySearch).toHaveAttribute('href', /q=gentle%20hip%20mobility%20movement$/);
+  await expect(poseSearch).toHaveAttribute('href', /q=child%E2%80%99s%20pose%20stretch$/);
+  await expect(couchSearch).toHaveAttribute('href', /q=couch%20stretch$/);
+  await expect(page.getByRole('link', {name: /elliptical/i})).toHaveCount(0);
+
+  await exerciseSearch.focus();
+  await expect(exerciseSearch).toBeFocused();
+  await expect(page.getByText('Status: Planned')).toBeVisible();
 
   await page.getByRole('button', {name: 'Start Workout'}).click();
   await expect(page.getByText('Workout in progress')).toBeVisible();
@@ -134,6 +156,14 @@ test('synthetic athlete can use the mobile navigation and preserve an active wor
   await primaryNavigation.getByRole('button', {name: 'Workout'}).click();
   await expect(page).toHaveURL(/\/today$/);
   await expect(page.getByText('Workout in progress')).toBeVisible();
+
+  await more.click();
+  await drawer.getByRole('button', {name: 'History'}).click();
+  await expect(page).toHaveURL(/\/history$/);
+  await expect(page.getByRole('link', {name: /Search Google Images/})).toHaveCount(0);
+  await primaryNavigation.getByRole('button', {name: 'Workout'}).click();
+  await expect(page).toHaveURL(/\/today$/);
+  await expect(page.getByRole('link', {name: 'Search Google Images for Barbell Back Squat exercise'})).toBeVisible();
 
   await mkdir('artifacts/browser', {recursive: true});
   await page.screenshot({path: 'artifacts/browser/mobile-navigation-workout.png', fullPage: true});

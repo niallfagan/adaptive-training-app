@@ -51,6 +51,8 @@ async function main(): Promise<void> {
     planVersion: 1,
     isTestWorkout: true,
     coachSummary: 'Synthetic emulator-only session for browser inspection.',
+    warmupPlan: 'Start with easy elliptical, then complete 90/90 Breathing and gentle hip mobility.',
+    cooldownPlan: 'Walk until breathing settles, then finish with child’s pose and couch stretch.',
     createdAt: now,
     updatedAt: now,
   });
