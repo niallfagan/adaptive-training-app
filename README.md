@@ -11,11 +11,12 @@ Start with [docs/START_HERE.md](docs/START_HERE.md). Current documents describe 
 ```bash
 npm ci
 npm run dev
+npm test
 npm run lint
 npm run build
 ```
 
-Functions are built separately with `npm ci` and `npm run build` from `functions/`. Copy placeholder-only `.env.example` values into an ignored local file as needed. Never commit secrets or deploy without explicit authorization.
+`npm test` runs the automatically discovered, deterministic fast-test class; it does not start emulators or a browser. Functions are built separately with `npm ci` and `npm run build` from `functions/`. Copy placeholder-only `.env.example` values into an ignored local file as needed. Never commit secrets or deploy without explicit authorization.
 
 ## Production-isolated local browser testing
 

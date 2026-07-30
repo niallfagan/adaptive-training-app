@@ -1,7 +1,7 @@
 # Strength AI current project state
 
 **Status: Current — Reference**  
-**Last updated: 2026-07-29**
+**Last updated: 2026-07-30**
 
 ## Purpose and authority
 
@@ -21,6 +21,8 @@ The currently verified Firebase Hosting production application baseline is main 
 - production-isolated local Auth, Firestore, and Functions emulators with Playwright Chromium automation against the dedicated `demo-strength-ai-local` project
 
 The local browser foundation resets and seeds a fixed synthetic authenticated user and workout, serves the current branch with Vite, exercises the rendered application in Chromium, surfaces browser failures and non-loopback requests, and tears down without deployment. Its frontend and Admin safeguards reject production, remote, credentialed, or incomplete emulator configuration. See [local browser testing](app/current/LOCAL_BROWSER_TESTING.md). This local capability does not describe or alter production deployment state.
+
+Ordinary pull requests run `npm test`, the automatically discovered deterministic fast-test class, on Node 22 before separate lint and build checks. The local emulator seeder resolves exercise identities through the current generated catalog before emulator reset or writes; this narrow guard enforces canonical ID/name integrity without claiming workout-schema validity or representative fixture coverage.
 
 Materially relevant pull requests also run the foundation on Node 22 through the path-scoped **Browser evidence** workflow. It places final or review-candidate screenshots, reports, failure diagnostics, logs, and a run/head-specific manifest in a private three-day GitHub Actions artifact for proportionate independent review. The workflow uses no production credentials or services, does not make the owner an evidence courier, does not run for every pull request, and does not turn browser evidence into deployment or production evidence.
 
