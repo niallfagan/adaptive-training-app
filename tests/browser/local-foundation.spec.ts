@@ -93,15 +93,30 @@ test('synthetic athlete can use the mobile navigation and preserve an active wor
   await expect(exerciseSearch).toHaveAttribute('target', '_blank');
   await expect(exerciseSearch).toHaveAttribute('rel', 'noopener noreferrer');
 
-  const breathingSearch = page.getByRole('link', {name: 'Search Google Images for 90/90 Breathing exercise'});
-  const mobilitySearch = page.getByRole('link', {name: 'Search Google Images for gentle hip mobility movement'});
-  const poseSearch = page.getByRole('link', {name: 'Search Google Images for child’s pose stretch'});
-  const couchSearch = page.getByRole('link', {name: 'Search Google Images for couch stretch'});
-  await expect(breathingSearch).toHaveAttribute('href', /q=90%2F90%20Breathing%20exercise$/);
-  await expect(mobilitySearch).toHaveAttribute('href', /q=gentle%20hip%20mobility%20movement$/);
+  const warmup = page.locator('#section-warmup-plan');
+  const expectedWarmupLinks = [
+    ['Band Pull-Aparts exercise', 'Band%20Pull-Aparts%20exercise'],
+    ['Band External Rotations exercise', 'Band%20External%20Rotations%20exercise'],
+    ['Scapular Push-Ups exercise', 'Scapular%20Push-Ups%20exercise'],
+    ['thoracic rotations stretch', 'thoracic%20rotations%20stretch'],
+    ['Dumbbell Incline Bench Press exercise', 'Dumbbell%20Incline%20Bench%20Press%20exercise'],
+    ['Chest-Supported Dumbbell Row exercise', 'Chest-Supported%20Dumbbell%20Row%20exercise'],
+  ] as const;
+  for (const [accessibleQuery, encodedQuery] of expectedWarmupLinks) {
+    const link = warmup.getByRole('link', {name: `Search Google Images for ${accessibleQuery}`});
+    await expect(link).toHaveAttribute('href', `https://www.google.com/search?tbm=isch&q=${encodedQuery}`);
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+  const cooldown = page.locator('#section-cooldown-plan');
+  const rotationSearch = cooldown.getByRole('link', {name: 'Search Google Images for thoracic rotation stretch'});
+  const poseSearch = cooldown.getByRole('link', {name: 'Search Google Images for child’s pose stretch'});
+  const couchSearch = cooldown.getByRole('link', {name: 'Search Google Images for couch stretch'});
+  await expect(rotationSearch).toHaveAttribute('href', /q=thoracic%20rotation%20stretch$/);
   await expect(poseSearch).toHaveAttribute('href', /q=child%E2%80%99s%20pose%20stretch$/);
   await expect(couchSearch).toHaveAttribute('href', /q=couch%20stretch$/);
   await expect(page.getByRole('link', {name: /elliptical/i})).toHaveCount(0);
+  await expect(page.getByRole('link', {name: /setup controlled/i})).toHaveCount(0);
 
   await exerciseSearch.focus();
   await expect(exerciseSearch).toBeFocused();

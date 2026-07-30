@@ -20,7 +20,7 @@ An explicitly marked test workout displays a prominent `TEST` indicator beside i
 
 Exercises use compact cards with expandable detail. Compact content emphasizes canonical name and prescription; expanded content exposes technique/session coaching, set rows, load/reps/RPE detail, and applicable actions. Straight exercises and grouped Superset/Circuit blocks use different rest presentation.
 
-In the current Workout view only, each exercise name has a small, uncontained `↗` learn-more link that opens a safe external Google Images search for the displayed canonical exercise name plus `exercise`. Recognizable movement phrases in the read-only warm-up and cooldown text may use understated inline links with a conservative `stretch`, `movement`, or `exercise` query suffix. These links do not change workout or set state, write backend data, embed images, or appear in History.
+In the current Workout view only, each exercise name has a small, uncontained `↗` learn-more link that opens a safe external Google Images search for the displayed canonical exercise name plus `exercise`. Exact names of exercises in that workout are also recognized when they occur in its read-only warm-up or cooldown text. An explicit conservative allowlist covers other clearly recognizable auxiliary movements and obvious approved singular/plural wording, using the applicable `stretch`, `movement`, or `exercise` query suffix. Phrase boundaries prevent partial-word and ordinary-prose matches. These links do not change workout or set state, write backend data, embed images, or appear in History.
 
 ## Prescription display
 
@@ -57,7 +57,7 @@ Test workouts are intentionally **not** excluded from history, coaching context,
 
 **Implemented, Hosting-deployed, and production-accepted:** persistent three-item bottom navigation, complementary wide-desktop sidebar, accessible More drawer, and direct Locations context.
 
-**Implemented; deployment pending:** the Workout-only external Google Images learn-more links for canonical exercises and conservatively recognized warm-up/cooldown movements.
+**Hosting-deployed with a post-deployment patch pending:** the Workout-only external Google Images learn-more links are deployed from PR #35. Production acceptance confirmed exercise-title and cooldown links but identified missing warm-up recognition. The patch recognizes current-workout exercise names and the observed conservative auxiliary movements, with deployment pending separate authorization.
 
 **Implemented and previously production-accepted:** readiness/location workflows, compact/expanded workout cards, start/log/complete/cancel lifecycle, history, warm-up/cooldown placement, explicit rest labels, per-hand display, set/RPE editing, and owner test-workout loading/cleanup supported by current components and formatters.
 

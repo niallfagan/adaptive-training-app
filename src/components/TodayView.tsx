@@ -29,8 +29,8 @@ import { formatLoad, formatRestAfterExercise, formatRestBetweenRounds, formatRes
 import { getLocalDateString, isActionableWorkoutStatus } from '../utils/workoutNavigation';
 import { buildExerciseSearchQuery, buildGoogleImagesUrl, splitSearchablePlanText } from '../utils/exerciseSearch';
 
-function renderSearchablePlan(plan: string) {
-  return splitSearchablePlanText(plan).map((segment, index) => {
+function renderSearchablePlan(plan: string, workoutExerciseNames: readonly string[]) {
+  return splitSearchablePlanText(plan, workoutExerciseNames).map((segment, index) => {
     if (!segment.suffix) return <Fragment key={index}>{segment.text}</Fragment>;
     const query = buildExerciseSearchQuery(segment.text, segment.suffix);
     return (
@@ -1639,7 +1639,7 @@ export default function TodayView() {
               Warm-Up
             </h2>
             <p className="text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed whitespace-pre-wrap">
-              {renderSearchablePlan(workout.warmupPlan)}
+              {renderSearchablePlan(workout.warmupPlan, exercises.map(exercise => exercise.exerciseNameSnapshot))}
             </p>
           </div>
         </div>
@@ -1814,7 +1814,7 @@ export default function TodayView() {
               Cooldown
             </h2>
             <p className="text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed whitespace-pre-wrap">
-              {renderSearchablePlan(workout.cooldownPlan)}
+              {renderSearchablePlan(workout.cooldownPlan, exercises.map(exercise => exercise.exerciseNameSnapshot))}
             </p>
           </div>
         </div>

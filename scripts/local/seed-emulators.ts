@@ -8,11 +8,12 @@ const USER_ID = 'local-strength-ai-user';
 const EMAIL = 'njfagan@gmail.com';
 
 function localDate(): string {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Chicago',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
 }
 
 async function resetEmulators(routing: ValidatedLocalFirebaseEnvironment): Promise<void> {
@@ -51,8 +52,8 @@ async function main(): Promise<void> {
     planVersion: 1,
     isTestWorkout: true,
     coachSummary: 'Synthetic emulator-only session for browser inspection.',
-    warmupPlan: 'Start with easy elliptical, then complete 90/90 Breathing and gentle hip mobility.',
-    cooldownPlan: 'Walk until breathing settles, then finish with child’s pose and couch stretch.',
+    warmupPlan: 'Band Pull-Aparts, Band External Rotations, Scapular Push-Ups, thoracic rotations, Dumbbell Incline Bench Press, and Chest-Supported Dumbbell Row. Keep the setup controlled.',
+    cooldownPlan: 'Walk until breathing settles, then finish with thoracic rotation, child’s pose, and couch stretch.',
     createdAt: now,
     updatedAt: now,
   });
@@ -71,6 +72,40 @@ async function main(): Promise<void> {
     blockLabel: 'A',
     blockType: 'Straight Sets',
     blockOrder: 0,
+    exerciseOrderInBlock: 0,
+  });
+  batch.set(db.doc(`users/${USER_ID}/workouts/${workoutId}/exercises/local_incline_press`), {
+    workoutExerciseId: 'local_incline_press',
+    exerciseId: 'LOCAL_INCLINE_PRESS',
+    exerciseNameSnapshot: 'Dumbbell Incline Bench Press',
+    exerciseOrder: 1,
+    targetSets: 2,
+    targetReps: '10',
+    targetLoadValue: 10,
+    targetLoadUnit: 'kg',
+    targetLoadType: 'Per Hand',
+    recommendedRestSec: 90,
+    targetRPE: 7,
+    blockLabel: 'B',
+    blockType: 'Straight Sets',
+    blockOrder: 1,
+    exerciseOrderInBlock: 0,
+  });
+  batch.set(db.doc(`users/${USER_ID}/workouts/${workoutId}/exercises/local_supported_row`), {
+    workoutExerciseId: 'local_supported_row',
+    exerciseId: 'LOCAL_SUPPORTED_ROW',
+    exerciseNameSnapshot: 'Chest-Supported Dumbbell Row',
+    exerciseOrder: 2,
+    targetSets: 2,
+    targetReps: '10',
+    targetLoadValue: 10,
+    targetLoadUnit: 'kg',
+    targetLoadType: 'Per Hand',
+    recommendedRestSec: 90,
+    targetRPE: 7,
+    blockLabel: 'C',
+    blockType: 'Straight Sets',
+    blockOrder: 2,
     exerciseOrderInBlock: 0,
   });
   for (const setNumber of [1, 2]) {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-07-29 — Fix Warm-Up exercise-search recognition
+
+- Corrected the deployed Workout learn-more feature so exact exercise names from the current workout are recognized in Warm-Up and Cooldown text.
+- Added conservative recognition for the production-observed auxiliary movements and both `thoracic rotation` and `thoracic rotations`, while retaining phrase-boundary and `exercise`, `movement`, and `stretch` suffix rules.
+- Added focused unit and production-isolated browser coverage for the observed Warm-Up, exact URLs, accessible labels, safe external navigation, ordinary-prose exclusion, History exclusion, and workout-state preservation.
+- Patch implementation is complete; deployment is pending separate authorization. Production and live data were not changed.
+
 ## 2026-07-29 — Add Workout exercise-search learn-more links
 
 - Added a small, accessible, uncontained `↗` link beside canonical exercise names in the current Workout view, opening a safe external Google Images query for the displayed exercise name.
