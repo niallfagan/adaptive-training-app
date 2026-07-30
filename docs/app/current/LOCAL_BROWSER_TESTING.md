@@ -6,7 +6,7 @@
 
 This workflow lets Codex or a developer launch and inspect the current branch as an authenticated application without deployment. It uses only the Firebase Auth, Firestore, and Functions emulators, Vite, a fixed synthetic user, deterministic synthetic workout data, and Playwright Chromium.
 
-The workflow is not staging or production testing. It must not use a genuine account, OAuth session, credential, cookie, token, browser storage state, Firebase record, or service-account key. The only permitted Firebase project ID is `demo-strength-ai-local`; Firebase treats the `demo-` namespace as non-production and fails attempts to use non-emulated services.
+The workflow is not staging or production testing. It must not use a genuine account, OAuth session, credential, cookie, token, browser storage state, Firebase record, or service-account key. The only permitted Firebase project ID is `demo-strength-ai-local`; Firebase treats the `demo-` namespace as non-production and fails attempts to use non-emulated services. The synthetic workout date, browser context, and status-transition helper all use `America/Chicago` so acceptance remains deterministic across developer machines and CI runners.
 
 ## Prerequisites and first-time setup
 
