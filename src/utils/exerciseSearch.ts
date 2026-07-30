@@ -5,7 +5,7 @@ export interface SearchablePlanSegment {
   suffix?: ExerciseSearchSuffix;
 }
 
-interface MovementDefinition {
+interface SearchPhraseDefinition {
   aliases: string[];
   suffix: ExerciseSearchSuffix;
 }
@@ -16,7 +16,10 @@ const MOVEMENTS = ([
   {aliases: ["world's greatest stretch", 'world’s greatest stretch'], suffix: 'stretch'},
   {aliases: ['gentle hip mobility'], suffix: 'movement'},
   {aliases: ['90/90 breathing'], suffix: 'exercise'},
-  {aliases: ['thoracic rotation'], suffix: 'stretch'},
+  {aliases: ['band pull-aparts'], suffix: 'exercise'},
+  {aliases: ['band external rotations'], suffix: 'exercise'},
+  {aliases: ['scapular push-ups'], suffix: 'exercise'},
+  {aliases: ['thoracic rotation', 'thoracic rotations'], suffix: 'stretch'},
   {aliases: ['hip flexor stretch'], suffix: 'stretch'},
   {aliases: ['hamstring stretch'], suffix: 'stretch'},
   {aliases: ['shoulder stretch'], suffix: 'stretch'},
@@ -27,7 +30,7 @@ const MOVEMENTS = ([
   {aliases: ['calf stretch'], suffix: 'stretch'},
   {aliases: ['quad stretch'], suffix: 'stretch'},
   {aliases: ['cat-cow'], suffix: 'movement'},
-] satisfies MovementDefinition[]).sort(
+] satisfies SearchPhraseDefinition[]).sort(
   (a, b) => Math.max(...b.aliases.map(alias => alias.length)) - Math.max(...a.aliases.map(alias => alias.length)),
 );
 
@@ -49,12 +52,29 @@ export function buildGoogleImagesUrl(phrase: string, suffix: ExerciseSearchSuffi
   return `${GOOGLE_IMAGES_SEARCH_BASE}${encodeURIComponent(buildExerciseSearchQuery(phrase, suffix))}`;
 }
 
-export function splitSearchablePlanText(plan: string): SearchablePlanSegment[] {
+function workoutExerciseDefinitions(exerciseNames: readonly string[]): SearchPhraseDefinition[] {
+  const seen = new Set<string>();
+  return exerciseNames.flatMap((exerciseName) => {
+    const trimmedName = exerciseName.trim();
+    const normalizedName = trimmedName.toLocaleLowerCase();
+    if (!trimmedName || seen.has(normalizedName)) return [];
+    seen.add(normalizedName);
+    return [{aliases: [trimmedName], suffix: 'exercise' as const}];
+  });
+}
+
+export function splitSearchablePlanText(
+  plan: string,
+  workoutExerciseNames: readonly string[] = [],
+): SearchablePlanSegment[] {
   const lowerPlan = plan.toLocaleLowerCase();
   const matches: Array<{start: number; end: number; suffix: ExerciseSearchSuffix}> = [];
+  const definitions = [...workoutExerciseDefinitions(workoutExerciseNames), ...MOVEMENTS].sort(
+    (a, b) => Math.max(...b.aliases.map(alias => alias.length)) - Math.max(...a.aliases.map(alias => alias.length)),
+  );
 
-  for (const movement of MOVEMENTS) {
-    for (const alias of movement.aliases) {
+  for (const definition of definitions) {
+    for (const alias of definition.aliases) {
       const lowerAlias = alias.toLocaleLowerCase();
       let searchFrom = 0;
       while (searchFrom < lowerPlan.length) {
@@ -63,7 +83,7 @@ export function splitSearchablePlanText(plan: string): SearchablePlanSegment[] {
         const end = start + alias.length;
         const overlaps = matches.some(match => start < match.end && end > match.start);
         if (!overlaps && hasPhraseBoundary(plan, start, alias.length)) {
-          matches.push({start, end, suffix: movement.suffix});
+          matches.push({start, end, suffix: definition.suffix});
         }
         searchFrom = end;
       }

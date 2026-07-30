@@ -37,8 +37,55 @@ assert.deepEqual(
   ],
 );
 assert.deepEqual(
+  splitSearchablePlanText(
+    'Band Pull-Aparts, Band External Rotations, Scapular Push-Ups, thoracic rotations, Dumbbell Incline Bench Press, and Chest-Supported Dumbbell Row.',
+    ['Dumbbell Incline Bench Press', 'Chest-Supported Dumbbell Row'],
+  ),
+  [
+    {text: 'Band Pull-Aparts', suffix: 'exercise'},
+    {text: ', '},
+    {text: 'Band External Rotations', suffix: 'exercise'},
+    {text: ', '},
+    {text: 'Scapular Push-Ups', suffix: 'exercise'},
+    {text: ', '},
+    {text: 'thoracic rotations', suffix: 'stretch'},
+    {text: ', '},
+    {text: 'Dumbbell Incline Bench Press', suffix: 'exercise'},
+    {text: ', and '},
+    {text: 'Chest-Supported Dumbbell Row', suffix: 'exercise'},
+    {text: '.'},
+  ],
+);
+assert.deepEqual(
+  splitSearchablePlanText(
+    'Use one thoracic rotation, then perform dumbbell incline bench press.',
+    ['Dumbbell Incline Bench Press'],
+  ),
+  [
+    {text: 'Use one '},
+    {text: 'thoracic rotation', suffix: 'stretch'},
+    {text: ', then perform '},
+    {text: 'dumbbell incline bench press', suffix: 'exercise'},
+    {text: '.'},
+  ],
+);
+assert.deepEqual(
   splitSearchablePlanText('Use the elliptical for five minutes.'),
   [{text: 'Use the elliptical for five minutes.'}],
+);
+assert.deepEqual(
+  splitSearchablePlanText(
+    'Prepare to press, rotate the shoulders externally, and keep each row controlled.',
+    ['Dumbbell Incline Bench Press', 'Chest-Supported Dumbbell Row'],
+  ),
+  [{text: 'Prepare to press, rotate the shoulders externally, and keep each row controlled.'}],
+);
+assert.deepEqual(
+  splitSearchablePlanText(
+    'Avoid turning Dumbbell Incline Bench Pressing into an exercise-name match.',
+    ['Dumbbell Incline Bench Press'],
+  ),
+  [{text: 'Avoid turning Dumbbell Incline Bench Pressing into an exercise-name match.'}],
 );
 assert.deepEqual(
   splitSearchablePlanText('This childishly worded pose is not a movement name.'),

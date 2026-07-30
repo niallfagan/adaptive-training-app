@@ -26,7 +26,7 @@ Materially relevant pull requests also run the foundation on Node 22 through the
 
 The Mobile Navigation Pilot is implemented, merged through PR #31, Hosting-deployed, and production-accepted: every authenticated width has a persistent `More | Check In | Workout` bottom bar, comfortably wide desktops retain the complementary sidebar, More opens the Exercises/Locations/History/Settings drawer, and `/locations` directly reuses the existing location-management component. The product owner accepted the production result on 2026-07-27 with no known functional blocker.
 
-The Exercise Search Mini enhancement is implemented with deployment pending: current Workout exercise names and conservatively recognized warm-up/cooldown movements expose small external Google Images learn-more links. The feature is informational, creates no backend writes or stored images, and is intentionally absent from History.
+The Exercise Search Mini enhancement from PR #35 is merged and Hosting-deployed. Production acceptance confirmed exercise-title links and cooldown linking but identified a narrow warm-up recognition defect. A post-deployment patch now recognizes exact names from the current workout plus the observed conservative auxiliary movements and singular/plural thoracic-rotation wording; patch deployment remains pending separate authorization. The feature is informational, creates no backend writes or stored images, and is intentionally absent from History.
 
 The application is effectively single-user. The current athlete is the product owner. Multi-user identity, tenancy, roles, profile storage, and coach/admin access are deferred; current user-specific assumptions therefore remain in configuration, rules, GPT material, and the athlete profile.
 
