@@ -48,6 +48,8 @@ Record the work classification, objective and approved scope, branch, pull reque
 
 Record automated tests, static checks, build results, schema or contract validation, security or negative tests, manual verification, separately authorized production verification, known test gaps, and acceptance status as complete, conditional, or rejected. Never claim deployment, write success, or production acceptance without direct confirmation.
 
+Material acceptance evidence for features, milestones, and closeouts distinguishes locally run checks from CI-enforced checks; scripted browser assertions from direct exploratory operation; screenshots generated from screenshots actually inspected; material fixture scenarios represented from those intentionally omitted; residual uncertainty; and production-acceptance matters. State the limited claim established by each material fixture. Artifact generation, emulator success, deployment, or owner acceptance must not be presented as proof of untested variation.
+
 ### 3. Documentation-impact review
 
 Review and record the disposition of:
