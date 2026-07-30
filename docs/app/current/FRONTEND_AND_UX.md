@@ -57,7 +57,7 @@ Test workouts are intentionally **not** excluded from history, coaching context,
 
 **Implemented, Hosting-deployed, and production-accepted:** persistent three-item bottom navigation, complementary wide-desktop sidebar, accessible More drawer, and direct Locations context.
 
-**Hosting-deployed with a post-deployment patch pending:** the Workout-only external Google Images learn-more links are deployed from PR #35. Production acceptance confirmed exercise-title and cooldown links but identified missing warm-up recognition. The patch recognizes current-workout exercise names and the observed conservative auxiliary movements, with deployment pending separate authorization.
+**Implemented, Hosting-deployed, and production-accepted:** PR #35 introduced the Workout-only external Google Images learn-more links and was deployed to Hosting, and PR #36 corrected Warm-Up recognition for exact current-workout exercise names, the conservative auxiliary movements, and singular/plural thoracic-rotation wording. Owner production acceptance passed on 2026-07-30 and also confirmed exercise-title and Cooldown links, ordinary-prose and History exclusion, safe external navigation, and unchanged workout behavior and state. The production test workout was permanently deleted through the strict-marker cleanup UI; no test production data or pending Exercise Search deployment remains.
 
 **Implemented and previously production-accepted:** readiness/location workflows, compact/expanded workout cards, start/log/complete/cancel lifecycle, history, warm-up/cooldown placement, explicit rest labels, per-hand display, set/RPE editing, and owner test-workout loading/cleanup supported by current components and formatters.
 
