@@ -12,7 +12,9 @@
 - Corrected the deployed Workout learn-more feature so exact exercise names from the current workout are recognized in Warm-Up and Cooldown text.
 - Added conservative recognition for the production-observed auxiliary movements and both `thoracic rotation` and `thoracic rotations`, while retaining phrase-boundary and `exercise`, `movement`, and `stretch` suffix rules.
 - Added focused unit and production-isolated browser coverage for the observed Warm-Up, exact URLs, accessible labels, safe external navigation, ordinary-prose exclusion, History exclusion, and workout-state preservation.
-- Patch implementation is complete; deployment is pending separate authorization. Production and live data were not changed.
+- PR #36 corrected Warm-Up recognition and was squash-merged as main SHA `7703ba801790ec7eb7c8c454db65531503635c45`. The manual **Deploy Hosting to production** workflow deployed that SHA successfully in [run 30552388219](https://github.com/niallfagan/adaptive-training-app/actions/runs/30552388219).
+- The product owner accepted the final production result on 2026-07-30: current-Workout exercise-title links, exact current-workout names in Warm-Up, conservative auxiliary movements, singular and plural thoracic-rotation wording, and Cooldown recognition work; surrounding ordinary prose and History remain unlinked; external navigation remains safe; and workout behavior and state remain unchanged.
+- The production test workout used for acceptance was permanently deleted through the strict-marker cleanup UI. No test production data remains, and no further deployment is pending for Exercise Search Mini.
 
 ## 2026-07-29 — Add Workout exercise-search learn-more links
 
@@ -20,7 +22,7 @@
 - Added conservative inline links for recognizable warm-up and cooldown movement phrases, with context-appropriate `stretch`, `movement`, or `exercise` query suffixes.
 - Kept the feature informational and Workout-only: History, workout/set state, backend writes, Firestore contracts, catalog data, and stored or embedded exercise images are unchanged.
 - Added focused query/parser coverage and production-isolated browser acceptance for link semantics, phone rendering, workout-state preservation, and History exclusion.
-- Implementation is complete; Hosting deployment is pending separate authorization. Production and live data were not changed.
+- PR #35 introduced Exercise Search Mini and was Hosting-deployed; the final production-accepted state includes the PR #36 Warm-Up recognition correction recorded above.
 
 ## 2026-07-29 — Organize Codex outcome and execution governance
 
