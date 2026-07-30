@@ -35,13 +35,16 @@ jobs:
         shell: bash
         run: npm --prefix functions run sync:shared
 
+      - name: Run fast tests
+        shell: bash
+        run: npm test
+
       - name: Lint and build application
         shell: bash
         run: |
           set -euo pipefail
           npm run lint
           npm run build
-          npm run test:browser:evidence-regression
 
       - name: Build Functions
         shell: bash

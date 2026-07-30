@@ -2,10 +2,14 @@ import {deleteApp, initializeApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 import {getFirestore, Timestamp} from 'firebase-admin/firestore';
 import {assertSafeAdminEmulatorEnvironment} from './assert-emulator-environment';
+import {resolveCatalogExerciseIdentity} from './catalog-exercise-identity';
 import {LOCAL_FIREBASE_PROJECT_ID, ValidatedLocalFirebaseEnvironment} from '../../src/localFirebaseSafety';
 
 const USER_ID = 'local-strength-ai-user';
 const EMAIL = 'njfagan@gmail.com';
+const SQUAT_IDENTITY = resolveCatalogExerciseIdentity('EX0001');
+const INCLINE_PRESS_IDENTITY = resolveCatalogExerciseIdentity('EX0014');
+const SUPPORTED_ROW_IDENTITY = resolveCatalogExerciseIdentity('EX0017');
 
 function localDate(): string {
   return new Intl.DateTimeFormat('en-CA', {
@@ -59,8 +63,7 @@ async function main(): Promise<void> {
   });
   batch.set(db.doc(`users/${USER_ID}/workouts/${workoutId}/exercises/local_squat`), {
     workoutExerciseId: 'local_squat',
-    exerciseId: 'EX0001',
-    exerciseNameSnapshot: 'Barbell Back Squat',
+    ...SQUAT_IDENTITY,
     exerciseOrder: 0,
     targetSets: 2,
     targetReps: '5',
@@ -76,8 +79,7 @@ async function main(): Promise<void> {
   });
   batch.set(db.doc(`users/${USER_ID}/workouts/${workoutId}/exercises/local_incline_press`), {
     workoutExerciseId: 'local_incline_press',
-    exerciseId: 'LOCAL_INCLINE_PRESS',
-    exerciseNameSnapshot: 'Dumbbell Incline Bench Press',
+    ...INCLINE_PRESS_IDENTITY,
     exerciseOrder: 1,
     targetSets: 2,
     targetReps: '10',
@@ -93,8 +95,7 @@ async function main(): Promise<void> {
   });
   batch.set(db.doc(`users/${USER_ID}/workouts/${workoutId}/exercises/local_supported_row`), {
     workoutExerciseId: 'local_supported_row',
-    exerciseId: 'LOCAL_SUPPORTED_ROW',
-    exerciseNameSnapshot: 'Chest-Supported Dumbbell Row',
+    ...SUPPORTED_ROW_IDENTITY,
     exerciseOrder: 2,
     targetSets: 2,
     targetReps: '10',

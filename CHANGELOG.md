@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-07-30 — Enforce fast PR tests and canonical local fixture identity
+
+- Corrected the production-isolated emulator fixture so Dumbbell Incline Bench Press uses `EX0014` and Chest-Supported Dumbbell Row uses `EX0017`, as defined by the current generated exercise catalog.
+- Added a narrow generated-catalog identity guard that resolves canonical name snapshots from exercise IDs, rejects unknown or mismatched identities, and runs before emulator reset or fixture writes.
+- Added automatically discovered `npm test` / `npm run test:fast` coverage for exercise-search parsing, production-isolation expected failures, browser-evidence parsing and inventory, and canonical fixture identities; ordinary pull-request validation now blocks on this fast aggregate before separate lint and build checks.
+- This testing-infrastructure patch does not change production application behavior, Firebase configuration, catalog data, Strength AI GPT behavior, deployment state, or live data. No deployment is required.
+
 ## 2026-07-29 — Fix Warm-Up exercise-search recognition
 
 - Corrected the deployed Workout learn-more feature so exact exercise names from the current workout are recognized in Warm-Up and Cooldown text.

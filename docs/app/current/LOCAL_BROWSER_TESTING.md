@@ -56,7 +56,7 @@ npm run test:browser
 7. fails on unexpected console errors, uncaught page failures, failed requests, or non-loopback browser requests; and
 8. stops Vite and every emulator even after a test failure.
 
-Every run resets first; no emulator export is required or retained. Fixtures are synthetic emulator data only and must never be redirected to production. Use canonical exercise identity: every fixture exercise uses a current canonical `exerciseId` with its matching catalog name or name snapshot. Assign `isTestWorkout: true` only inside trusted fixture construction when a test marker is useful; never infer it from a submitted workout payload.
+Every run resets first; no emulator export is required or retained. Fixtures are synthetic emulator data only and must never be redirected to production. The seeder resolves every fixture exercise's current canonical `exerciseId` and matching name snapshot through a generated-catalog identity guard before emulator reset or writes; unknown or contradictory identities fail. This guard establishes catalog identity only, not general workout-schema validity or fixture representativeness. Assign `isTestWorkout: true` only inside trusted fixture construction when a test marker is useful; never infer it from a submitted workout payload.
 
 Extend or reuse repository-approved fixtures as needed through one coherent debugging or acceptance iteration cycle rather than deleting and recreating them after every individual check. Perform a deterministic clean reset before the final acceptance run when the task changes fixture construction, reset behavior, or determinism, or when prior state could affect the acceptance claim. Complete teardown at task closeout and retain no emulator export or disposable emulator state.
 
