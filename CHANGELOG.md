@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-07-30 — Clarify acceptance-first testing governance
+
+- Established an acceptance-first, risk-proportionate standard that keeps scenario, fixture, viewport, exploratory, and test-layer selection within Codex's engineering judgment while avoiding fixed counts and universal heavyweight testing.
+- Distinguished fixture validity from representativeness, retained canonical exercise identity and whole-environment reset boundaries, and required acceptance-derived realistic content and meaningful negative controls where parsing, recognition, or classification risks warrant them.
+- Required material evidence to distinguish local from CI checks, scripted from exploratory browser operation, screenshots generated from screenshots inspected, fixture coverage from intentional omissions, and residual or production-only uncertainty.
+- This governance-only clarification changes no application code, tests, fixtures, emulator tooling, CI workflow, package script, deployment, production state, or live data. No deployment is required.
+
 ## 2026-07-30 — Enforce fast PR tests and canonical local fixture identity
 
 - Corrected the production-isolated emulator fixture so Dumbbell Incline Bench Press uses `EX0014` and Chest-Supported Dumbbell Row uses `EX0017`, as defined by the current generated exercise catalog.
