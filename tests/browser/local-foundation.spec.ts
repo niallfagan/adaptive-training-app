@@ -56,6 +56,32 @@ async function setSyntheticWorkoutStatus(status: 'Planned' | 'In Progress' | 'Co
   await deleteApp(app);
 }
 
+async function activateStructuredProtocolFixture() {
+  process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
+  const appName = 'browser-structured-protocol-fixture';
+  const existing = getApps().find((app) => app.name === appName);
+  const app = existing ?? initializeApp({projectId}, appName);
+  const date = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+  const db = getFirestore(app);
+  await Promise.all([
+    db.doc(`users/${userId}/workouts/local_workout_${date}`).update({workoutStatus: 'Cancelled'}),
+    db.doc(`users/${userId}/workouts/local_protocol_workout_${date}`).update({workoutDate: date, workoutStatus: 'Planned'}),
+  ]);
+  await deleteApp(app);
+}
+
+async function readStructuredWorkoutStatus(): Promise<string | undefined> {
+  process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
+  const appName = 'browser-structured-protocol-status';
+  const existing = getApps().find((app) => app.name === appName);
+  const app = existing ?? initializeApp({projectId}, appName);
+  const date = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+  const snapshot = await getFirestore(app).doc(`users/${userId}/workouts/local_protocol_workout_${date}`).get();
+  const status = snapshot.data()?.workoutStatus as string | undefined;
+  await deleteApp(app);
+  return status;
+}
+
 test.afterEach(async ({}, testInfo) => {
   await mkdir('artifacts/browser-evidence', {recursive: true});
   const categories = {
@@ -224,5 +250,67 @@ test('navigation remains consistent across tablet, wide desktop, zoom, and initi
   await setSyntheticWorkoutStatus('In Progress');
   await page.goto('/');
   await expect(page).toHaveURL(/\/today$/);
+  expect(browserFailures, browserFailures.join('\n')).toEqual([]);
+});
+
+test('structured protocols preserve truthful timer, pause, cancel, finish, set-protocol, and history states', async ({page}) => {
+  test.setTimeout(150_000);
+  await monitorBrowser(page);
+  await activateStructuredProtocolFixture();
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('/login');
+  await page.getByTestId('local-sign-in').click();
+  await expect(page.getByTestId('structured-workout-runner')).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Kettlebell / Push-Up Protocol Session'})).toBeVisible();
+  await expect(page.getByText('Tabata Finisher', {exact: true})).toBeVisible();
+  await expect(page.getByText('Cluster set', {exact: true})).toBeVisible();
+
+  await page.getByRole('button', {name: 'Start Workout'}).click();
+  const intervalBlock = page.getByTestId('protocol-block-block_1');
+  await intervalBlock.getByRole('button', {name: 'Start Protocol'}).click();
+  await expect(intervalBlock.getByText('Current work')).toBeVisible();
+  await expect(intervalBlock.getByText('Next: Push-Up')).toBeVisible();
+  await intervalBlock.getByRole('button', {name: 'Pause'}).click();
+  await expect(intervalBlock.getByText('Paused. Resume when ready.')).toBeVisible();
+  await expect(intervalBlock.getByRole('button', {name: "I'm finished"})).toBeVisible();
+  await expect(intervalBlock.getByRole('button', {name: 'Record Notes'})).toBeVisible();
+  await intervalBlock.getByRole('button', {name: 'Cancel'}).click();
+  await expect(intervalBlock.getByText(/Cancelled \/ reset/)).toBeVisible();
+  await intervalBlock.getByRole('button', {name: 'Start Protocol'}).click();
+  await expect(intervalBlock.getByText('Finished!')).toBeVisible({timeout: 10_000});
+  await intervalBlock.getByRole('button', {name: 'I did it!'}).click();
+  await expect(intervalBlock.getByText('Completed as prescribed')).toBeVisible();
+
+  const tabataBlock = page.getByTestId('protocol-block-block_2');
+  await tabataBlock.getByRole('button', {name: 'Start Protocol'}).click();
+  await expect(tabataBlock.getByText('Work', {exact: true})).toBeVisible();
+  await expect(tabataBlock.getByText('Rest', {exact: true})).toBeVisible({timeout: 25_000});
+  await tabataBlock.getByRole('button', {name: 'Pause'}).click();
+  await tabataBlock.getByRole('button', {name: 'Cancel'}).click();
+  await expect(tabataBlock.getByText(/Cancelled \/ reset/)).toBeVisible();
+
+  const cluster = page.getByTestId('set-protocol-set_1');
+  await cluster.getByRole('button', {name: 'Start Cluster'}).click();
+  await expect(cluster.getByText(/Segment 1 of 3/)).toBeVisible();
+  await cluster.getByRole('button', {name: 'Next Segment'}).click();
+  await cluster.getByRole('button', {name: 'Pause'}).click();
+  await expect(cluster.getByText('Paused. Resume when ready.')).toBeVisible();
+  await cluster.getByRole('button', {name: 'Resume'}).click();
+  await cluster.getByRole('button', {name: 'Next Segment'}).click();
+  await cluster.getByRole('button', {name: 'I did it!'}).click();
+  await expect(cluster.getByText('Recorded as prescribed.')).toBeVisible();
+
+  await page.getByRole('button', {name: 'Finish Workout'}).click();
+  await expect(page.getByText(/1 protocol block unresolved/)).toBeVisible();
+  await page.getByRole('button', {name: 'Mark Skipped & Finish'}).click();
+  await expect.poll(readStructuredWorkoutStatus).toBe('Completed');
+
+  await page.goto('/history');
+  await page.getByText('Kettlebell / Push-Up Protocol Session', {exact: true}).click();
+  await expect(page.getByTestId('structured-history-results')).toBeVisible();
+  await expect(page.getByText('AsPrescribed', {exact: true})).toBeVisible();
+  await expect(page.getByText('Skipped', {exact: true})).toBeVisible();
+  await mkdir('artifacts/browser', {recursive: true});
+  await page.screenshot({path: 'artifacts/browser/structured-protocol-history.png', fullPage: true});
   expect(browserFailures, browserFailures.join('\n')).toEqual([]);
 });

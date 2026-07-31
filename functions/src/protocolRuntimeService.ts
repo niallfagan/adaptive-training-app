@@ -1,4 +1,4 @@
-import { FieldValue, type DocumentReference, type Firestore } from 'firebase-admin/firestore';
+import { type DocumentReference, type Firestore } from 'firebase-admin/firestore';
 import {
   boundaryFromView,
   deriveProtocolView,
@@ -71,7 +71,7 @@ function ownerReference(workoutRef: DocumentReference, owner: ProtocolOwnerInput
 }
 
 function validateActuals(actuals: unknown): ProtocolActual[] {
-  if (actuals === undefined) return [];
+  if (actuals === undefined || actuals === null) return [];
   if (!Array.isArray(actuals) || actuals.length > 50) throw new ApiError(400, 'VALIDATION_ERROR', 'actuals must be an array with at most 50 entries.');
   return actuals.map((raw, index) => {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new ApiError(400, 'VALIDATION_ERROR', `actuals[${index}] must be an object.`);
@@ -111,7 +111,7 @@ export class ProtocolRuntimeService {
       if (workout.workoutStatus === 'In Progress') return { workoutStatus: 'In Progress', startedAtMs: Number(workout.startedAtMs ?? Date.now()) };
       if (workout.workoutStatus !== 'Planned') throw new ApiError(409, 'WORKOUT_NOT_PLANNED', 'Only a Planned workout can be started.');
       const nowMs = Date.now();
-      transaction.update(workoutRef, { workoutStatus: 'In Progress', startedAtMs: nowMs, startedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
+      transaction.update(workoutRef, { workoutStatus: 'In Progress', startedAtMs: nowMs, startedAt: new Date(nowMs), updatedAt: new Date(nowMs) });
       return { workoutStatus: 'In Progress', startedAtMs: nowMs };
     });
   }
@@ -150,9 +150,9 @@ export class ProtocolRuntimeService {
         const newAttemptRef = attemptsRef.doc();
         const nextGeneration = Number(claim?.generation ?? workout.protocolClaimGeneration ?? 0) + 1;
         const newAttempt: ProtocolAttempt = { attemptId: newAttemptRef.id, scope: input.owner.scope, ownerId, state: 'Running', startedAtMs: nowMs, pausedAtMs: null, accumulatedPauseMs: 0, boundaryAtMs: null, resolvedAtMs: null, cancelledAtMs: null, manualPosition: null };
-        transaction.set(newAttemptRef, { ...newAttempt, createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
-        transaction.update(ownerRef, { lifecycleState: 'Running', currentAttemptId: newAttemptRef.id, result: null, updatedAt: FieldValue.serverTimestamp() });
-        if (clockOwning) transaction.update(workoutRef, { activeProtocolClaim: { scope: input.owner.scope, ownerId, attemptId: newAttemptRef.id, acquiredAtMs: nowMs, generation: nextGeneration }, protocolClaimGeneration: nextGeneration, updatedAt: FieldValue.serverTimestamp() });
+        transaction.set(newAttemptRef, { ...newAttempt, createdAt: new Date(nowMs), updatedAt: new Date(nowMs) });
+        transaction.update(ownerRef, { lifecycleState: 'Running', currentAttemptId: newAttemptRef.id, result: null, updatedAt: new Date(nowMs) });
+        if (clockOwning) transaction.update(workoutRef, { activeProtocolClaim: { scope: input.owner.scope, ownerId, attemptId: newAttemptRef.id, acquiredAtMs: nowMs, generation: nextGeneration }, protocolClaimGeneration: nextGeneration, updatedAt: new Date(nowMs) });
         return { attempt: newAttempt, result: null, activeProtocolClaim: clockOwning ? { scope: input.owner.scope, ownerId, attemptId: newAttemptRef.id, acquiredAtMs: nowMs, generation: nextGeneration } : claim };
       }
 
@@ -163,35 +163,35 @@ export class ProtocolRuntimeService {
       if (input.command === 'pause') {
         if (attempt.state !== 'Running' || view.state === 'AwaitingResolution') throw new ApiError(409, 'PLAN_VERSION_CONFLICT', 'Only a running, unexpired protocol can be paused.');
         const updated = { ...attempt, state: 'Paused' as const, pausedAtMs: nowMs };
-        transaction.update(attemptRef, { state: updated.state, pausedAtMs: nowMs, updatedAt: FieldValue.serverTimestamp() });
-        transaction.update(ownerRef, { lifecycleState: 'Paused', updatedAt: FieldValue.serverTimestamp() });
+        transaction.update(attemptRef, { state: updated.state, pausedAtMs: nowMs, updatedAt: new Date(nowMs) });
+        transaction.update(ownerRef, { lifecycleState: 'Paused', updatedAt: new Date(nowMs) });
         return { attempt: updated, result: null, activeProtocolClaim: claim };
       }
       if (input.command === 'resume') {
         if (attempt.state !== 'Paused') throw new ApiError(409, 'PLAN_VERSION_CONFLICT', 'Only a paused protocol can be resumed.');
         const updated = { ...attempt, state: 'Running' as const, accumulatedPauseMs: attempt.accumulatedPauseMs + nowMs - (attempt.pausedAtMs ?? nowMs), pausedAtMs: null };
-        transaction.update(attemptRef, { state: updated.state, accumulatedPauseMs: updated.accumulatedPauseMs, pausedAtMs: null, updatedAt: FieldValue.serverTimestamp() });
-        transaction.update(ownerRef, { lifecycleState: 'Running', updatedAt: FieldValue.serverTimestamp() });
+        transaction.update(attemptRef, { state: updated.state, accumulatedPauseMs: updated.accumulatedPauseMs, pausedAtMs: null, updatedAt: new Date(nowMs) });
+        transaction.update(ownerRef, { lifecycleState: 'Running', updatedAt: new Date(nowMs) });
         return { attempt: updated, result: null, activeProtocolClaim: claim };
       }
       if (input.command === 'advance') {
         if (!['Running', 'Paused'].includes(attempt.state) || !Number.isInteger(input.manualPosition) || Number(input.manualPosition) < 1) throw new ApiError(400, 'VALIDATION_ERROR', 'advance requires a running or paused manual protocol and a positive manualPosition.');
         const updated = { ...attempt, manualPosition: Number(input.manualPosition) };
-        transaction.update(attemptRef, { manualPosition: updated.manualPosition, updatedAt: FieldValue.serverTimestamp() });
+        transaction.update(attemptRef, { manualPosition: updated.manualPosition, updatedAt: new Date(nowMs) });
         return { attempt: updated, result: null, activeProtocolClaim: claim };
       }
       if (input.command === 'cancel') {
         if (!['Running', 'Paused', 'AwaitingResolution'].includes(view.state)) throw new ApiError(409, 'PLAN_VERSION_CONFLICT', 'This protocol cannot be cancelled from its current state.');
         const updated = { ...attempt, state: 'CancelledReset' as const, cancelledAtMs: nowMs, boundaryAtMs: nowMs, pausedAtMs: null };
-        transaction.update(attemptRef, { state: updated.state, cancelledAtMs: nowMs, boundaryAtMs: nowMs, pausedAtMs: null, updatedAt: FieldValue.serverTimestamp() });
-        transaction.update(ownerRef, { lifecycleState: 'CancelledReset', currentAttemptId: null, result: null, updatedAt: FieldValue.serverTimestamp() });
-        if (clockOwning) transaction.update(workoutRef, { activeProtocolClaim: null, updatedAt: FieldValue.serverTimestamp() });
+        transaction.update(attemptRef, { state: updated.state, cancelledAtMs: nowMs, boundaryAtMs: nowMs, pausedAtMs: null, updatedAt: new Date(nowMs) });
+        transaction.update(ownerRef, { lifecycleState: 'CancelledReset', currentAttemptId: null, result: null, updatedAt: new Date(nowMs) });
+        if (clockOwning) transaction.update(workoutRef, { activeProtocolClaim: null, updatedAt: new Date(nowMs) });
         return { attempt: updated, result: null, activeProtocolClaim: clockOwning ? null : claim };
       }
 
       let category: ProtocolResultCategory;
       if (input.command === 'resolve_as_prescribed') {
-        const manuallyFinishable = ['ForTime', 'FixedRounds', 'Ladder', 'Chipper'].includes(protocol.kind) && ['Running', 'Paused'].includes(attempt.state);
+        const manuallyFinishable = ['ForTime', 'FixedRounds', 'Ladder', 'Chipper', 'Cluster', 'RestPause'].includes(protocol.kind) && ['Running', 'Paused'].includes(attempt.state);
         if (view.state !== 'AwaitingResolution' && !manuallyFinishable) throw new ApiError(409, 'PLAN_VERSION_CONFLICT', 'As-prescribed completion is not available from the current protocol state.');
         category = 'AsPrescribed';
       } else if (input.command === 'finish_early') {
@@ -208,9 +208,9 @@ export class ProtocolRuntimeService {
       }
       const resolvedAttempt = { ...attempt, state: 'Resolved' as const, boundaryAtMs: attempt.pausedAtMs ?? nowMs, resolvedAtMs: nowMs, pausedAtMs: null };
       const result = resultPayload(category, resolvedAttempt, protocol, Math.max(1, exerciseCount), nowMs, actuals);
-      transaction.update(attemptRef, { state: 'Resolved', boundaryAtMs: resolvedAttempt.boundaryAtMs, resolvedAtMs: nowMs, pausedAtMs: null, resultCategory: category, updatedAt: FieldValue.serverTimestamp() });
-      transaction.update(ownerRef, { lifecycleState: 'Resolved', currentAttemptId: attempt.attemptId, result, updatedAt: FieldValue.serverTimestamp() });
-      if (clockOwning) transaction.update(workoutRef, { activeProtocolClaim: null, updatedAt: FieldValue.serverTimestamp() });
+      transaction.update(attemptRef, { state: 'Resolved', boundaryAtMs: resolvedAttempt.boundaryAtMs, resolvedAtMs: nowMs, pausedAtMs: null, resultCategory: category, updatedAt: new Date(nowMs) });
+      transaction.update(ownerRef, { lifecycleState: 'Resolved', currentAttemptId: attempt.attemptId, result, updatedAt: new Date(nowMs) });
+      if (clockOwning) transaction.update(workoutRef, { activeProtocolClaim: null, updatedAt: new Date(nowMs) });
       return { attempt: resolvedAttempt, result, activeProtocolClaim: clockOwning ? null : claim };
     });
   }
@@ -223,7 +223,7 @@ export class ProtocolRuntimeService {
       const [workoutSnapshot, exerciseSnapshot] = await Promise.all([transaction.get(workoutRef), transaction.get(exerciseRef)]);
       if (!workoutSnapshot.exists || !exerciseSnapshot.exists) throw new ApiError(404, 'WORKOUT_NOT_FOUND', 'Workout exercise was not found.');
       if (workoutSnapshot.data()?.schemaVersion !== '4.0') throw new ApiError(409, 'PLAN_VERSION_CONFLICT', 'Schema-4 exercise notes require a schema-4 workout.');
-      transaction.update(exerciseRef, { exerciseNotes, updatedAt: FieldValue.serverTimestamp() });
+      transaction.update(exerciseRef, { exerciseNotes, updatedAt: new Date() });
       return { exerciseNotes };
     });
   }
@@ -241,16 +241,41 @@ export class ProtocolRuntimeService {
         const data = block.data();
         return data.protocol && data.lifecycleState !== 'Resolved' && data.lifecycleState !== 'Skipped';
       });
-      if (unresolved.length && !skipUnresolved) throw new ApiError(409, 'PLAN_VERSION_CONFLICT', 'Unresolved protocol work must be reviewed before finishing.', unresolved.map(block => ({ path: `blocks/${block.id}`, message: 'Resolve this protocol or explicitly mark it skipped.' })));
+      const unresolvedSets: FirebaseFirestore.QueryDocumentSnapshot[] = [];
+      for (const block of blocksSnapshot.docs) {
+        const exercisesSnapshot = await transaction.get(block.ref.collection('exercises'));
+        for (const exercise of exercisesSnapshot.docs) {
+          const setsSnapshot = await transaction.get(exercise.ref.collection('sets'));
+          unresolvedSets.push(...setsSnapshot.docs.filter(setDocument => {
+            const set = setDocument.data();
+            return set.protocol && set.lifecycleState !== 'Resolved' && set.lifecycleState !== 'Skipped';
+          }));
+        }
+      }
+      const unresolvedAttemptRefs = [...unresolved, ...unresolvedSets]
+        .map(document => document.data().currentAttemptId)
+        .filter((attemptId): attemptId is string => typeof attemptId === 'string')
+        .map(attemptId => workoutRef.collection('protocolAttempts').doc(attemptId));
+      const unresolvedAttemptSnapshots = [];
+      for (const attemptRef of unresolvedAttemptRefs) unresolvedAttemptSnapshots.push(await transaction.get(attemptRef));
+      if ((unresolved.length || unresolvedSets.length) && !skipUnresolved) throw new ApiError(409, 'PLAN_VERSION_CONFLICT', 'Unresolved protocol work must be reviewed before finishing.', [
+        ...unresolved.map(block => ({ path: `blocks/${block.id}`, message: 'Resolve this protocol or explicitly mark it skipped.' })),
+        ...unresolvedSets.map(setDocument => ({ path: setDocument.ref.path, message: 'Resolve this set protocol or explicitly mark it skipped.' })),
+      ]);
       const nowMs = Date.now();
+      for (const attemptSnapshot of unresolvedAttemptSnapshots) if (attemptSnapshot.exists) transaction.update(attemptSnapshot.ref, { state: 'Resolved', resolvedAtMs: nowMs, resultCategory: 'Skipped', updatedAt: new Date(nowMs) });
       for (const block of unresolved) {
         const data = block.data();
-        transaction.update(block.ref, { lifecycleState: 'Skipped', currentAttemptId: null, result: { category: 'Skipped', attemptId: data.currentAttemptId ?? null, resolvedAtMs: nowMs, boundary: null, actuals: [], unitStatuses: ['Skipped'] }, updatedAt: FieldValue.serverTimestamp() });
+        transaction.update(block.ref, { lifecycleState: 'Skipped', currentAttemptId: null, result: { category: 'Skipped', attemptId: data.currentAttemptId ?? null, resolvedAtMs: nowMs, boundary: null, actuals: [], unitStatuses: ['Skipped'] }, updatedAt: new Date(nowMs) });
+      }
+      for (const setDocument of unresolvedSets) {
+        const data = setDocument.data();
+        transaction.update(setDocument.ref, { lifecycleState: 'Skipped', currentAttemptId: null, unitStatus: 'Skipped', result: { category: 'Skipped', attemptId: data.currentAttemptId ?? null, resolvedAtMs: nowMs, boundary: null, actuals: [], unitStatuses: ['Skipped'] }, updatedAt: new Date(nowMs) });
       }
       const sessionRPE = feedback.sessionRPE ?? null;
       if (sessionRPE !== null && (typeof sessionRPE !== 'number' || sessionRPE < 1 || sessionRPE > 10)) throw new ApiError(400, 'VALIDATION_ERROR', 'sessionRPE must be from 1 through 10.');
-      transaction.update(workoutRef, { workoutStatus: 'Completed', completedAt: FieldValue.serverTimestamp(), completedAtMs: nowMs, activeProtocolClaim: null, sessionRPE, howFeltPainIssues: String(feedback.howFeltPainIssues ?? '').slice(0, 4096), workoutNotes: String(feedback.workoutNotes ?? '').slice(0, 4096), updatedAt: FieldValue.serverTimestamp() });
-      return { workoutStatus: 'Completed', completedAtMs: nowMs, skippedProtocolCount: unresolved.length };
+      transaction.update(workoutRef, { workoutStatus: 'Completed', completedAt: new Date(nowMs), completedAtMs: nowMs, activeProtocolClaim: null, sessionRPE, howFeltPainIssues: String(feedback.howFeltPainIssues ?? '').slice(0, 4096), workoutNotes: String(feedback.workoutNotes ?? '').slice(0, 4096), updatedAt: new Date(nowMs) });
+      return { workoutStatus: 'Completed', completedAtMs: nowMs, skippedProtocolCount: unresolved.length + unresolvedSets.length };
     });
   }
 }

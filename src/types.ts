@@ -204,6 +204,10 @@ export interface StructuredProtocolSet {
   setId: string;
   setNumber: number;
   protocol: IntraSetProtocol | null;
+  lifecycleState?: 'NotStarted' | 'Running' | 'Paused' | 'AwaitingResolution' | 'CancelledReset' | 'Resolved' | 'Skipped';
+  currentAttemptId?: string | null;
+  result?: ProtocolResult | null;
+  attempt?: ProtocolAttempt | null;
   unitStatus: 'Recorded' | 'Missed' | 'Skipped' | 'Unrecorded';
   actualLoadValue: number | null;
   actualLoadUnit: string | null;

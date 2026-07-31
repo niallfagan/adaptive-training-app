@@ -1,7 +1,7 @@
 # Strength AI current project state
 
 **Status: Current — Reference**  
-**Last updated: 2026-07-30**
+**Last updated: 2026-07-31**
 
 ## Purpose and authority
 
@@ -40,11 +40,13 @@ Implemented and production-accepted capabilities include readiness capture; trai
 
 Test workouts use optional boolean `isTestWorkout`; only strict true identifies one, and no existing-data migration is required. They intentionally remain visible to ordinary coaching/history/progression reads until promptly deleted by the owner.
 
+Issue #9 schema-4 structured workout protocols are implemented on draft PR #40 and remain deployment-pending. The review candidate adds schema-isolated create/revise persistence, callable-only foreground execution, timestamp-derived protocol attempts, one active clock, explicit result/skip semantics, visible block and Cluster/RestPause controls, and schema-aware History/coaching context while retaining schema-3 compatibility. Audio, sound, notifications, haptics, lock-screen behavior, background alerts, and background execution are not included. This branch state is not production telemetry and does not change the production application until separately approved, merged, and deployed.
+
 The current React/Firebase application is production-deployed, but repository documents are not live-state telemetry. Verify repository, Firebase, and deployment records before changing production.
 
 ## Current GPT baseline
 
-The approved Final Locked baseline comprises GPT-001 through GPT-006 (with GPT-005 represented by the Builder document and exact text) and Action OpenAPI 2.9.2. The GPT reads live coaching context and canonical records, creates or revises complete planned workouts, and must not claim persistence without Action confirmation. These documents are locked against substantive unapproved revision; evidence-supported administrative corrections are separately controlled.
+The currently deployed Final Locked baseline comprises GPT-001 through GPT-006 (with GPT-005 represented by the Builder document and exact text) and Action OpenAPI 2.9.2. The Issue #9 review candidate adds GPT-002A for schema-4 protocol payloads, Builder v1.3, GPT-006 v1.2, and Action OpenAPI 3.0.0. Those repository artifacts are deployment-pending and are not claimed as installed in the live Strength AI GPT. The GPT reads live coaching context and canonical records, creates or revises complete planned workouts, and must not claim persistence without Action confirmation.
 
 ## Current catalog baseline
 

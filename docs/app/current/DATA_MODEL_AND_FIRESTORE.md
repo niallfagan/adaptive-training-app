@@ -16,6 +16,7 @@
 | `users/{uid}/settings/training` | Default training location |
 | `users/{uid}/programState/{stateId}` | Current program-state records |
 | `users/{uid}/workouts/{workoutId}` | Workout root and lifecycle/snapshots |
+| `.../workouts/{workoutId}/blocks/{blockId}` | Schema-4 ordered block prescription, runtime state, and result |
 | `.../workouts/{workoutId}/exercises/{workoutExerciseId}` | Ordered exercise prescription/snapshot |
 | `.../exercises/{workoutExerciseId}/sets/{setId}` | Planned/actual set log |
 | `users/{uid}/workoutImports/{requestId}` | Create idempotency receipt |
@@ -46,9 +47,11 @@ Exercise records snapshot canonical ID/name, global/block order, block label/typ
 
 These snapshots intentionally preserve historical meaning if catalog names, equipment, location configuration, or coaching defaults later change.
 
+Schema 4.0 uses nested `blocks/{blockId}/exercises/{exerciseId}/sets/{setId}` descendants. It stores block and fixed set protocol prescriptions separately from backend-owned attempts, active clock claims, and result summaries. Schema 3.0 retains the direct workout/exercise/set paths above. See [structured workout protocols](STRUCTURED_WORKOUT_PROTOCOLS.md) for the protocol vocabulary, lifecycle, compatibility, and ownership rules.
+
 ## Status and plan version
 
-Statuses are Planned, In Progress, Completed, and Cancelled. Browser rules constrain allowed writes and immutable fields. GPT create initializes Planned with plan version 1. GPT revision requires exact `expectedPlanVersion`, fully replaces only a Planned plan, and increments the version transactionally.
+Statuses are Planned, In Progress, Completed, and Cancelled. Browser rules constrain schema-3 writes and immutable fields; schema-4 execution is callable-only. GPT create initializes Planned with plan version 1. GPT revision requires exact `expectedPlanVersion`, fully replaces only a Planned plan within its schema, and increments the version transactionally.
 
 ## Canonical identity and validation
 
@@ -56,7 +59,7 @@ The backend shared validator loads active user-scoped exercise records and cross
 
 ## Timestamps and denormalization
 
-Client-rule timestamp invariants use `request.time` where defined. Backend writes use server timestamps. Denormalized names, location identity, equipment IDs, load capabilities, and set targets are deliberate snapshots rather than normalization errors.
+Client-rule timestamp invariants use `request.time` where defined. Backend writes use server-generated timestamps. Schema-4 countdown/stopwatch state is derived from persisted attempt timestamps and accumulated pause duration rather than client decrement state. Denormalized names, location identity, equipment IDs, load capabilities, and set targets are deliberate snapshots rather than normalization errors.
 
 ## Indexes
 

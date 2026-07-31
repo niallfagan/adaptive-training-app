@@ -63,7 +63,7 @@ The response contains schema/catalog metadata, exercises, alternatives, paginati
 - source;
 - ordered blocks and exercises.
 
-The shared validator rejects unknown fields, invalid dates/IDs, invalid block cardinality/order, invalid load/rest values, missing workout-level coaching text, oversized strings, excessive operations, and noncanonical exercise ID/name pairs. It maps a valid public payload to stored workout/exercise/set records.
+The shared validator dispatches legacy schema 3.0 and structured schema 4.0 payloads. It rejects unknown fields, invalid dates/IDs, invalid block cardinality/order, invalid protocol semantics or ownership, invalid load/rest values, missing required coaching text, excessive operations, and noncanonical exercise ID/name pairs. It maps schema 3.0 to workout/exercise/set records and schema 4.0 to workout/block/exercise/set records.
 
 The create transaction:
 
@@ -72,7 +72,7 @@ The create transaction:
 3. rejects a reused request ID with different content as an idempotency conflict;
 4. resolves and snapshots the current location/equipment context;
 5. creates one Planned workout with `planVersion: 1`;
-6. creates exercise and Pending set records;
+6. creates ordered block records when schema 4.0 is selected, plus exercise and Pending set records;
 7. writes the completed import receipt.
 
 The response is `201` with `status: "created"` or `200` with `status: "already_created"`, plus `workoutId` and `payloadHash`.
@@ -91,7 +91,7 @@ The response is `201` with `status: "created"` or `200` with `status: "already_c
 
 The envelope allows only those three fields. The replacement `workout` passes the same shared workout validator as create.
 
-Revision is a complete plan replacement, not a patch. The transaction requires an existing `Planned` workout and exact `expectedPlanVersion`. It preserves workout identity/lifecycle ownership, replaces planned exercises and sets, refreshes the location snapshot, increments `planVersion`, and writes a revision receipt. It returns `revised` or idempotent `already_revised`, including request ID, workout ID, payload hash, and resulting plan version.
+Revision is a complete plan replacement, not a patch. The transaction requires an existing `Planned` workout and exact `expectedPlanVersion`. It preserves workout identity/lifecycle ownership, replaces planned descendants within the selected schema, refreshes the location snapshot, increments `planVersion`, and writes a revision receipt. Schema-3 and schema-4 plan descendants cannot be mixed. It returns `revised` or idempotent `already_revised`, including request ID, workout ID, payload hash, and resulting plan version.
 
 In Progress, Completed, and Cancelled workouts cannot be revised through this Action. A stale plan version fails rather than overwriting newer work.
 
@@ -130,4 +130,6 @@ Relevant codes include `UNAUTHENTICATED`, `UNAUTHORIZED`, `INVALID_REQUEST`, `VA
 - string prescriptions: maximum 4,096 characters where defined;
 - create mapping: maximum 500 Firestore operations, including workout and receipt;
 - write routes affect Planned strength-workout plans only;
-- the API does not start, complete, cancel, log sets, modify readiness, edit locations, or manage production deployment.
+- foreground schema-4 execution uses separate authenticated callable Functions; the coaching API itself does not start, complete, cancel, log sets, modify readiness, edit locations, or manage production deployment.
+
+The public schema-4 prescription contract is defined in GPT-002 and [structured workout protocols](STRUCTURED_WORKOUT_PROTOCOLS.md). Runtime callables claim one active clock, record attempts, pause/resume/cancel/resolve protocols, save user-owned exercise notes, and finish workouts transactionally. They do not provide audio, notification, lock-screen, haptic, or background-alert behavior.

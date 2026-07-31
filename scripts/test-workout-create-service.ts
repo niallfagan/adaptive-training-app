@@ -1,6 +1,7 @@
 import type {
   ImportWorkoutPayload
 } from '../shared/workoutImportCore';
+import type { Schema4MappedPlan } from '../shared/schema4Workout';
 
 import {
   WorkoutCreateService
@@ -547,6 +548,51 @@ async function run() {
   console.log(
     '[PASS] Missing location fails without partial writes.'
   );
+
+  const structuredPayload: Schema4MappedPlan = {
+    kind: 'schema4',
+    schemaVersion: '4.0',
+    importRequestId: 'create_service_schema4',
+    workoutName: 'Structured Create Test',
+    workoutDate: '2026-07-09',
+    workoutType: 'Strength',
+    coachSummary: 'Validate nested protocol persistence.',
+    warmupPlan: 'Warm up.',
+    cooldownPlan: 'Cool down.',
+    readinessId: null,
+    source: 'Custom GPT',
+    blocks: [{
+      blockOrder: 1,
+      blockLabel: 'A',
+      blockTitle: 'EMOM',
+      blockDescription: 'Alternate exercises.',
+      blockType: 'Superset',
+      restBetweenExercisesSec: 0,
+      restBetweenRoundsSec: 0,
+      protocol: { kind: 'RepeatingInterval', preset: 'EMOM', intervalSec: 60, intervalCount: 4, sequenceMode: 'RotateExercises' },
+      exercises: [{
+        exerciseId: 'EX0001', exerciseNameSnapshot: 'Barbell Bench Press', exerciseOrderInBlock: 1,
+        targetSets: 1, targetReps: '5', targetDurationSec: null, targetLoadValue: 135,
+        targetLoadUnit: 'lb', targetLoadType: 'Total Load', targetRPE: 7,
+        recommendedRestSec: null, restAfterExerciseSec: null, coachingCues: 'Stay braced.', setPrescriptions: []
+      }, {
+        exerciseId: 'EX0002', exerciseNameSnapshot: 'Cable Row', exerciseOrderInBlock: 2,
+        targetSets: 1, targetReps: '8', targetDurationSec: null, targetLoadValue: 70,
+        targetLoadUnit: 'lb', targetLoadType: 'Stack Load', targetRPE: 7,
+        recommendedRestSec: null, restAfterExerciseSec: null, coachingCues: 'Drive elbows back.', setPrescriptions: []
+      }]
+    }]
+  };
+
+  const structured = await service.create(userId, structuredPayload);
+  const structuredRoot = `users/${userId}/workouts/${structured.workoutId}`;
+  assert(store.get(structuredRoot)?.schemaVersion === '4.0', 'Structured create should persist schemaVersion 4.0.');
+  assert(structured.operations.blocksCreated === 1 && structured.operations.total === 7, 'Structured create operation counts should include the block.');
+  assert(store.has(`${structuredRoot}/blocks/block_1`), 'Structured block should be persisted.');
+  assert(store.has(`${structuredRoot}/blocks/block_1/exercises/ex_EX0002_2/sets/set_1`), 'Structured nested exercise/set should be persisted.');
+  assert(!store.has(`${structuredRoot}/exercises/ex_EX0001_0`), 'Structured create must not mix schema-3 descendants.');
+
+  console.log('[PASS] Schema-4 create persists isolated block/exercise/set descendants.');
 
   console.log(
     'ALL TRANSACTIONAL WORKOUT CREATE SERVICE TESTS PASSED.'

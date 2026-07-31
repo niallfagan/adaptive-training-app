@@ -135,6 +135,9 @@ export function validateProtocolBlock(block: ProtocolBlockPrescription): string[
       if (protocol.kind === 'RestPause' && (!positiveInteger(protocol.initialReps) || !protocol.miniSetReps.length || !protocol.miniSetReps.every(positiveInteger))) {
         errors.push('RestPause prescription must contain positive initial and mini-set reps.');
       }
+      if (protocol.kind !== 'Cluster' && protocol.kind !== 'RestPause') {
+        errors.push('Set protocol kind must be Cluster or RestPause.');
+      }
       if (isClockOwningProtocol(block.protocol)) errors.push('A timed set protocol cannot be nested under a clock-owning block protocol.');
     }
   }
@@ -170,6 +173,8 @@ export function validateProtocolBlock(block: ProtocolBlockPrescription): string[
     case 'Chipper':
       if (!nullableCap(protocol.timeCapSec)) errors.push('Invalid Chipper time cap.');
       break;
+    default:
+      errors.push('Block protocol kind is not supported.');
   }
   return errors;
 }
@@ -203,6 +208,9 @@ export function deriveProtocolView(protocol: BlockProtocol, attempt: ProtocolAtt
   const base = { state, elapsedSec, remainingSec: totalSec === null ? null : Math.max(0, totalSec - elapsedSec), position: attempt.manualPosition, exerciseOrderInBlock: null as number | null, nextExerciseOrderInBlock: null as number | null, clockOwning };
   if (state === 'CancelledReset' || state === 'Resolved') return { ...base, phase: 'Manual' };
   if (finishedByClock || state === 'AwaitingResolution') return { ...base, phase: 'Finished' };
+  if ((protocol as BlockProtocol | IntraSetProtocol).kind === 'Cluster' || (protocol as BlockProtocol | IntraSetProtocol).kind === 'RestPause') {
+    return { ...base, phase: 'Rest', position: attempt.manualPosition ?? 1 };
+  }
   if (protocol.kind === 'RepeatingInterval') {
     const intervalIndex = Math.floor(elapsedSec / protocol.intervalSec);
     const current = protocol.sequenceMode === 'RotateExercises' ? (intervalIndex % exerciseCount) + 1 : 1;

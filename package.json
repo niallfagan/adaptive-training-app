@@ -13,6 +13,7 @@
     "test": "npm run test:fast",
     "test:fast": "tsx --test \"tests/fast/**/*.test.ts\"",
     "test:exercise-search": "tsx scripts/test-exercise-search.ts",
+    "test:protocol-runtime:emulator": "tsx scripts/test-protocol-runtime-emulator.ts",
     "test:local:isolation": "tsx scripts/local/test-isolation.ts",
     "test:browser:inside": "tsx scripts/local/seed-emulators.ts && playwright test",
     "pretest:browser": "npm --prefix functions run build",

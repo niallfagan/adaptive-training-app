@@ -16,7 +16,7 @@ The user maintains active locations, canonical equipment IDs, and load capabilit
 
 ### Workout creation and revision
 
-The GPT may create one new Planned workout or fully replace the plan of one existing Planned workout through authenticated Actions. Both use canonical exercise identity and atomic receipts. Revision requires the current `planVersion`; it is not a partial patch and is unavailable after the workout leaves Planned.
+The GPT may create one new Planned workout or fully replace the plan of one existing Planned workout through authenticated Actions. Both legacy schema 3.0 and structured schema 4.0 use canonical exercise identity and atomic receipts. Revision requires the current `planVersion`; it is not a partial patch and is unavailable after the workout leaves Planned.
 
 ### Workout lifecycle
 
@@ -26,7 +26,13 @@ Implemented statuses are Planned, In Progress, Completed, and Cancelled.
 - Set logging occurs during execution.
 - Complete records session closeout data and `completedAt` through the app flow.
 - Cancel closes the workout without representing it as completed.
-- GPT Actions do not start, complete, cancel, or log a workout.
+- Coaching API Actions do not start, complete, cancel, or log a workout. Authenticated app callables own schema-4 execution lifecycle.
+
+### Structured protocols
+
+Schema 4.0 supports RepeatingInterval/EMOM-family, WorkRecovery/Tabata, AMRAP, ForTime, FixedRounds, Ladder, and Chipper block protocols plus fixed Cluster and RestPause set protocols. The app visibly presents phase, time, position, current/next work, and explicit pause, cancel/reset, result, and finish choices. Timestamp-derived attempts preserve truthful pause and cancellation history, one active clock is enforced transactionally, and unresolved work cannot be silently recorded as successful. Schema 3.0 plans and history remain compatible. See [structured workout protocols](STRUCTURED_WORKOUT_PROTOCOLS.md).
+
+Structured protocol cues are visible and foreground-only. Audio, sound, notifications, haptics, lock-screen controls, background alerts, and background execution are not included.
 
 ### Exercise and set logging
 

@@ -19,5 +19,9 @@ Only high-risk rules are listed. “Final runtime authority” identifies the la
 | Idempotency | Write contract | Stable request ID; no blind retry | Request IDs | Receipt + payload hash conflict checks | Receipt shape/access | Reports errors | Backend transaction |
 | Timestamps | Data model | Omits backend-owned timestamps | Excludes system fields | Writes server timestamps | Requires `request.time` for client fields where defined | Renders values | Backend/Firestore |
 | Explicit user authorization | GPT operating lifecycle | Must obtain before write | Cannot represent conversational consent | Authenticates caller but cannot prove consent | Not applicable | Not the GPT interaction | GPT conversation + confirmed Action result |
+| Schema-4 protocol prescription | Functional source + GPT-002 | Selects exact protocol fields and ownership | Discriminated schemas | Shared semantic/canonical validator | Direct mutation denied | Renders stored prescription | Backend for Actions |
+| One active protocol clock | Structured runtime contract | Not applicable during execution | Not applicable | Transactional claim/attempt service | Direct mutation denied | Requests and renders state | Callable transaction |
+| Protocol timing and pause | Structured runtime contract | Omits runtime state | Excludes runtime fields | Derives from timestamps and accumulated pauses | Direct mutation denied | Derives visible foreground view | Backend timestamps + shared derivation |
+| Protocol result truthfulness | Structured runtime contract | Cannot prescribe actual result | Excludes result fields | Requires explicit resolve/skip category | Direct mutation denied | Presents explicit choices/history | Callable transaction |
 
 Deployed validators and rules remain authoritative when this matrix becomes stale.

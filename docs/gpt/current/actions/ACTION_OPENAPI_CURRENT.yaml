@@ -6,7 +6,7 @@ info:
     one new Planned strength workout or fully replace the plan of an existing Planned
     strength workout. All operations require bearer API-key authentication. The API
     does not manage long-term cycling or other non-strength training plans.
-  version: 2.9.2
+  version: 3.0.0
 servers:
 - url: https://us-central1-adaptive-training-app-48892.cloudfunctions.net/coachingApi
   description: Production Firebase Cloud Function
@@ -586,6 +586,10 @@ components:
           - type: 'null'
       additionalProperties: true
     WorkoutImportPayload:
+      oneOf:
+      - $ref: '#/components/schemas/LegacyWorkoutImportPayload'
+      - $ref: '#/components/schemas/StructuredWorkoutImportPayload'
+    LegacyWorkoutImportPayload:
       type: object
       required:
       - importRequestId
@@ -823,6 +827,259 @@ components:
           description: Optional session-specific coaching for how to execute this
             exercise today. Does not replace workout-level warmupPlan, cooldownPlan,
             or coachSummary.
+      additionalProperties: false
+    StructuredWorkoutImportPayload:
+      type: object
+      required:
+      - schemaVersion
+      - importRequestId
+      - workoutName
+      - workoutDate
+      - workoutType
+      - coachSummary
+      - warmupPlan
+      - cooldownPlan
+      - source
+      - blocks
+      properties:
+        schemaVersion:
+          type: string
+          const: '4.0'
+        importRequestId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          pattern: ^[a-zA-Z0-9_-]+$
+        workoutName:
+          type: string
+          minLength: 1
+          maxLength: 256
+        workoutDate:
+          type: string
+          format: date
+        workoutType:
+          type: string
+          enum: [Strength, Bike, Mobility, Recovery, Other]
+        coachSummary:
+          type: string
+          minLength: 1
+          maxLength: 4096
+        warmupPlan:
+          type: string
+          minLength: 1
+          maxLength: 4096
+        cooldownPlan:
+          type: string
+          minLength: 1
+          maxLength: 4096
+        readinessId:
+          type: [string, 'null']
+          maxLength: 128
+        source:
+          type: string
+          const: Custom GPT
+        blocks:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/StructuredWorkoutBlockPayload'
+      additionalProperties: false
+    StructuredWorkoutBlockPayload:
+      type: object
+      required: [blockOrder, blockType, exercises]
+      properties:
+        blockOrder:
+          type: integer
+          minimum: 1
+        blockType:
+          type: string
+          enum: [Straight, Superset, Circuit, Complex]
+        blockLabel:
+          type: [string, 'null']
+        blockTitle:
+          type: [string, 'null']
+        blockDescription:
+          type: [string, 'null']
+        restBetweenExercisesSec:
+          type: [integer, 'null']
+          minimum: 0
+        restBetweenRoundsSec:
+          type: [integer, 'null']
+          minimum: 0
+        protocol:
+          oneOf:
+          - $ref: '#/components/schemas/RepeatingIntervalProtocol'
+          - $ref: '#/components/schemas/WorkRecoveryProtocol'
+          - $ref: '#/components/schemas/AmrapProtocol'
+          - $ref: '#/components/schemas/ForTimeProtocol'
+          - $ref: '#/components/schemas/FixedRoundsProtocol'
+          - $ref: '#/components/schemas/LadderProtocol'
+          - $ref: '#/components/schemas/ChipperProtocol'
+          - type: 'null'
+        exercises:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/StructuredWorkoutExercisePayload'
+      additionalProperties: false
+    StructuredWorkoutExercisePayload:
+      type: object
+      required: [exerciseId, exerciseName, exerciseOrderInBlock, targetSets, targetReps, coachingCues]
+      properties:
+        exerciseId:
+          type: string
+          minLength: 1
+        exerciseName:
+          type: string
+          minLength: 1
+        exerciseOrderInBlock:
+          type: integer
+          minimum: 1
+        targetSets:
+          type: integer
+          minimum: 1
+          maximum: 100
+        targetReps:
+          type: string
+          minLength: 1
+        targetDurationSec:
+          type: [integer, 'null']
+          minimum: 0
+        targetLoadValue:
+          type: [number, 'null']
+        targetLoadUnit:
+          type: [string, 'null']
+        targetLoadType:
+          type: [string, 'null']
+        targetRPE:
+          type: [number, 'null']
+          minimum: 1
+          maximum: 10
+        recommendedRestSec:
+          type: [integer, 'null']
+          minimum: 0
+        restAfterExerciseSec:
+          type: [integer, 'null']
+          minimum: 0
+        coachingCues:
+          type: string
+          minLength: 1
+        setProtocols:
+          type: array
+          items:
+            $ref: '#/components/schemas/StructuredSetProtocolPayload'
+      additionalProperties: false
+    StructuredSetProtocolPayload:
+      type: object
+      required: [setNumber, protocol]
+      properties:
+        setNumber:
+          type: integer
+          minimum: 1
+        protocol:
+          oneOf:
+          - $ref: '#/components/schemas/ClusterProtocol'
+          - $ref: '#/components/schemas/RestPauseProtocol'
+      additionalProperties: false
+    RepeatingIntervalProtocol:
+      type: object
+      required: [kind, intervalSec, intervalCount, sequenceMode]
+      properties:
+        kind: {type: string, const: RepeatingInterval}
+        preset: {type: string, enum: [EMOM, E2MOM, E3MOM]}
+        intervalSec: {type: integer, minimum: 1}
+        intervalCount: {type: integer, minimum: 1}
+        sequenceMode: {type: string, enum: [RotateExercises, FullBlock]}
+      additionalProperties: false
+    WorkRecoveryProtocol:
+      type: object
+      required: [kind, workSec, recoverySec, rounds, includeFinalRecovery, sequenceMode]
+      properties:
+        kind: {type: string, const: WorkRecovery}
+        preset: {type: string, const: Tabata}
+        workSec: {type: integer, minimum: 1}
+        recoverySec: {type: integer, minimum: 1}
+        rounds: {type: integer, minimum: 1}
+        includeFinalRecovery: {type: boolean}
+        sequenceMode: {type: string, enum: [RotateExercises, FullBlock]}
+      additionalProperties: false
+    AmrapProtocol:
+      type: object
+      required: [kind, durationSec]
+      properties:
+        kind: {type: string, const: AMRAP}
+        durationSec: {type: integer, minimum: 1}
+      additionalProperties: false
+    ForTimeProtocol:
+      type: object
+      required: [kind, targetRounds, timeCapSec]
+      properties:
+        kind: {type: string, const: ForTime}
+        targetRounds: {type: integer, minimum: 1}
+        timeCapSec: {type: [integer, 'null'], minimum: 1}
+      additionalProperties: false
+    FixedRoundsProtocol:
+      type: object
+      required: [kind, rounds, timeCapSec]
+      properties:
+        kind: {type: string, const: FixedRounds}
+        rounds: {type: integer, minimum: 1}
+        timeCapSec: {type: [integer, 'null'], minimum: 1}
+      additionalProperties: false
+    LadderProtocol:
+      type: object
+      required: [kind, timeCapSec, steps]
+      properties:
+        kind: {type: string, const: Ladder}
+        timeCapSec: {type: [integer, 'null'], minimum: 1}
+        steps:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [targets]
+            properties:
+              targets:
+                type: array
+                minItems: 1
+                items:
+                  type: object
+                  required: [exerciseOrderInBlock, targetReps]
+                  properties:
+                    exerciseOrderInBlock: {type: integer, minimum: 1}
+                    targetReps: {type: integer, minimum: 1}
+                  additionalProperties: false
+            additionalProperties: false
+      additionalProperties: false
+    ChipperProtocol:
+      type: object
+      required: [kind, timeCapSec]
+      properties:
+        kind: {type: string, const: Chipper}
+        timeCapSec: {type: [integer, 'null'], minimum: 1}
+      additionalProperties: false
+    ClusterProtocol:
+      type: object
+      required: [kind, segmentReps, recoverySec]
+      properties:
+        kind: {type: string, const: Cluster}
+        segmentReps:
+          type: array
+          minItems: 1
+          items: {type: integer, minimum: 1}
+        recoverySec: {type: integer, minimum: 1}
+      additionalProperties: false
+    RestPauseProtocol:
+      type: object
+      required: [kind, initialReps, miniSetReps, recoverySec]
+      properties:
+        kind: {type: string, const: RestPause}
+        initialReps: {type: integer, minimum: 1}
+        miniSetReps:
+          type: array
+          minItems: 1
+          items: {type: integer, minimum: 1}
+        recoverySec: {type: integer, minimum: 1}
       additionalProperties: false
     WorkoutRevisionRequest:
       type: object

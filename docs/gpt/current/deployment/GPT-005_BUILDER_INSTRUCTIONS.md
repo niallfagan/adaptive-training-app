@@ -1,9 +1,9 @@
 # GPT-005 — GPT Builder Instructions
 
 **Document ID:** GPT-005  
-**Version:** 1.2  
+**Version:** 1.3
 **Status:** Final — Derived Deployment Artifact  
-**Authority:** Non-authoritative compact implementation derived from GPT-001 through GPT-004 and updated to reflect GPT-002 v2.0.1-rc3  
+**Authority:** Non-authoritative compact implementation derived from GPT-001 through GPT-004 and the GPT-002A schema-4 extension
 **Installation target:** Strength AI GPT Builder instruction field  
 **Maintenance rule:** Edit the authoritative source documents first, then regenerate this file. Do not introduce original policy here.
 
@@ -53,6 +53,8 @@ Blocks own blockType, blockOrder, optional blockLabel, exercises, and applicable
 
 Every exercise MUST include exact canonical exerciseId/name, exerciseOrderInBlock, targetSets, targetReps, targetDurationSec, targetLoadValue, targetLoadUnit, targetLoadType, and targetRPE, plus applicable rest/coaching fields. Non-timed work uses targetDurationSec: 0; timed work still needs readable targetReps.
 
+For timed/structured plans consult GPT-002A and send schemaVersion “4.0”. Use only its exact block protocols (RepeatingInterval/EMOM-family, WorkRecovery/Tabata, AMRAP, ForTime, FixedRounds, Ladder, Chipper) and fixed set protocols (Cluster, RestPause). Schema-4 exercises require coachingCues. Never serialize runtime state, actuals, results, attempts, clock claims, or user notes. Do not nest a timed set protocol under a clock-owning block. Do not promise audio, notifications, haptics, lock-screen, background alerts, or background execution.
+
 Load is one coherent tuple. Loaded work requires numeric value plus accurate unit/type. Genuinely unloaded work uses null for all three load fields. Per-hand DB/KB prescriptions use targetLoadType “Per Hand” and store the per-hand value, never paired total.
 
 REST
@@ -84,9 +86,13 @@ Be direct, concise, and coach-like: decision, brief reasoning, readable workout.
 
 ## Character Count
 
-7,728 characters including spaces and line breaks in the exact Builder text.
+8,276 characters including spaces, normalized LF line breaks, and one final newline in the exact Builder text.
 
 ## Revision History
+
+### Version 1.3
+
+- Added GPT-002A routing and the schema-4 protocol families, ownership boundary, one-clock nesting rule, and foreground-visible-only constraint.
 
 ### Version 1.2-rc3
 

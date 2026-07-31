@@ -30,6 +30,7 @@ The repository must not reproduce unnecessary personal identifiers in documentat
 | Training settings | Only the `training` document is directly accessible; list/delete forbidden |
 | Program state | Authorized get/list/create/update; deletion forbidden |
 | Import receipts | Authorized get/create/list; update forbidden; deletion requires an existing explicitly marked test parent |
+| Schema-4 workout hierarchy | Authorized reads; direct client create/update/delete denied for workout, block, exercise, set, attempt, and result mutation |
 
 Firestore rules validate stored shapes and transitions. They do not query the canonical exercise collection to cross-check an exact `exerciseId`/`exerciseName` pair.
 
@@ -39,7 +40,7 @@ Rules and application logic distinguish Planned, In Progress, Completed, and Can
 
 The optional `isTestWorkout` field must be boolean when present and cannot be added, removed, or changed by ordinary lifecycle updates. Only strict true authorizes cleanup; source, name, date, status, and a missing/false marker never do. The cleanup implementation keeps the marked parent present while deleting owned children and receipts, chunks large operations below Firestore limits, then deletes and verifies the parent.
 
-Frontend workout execution uses partial parent updates for lifecycle transitions and set-log timestamp touches. It does not reconstruct or replace the workout root, so a true, false, or absent test marker and other immutable root metadata remain unchanged.
+Schema-3 frontend workout execution uses partial parent updates for lifecycle transitions and set-log timestamp touches. Schema-4 execution uses authenticated callable Functions, which bind the path UID to the authenticated caller and transactionally enforce active-clock, attempt, lifecycle, and resolution invariants. Neither flow reconstructs the workout root from untrusted client data.
 
 No documentation statement overrides the deployed rules or backend transaction checks.
 
@@ -81,6 +82,9 @@ Admin SDK access bypasses Firestore client rules, so route/service code is the a
 | Stale `expectedPlanVersion` | Conflict; no overwrite |
 | Canonical ID/name mismatch | Backend validation failure |
 | Location-equipment mismatch | GPT must prevent; backend does not yet fully enforce |
+| Direct schema-4 client mutation | Denied; callable Function required |
+| Concurrent schema-4 clock starts | Exactly one transaction succeeds; the competing claim is rejected |
+| Finish with unresolved protocol work | Rejected unless the caller explicitly elects to skip unresolved work |
 
 ## Verification procedure
 

@@ -34,7 +34,12 @@ function protocolSummary(block: StructuredProtocolBlock): string {
   const protocol = block.protocol;
   if (!protocol) return block.blockType;
   switch (protocol.kind) {
-    case 'RepeatingInterval': return `${protocol.intervalCount} intervals · 1 every ${protocol.intervalSec / 60 === 1 ? 'minute' : `${protocol.intervalSec / 60} minutes`} · ${Math.round(protocol.intervalSec * protocol.intervalCount / 60)} minutes`;
+    case 'RepeatingInterval': {
+      const boundary = protocol.intervalSec < 60 ? `${protocol.intervalSec} seconds` : protocol.intervalSec === 60 ? 'minute' : `${protocol.intervalSec / 60} minutes`;
+      const totalSeconds = protocol.intervalSec * protocol.intervalCount;
+      const total = totalSeconds < 60 ? `${totalSeconds} seconds` : `${Math.round(totalSeconds / 60)} minutes`;
+      return `${protocol.intervalCount} intervals · 1 every ${boundary} · ${total}`;
+    }
     case 'WorkRecovery': return `${protocol.rounds} rounds · ${protocol.workSec}s work · ${protocol.recoverySec}s rest`;
     case 'AMRAP': return `${Math.round(protocol.durationSec / 60)} minute AMRAP`;
     case 'ForTime': return `${protocol.targetRounds} rounds for time${protocol.timeCapSec ? ` · ${Math.round(protocol.timeCapSec / 60)} minute cap` : ''}`;
@@ -75,7 +80,17 @@ export default function StructuredWorkoutRunner({ workout, eligibleWorkouts, sel
         const exercises: StructuredProtocolExercise[] = [];
         for (const exerciseSnapshot of exerciseSnapshots.docs) {
           const setSnapshots = await getDocs(query(collection(exerciseSnapshot.ref, 'sets'), orderBy('setNumber', 'asc')));
-          exercises.push({ ...(exerciseSnapshot.data() as Omit<StructuredProtocolExercise, 'sets'>), sets: setSnapshots.docs.map(item => item.data() as StructuredProtocolSet) });
+          const sets: StructuredProtocolSet[] = [];
+          for (const setSnapshot of setSnapshots.docs) {
+            const set = setSnapshot.data() as StructuredProtocolSet;
+            let setAttempt: ProtocolAttempt | null = null;
+            if (set.currentAttemptId) {
+              const attemptSnapshot = await getDoc(doc(db, 'users', user.uid, 'workouts', workout.workoutId, 'protocolAttempts', set.currentAttemptId));
+              if (attemptSnapshot.exists()) setAttempt = attemptSnapshot.data() as ProtocolAttempt;
+            }
+            sets.push({ ...set, attempt: setAttempt });
+          }
+          exercises.push({ ...(exerciseSnapshot.data() as Omit<StructuredProtocolExercise, 'sets'>), sets });
         }
         let attempt: ProtocolAttempt | null = null;
         if (block.currentAttemptId) {
@@ -98,13 +113,16 @@ export default function StructuredWorkoutRunner({ workout, eligibleWorkouts, sel
     return () => window.clearInterval(timer);
   }, []);
 
-  const unresolvedCount = useMemo(() => blocks.filter(block => block.protocol && !['Resolved', 'Skipped'].includes(block.lifecycleState)).length, [blocks]);
+  const unresolvedCount = useMemo(() => blocks.reduce((count, block) => count
+    + (block.protocol && !['Resolved', 'Skipped'].includes(block.lifecycleState) ? 1 : 0)
+    + block.exercises.reduce((exerciseCount, exercise) => exerciseCount + exercise.sets.filter(set => set.protocol && !['Resolved', 'Skipped'].includes(set.lifecycleState ?? 'NotStarted')).length, 0), 0), [blocks]);
 
-  const command = async (block: StructuredProtocolBlock, action: string, actuals?: ProtocolActual[]) => {
-    setBusyOwner(block.blockId);
+  const command = async (block: StructuredProtocolBlock, action: string, actuals?: ProtocolActual[], setOwner?: { exerciseId: string; setId: string }) => {
+    const busyId = setOwner ? `${block.blockId}/${setOwner.exerciseId}/${setOwner.setId}` : block.blockId;
+    setBusyOwner(busyId);
     setError(null);
     try {
-      await controlProtocol({ workoutId: workout.workoutId, owner: { scope: 'Block', blockId: block.blockId }, command: action, actuals });
+      await controlProtocol({ workoutId: workout.workoutId, owner: setOwner ? { scope: 'Set', blockId: block.blockId, ...setOwner } : { scope: 'Block', blockId: block.blockId }, command: action, actuals });
       setExceptionBlockId(null);
       await loadBlocks();
     } catch (reason) {
@@ -157,6 +175,18 @@ export default function StructuredWorkoutRunner({ workout, eligibleWorkouts, sel
     } finally {
       setBusyOwner(null);
     }
+  };
+
+  const renderSetProtocol = (block: StructuredProtocolBlock, exercise: StructuredProtocolExercise, set: StructuredProtocolSet) => {
+    if (!set.protocol) return null;
+    const ownerId = `${block.blockId}/${exercise.workoutExerciseId}/${set.setId}`;
+    const view = deriveProtocolView(set.protocol as any, set.attempt ?? null, 1, nowMs);
+    const state = view.state === 'AwaitingResolution' ? 'AwaitingResolution' : (set.lifecycleState ?? 'NotStarted');
+    const segments = set.protocol.kind === 'Cluster' ? set.protocol.segmentReps : [set.protocol.initialReps, ...set.protocol.miniSetReps];
+    const position = Math.min(view.position ?? 1, segments.length);
+    const busy = busyOwner === ownerId;
+    const owner = { exerciseId: exercise.workoutExerciseId, setId: set.setId };
+    return <div key={set.setId} data-testid={`set-protocol-${set.setId}`} className="mt-4 space-y-3 rounded-2xl border border-orange-200 bg-orange-50/50 p-4 dark:border-orange-900/50 dark:bg-orange-950/15"><div className="flex items-center justify-between gap-3"><div><p className="font-mono text-[10px] font-black uppercase tracking-widest text-orange-600">{set.protocol.kind === 'Cluster' ? 'Cluster set' : 'Fixed rest-pause'}</p><p className="font-black">Set {set.setNumber} · {segments.join(' + ')} reps</p></div>{state === 'Resolved' && <Check className="h-5 w-5 text-emerald-600" />}</div>{['Running', 'Paused', 'AwaitingResolution'].includes(state) && <div aria-live="polite" className="rounded-xl bg-white p-4 text-center dark:bg-zinc-900"><p className="font-mono text-xs font-black uppercase tracking-widest text-orange-600">{view.phase === 'Finished' ? 'Finished!' : view.phase}</p><p className="mt-1 font-mono text-4xl font-black tabular-nums">{formatClock(view.remainingSec)}</p><p className="mt-1 text-xs font-bold text-zinc-500">Segment <span className="text-xl text-orange-600">{position}</span> of {segments.length} · {segments[position - 1]} reps</p>{position < segments.length && state === 'Running' && <p className="mt-1 text-xs text-zinc-500">Next: {segments[position]} reps after {set.protocol.recoverySec}s Rest</p>}</div>}{(state === 'NotStarted' || state === 'CancelledReset') && workout.workoutStatus === 'In Progress' && <button onClick={() => command(block, 'start', undefined, owner)} disabled={busy} className="w-full rounded-xl bg-zinc-950 px-4 py-3 font-black text-white disabled:opacity-50 dark:bg-white dark:text-zinc-950">Start {set.protocol.kind}</button>}{state === 'Running' && <div className="grid grid-cols-2 gap-2">{position < segments.length ? <button onClick={() => controlProtocol({ workoutId: workout.workoutId, owner: { scope: 'Set', blockId: block.blockId, ...owner }, command: 'advance', manualPosition: position + 1 }).then(loadBlocks)} disabled={busy} className="rounded-xl bg-emerald-100 px-3 py-2 font-black text-emerald-800">Next Segment</button> : <button onClick={() => command(block, 'resolve_as_prescribed', undefined, owner)} disabled={busy} className="rounded-xl bg-emerald-100 px-3 py-2 font-black text-emerald-800">I did it!</button>}<button onClick={() => command(block, 'pause', undefined, owner)} disabled={busy} className="rounded-xl bg-amber-100 px-3 py-2 font-black text-amber-900">Pause</button><button onClick={() => command(block, 'cancel', undefined, owner)} disabled={busy} className="col-span-2 rounded-xl bg-red-50 px-3 py-2 font-black text-red-700">Cancel</button></div>}{state === 'Paused' && <div className="space-y-2"><p className="text-center text-xs font-bold text-amber-700">Paused. Resume when ready.</p><button onClick={() => command(block, 'resume', undefined, owner)} disabled={busy} className="w-full rounded-xl bg-emerald-100 px-3 py-2 font-black text-emerald-800">Resume</button><div className="grid grid-cols-2 gap-2"><button onClick={() => command(block, 'resolve_as_prescribed', undefined, owner)} disabled={busy} className="rounded-xl bg-zinc-200 px-3 py-2 font-black">I&apos;m finished</button><button onClick={() => command(block, 'cancel', undefined, owner)} disabled={busy} className="rounded-xl bg-red-50 px-3 py-2 font-black text-red-700">Cancel</button></div></div>}{state === 'AwaitingResolution' && <button onClick={() => command(block, 'resolve_as_prescribed', undefined, owner)} disabled={busy} className="w-full rounded-xl bg-emerald-100 px-3 py-2 font-black text-emerald-800">I did it!</button>}{state === 'CancelledReset' && <p className="rounded-xl bg-red-50 p-3 text-center text-xs font-bold text-red-700">Cancelled / reset</p>}{state === 'Resolved' && <p className="text-sm font-bold text-emerald-700">Recorded as prescribed.</p>}</div>;
   };
 
   return (
@@ -266,7 +296,7 @@ export default function StructuredWorkoutRunner({ workout, eligibleWorkouts, sel
                 </div>
               </div>
             ) : (
-              <div className="space-y-3 p-5">{block.exercises.map(exercise => <div key={exercise.workoutExerciseId} className="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-700"><h3 className="font-black">{exercise.exerciseNameSnapshot}</h3><p className="text-sm">{exercise.targetSets} × {exercise.targetReps}</p><p className="mt-2 text-sm text-zinc-500">{exercise.coachingCues}</p></div>)}</div>
+              <div className="space-y-3 p-5">{block.exercises.map(exercise => <div key={exercise.workoutExerciseId} className="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-700"><h3 className="font-black">{exercise.exerciseNameSnapshot}</h3><p className="text-sm">{exercise.targetSets} × {exercise.targetReps}</p><p className="mt-2 text-sm text-zinc-500">{exercise.coachingCues}</p>{exercise.sets.map(set => renderSetProtocol(block, exercise, set))}</div>)}</div>
             )}
           </section>
         );

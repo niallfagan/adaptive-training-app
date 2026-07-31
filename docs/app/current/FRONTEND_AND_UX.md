@@ -37,6 +37,10 @@ Starting a Planned workout changes the execution scope to In Progress. Users can
 
 The Start control belongs with the workout opening context. Complete and Cancel belong after the workout content so session closure is deliberate. History renders stored completed/cancelled data without turning historical cards into active controls.
 
+Schema-4 workouts use the structured runner defined in [structured workout protocols](STRUCTURED_WORKOUT_PROTOCOLS.md). It presents visible foreground protocol state, phase, time, current/next work, and explicit lifecycle controls. Natural expiry requires user resolution; cancel resets the active control while retaining the cancelled attempt; early completion and explicit skips are stored truthfully. Cluster and RestPause sets show segment progress and visible recovery timing. Finishing with unresolved protocol work requires an explicit skip decision. History shows the persisted prescription and result without reactivating timers.
+
+This capability intentionally has no sound, audio, notification, haptic, lock-screen, background-alert, or background-execution behavior.
+
 ## Readiness and locations
 
 Readiness captures the implemented scales, time, notes, and location. The protected `/locations` destination provides a direct, refresh-safe Locations context and reuses the same `TrainingLocationsSettings` component exposed by Settings; it does not duplicate persistence or validation behavior. Location settings use canonical equipment IDs while presenting owner-friendly labels and Location View grouping/order. Floor/wall access is implicit; unavailable/retired equipment IDs must not appear as selectable current records.

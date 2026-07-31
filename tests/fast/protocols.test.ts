@@ -81,6 +81,17 @@ test('schema-4 validator rejects app-owned fields and canonical-name drift', () 
   assert.ok(result.errors.some(error => error.message.includes('exact canonical name')));
 });
 
+test('schema-4 validator rejects unknown protocols and invalid load metadata', () => {
+  const candidate = payload({ kind: 'AMRAP', durationSec: 300 });
+  candidate.blocks[0].protocol = { kind: 'Mystery', durationSec: 60 } as never;
+  candidate.blocks[0].exercises[0].targetLoadUnit = 42 as never;
+  const result = validateSchema4WorkoutPayload(candidate, canonical);
+  assert.equal(result.valid, false);
+  const messages = result.errors.map(error => error.message).join('\n');
+  assert.match(messages, /protocol kind is not supported/i);
+  assert.match(messages, /targetLoadUnit must be a non-empty string or null/i);
+});
+
 test('one-clock ownership classifies stopwatch and capped protocols correctly', () => {
   assert.equal(isClockOwningProtocol({ kind: 'ForTime', targetRounds: 3, timeCapSec: null }), true);
   assert.equal(isClockOwningProtocol({ kind: 'Chipper', timeCapSec: null }), true);

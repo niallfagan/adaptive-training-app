@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-07-31 — Implement timed and structured workout protocols
+
+- Added schema 4.0 planned-workout creation/revision with explicit block persistence, seven block-protocol families, fixed Cluster/RestPause set protocols, canonical validation, strict prescription/runtime ownership, and schema-3 compatibility.
+- Added authenticated callable-only foreground execution with timestamp-derived attempts, one active clock, pause/resume, cancel/reset/restart, natural and early result resolution, explicit unresolved skipping, user-owned notes, and transactional workout finish.
+- Added visible Workout protocol phase/timing/current-next cues, set-segment recovery controls, and schema-aware History/coaching context. No audio, sound, notification, haptic, lock-screen, background-alert, or background-execution functionality was added.
+- Extended the coaching contract with GPT-002A, Action OpenAPI 3.0.0, and updated derived Builder/knowledge routing artifacts so Strength AI GPT can prescribe schema-4 workouts without owning runtime truth.
+- Added unit, service/emulator, Firestore-rule, and production-isolated browser acceptance coverage. Implementation is complete on draft PR #40; merge and all Hosting, Functions, Firestore-rules, and live GPT deployment remain separately controlled and pending.
+
 ## 2026-07-30 — Clarify acceptance-first testing governance
 
 - Established an acceptance-first, risk-proportionate standard that keeps scenario, fixture, viewport, exploratory, and test-layer selection within Codex's engineering judgment while avoiding fixed counts and universal heavyweight testing.

@@ -1,6 +1,7 @@
 import type {
   ImportWorkoutPayload
 } from '../shared/workoutImportCore';
+import type { Schema4MappedPlan } from '../shared/schema4Workout';
 
 import {
   WorkoutRevisionService
@@ -392,16 +393,23 @@ async function expectApiError(
   }
 
   assert(
-    caught instanceof ApiError,
+    caught instanceof ApiError || (
+      typeof caught === 'object' &&
+      caught !== null &&
+      typeof (caught as { statusCode?: unknown }).statusCode === 'number' &&
+      typeof (caught as { code?: unknown }).code === 'string'
+    ),
     `Expected ApiError ${code}.`
   );
 
+  const apiError = caught as ApiError;
+
   assert(
-    caught.code === code,
-    `Expected ${code}, received ${caught.code}.`
+    apiError.code === code,
+    `Expected ${code}, received ${apiError.code}.`
   );
 
-  return caught;
+  return apiError;
 }
 
 async function run() {
@@ -689,6 +697,39 @@ async function run() {
   console.log(
     '[PASS] Revision cannot create a same-day Planned duplicate.'
   );
+
+  const structuredStore = makeBaseStore();
+  structuredStore.set(workoutPath, { ...structuredStore.get(workoutPath), schemaVersion: '4.0' });
+  structuredStore.delete(`${workoutPath}/exercises/ex_EX0001_0`);
+  structuredStore.delete(`${workoutPath}/exercises/ex_EX0001_0/sets/set_1`);
+  structuredStore.set(`${workoutPath}/blocks/block_1`, { blockId: 'block_1', blockOrder: 1 });
+  structuredStore.set(`${workoutPath}/blocks/block_1/exercises/ex_EX0001_1`, { workoutExerciseId: 'ex_EX0001_1' });
+  structuredStore.set(`${workoutPath}/blocks/block_1/exercises/ex_EX0001_1/sets/set_1`, { setId: 'set_1', setNumber: 1 });
+  const structuredPayload: Schema4MappedPlan = {
+    kind: 'schema4', schemaVersion: '4.0', importRequestId: 'structured_replacement',
+    workoutName: 'Revised Structured Workout', workoutDate: '2026-07-08', workoutType: 'Strength',
+    coachSummary: 'Replace the complete structured plan.', warmupPlan: 'Warm up.', cooldownPlan: 'Cool down.',
+    readinessId: 'readiness-002', source: 'Custom GPT',
+    blocks: [{
+      blockOrder: 1, blockLabel: 'A', blockTitle: 'Cluster strength', blockDescription: null,
+      blockType: 'Straight', restBetweenExercisesSec: null, restBetweenRoundsSec: null, protocol: null,
+      exercises: [{
+        exerciseId: 'EX0002', exerciseNameSnapshot: 'Cable Row', exerciseOrderInBlock: 1,
+        targetSets: 1, targetReps: '2+2+2', targetDurationSec: null, targetLoadValue: 70,
+        targetLoadUnit: 'lb', targetLoadType: 'Stack Load', targetRPE: 8,
+        recommendedRestSec: null, restAfterExerciseSec: null, coachingCues: 'Hold position.',
+        setPrescriptions: [{ setNumber: 1, protocol: { kind: 'Cluster', segmentReps: [2, 2, 2], recoverySec: 20 } }]
+      }]
+    }]
+  };
+  const structuredService = new WorkoutRevisionService(new MockFirestore(structuredStore) as any);
+  const structuredResult = await structuredService.revise(userId, workoutId, 'revision_schema4', 1, structuredPayload);
+  assert(structuredResult.planVersion === 2 && structuredResult.operations.blocksCreated === 1, 'Schema-4 revision should increment the plan and recreate blocks.');
+  assert(!structuredStore.has(`${workoutPath}/blocks/block_1/exercises/ex_EX0001_1`), 'Schema-4 revision should remove old nested descendants.');
+  assert(structuredStore.has(`${workoutPath}/blocks/block_1/exercises/ex_EX0002_1/sets/set_1`), 'Schema-4 revision should create replacement nested descendants.');
+  assert(!structuredStore.has(`${workoutPath}/exercises/ex_EX0002_0`), 'Schema-4 revision must not mix schema-3 descendants.');
+
+  console.log('[PASS] Schema-4 revision replaces only the nested schema-4 plan.');
 
   console.log(
     'ALL TRANSACTIONAL WORKOUT REVISION SERVICE TESTS PASSED.'
