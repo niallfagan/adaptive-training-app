@@ -451,6 +451,46 @@ export class CoachingContextService {
           .collection('workouts')
           .doc(workoutId);
 
+        if (workout.schemaVersion === '4.0') {
+          const blocksSnap = await workoutDocRef.collection('blocks').orderBy('blockOrder', 'asc').get();
+          const blocks = await Promise.all(blocksSnap.docs.map(async blockDocument => {
+            const block = blockDocument.data();
+            const exercisesSnap = await blockDocument.ref.collection('exercises').orderBy('exerciseOrderInBlock', 'asc').get();
+            const exercises = await Promise.all(exercisesSnap.docs.map(async exerciseDocument => {
+              const exercise = exerciseDocument.data();
+              const setsSnap = await exerciseDocument.ref.collection('sets').orderBy('setNumber', 'asc').get();
+              return {
+                workoutExerciseId: exercise.workoutExerciseId,
+                exerciseId: exercise.exerciseId,
+                exerciseNameSnapshot: exercise.exerciseNameSnapshot,
+                exerciseOrderInBlock: exercise.exerciseOrderInBlock,
+                targetSets: exercise.targetSets,
+                targetReps: exercise.targetReps,
+                targetDurationSec: exercise.targetDurationSec ?? null,
+                targetLoadValue: exercise.targetLoadValue ?? null,
+                targetLoadUnit: exercise.targetLoadUnit ?? null,
+                targetLoadType: exercise.targetLoadType ?? null,
+                targetRPE: exercise.targetRPE ?? null,
+                coachingCues: exercise.coachingCues,
+                exerciseNotes: exercise.exerciseNotes ?? '',
+                sets: setsSnap.docs.map(setDocument => setDocument.data())
+              };
+            }));
+            return {
+              blockId: block.blockId,
+              blockOrder: block.blockOrder,
+              blockLabel: block.blockLabel ?? null,
+              blockTitle: block.blockTitle ?? null,
+              blockType: block.blockType,
+              protocol: block.protocol ?? null,
+              lifecycleState: block.lifecycleState,
+              result: block.result ?? null,
+              exercises
+            };
+          }));
+          return { ...workout, blocks };
+        }
+
         // Fetch exercises
         const exercisesSnap = await workoutDocRef
           .collection('exercises')

@@ -27,7 +27,10 @@ import {
   WorkoutStatus, 
   WorkoutType, 
   BlockType, 
-  CompletionStatus 
+  CompletionStatus,
+  StructuredProtocolBlock,
+  StructuredProtocolExercise,
+  StructuredProtocolSet
 } from '../types';
 import { formatLoad, formatRestAfterExercise, formatRestBetweenRounds, formatRestBetweenSets, formatRestDuration, formatTransitionBetweenExercises } from '../utils/formatters';
 import { 
@@ -67,7 +70,7 @@ export default function HistoryView() {
   const [loadingMore, setLoadingMore] = useState(false);
   
   // Details cache & loading states
-  const [detailsCache, setDetailsCache] = useState<Record<string, { exercises: WorkoutExercise[], setsMap: Record<string, SetLog[]> }>>({});
+  const [detailsCache, setDetailsCache] = useState<Record<string, { exercises: WorkoutExercise[], setsMap: Record<string, SetLog[]>, protocolBlocks?: StructuredProtocolBlock[] }>>({});
   const [loadingOnDemand, setLoadingOnDemand] = useState(false);
   const [expandedCoaching, setExpandedCoaching] = useState<Record<string, boolean>>({});
 
@@ -245,6 +248,22 @@ export default function HistoryView() {
     if (!user || detailsCache[workoutId]) return;
     setLoadingOnDemand(true);
     try {
+      const selected = workouts.find(workout => workout.workoutId === workoutId);
+      if (selected?.schemaVersion === '4.0') {
+        const blocksSnap = await getDocs(query(collection(db, 'users', user.uid, 'workouts', workoutId, 'blocks'), orderBy('blockOrder', 'asc')));
+        const protocolBlocks: StructuredProtocolBlock[] = [];
+        for (const blockDoc of blocksSnap.docs) {
+          const exercisesSnap = await getDocs(query(collection(blockDoc.ref, 'exercises'), orderBy('exerciseOrderInBlock', 'asc')));
+          const protocolExercises: StructuredProtocolExercise[] = [];
+          for (const exerciseDoc of exercisesSnap.docs) {
+            const setsSnap = await getDocs(query(collection(exerciseDoc.ref, 'sets'), orderBy('setNumber', 'asc')));
+            protocolExercises.push({ ...(exerciseDoc.data() as Omit<StructuredProtocolExercise, 'sets'>), sets: setsSnap.docs.map(setDoc => setDoc.data() as StructuredProtocolSet) });
+          }
+          protocolBlocks.push({ ...(blockDoc.data() as Omit<StructuredProtocolBlock, 'exercises' | 'attempt'>), exercises: protocolExercises, attempt: null });
+        }
+        setDetailsCache(previous => ({ ...previous, [workoutId]: { exercises: [], setsMap: {}, protocolBlocks } }));
+        return;
+      }
       const exercisesRef = collection(db, 'users', user.uid, 'workouts', workoutId, 'exercises');
       const exercisesSnap = await getDocs(query(exercisesRef, orderBy('exerciseOrder', 'asc')));
       
@@ -292,6 +311,16 @@ export default function HistoryView() {
     let skipped = 0;
     let pending = 0;
     let total = 0;
+
+    if (detail.protocolBlocks) {
+      for (const block of detail.protocolBlocks) for (const exercise of block.exercises) for (const set of exercise.sets) {
+        total++;
+        if (set.unitStatus === 'Recorded') completed++;
+        else if (set.unitStatus === 'Skipped' || set.unitStatus === 'Missed') skipped++;
+        else pending++;
+      }
+      return { completed, skipped, pending, total };
+    }
 
     detail.exercises.forEach(ex => {
       const sets = detail.setsMap[ex.workoutExerciseId] || [];
@@ -954,6 +983,27 @@ export default function HistoryView() {
                 <div className="py-16 text-center space-y-3">
                   <RefreshCw className="w-8 h-8 animate-spin text-zinc-400 mx-auto" />
                   <p className="text-xs text-zinc-500 font-semibold font-mono">Retrieving exercise blueprints and set collections...</p>
+                </div>
+              ) : detail?.protocolBlocks?.length ? (
+                <div className="space-y-5" data-testid="structured-history-results">
+                  {detail.protocolBlocks.map(block => (
+                    <section key={block.blockId} className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+                      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-100 pb-3 dark:border-zinc-800">
+                        <div>
+                          <p className="font-mono text-[10px] font-black uppercase tracking-widest text-zinc-400">Block {block.blockLabel ?? block.blockOrder} · {block.blockType}</p>
+                          <h4 className="mt-1 text-lg font-black">{block.blockTitle || block.exercises.map(exercise => exercise.exerciseNameSnapshot).join(' / ')}</h4>
+                        </div>
+                        <span className={`rounded-full px-3 py-1 text-xs font-black ${block.result?.category === 'AsPrescribed' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300' : block.result?.category === 'Skipped' ? 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'}`}>{block.result?.category ?? block.lifecycleState}</span>
+                      </div>
+                      {block.result?.boundary && <p className="mt-3 text-xs font-bold text-zinc-500">Stopped at {Math.floor(block.result.boundary.elapsedSec / 60)}:{String(block.result.boundary.elapsedSec % 60).padStart(2, '0')}{block.result.boundary.position ? ` · position ${block.result.boundary.position}` : ''}</p>}
+                      <div className="mt-4 space-y-3">
+                        {block.exercises.map(exercise => {
+                          const actual = block.result?.actuals.find(item => item.exerciseOrderInBlock === exercise.exerciseOrderInBlock);
+                          return <div key={exercise.workoutExerciseId} className="rounded-2xl bg-zinc-50 p-4 dark:bg-zinc-950/50"><h5 className="font-black">{exercise.exerciseNameSnapshot}</h5><p className="mt-1 text-sm text-zinc-600 dark:text-zinc-300">Prescription: {exercise.targetSets} × {exercise.targetReps}{exercise.targetLoadValue !== null ? ` · ${exercise.targetLoadValue} ${exercise.targetLoadUnit ?? ''}` : ''}</p><p className="mt-2 text-sm text-zinc-500">{exercise.coachingCues}</p>{actual && <p className="mt-3 text-sm font-semibold">Actual: {actual.actualReps ?? '—'} reps{actual.actualLoadValue !== null && actual.actualLoadValue !== undefined ? ` · ${actual.actualLoadValue} ${actual.actualLoadUnit ?? ''}` : ''}{actual.actualDurationSec !== null && actual.actualDurationSec !== undefined ? ` · ${actual.actualDurationSec}s` : ''}{actual.actualRPE !== null && actual.actualRPE !== undefined ? ` · RPE ${actual.actualRPE}` : ''}</p>}{exercise.exerciseNotes && <p className="mt-2 text-sm italic text-zinc-500">Athlete note: {exercise.exerciseNotes}</p>}</div>;
+                        })}
+                      </div>
+                    </section>
+                  ))}
                 </div>
               ) : !detail || detail.exercises.length === 0 ? (
                 <div className="py-12 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl text-center text-xs text-zinc-500">

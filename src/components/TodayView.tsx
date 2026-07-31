@@ -25,6 +25,7 @@ import { db } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import { WorkoutRecord, WorkoutExercise, SetLog, BlockType, CompletionStatus, WorkoutStatus } from '../types';
 import ExerciseEditModal from './ExerciseEditModal';
+import StructuredWorkoutRunner from './StructuredWorkoutRunner';
 import { formatLoad, formatRestAfterExercise, formatRestBetweenRounds, formatRestBetweenSets, formatRestDuration, formatTransitionBetweenExercises } from '../utils/formatters';
 import { getLocalDateString, isActionableWorkoutStatus } from '../utils/workoutNavigation';
 import { buildExerciseSearchQuery, buildGoogleImagesUrl, splitSearchablePlanText } from '../utils/exerciseSearch';
@@ -1432,6 +1433,22 @@ export default function TodayView() {
           </div>
         </div>
       </div>
+    );
+  }
+
+  if (workout.schemaVersion === '4.0') {
+    return (
+      <StructuredWorkoutRunner
+        workout={workout}
+        eligibleWorkouts={eligibleWorkouts}
+        selectedWorkoutId={selectedWorkoutId}
+        onSelectWorkout={(workoutId) => {
+          setSelectedWorkoutId(workoutId);
+          setLoading(true);
+          void fetchWorkoutDetails(workoutId).finally(() => setLoading(false));
+        }}
+        onWorkoutChanged={() => fetchWorkoutDetails(workout.workoutId)}
+      />
     );
   }
 

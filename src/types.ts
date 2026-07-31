@@ -4,6 +4,7 @@
  */
 
 import { Timestamp } from 'firebase/firestore';
+import type { BlockProtocol, IntraSetProtocol, ProtocolAttempt, ProtocolClockClaim, ProtocolResult, ProtocolBlockType } from '../shared/protocols';
 
 export interface UserProfile {
   userId: string;
@@ -185,6 +186,8 @@ export interface WorkoutRecord {
   source: 'Custom GPT' | 'Manual' | 'Imported' | 'Other';
   schemaVersion: string;
   planVersion?: number;
+  activeProtocolClaim?: ProtocolClockClaim | null;
+  protocolClaimGeneration?: number;
   isTestWorkout?: boolean;
   createdAt: any;
   updatedAt: any;
@@ -193,7 +196,56 @@ export interface WorkoutRecord {
 export enum BlockType {
   Straight = 'Straight',
   Superset = 'Superset',
-  Circuit = 'Circuit'
+  Circuit = 'Circuit',
+  Complex = 'Complex'
+}
+
+export interface StructuredProtocolSet {
+  setId: string;
+  setNumber: number;
+  protocol: IntraSetProtocol | null;
+  unitStatus: 'Recorded' | 'Missed' | 'Skipped' | 'Unrecorded';
+  actualLoadValue: number | null;
+  actualLoadUnit: string | null;
+  actualReps: number | null;
+  actualDurationSec: number | null;
+  actualRPE: number | null;
+}
+
+export interface StructuredProtocolExercise {
+  workoutExerciseId: string;
+  exerciseId: string;
+  exerciseNameSnapshot: string;
+  exerciseOrderInBlock: number;
+  targetSets: number;
+  targetReps: string;
+  targetDurationSec: number | null;
+  targetLoadValue: number | null;
+  targetLoadUnit: string | null;
+  targetLoadType: string | null;
+  targetRPE: number | null;
+  recommendedRestSec: number | null;
+  restAfterExerciseSec: number | null;
+  coachingCues: string;
+  exerciseNotes: string;
+  sets: StructuredProtocolSet[];
+}
+
+export interface StructuredProtocolBlock {
+  blockId: string;
+  blockOrder: number;
+  blockLabel: string | null;
+  blockTitle: string | null;
+  blockDescription: string | null;
+  blockType: ProtocolBlockType;
+  restBetweenExercisesSec: number | null;
+  restBetweenRoundsSec: number | null;
+  protocol: BlockProtocol | null;
+  lifecycleState: 'NotStarted' | 'Running' | 'Paused' | 'AwaitingResolution' | 'CancelledReset' | 'Resolved' | 'Skipped';
+  currentAttemptId: string | null;
+  result: ProtocolResult | null;
+  exercises: StructuredProtocolExercise[];
+  attempt: ProtocolAttempt | null;
 }
 
 export interface WorkoutExercise {

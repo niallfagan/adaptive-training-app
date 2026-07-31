@@ -5,6 +5,11 @@ import type {
   ImportWorkoutPayload,
   ImportWorkoutType
 } from './workoutImportCore';
+import {
+  looksLikeSchema4Workout,
+  validateSchema4WorkoutPayload,
+  type Schema4MappedPlan
+} from './schema4Workout';
 
 export interface CanonicalExercise {
   exerciseId: string;
@@ -30,7 +35,7 @@ export interface ValidationStats {
 export interface ValidationResult {
   valid: boolean;
   errors: ValidationError[];
-  mappedPayload?: ImportWorkoutPayload;
+  mappedPayload?: ImportWorkoutPayload | Schema4MappedPlan | any;
   stats?: ValidationStats;
 }
 
@@ -65,6 +70,10 @@ export function validateWorkoutImportPayloadCore(
       valid: false,
       errors: [{ path: 'payload', value: payload, message: 'Payload must be a JSON object.' }]
     };
+  }
+
+  if (looksLikeSchema4Workout(payload)) {
+    return validateSchema4WorkoutPayload(payload, canonicalExercises);
   }
 
   // 1. Top-level unknown fields check

@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.WorkoutRevisionService = void 0;
 const firestore_1 = require("firebase-admin/firestore");
 const workoutImportCore_1 = require("./shared/workoutImportCore");
+const schema4Workout_1 = require("./shared/schema4Workout");
 const apiErrors_1 = require("./apiErrors");
 function normalizeString(value) {
     if (value === null || value === undefined) {
@@ -28,6 +29,9 @@ function toIsoString(value, fallback) {
     }
     return fallback;
 }
+function isSchema4Plan(payload) {
+    return 'kind' in payload && payload.kind === 'schema4';
+}
 class WorkoutRevisionService {
     db;
     constructor(db) {
@@ -49,7 +53,9 @@ class WorkoutRevisionService {
             expectedPlanVersion < 1) {
             throw new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', 'expectedPlanVersion must be a positive integer.');
         }
-        const canonicalPayload = (0, workoutImportCore_1.sanitizeAndSerializePayload)(payload);
+        const canonicalPayload = isSchema4Plan(payload)
+            ? (0, schema4Workout_1.serializeSchema4Plan)(payload)
+            : (0, workoutImportCore_1.sanitizeAndSerializePayload)(payload);
         const payloadHash = await (0, workoutImportCore_1.computeSha256)((0, workoutImportCore_1.stableSerialize)({
             workoutId: normalizedWorkoutId,
             expectedPlanVersion,
@@ -111,6 +117,10 @@ class WorkoutRevisionService {
                     }
                 ]);
             }
+            const currentIsSchema4 = currentWorkout.schemaVersion === '4.0';
+            if (currentIsSchema4 !== isSchema4Plan(payload)) {
+                throw new apiErrors_1.ApiError(409, 'PLAN_VERSION_CONFLICT', 'Workout revisions must preserve the existing schema generation. Schema-3 and schema-4 plans are revised independently.');
+            }
             const currentPlanVersion = Number(currentWorkout.planVersion);
             if (!Number.isInteger(currentPlanVersion) ||
                 currentPlanVersion !== expectedPlanVersion) {
@@ -144,6 +154,78 @@ class WorkoutRevisionService {
                     }
                 ]);
             }
+            if (isSchema4Plan(payload)) {
+                const blocksSnapshot = await transaction.get(workoutRef.collection('blocks'));
+                const existingBlockDocuments = blocksSnapshot.docs;
+                const existingExerciseDocuments = [];
+                const existingSetDocuments = [];
+                for (const blockDocument of existingBlockDocuments) {
+                    const exercisesSnapshot = await transaction.get(blockDocument.ref.collection('exercises'));
+                    for (const exerciseDocument of exercisesSnapshot.docs) {
+                        existingExerciseDocuments.push(exerciseDocument);
+                        const setsSnapshot = await transaction.get(exerciseDocument.ref.collection('sets'));
+                        existingSetDocuments.push(...setsSnapshot.docs);
+                    }
+                }
+                const readinessId = normalizeString(payload.readinessId);
+                const locationSnapshot = await this.resolveLocationSnapshot(transaction, userId, readinessId);
+                const blocksCreated = payload.blocks.length;
+                const exercisesCreated = payload.blocks.reduce((sum, block) => sum + block.exercises.length, 0);
+                const setsCreated = payload.blocks.reduce((sum, block) => sum + block.exercises.reduce((exerciseSum, exercise) => exerciseSum + exercise.targetSets, 0), 0);
+                const totalOperations = existingSetDocuments.length + existingExerciseDocuments.length + existingBlockDocuments.length + 1 + blocksCreated + exercisesCreated + setsCreated + 1;
+                if (totalOperations > 500)
+                    throw new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', `Transaction operation count (${totalOperations}) exceeds the Firestore limit of 500.`);
+                for (const setDocument of existingSetDocuments)
+                    transaction.delete(setDocument.ref);
+                for (const exerciseDocument of existingExerciseDocuments)
+                    transaction.delete(exerciseDocument.ref);
+                for (const blockDocument of existingBlockDocuments)
+                    transaction.delete(blockDocument.ref);
+                const nextPlanVersion = currentPlanVersion + 1;
+                transaction.set(workoutRef, {
+                    ...currentWorkout,
+                    workoutName: payload.workoutName,
+                    workoutDate: payload.workoutDate,
+                    workoutType: payload.workoutType,
+                    planVersion: nextPlanVersion,
+                    readinessId,
+                    trainingLocationId: locationSnapshot.trainingLocationId,
+                    trainingLocationNameSnapshot: locationSnapshot.trainingLocationNameSnapshot,
+                    equipmentIdsSnapshot: locationSnapshot.equipmentIdsSnapshot,
+                    loadCapabilitiesSnapshot: locationSnapshot.loadCapabilitiesSnapshot,
+                    coachSummary: payload.coachSummary,
+                    warmupPlan: payload.warmupPlan,
+                    cooldownPlan: payload.cooldownPlan,
+                    source: normalizeSource(payload.source),
+                    schemaVersion: '4.0',
+                    activeProtocolClaim: null,
+                    updatedAt: firestore_1.FieldValue.serverTimestamp()
+                });
+                for (const block of payload.blocks) {
+                    const blockId = `block_${block.blockOrder}`;
+                    const blockRef = workoutRef.collection('blocks').doc(blockId);
+                    transaction.set(blockRef, { blockId, blockOrder: block.blockOrder, blockLabel: block.blockLabel, blockTitle: block.blockTitle, blockDescription: block.blockDescription, blockType: block.blockType, restBetweenExercisesSec: block.restBetweenExercisesSec, restBetweenRoundsSec: block.restBetweenRoundsSec, protocol: block.protocol, lifecycleState: 'NotStarted', currentAttemptId: null, result: null, createdAt: firestore_1.FieldValue.serverTimestamp(), updatedAt: firestore_1.FieldValue.serverTimestamp() });
+                    for (const exercise of block.exercises) {
+                        const workoutExerciseId = `ex_${exercise.exerciseId}_${exercise.exerciseOrderInBlock}`;
+                        const exerciseRef = blockRef.collection('exercises').doc(workoutExerciseId);
+                        transaction.set(exerciseRef, { workoutExerciseId, exerciseId: exercise.exerciseId, exerciseNameSnapshot: exercise.exerciseNameSnapshot, exerciseOrderInBlock: exercise.exerciseOrderInBlock, targetSets: exercise.targetSets, targetReps: exercise.targetReps, targetDurationSec: exercise.targetDurationSec, targetLoadValue: exercise.targetLoadValue, targetLoadUnit: exercise.targetLoadUnit, targetLoadType: exercise.targetLoadType, targetRPE: exercise.targetRPE, recommendedRestSec: exercise.recommendedRestSec, restAfterExerciseSec: exercise.restAfterExerciseSec, coachingCues: exercise.coachingCues, exerciseNotes: '', createdAt: firestore_1.FieldValue.serverTimestamp(), updatedAt: firestore_1.FieldValue.serverTimestamp() });
+                        for (let setNumber = 1; setNumber <= exercise.targetSets; setNumber += 1) {
+                            const setId = `set_${setNumber}`;
+                            const setProtocol = exercise.setPrescriptions.find(item => item.setNumber === setNumber)?.protocol ?? null;
+                            transaction.set(exerciseRef.collection('sets').doc(setId), { setId, setNumber, protocol: setProtocol, unitStatus: 'Unrecorded', actualLoadValue: null, actualLoadUnit: null, actualReps: null, actualDurationSec: null, actualRPE: null, completedAt: null, updatedAt: firestore_1.FieldValue.serverTimestamp() });
+                        }
+                    }
+                }
+                transaction.set(receiptRef, { revisionRequestId: normalizedRevisionRequestId, workoutId: normalizedWorkoutId, payloadHash, previousPlanVersion: currentPlanVersion, planVersion: nextPlanVersion, status: 'Completed', schemaVersion: '1.0', workoutSchemaVersion: '4.0', revisedAt: firestore_1.FieldValue.serverTimestamp() });
+                return {
+                    success: true, status: 'revised', schemaVersion: '1.0', revisionRequestId: normalizedRevisionRequestId,
+                    workoutId: normalizedWorkoutId, payloadHash, workoutStatus: 'Planned', previousPlanVersion: currentPlanVersion,
+                    planVersion: nextPlanVersion,
+                    operations: { blocksDeleted: existingBlockDocuments.length, blocksCreated, exercisesDeleted: existingExerciseDocuments.length, setsDeleted: existingSetDocuments.length, exercisesCreated, setsCreated, revisionReceiptsCreated: 1, total: totalOperations },
+                    revisedAt: revisedAtIso
+                };
+            }
+            const legacyPayload = payload;
             const exercisesRef = workoutRef.collection('exercises');
             const existingExercisesSnapshot = await transaction.get(exercisesRef);
             const existingExerciseDocuments = existingExercisesSnapshot.docs;
@@ -160,8 +242,8 @@ class WorkoutRevisionService {
             const locationSnapshot = await this.resolveLocationSnapshot(transaction, userId, readinessId);
             const exercisesDeleted = existingExerciseDocuments.length;
             const setsDeleted = existingSetDocuments.length;
-            const exercisesCreated = payload.exercises.length;
-            const setsCreated = payload.exercises.reduce((sum, exercise) => sum + (exercise.sets?.length ?? 0), 0);
+            const exercisesCreated = legacyPayload.exercises.length;
+            const setsCreated = legacyPayload.exercises.reduce((sum, exercise) => sum + (exercise.sets?.length ?? 0), 0);
             const totalOperations = setsDeleted +
                 exercisesDeleted +
                 1 +
@@ -198,7 +280,7 @@ class WorkoutRevisionService {
                 schemaVersion: '3.0',
                 updatedAt: firestore_1.FieldValue.serverTimestamp()
             });
-            payload.exercises.forEach((exercise, exerciseIndex) => {
+            legacyPayload.exercises.forEach((exercise, exerciseIndex) => {
                 const workoutExerciseId = `ex_${exercise.exerciseId}_${exerciseIndex}`;
                 const exerciseRef = exercisesRef.doc(workoutExerciseId);
                 transaction.set(exerciseRef, {
