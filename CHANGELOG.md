@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-07-31 — Correct Issue #9 result truthfulness and validation
+
+- Added truthful manual unit progression and correction for FixedRounds, Ladder, Chipper, ForTime, Cluster, and RestPause, plus required AMRAP aggregate and server-derived ForTime results.
+- Made paused “I’m finished” unconditionally `EarlyPartial`, froze terminal boundaries before resolution, and tightened command/prescription validation against unknown, cross-variant, stale-attempt, exercise-reference, and actual-unit errors.
+- Routed all user prose through per-exercise `exerciseNotes`, added selected-exercise exception entry, and expanded History/coaching summaries and all-family local acceptance evidence.
+- Added no audio, notification, haptic, lock-screen, background-alert, ordinary-rest-timer, deployment, production-data, or live Strength AI GPT changes.
+
 ## 2026-07-31 — Implement timed and structured workout protocols
 
 - Added schema 4.0 planned-workout creation/revision with explicit block persistence, seven block-protocol families, fixed Cluster/RestPause set protocols, canonical validation, strict prescription/runtime ownership, and schema-3 compatibility.

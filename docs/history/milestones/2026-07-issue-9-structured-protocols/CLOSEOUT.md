@@ -9,9 +9,9 @@
 
 ## Objective and result
 
-Issue #9 is implemented as a schema-4 extension rather than a replacement of schema 3.0. The milestone adds all approved block protocol families, fixed Cluster/RestPause set protocols, schema-isolated create/revise persistence, callable-only foreground execution, one active clock, timestamp-derived attempts, truthful result resolution, Today and History experiences, coaching-context integration, and governed GPT/OpenAPI prescription artifacts.
+Issue #9 is implemented as a schema-4 extension rather than a replacement of schema 3.0. The milestone adds all approved block protocol families, fixed Cluster/RestPause set protocols, schema-isolated create/revise persistence, callable-only foreground execution, one active clock, timestamp-derived attempts, truthful result resolution, Today and History experiences, coaching-context integration, and governed GPT/OpenAPI prescription artifacts. The complete reconciled S01-S46 map is recorded in `SCENARIO_COVERAGE.md`.
 
-The lifecycle distinguishes prescription, restartable current state, immutable attempts, and final results. Cancel records a `CancelledReset` attempt and releases the claim; restart creates a new attempt. Natural expiry remains unresolved until the user confirms success or records a non-prescribed result. Paused “I’m finished” resolves an early partial result. Workout finish rejects unresolved protocol work unless the user explicitly chooses to skip it.
+The lifecycle distinguishes prescription, restartable current state, immutable attempts, and final results. Cancel records a `CancelledReset` attempt and releases the claim; restart creates a new attempt. Natural expiry remains unresolved until the user confirms success or records a non-prescribed result. Paused “I’m finished” always resolves `EarlyPartial`. `AsPrescribed` is limited to legitimate terminal conditions plus required explicit manual or aggregate results. The service freezes the live boundary before resolution. Workout finish rejects unresolved protocol work unless the user explicitly chooses to skip it.
 
 No audio, sound, notification, haptic, lock-screen, background-alert, or background-execution functionality was added. Ordinary rest timers, adaptive Myo-reps, adaptive Cluster/RestPause, broad UI redesign, bulk migration, production cleanup, and multi-user architecture remain outside the milestone.
 
@@ -21,8 +21,8 @@ No audio, sound, notification, haptic, lock-screen, background-alert, or backgro
 - atomic create/full-replacement revise services with nested workout/block/exercise/set persistence;
 - authenticated callable Functions for workout start, protocol commands, user-owned notes, and workout finish;
 - Firestore read access plus denial of direct schema-4 client mutation;
-- structured Workout runner, fixed set controls, explicit unresolved-finish challenge, and History rendering;
-- schema-aware coaching context and retained schema-3 behavior;
+- structured Workout runner with truthful manual progression/correction, selected-exercise exception entry, fixed set controls, explicit unresolved-finish challenge, and detailed History rendering;
+- schema-aware pruned coaching context, user-owned `exerciseNotes`, and retained schema-3 behavior;
 - GPT-002A, Action OpenAPI 3.0.0, Builder v1.3, knowledge routing, and deployment-manifest updates; and
 - deterministic unit, service, rules, transaction-emulator, and browser acceptance coverage.
 
@@ -35,9 +35,9 @@ Updated current product, architecture, data, backend, frontend, security, valida
 ## Issues and follow-up
 
 - GitHub Issue #9 remains the product milestone record until owner review/merge/deployment disposition.
-- Historical draft PR #18 is superseded by PR #40 and should be closed with that link after final publication.
+- Historical PR #18 is closed and superseded by PR #40.
 - No new GitHub Issue is proposed or created. The existing Functions dependency-age and frontend chunk-size warnings are pre-existing maintenance signals, not Issue #9 defects or newly scoped work.
-- The initial direct-browser attempt used a stale Vite process and later exceeded the manually started emulator tool lifetime; those invalid harness attempts were discarded. A clean guarded direct session and two complete reset browser runs then passed.
+- A clean guarded direct rendered-app session and two complete reset browser runs are the accepted local UI evidence; transient artifacts remain ignored and uncommitted.
 
 ## Repository structure and supersession
 

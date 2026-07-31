@@ -198,6 +198,25 @@ async function main(): Promise<void> {
     setId: 'set_1', setNumber: 1, protocol: {kind: 'Cluster', segmentReps: [2, 2, 2], recoverySec: 20}, lifecycleState: 'NotStarted', currentAttemptId: null, result: null,
     unitStatus: 'Unrecorded', actualLoadValue: null, actualLoadUnit: null, actualReps: null, actualDurationSec: null, actualRPE: null, completedAt: null, updatedAt: now,
   });
+
+  const seedStructuredBlock = (blockId: string, blockOrder: number, blockTitle: string, blockType: 'Straight' | 'Superset' | 'Circuit' | 'Complex', protocol: Record<string, unknown> | null, identities: Array<{exerciseId: string; exerciseNameSnapshot: string}>, recommendedRestSec: number | null = null, setProtocol: Record<string, unknown> | null = null) => {
+    batch.set(db.doc(`users/${USER_ID}/workouts/${protocolWorkoutId}/blocks/${blockId}`), {blockId, blockOrder, blockLabel: String.fromCharCode(64 + blockOrder), blockTitle, blockDescription: null, blockType, restBetweenExercisesSec: null, restBetweenRoundsSec: null, protocol, lifecycleState: protocol ? 'NotStarted' : 'Resolved', currentAttemptId: null, result: null, createdAt: now, updatedAt: now});
+    identities.forEach((identity, index) => {
+      const workoutExerciseId = `${blockId}_exercise_${index + 1}`;
+      batch.set(db.doc(`users/${USER_ID}/workouts/${protocolWorkoutId}/blocks/${blockId}/exercises/${workoutExerciseId}`), {workoutExerciseId, ...identity, exerciseOrderInBlock: index + 1, targetSets: 1, targetReps: String(index === 0 ? 10 : 8), targetDurationSec: null, targetLoadValue: null, targetLoadUnit: null, targetLoadType: null, targetRPE: 7, recommendedRestSec, restAfterExerciseSec: null, coachingCues: `Synthetic cue ${index + 1} for ${blockTitle}.`, exerciseNotes: '', createdAt: now, updatedAt: now});
+      batch.set(db.doc(`users/${USER_ID}/workouts/${protocolWorkoutId}/blocks/${blockId}/exercises/${workoutExerciseId}/sets/set_1`), {setId: 'set_1', setNumber: 1, protocol: index === 0 ? setProtocol : null, ...(index === 0 && setProtocol ? {lifecycleState: 'NotStarted', currentAttemptId: null, result: null} : {}), unitStatus: 'Unrecorded', actualLoadValue: null, actualLoadUnit: null, actualReps: null, actualDurationSec: null, actualRPE: null, completedAt: null, updatedAt: now});
+    });
+  };
+
+  seedStructuredBlock('block_4', 4, 'Static Strength Rest', 'Straight', null, [INCLINE_PRESS_IDENTITY], 90);
+  seedStructuredBlock('block_5', 5, 'AMRAP Aggregate', 'Superset', {kind: 'AMRAP', durationSec: 2}, [KETTLEBELL_SWING_IDENTITY, PUSH_UP_IDENTITY]);
+  seedStructuredBlock('block_6', 6, 'For Time Rounds', 'Superset', {kind: 'ForTime', targetRounds: 2, timeCapSec: null}, [KETTLEBELL_SWING_IDENTITY, PUSH_UP_IDENTITY]);
+  seedStructuredBlock('block_7', 7, 'Fixed Rounds Manual', 'Superset', {kind: 'FixedRounds', rounds: 2, timeCapSec: null}, [KETTLEBELL_SWING_IDENTITY, PUSH_UP_IDENTITY]);
+  seedStructuredBlock('block_8', 8, 'Ladder Pyramid', 'Superset', {kind: 'Ladder', timeCapSec: null, steps: [{targets: [{exerciseOrderInBlock: 1, targetReps: 2}, {exerciseOrderInBlock: 2, targetReps: 2}]}, {targets: [{exerciseOrderInBlock: 1, targetReps: 4}, {exerciseOrderInBlock: 2, targetReps: 4}]}]}, [KETTLEBELL_SWING_IDENTITY, PUSH_UP_IDENTITY]);
+  seedStructuredBlock('block_9', 9, 'Chipper Items', 'Superset', {kind: 'Chipper', timeCapSec: null}, [KETTLEBELL_SWING_IDENTITY, PUSH_UP_IDENTITY]);
+  seedStructuredBlock('block_10', 10, 'Complex HIIT Flow', 'Complex', {kind: 'WorkRecovery', workSec: 2, recoverySec: 1, rounds: 2, includeFinalRecovery: false, sequenceMode: 'FullBlock'}, [KETTLEBELL_SWING_IDENTITY, SQUAT_IDENTITY]);
+  seedStructuredBlock('block_11', 11, 'Single E2MOM', 'Straight', {kind: 'RepeatingInterval', preset: 'E2MOM', intervalSec: 120, intervalCount: 2, sequenceMode: 'FullBlock'}, [SUPPORTED_ROW_IDENTITY]);
+  seedStructuredBlock('block_12', 12, 'Rest-Pause Strength', 'Straight', null, [SQUAT_IDENTITY], null, {kind: 'RestPause', initialReps: 8, miniSetReps: [3, 3], recoverySec: 1});
   await batch.commit();
   await deleteApp(app);
   console.log(`Reset complete; seeded synthetic user ${USER_ID} and workout ${workoutId}.`);

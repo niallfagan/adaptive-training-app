@@ -253,63 +253,84 @@ test('navigation remains consistent across tablet, wide desktop, zoom, and initi
   expect(browserFailures, browserFailures.join('\n')).toEqual([]);
 });
 
-test('structured protocols preserve truthful timer, pause, cancel, finish, set-protocol, and history states', async ({page}) => {
-  test.setTimeout(150_000);
+test('structured protocols render every family and preserve truthful manual, early-partial, aggregate, set, and history results', async ({page}) => {
+  test.setTimeout(180_000);
   await monitorBrowser(page);
   await activateStructuredProtocolFixture();
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/login');
   await page.getByTestId('local-sign-in').click();
   await expect(page.getByTestId('structured-workout-runner')).toBeVisible();
-  await expect(page.getByRole('heading', {name: 'Kettlebell / Push-Up Protocol Session'})).toBeVisible();
-  await expect(page.getByText('Tabata Finisher', {exact: true})).toBeVisible();
-  await expect(page.getByText('Cluster set', {exact: true})).toBeVisible();
+  for (const title of ['Tabata Finisher', 'Cluster Strength', 'Static Strength Rest', 'AMRAP Aggregate', 'For Time Rounds', 'Fixed Rounds Manual', 'Ladder Pyramid', 'Chipper Items', 'Complex HIIT Flow', 'Single E2MOM', 'Rest-Pause Strength']) await expect(page.getByText(title, {exact: true})).toBeVisible();
+  await expect(page.getByText('Rest guidance: 90s', {exact: true})).toBeVisible();
+  await expect(page.getByText('Fixed rest-pause', {exact: true})).toBeVisible();
+  await expect(page.locator('audio')).toHaveCount(0);
 
   await page.getByRole('button', {name: 'Start Workout'}).click();
-  const intervalBlock = page.getByTestId('protocol-block-block_1');
-  await intervalBlock.getByRole('button', {name: 'Start Protocol'}).click();
-  await expect(intervalBlock.getByText('Current work')).toBeVisible();
-  await expect(intervalBlock.getByText('Next: Push-Up')).toBeVisible();
-  await intervalBlock.getByRole('button', {name: 'Pause'}).click();
-  await expect(intervalBlock.getByText('Paused. Resume when ready.')).toBeVisible();
-  await expect(intervalBlock.getByRole('button', {name: "I'm finished"})).toBeVisible();
-  await expect(intervalBlock.getByRole('button', {name: 'Record Notes'})).toBeVisible();
-  await intervalBlock.getByRole('button', {name: 'Cancel'}).click();
-  await expect(intervalBlock.getByText(/Cancelled \/ reset/)).toBeVisible();
-  await intervalBlock.getByRole('button', {name: 'Start Protocol'}).click();
-  await expect(intervalBlock.getByText('Finished!')).toBeVisible({timeout: 10_000});
-  await intervalBlock.getByRole('button', {name: 'I did it!'}).click();
-  await expect(intervalBlock.getByText('Completed as prescribed')).toBeVisible();
+  const interval = page.getByTestId('protocol-block-block_1');
+  await interval.getByRole('button', {name: 'Start Protocol'}).focus();
+  await page.keyboard.press('Enter');
+  await expect(interval.getByText('Current work', {exact: true})).toBeVisible();
+  await expect(interval.getByText('Next: Push-Up', {exact: true})).toBeVisible();
+  await interval.getByRole('button', {name: 'Pause'}).click();
+  await expect(interval.getByText(/records EarlyPartial/)).toBeVisible();
+  await interval.getByRole('button', {name: 'Cancel'}).click();
+  await interval.getByRole('button', {name: 'Start Protocol'}).click();
+  await expect(interval.getByText('Review required', {exact: true})).toBeVisible({timeout: 10_000});
+  await interval.getByRole('button', {name: 'I did it!'}).click();
+  await expect(interval.getByText('AsPrescribed', {exact: true})).toBeVisible();
 
-  const tabataBlock = page.getByTestId('protocol-block-block_2');
-  await tabataBlock.getByRole('button', {name: 'Start Protocol'}).click();
-  await expect(tabataBlock.getByText('Work', {exact: true})).toBeVisible();
-  await expect(tabataBlock.getByText('Rest', {exact: true})).toBeVisible({timeout: 25_000});
-  await tabataBlock.getByRole('button', {name: 'Pause'}).click();
-  await tabataBlock.getByRole('button', {name: 'Cancel'}).click();
-  await expect(tabataBlock.getByText(/Cancelled \/ reset/)).toBeVisible();
+  const e2mom = page.getByTestId('protocol-block-block_11');
+  await e2mom.getByRole('button', {name: 'Start Protocol'}).click();
+  await e2mom.getByRole('button', {name: 'Pause'}).click();
+  await e2mom.getByRole('button', {name: "I'm finished"}).click();
+  await expect(e2mom.getByText('EarlyPartial', {exact: true})).toBeVisible();
 
-  const cluster = page.getByTestId('set-protocol-set_1');
+  const fixed = page.getByTestId('protocol-block-block_7');
+  await fixed.getByRole('button', {name: 'Start Protocol'}).click();
+  await fixed.getByRole('button', {name: 'Recorded', exact: true}).click();
+  await fixed.getByRole('button', {name: 'Missed', exact: true}).click();
+  await fixed.getByRole('button', {name: 'Save recorded outcomes'}).click();
+  await expect(fixed.getByText('Exception', {exact: true})).toBeVisible();
+  await fixed.getByLabel('Correct round 2 outcome').selectOption('Recorded');
+  await expect(fixed.getByLabel('Correct round 2 outcome')).toHaveValue('Recorded');
+  await expect(fixed.getByText('AsPrescribed', {exact: true})).toBeVisible();
+
+  const forTime = page.getByTestId('protocol-block-block_6');
+  await forTime.getByRole('button', {name: 'Start Protocol'}).click();
+  await forTime.getByRole('button', {name: 'Recorded', exact: true}).click();
+  await forTime.getByRole('button', {name: 'Recorded', exact: true}).click();
+  await forTime.getByRole('button', {name: 'Confirm as prescribed'}).click();
+  await expect(forTime.getByText('AsPrescribed', {exact: true})).toBeVisible();
+
+  const amrap = page.getByTestId('protocol-block-block_5');
+  await amrap.getByRole('button', {name: 'Start Protocol'}).click();
+  await expect(amrap.getByText('Review required', {exact: true})).toBeVisible({timeout: 10_000});
+  await amrap.getByRole('button', {name: 'Record AMRAP result'}).click();
+  await amrap.getByLabel('AMRAP completed rounds').fill('4');
+  await amrap.getByRole('button', {name: 'Save'}).click();
+  await expect(amrap.getByText('4 completed rounds', {exact: true})).toBeVisible();
+
+  const cluster = page.getByTestId('set-protocol-set_1').first();
   await cluster.getByRole('button', {name: 'Start Cluster'}).click();
-  await expect(cluster.getByText(/Segment 1 of 3/)).toBeVisible();
-  await cluster.getByRole('button', {name: 'Next Segment'}).click();
+  await cluster.getByRole('button', {name: 'Recorded', exact: true}).click();
+  await expect(cluster.getByText('Rest', {exact: true})).toBeVisible();
+  await expect(cluster.getByText('Work', {exact: true})).toBeVisible({timeout: 25_000});
+  await cluster.getByRole('button', {name: 'Missed', exact: true}).click();
   await cluster.getByRole('button', {name: 'Pause'}).click();
-  await expect(cluster.getByText('Paused. Resume when ready.')).toBeVisible();
-  await cluster.getByRole('button', {name: 'Resume'}).click();
-  await cluster.getByRole('button', {name: 'Next Segment'}).click();
-  await cluster.getByRole('button', {name: 'I did it!'}).click();
-  await expect(cluster.getByText('Recorded as prescribed.')).toBeVisible();
+  await cluster.getByRole('button', {name: "I'm finished"}).click();
+  await expect(cluster.getByText('EarlyPartial', {exact: true})).toBeVisible();
 
   await page.getByRole('button', {name: 'Finish Workout'}).click();
-  await expect(page.getByText(/1 protocol block unresolved/)).toBeVisible();
+  await expect(page.getByText(/protocol owners unresolved/)).toBeVisible();
   await page.getByRole('button', {name: 'Mark Skipped & Finish'}).click();
   await expect.poll(readStructuredWorkoutStatus).toBe('Completed');
-
   await page.goto('/history');
   await page.getByText('Kettlebell / Push-Up Protocol Session', {exact: true}).click();
   await expect(page.getByTestId('structured-history-results')).toBeVisible();
-  await expect(page.getByText('AsPrescribed', {exact: true})).toBeVisible();
-  await expect(page.getByText('Skipped', {exact: true})).toBeVisible();
+  await expect(page.getByText(/AMRAP: 4 completed rounds/)).toBeVisible();
+  await expect(page.getByText('EarlyPartial', {exact: true}).first()).toBeVisible();
+  await expect(page.getByText(/Pending/, {exact: true})).toHaveCount(0);
   await mkdir('artifacts/browser', {recursive: true});
   await page.screenshot({path: 'artifacts/browser/structured-protocol-history.png', fullPage: true});
   expect(browserFailures, browserFailures.join('\n')).toEqual([]);

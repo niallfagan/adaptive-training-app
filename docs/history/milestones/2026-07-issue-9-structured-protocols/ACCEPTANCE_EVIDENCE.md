@@ -1,43 +1,48 @@
 # Issue #9 structured workout protocols — acceptance evidence
 
-**Status:** Local acceptance complete; pull-request and deployment evidence pending
-**Environment:** Windows, Node 22.23.1 for Functions/emulator acceptance, demo-only Firebase projects
+**Status:** Local implementation acceptance complete; pull-request checks and deployment evidence tracked separately
+**Environment:** Windows, Node 22.23.1 for Functions/emulator/browser acceptance, demo-only Firebase projects
+
+The authoritative S01-S46 reconciliation is [SCENARIO_COVERAGE.md](SCENARIO_COVERAGE.md). This record summarizes executed checks and evidence boundaries for draft PR #40.
 
 ## Automated evidence
 
 | Check | Result | Establishes |
 |---|---|---|
-| `npm run lint` | Pass | Root and Functions TypeScript compatibility after shared synchronization |
-| `npm test` | Pass, 15 tests | All protocol families, preset semantics, canonical/ownership negatives, clock classification, timestamp/pause/natural-expiry derivation, and existing fast regressions |
-| `npx tsx scripts/test-workout-create-service.ts` | Pass | Atomic schema-3 behavior plus schema-4 nested create, operation counts, idempotency, duplicates, location, and no mixed descendants |
-| `npx tsx scripts/test-workout-revision-service.ts` | Pass | Complete replacement, conflicts/lifecycle guards, and schema-4 nested replacement isolation |
-| `npm --prefix functions run build` | Pass | Node Functions compilation and synchronized generated outputs |
-| `npm run build` | Pass | Production frontend/PWA bundle; existing large-chunk warning only |
-| Redocly CLI 1.34.5 | Valid | OpenAPI 3.1 syntax and schema references; repository-pre-existing `security-defined`, `info-license`, and `operation-4xx-response` policy rules excluded |
-| Firestore emulator rules suite | Pass | Existing rules plus owned schema-4 reads and denial of direct workout/block/exercise/set/attempt/result mutation |
-| Protocol runtime Firestore emulator suite | Pass | Concurrent start produces one claim; pause/resume, cancel/reset/restart, natural and early resolution, and workout finish are transactional |
-| Focused structured browser test | Pass | Integrated callable/UI/History structured flow after final corrections |
-| Complete browser acceptance pass 1 | Pass, 3/3 | Clean reset; navigation regressions plus full structured lifecycle on Auth/Firestore/Functions emulators |
-| Complete browser acceptance pass 2 | Pass, 3/3 | Repeatability from a second independent reset and clean teardown |
+| `npm run lint` | Pass | Root and Functions TypeScript compatibility after required shared synchronization |
+| `npm test` | Pass, 19/19 | Every protocol union, strict variants/bounds, preset semantics, Superset cardinality, one-clock ownership, timestamp derivation, Cluster recovery, ordinary rest, Complex, and existing fast regressions |
+| `npx tsx scripts/test-workout-create-service.ts` | Pass | Atomic schema-3 behavior plus schema-4 nested create, identity, idempotency, conflict, and isolation behavior |
+| `npx tsx scripts/test-workout-revision-service.ts` | Pass | Full replacement, idempotency/conflicts/lifecycle guards, and schema-isolated nested replacement |
+| `npm --prefix functions run build` | Pass | Node 22 Functions compilation and synchronized generated outputs |
+| `npm run build` | Pass | Production frontend/PWA bundle; pre-existing large-chunk warning only |
+| Redocly CLI 1.34.5 | Valid | OpenAPI 3.1 syntax/schema references with the repository-pre-existing policy-only rules skipped |
+| Complete Firestore emulator rules suite | Pass | Existing rules plus schema-4 owned reads and denial of direct workout/block/exercise/set/attempt/result/note mutation |
+| Expanded protocol runtime Firestore emulator suite | Pass | One-clock concurrency; cancel/restart; natural/early/exception boundaries; FixedRounds/Ladder/Chipper/ForTime/AMRAP/Cluster/RestPause outcomes; correction recalculation; strict command/actual validation; note immutability; and explicit finish skipping |
+| Complete final browser acceptance pass 1 | Pass, 3/3 | Fresh seed and Node 22 Auth/Firestore/Functions emulators against final generated Functions output |
+| Complete final browser acceptance pass 2 | Pass, 3/3 | Independent reset, repeatability, and clean emulator teardown against the same final output |
+| `git diff --check` | Pass | No whitespace errors; Windows line-ending notices only |
 
-Both complete browser passes initialized Auth, Firestore, Functions, and the five callable/API exports under `demo-strength-ai-local`, used Node 22, seeded only the fixed synthetic account and catalog-valid fixtures, blocked non-loopback browser traffic, and tore down all services. The structured scenario asserted workout start, current/next cues, pause/resume, cancel/reset/restart, natural confirmation, Tabata Work/Rest, Cluster segment controls, explicit unresolved skipping, completed persistence, and History.
+Both accepted final browser passes loaded all five callable/API exports, used only `demo-strength-ai-local`, seeded the fixed synthetic user and catalog-valid fixtures, blocked non-loopback browser traffic, and recorded zero console/page/request policy failures. The structured scenario verifies every displayed family; workout/protocol start separation; current/next cues; natural and early resolution; explicit FixedRounds outcomes and correction to `AsPrescribed`; uncapped ForTime; required AMRAP rounds; Cluster recovery/outcomes; unresolved finish challenge; persisted completion; truthful History aggregates; and absence of false Pending owners.
 
-## Direct rendered inspection
+## Direct rendered-app inspection
 
-The in-app browser was used against the guarded loopback Vite application and synthetic emulators. The planned view visibly showed the schema-4 marker, workout hierarchy, separate Start Workout, EMOM-family summary, Tabata summary, Cluster set, coaching cues, and user note fields. After starting, the interval panel visibly showed Work phase, timestamp-derived time, interval position, current exercise, next exercise, Pause, and Cancel. Natural expiry showed `Finished!`, `00:00`, `I did it!`, and `Did not complete as prescribed`. A fresh clean tab recovered the same unresolved state and recorded no browser warnings or errors.
+The in-app browser was operated against guarded loopback Vite plus Auth/Firestore/Functions emulators. The planned view visibly showed all approved block/set families, schema-4 hierarchy, per-exercise coaching/notes, and static ordinary rest guidance. No `<audio>` element existed.
 
-The first manual attempt was invalid because an older Vite process lacked guarded local-mode variables; a later click occurred after the manually started emulator process reached its tool timeout. Those attempts were diagnosed, torn down, and excluded from acceptance. The clean direct session and complete scripted runs are the accepted evidence.
+After workout start, a FixedRounds card showed manual Round outcomes. A separate multi-exercise Ladder exception form initially displayed two affected-exercise selectors and no numeric actual controls; selecting Kettlebell Swing exposed only that exercise’s reps/load/duration/RPE/`exerciseNotes` controls. A single-exercise E2MOM exception form omitted the selection question and exposed its exercise fields directly. Browser warning/error logs remained empty. The disposable direct-session tab and all temporary services were closed, and test ports were verified closed.
 
-## Evidence boundaries
+## Correction chronology
 
-Local emulator evidence proves the implemented repository behavior for the represented deterministic protocols and negative boundaries. It does not prove production deployment, live GPT installation, background browser scheduling, every browser/device variation, or performance under large production histories. No screenshot or report is committed; transient Playwright/browser artifacts remain ignored and potentially session-like.
+Two validation failures produced implementation corrections and were not accepted as final evidence:
 
-Schema 3.0 compatibility is established by unchanged legacy tests, the two existing browser navigation/lifecycle scenarios in both full passes, the schema-aware validator dispatch, and schema-isolated service assertions. No bulk migration was performed or required.
+- TypeScript exposed an incorrect fixture-helper identity annotation (`exerciseName` versus persisted `exerciseNameSnapshot`); the annotation was corrected and lint passed.
+- The runtime correction test exposed that `record_unit` persisted a recalculated category but returned the old category in its callable response. The service now updates attempt/owner truth and returns the corrected result; the expanded emulator test and final browser correction assertion pass.
 
-## Discrepancies and limitations
+The accepted browser evidence is the two complete 3/3 runs performed after the final Functions rebuild. Earlier exploratory or pre-final runs are not the final acceptance basis.
 
-- No accepted functional discrepancy remains.
-- Audio/notification/haptic/lock-screen/background behavior is intentionally absent.
-- The first full run emitted a multiple-emulator-instance warning caused by an abnormal earlier manual harness timeout; all required services still initialized and the suite passed. Port inspection confirmed no listeners before/after the clean runs, and pass 2 started without the warning.
-- The installed `firebase-functions` age warning and Vite bundle-size warning predate this milestone and do not invalidate the tested behavior.
-- CI evidence for the final published PR head and any separately authorized production evidence remain pending.
+## Evidence boundaries and limitations
+
+Local emulator evidence proves the represented deterministic repository behavior. It does not prove production deployment, live Strength AI GPT installation, production-data migration, reliable background scheduling, lock-screen behavior, notifications, haptics, audio, every browser/device combination, or performance under large production histories. None of those capabilities or operations are claimed.
+
+Schema-3 compatibility is established by retained service tests, both legacy browser scenarios in each complete pass, schema-aware read/validation dispatch, and schema-isolation assertions. No bulk migration was performed or required.
+
+The installed `firebase-functions` age warning and Vite chunk-size warning predate this correction and remain non-blocking maintenance signals. No accepted functional discrepancy remains. CI evidence for the final published head is added to PR #40/Issue #9 after push; deployment and production acceptance remain pending separate authorization.

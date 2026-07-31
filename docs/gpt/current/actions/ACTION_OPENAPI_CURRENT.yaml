@@ -881,6 +881,7 @@ components:
         blocks:
           type: array
           minItems: 1
+          maxItems: 50
           items:
             $ref: '#/components/schemas/StructuredWorkoutBlockPayload'
       additionalProperties: false
@@ -894,6 +895,7 @@ components:
         blockType:
           type: string
           enum: [Straight, Superset, Circuit, Complex]
+          description: Straight requires exactly one exercise; Superset exactly two; Circuit at least three; Complex at least two.
         blockLabel:
           type: [string, 'null']
         blockTitle:
@@ -919,6 +921,7 @@ components:
         exercises:
           type: array
           minItems: 1
+          maxItems: 50
           items:
             $ref: '#/components/schemas/StructuredWorkoutExercisePayload'
       additionalProperties: false
@@ -966,6 +969,7 @@ components:
           minLength: 1
         setProtocols:
           type: array
+          maxItems: 100
           items:
             $ref: '#/components/schemas/StructuredSetProtocolPayload'
       additionalProperties: false
@@ -987,8 +991,8 @@ components:
       properties:
         kind: {type: string, const: RepeatingInterval}
         preset: {type: string, enum: [EMOM, E2MOM, E3MOM]}
-        intervalSec: {type: integer, minimum: 1}
-        intervalCount: {type: integer, minimum: 1}
+        intervalSec: {type: integer, minimum: 1, maximum: 86400}
+        intervalCount: {type: integer, minimum: 1, maximum: 100}
         sequenceMode: {type: string, enum: [RotateExercises, FullBlock]}
       additionalProperties: false
     WorkRecoveryProtocol:
@@ -997,9 +1001,9 @@ components:
       properties:
         kind: {type: string, const: WorkRecovery}
         preset: {type: string, const: Tabata}
-        workSec: {type: integer, minimum: 1}
-        recoverySec: {type: integer, minimum: 1}
-        rounds: {type: integer, minimum: 1}
+        workSec: {type: integer, minimum: 1, maximum: 86400}
+        recoverySec: {type: integer, minimum: 1, maximum: 86400}
+        rounds: {type: integer, minimum: 1, maximum: 100}
         includeFinalRecovery: {type: boolean}
         sequenceMode: {type: string, enum: [RotateExercises, FullBlock]}
       additionalProperties: false
@@ -1008,33 +1012,34 @@ components:
       required: [kind, durationSec]
       properties:
         kind: {type: string, const: AMRAP}
-        durationSec: {type: integer, minimum: 1}
+        durationSec: {type: integer, minimum: 1, maximum: 86400}
       additionalProperties: false
     ForTimeProtocol:
       type: object
       required: [kind, targetRounds, timeCapSec]
       properties:
         kind: {type: string, const: ForTime}
-        targetRounds: {type: integer, minimum: 1}
-        timeCapSec: {type: [integer, 'null'], minimum: 1}
+        targetRounds: {type: integer, minimum: 1, maximum: 100}
+        timeCapSec: {type: [integer, 'null'], minimum: 1, maximum: 86400}
       additionalProperties: false
     FixedRoundsProtocol:
       type: object
       required: [kind, rounds, timeCapSec]
       properties:
         kind: {type: string, const: FixedRounds}
-        rounds: {type: integer, minimum: 1}
-        timeCapSec: {type: [integer, 'null'], minimum: 1}
+        rounds: {type: integer, minimum: 1, maximum: 100}
+        timeCapSec: {type: [integer, 'null'], minimum: 1, maximum: 86400}
       additionalProperties: false
     LadderProtocol:
       type: object
       required: [kind, timeCapSec, steps]
       properties:
         kind: {type: string, const: Ladder}
-        timeCapSec: {type: [integer, 'null'], minimum: 1}
+        timeCapSec: {type: [integer, 'null'], minimum: 1, maximum: 86400}
         steps:
           type: array
           minItems: 1
+          maxItems: 100
           items:
             type: object
             required: [targets]
@@ -1042,6 +1047,7 @@ components:
               targets:
                 type: array
                 minItems: 1
+                maxItems: 50
                 items:
                   type: object
                   required: [exerciseOrderInBlock, targetReps]
@@ -1056,7 +1062,7 @@ components:
       required: [kind, timeCapSec]
       properties:
         kind: {type: string, const: Chipper}
-        timeCapSec: {type: [integer, 'null'], minimum: 1}
+        timeCapSec: {type: [integer, 'null'], minimum: 1, maximum: 86400}
       additionalProperties: false
     ClusterProtocol:
       type: object
@@ -1066,20 +1072,22 @@ components:
         segmentReps:
           type: array
           minItems: 1
-          items: {type: integer, minimum: 1}
-        recoverySec: {type: integer, minimum: 1}
+          maxItems: 100
+          items: {type: integer, minimum: 1, maximum: 86400}
+        recoverySec: {type: integer, minimum: 1, maximum: 86400}
       additionalProperties: false
     RestPauseProtocol:
       type: object
       required: [kind, initialReps, miniSetReps, recoverySec]
       properties:
         kind: {type: string, const: RestPause}
-        initialReps: {type: integer, minimum: 1}
+        initialReps: {type: integer, minimum: 1, maximum: 86400}
         miniSetReps:
           type: array
           minItems: 1
-          items: {type: integer, minimum: 1}
-        recoverySec: {type: integer, minimum: 1}
+          maxItems: 99
+          items: {type: integer, minimum: 1, maximum: 86400}
+        recoverySec: {type: integer, minimum: 1, maximum: 86400}
       additionalProperties: false
     WorkoutRevisionRequest:
       type: object

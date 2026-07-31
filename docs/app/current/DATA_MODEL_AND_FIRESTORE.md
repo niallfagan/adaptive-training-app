@@ -47,7 +47,7 @@ Exercise records snapshot canonical ID/name, global/block order, block label/typ
 
 These snapshots intentionally preserve historical meaning if catalog names, equipment, location configuration, or coaching defaults later change.
 
-Schema 4.0 uses nested `blocks/{blockId}/exercises/{exerciseId}/sets/{setId}` descendants. It stores block and fixed set protocol prescriptions separately from backend-owned attempts, active clock claims, and result summaries. Schema 3.0 retains the direct workout/exercise/set paths above. See [structured workout protocols](STRUCTURED_WORKOUT_PROTOCOLS.md) for the protocol vocabulary, lifecycle, compatibility, and ownership rules.
+Schema 4.0 uses nested `blocks/{blockId}/exercises/{exerciseId}/sets/{setId}` descendants. It stores block and fixed set protocol prescriptions separately from backend-owned attempts, active clock claims, and result summaries. Attempts retain explicit manual unit outcomes and the last confirmed position. Results retain a frozen elapsed/phase/position boundary, `Recorded`/`Missed`/`Skipped`/`Unrecorded` subordinate outcomes, selected numeric exercise actuals, and protocol-specific AMRAP completed-round or ForTime finish aggregates. `exerciseNotes` is stored once on the exercise; protocol actuals and schema-4 sets contain no general note field. Schema 3.0 retains the direct workout/exercise/set paths above. See [structured workout protocols](STRUCTURED_WORKOUT_PROTOCOLS.md) for the protocol vocabulary, lifecycle, compatibility, and ownership rules.
 
 ## Status and plan version
 

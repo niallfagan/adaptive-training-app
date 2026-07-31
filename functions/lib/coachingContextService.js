@@ -388,7 +388,24 @@ class CoachingContextService {
                             targetRPE: exercise.targetRPE ?? null,
                             coachingCues: exercise.coachingCues,
                             exerciseNotes: exercise.exerciseNotes ?? '',
-                            sets: setsSnap.docs.map(setDocument => setDocument.data())
+                            sets: setsSnap.docs.map(setDocument => {
+                                const set = setDocument.data();
+                                return {
+                                    setId: set.setId,
+                                    setNumber: set.setNumber,
+                                    protocol: set.protocol ?? null,
+                                    lifecycleState: set.lifecycleState ?? null,
+                                    unitStatus: set.unitStatus,
+                                    result: set.result ? {
+                                        category: set.result.category,
+                                        boundary: set.result.boundary ?? null,
+                                        aggregate: set.result.aggregate ?? null,
+                                        prescribedUnitCount: set.result.prescribedUnitCount ?? null,
+                                        unitResults: set.result.unitResults ?? [],
+                                        actuals: set.result.actuals ?? []
+                                    } : null
+                                };
+                            })
                         };
                     }));
                     return {
@@ -399,7 +416,14 @@ class CoachingContextService {
                         blockType: block.blockType,
                         protocol: block.protocol ?? null,
                         lifecycleState: block.lifecycleState,
-                        result: block.result ?? null,
+                        result: block.result ? {
+                            category: block.result.category,
+                            boundary: block.result.boundary ?? null,
+                            aggregate: block.result.aggregate ?? null,
+                            prescribedUnitCount: block.result.prescribedUnitCount ?? null,
+                            unitResults: block.result.unitResults ?? [],
+                            actuals: block.result.actuals ?? []
+                        } : null,
                         exercises
                     };
                 }));

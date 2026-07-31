@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { deriveProtocolView, isClockOwningProtocol, protocolTotalDurationSec, validateProtocolBlock, type BlockProtocol, type ProtocolAttempt } from '../../shared/protocols';
+import { deriveProtocolView, isClockOwningProtocol, protocolTotalDurationSec, resolutionBoundaryFromView, validateProtocolBlock, type BlockProtocol, type IntraSetProtocol, type ProtocolAttempt } from '../../shared/protocols';
 import { serializeSchema4Plan, validateSchema4WorkoutPayload } from '../../shared/schema4Workout';
 
 const canonical = [
@@ -40,6 +40,13 @@ function payload(protocol: BlockProtocol, exercises = [exercise('EX0001', 'Kettl
   };
 }
 
+const attempt = (overrides: Partial<ProtocolAttempt> = {}): ProtocolAttempt => ({
+  attemptId: 'attempt_1', scope: 'Block', ownerId: 'block_1', state: 'Running', startedAtMs: 0,
+  pausedAtMs: null, accumulatedPauseMs: 0, boundaryAtMs: null, resolvedAtMs: null,
+  cancelledAtMs: null, manualPosition: null, confirmedThroughPosition: 0, phaseStartedAtMs: 0,
+  unitResults: [], ...overrides,
+});
+
 test('schema-4 validator accepts every approved block protocol family', () => {
   const protocols: BlockProtocol[] = [
     { kind: 'RepeatingInterval', preset: 'EMOM', intervalSec: 60, intervalCount: 10, sequenceMode: 'RotateExercises' },
@@ -54,6 +61,8 @@ test('schema-4 validator accepts every approved block protocol family', () => {
     const result = validateSchema4WorkoutPayload(payload(protocol), canonical);
     assert.equal(result.valid, true, `${protocol.kind}: ${result.errors.map(error => error.message).join('; ')}`);
     assert.equal(result.mappedPayload?.kind, 'schema4');
+    assert.deepEqual(result.mappedPayload?.blocks[0].protocol, protocol);
+    assert.deepEqual(JSON.parse(serializeSchema4Plan(result.mappedPayload!)).blocks[0].protocol, protocol);
   }
 });
 
@@ -101,14 +110,14 @@ test('one-clock ownership classifies stopwatch and capped protocols correctly', 
 
 test('timestamp-derived EMOM transitions, pause freeze, and natural finish are deterministic', () => {
   const protocol: BlockProtocol = { kind: 'RepeatingInterval', preset: 'EMOM', intervalSec: 60, intervalCount: 2, sequenceMode: 'RotateExercises' };
-  const attempt: ProtocolAttempt = { attemptId: 'attempt_1', scope: 'Block', ownerId: 'block_1', state: 'Running', startedAtMs: 1_000, pausedAtMs: null, accumulatedPauseMs: 0, boundaryAtMs: null, resolvedAtMs: null, cancelledAtMs: null, manualPosition: null };
-  const middle = deriveProtocolView(protocol, attempt, 2, 62_000);
+  const running = attempt({ startedAtMs: 1_000, phaseStartedAtMs: 1_000 });
+  const middle = deriveProtocolView(protocol, running, 2, 62_000);
   assert.equal(middle.position, 2);
   assert.equal(middle.exerciseOrderInBlock, 2);
   assert.equal(middle.nextExerciseOrderInBlock, 1);
-  const paused = deriveProtocolView(protocol, { ...attempt, state: 'Paused', pausedAtMs: 62_000 }, 2, 90_000);
+  const paused = deriveProtocolView(protocol, { ...running, state: 'Paused', pausedAtMs: 62_000 }, 2, 90_000);
   assert.equal(paused.elapsedSec, 61);
-  const finished = deriveProtocolView(protocol, attempt, 2, 121_000);
+  const finished = deriveProtocolView(protocol, running, 2, 121_000);
   assert.equal(finished.state, 'AwaitingResolution');
   assert.equal(finished.phase, 'Finished');
   assert.equal(finished.remainingSec, 0);
@@ -117,9 +126,14 @@ test('timestamp-derived EMOM transitions, pause freeze, and natural finish are d
 test('Tabata includes the prescribed final Rest phase', () => {
   const protocol: BlockProtocol = { kind: 'WorkRecovery', preset: 'Tabata', workSec: 20, recoverySec: 10, rounds: 8, includeFinalRecovery: true, sequenceMode: 'FullBlock' };
   assert.equal(protocolTotalDurationSec(protocol), 240);
-  const attempt: ProtocolAttempt = { attemptId: 'attempt_2', scope: 'Block', ownerId: 'block_1', state: 'Running', startedAtMs: 0, pausedAtMs: null, accumulatedPauseMs: 0, boundaryAtMs: null, resolvedAtMs: null, cancelledAtMs: null, manualPosition: null };
-  assert.equal(deriveProtocolView(protocol, attempt, 1, 235_000).phase, 'Rest');
-  assert.equal(deriveProtocolView(protocol, attempt, 1, 240_000).state, 'AwaitingResolution');
+  const running = attempt({ attemptId: 'attempt_2' });
+  assert.equal(deriveProtocolView(protocol, running, 1, 235_000).phase, 'Rest');
+  const finished = deriveProtocolView(protocol, running, 1, 240_000);
+  assert.equal(finished.state, 'AwaitingResolution');
+  const boundary = resolutionBoundaryFromView(protocol, finished, 1);
+  assert.equal(boundary.phase, 'Rest');
+  assert.equal(boundary.position, 8);
+  assert.equal(boundary.confirmedThroughPosition, 8);
 });
 
 test('protocol validation rejects timed set nesting and malformed Tabata', () => {
@@ -131,4 +145,75 @@ test('protocol validation rejects timed set nesting and malformed Tabata', () =>
   });
   assert.ok(errors.some(error => error.includes('Tabata')));
   assert.ok(errors.some(error => error.includes('nested')));
+});
+
+test('strict unions reject cross-variant fields and unsafe finite bounds', () => {
+  const crossVariant = payload({ kind: 'AMRAP', durationSec: 300 } as BlockProtocol);
+  (crossVariant.blocks[0].protocol as unknown as Record<string, unknown>).rounds = 5;
+  const invalidUnion = validateSchema4WorkoutPayload(crossVariant, canonical);
+  assert.equal(invalidUnion.valid, false);
+  assert.match(invalidUnion.errors.map(error => error.message).join('\n'), /unsupported field rounds/i);
+
+  const unsafeDuration = payload({ kind: 'RepeatingInterval', intervalSec: 3_600, intervalCount: 100, sequenceMode: 'FullBlock' });
+  const invalidDuration = validateSchema4WorkoutPayload(unsafeDuration, canonical);
+  assert.equal(invalidDuration.valid, false);
+  assert.match(invalidDuration.errors.map(error => error.message).join('\n'), /total duration/i);
+
+  const variants: BlockProtocol[] = [
+    { kind: 'RepeatingInterval', intervalSec: 60, intervalCount: 2, sequenceMode: 'FullBlock' },
+    { kind: 'WorkRecovery', workSec: 30, recoverySec: 15, rounds: 2, includeFinalRecovery: false, sequenceMode: 'FullBlock' },
+    { kind: 'ForTime', targetRounds: 2, timeCapSec: null },
+    { kind: 'FixedRounds', rounds: 2, timeCapSec: null },
+    { kind: 'Ladder', timeCapSec: null, steps: [{ targets: [{ exerciseOrderInBlock: 1, targetReps: 2 }] }] },
+    { kind: 'Chipper', timeCapSec: null },
+  ];
+  for (const variant of variants) {
+    const candidate = payload(variant);
+    (candidate.blocks[0].protocol as unknown as Record<string, unknown>).durationSec = 30;
+    assert.equal(validateSchema4WorkoutPayload(candidate, canonical).valid, false, `${variant.kind} accepted a foreign durationSec field`);
+  }
+});
+
+test('schema-4 Superset requires exactly two exercises', () => {
+  const candidate = payload({ kind: 'FixedRounds', rounds: 2, timeCapSec: null }, [
+    exercise('EX0001', 'Kettlebell Swing', 1), exercise('EX0002', 'Push-Up', 2), exercise('EX0003', 'Goblet Squat', 3),
+  ]);
+  candidate.blocks[0].blockType = 'Superset';
+  const result = validateSchema4WorkoutPayload(candidate, canonical);
+  assert.equal(result.valid, false);
+  assert.match(result.errors.map(error => error.message).join('\n'), /exactly two/i);
+});
+
+test('Cluster recovery is clock-driven and subordinate results do not imply completion', () => {
+  const protocol: IntraSetProtocol = { kind: 'Cluster', segmentReps: [2, 2, 2], recoverySec: 20 };
+  const recovering = attempt({ scope: 'Set', ownerId: 'block_1/exercise_1/set_1', manualPosition: 2, confirmedThroughPosition: 1, phaseStartedAtMs: 10_000, unitResults: [{ position: 1, kind: 'Segment', status: 'Missed', exerciseOrderInBlock: 1, actuals: [], recordedAtMs: 10_000 }] });
+  const rest = deriveProtocolView(protocol, recovering, 1, 25_000);
+  assert.equal(rest.phase, 'Rest');
+  assert.equal(rest.remainingSec, 5);
+  const work = deriveProtocolView(protocol, recovering, 1, 31_000);
+  assert.equal(work.phase, 'Work');
+  assert.equal(work.position, 2);
+  assert.equal(recovering.unitResults[0].status, 'Missed');
+});
+
+test('EMOM-family, configurable HIIT, uncapped for-time, ordinary rest, and Complex shared protocols validate', () => {
+  for (const protocol of [
+    { kind: 'RepeatingInterval', preset: 'E2MOM', intervalSec: 120, intervalCount: 3, sequenceMode: 'FullBlock' },
+    { kind: 'RepeatingInterval', preset: 'E3MOM', intervalSec: 180, intervalCount: 2, sequenceMode: 'RotateExercises' },
+    { kind: 'WorkRecovery', workSec: 45, recoverySec: 15, rounds: 6, includeFinalRecovery: false, sequenceMode: 'FullBlock' },
+    { kind: 'ForTime', targetRounds: 4, timeCapSec: null },
+  ] as BlockProtocol[]) assert.equal(validateSchema4WorkoutPayload(payload(protocol), canonical).valid, true);
+
+  const mismatch = validateSchema4WorkoutPayload(payload({ kind: 'RepeatingInterval', preset: 'E2MOM', intervalSec: 60, intervalCount: 3, sequenceMode: 'FullBlock' }), canonical);
+  assert.equal(mismatch.valid, false);
+  assert.match(mismatch.errors.map(error => error.message).join('\n'), /preset does not match/i);
+
+  const ordinary = payload({ kind: 'FixedRounds', rounds: 2, timeCapSec: null });
+  ordinary.blocks[0].protocol = null as unknown as BlockProtocol;
+  ordinary.blocks[0].exercises[0].recommendedRestSec = 90;
+  assert.equal(validateSchema4WorkoutPayload(ordinary, canonical).valid, true);
+
+  const complex = payload({ kind: 'WorkRecovery', workSec: 30, recoverySec: 15, rounds: 4, includeFinalRecovery: false, sequenceMode: 'FullBlock' }, [exercise('EX0001', 'Kettlebell Swing', 1), exercise('EX0003', 'Goblet Squat', 2)]);
+  complex.blocks[0].blockType = 'Complex';
+  assert.equal(validateSchema4WorkoutPayload(complex, canonical).valid, true);
 });

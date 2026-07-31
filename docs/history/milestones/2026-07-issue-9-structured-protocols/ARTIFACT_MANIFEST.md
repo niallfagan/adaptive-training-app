@@ -23,10 +23,10 @@ Every named `task-inputs/issue-9-v08/` manifest, functional extension, reconstru
 - Shared/public model: `shared/protocols.ts`, `shared/schema4Workout.ts`, `shared/workoutImportValidation.ts`.
 - Backend/runtime: create/revise/coaching services, lifecycle callable service and exports, synchronized `functions/src/shared/`, and generated `functions/lib/` outputs.
 - Security/client: `firestore.rules`, Firebase Functions client setup, schema-4 types, Today runner, History rendering.
-- Validation: fast protocol tests, create/revise service assertions, rules negatives, protocol runtime emulator script, expanded deterministic fixture, and integrated browser scenario.
+- Validation: fast protocol tests, create/revise service assertions, rules negatives, expanded protocol runtime emulator script, deterministic all-family fixture, integrated browser scenario, and direct rendered-app inspection.
 - Current documentation: structured protocol authority plus affected product, architecture, data, backend, frontend, security, validation, navigation, current-state, and changelog records.
 - GPT artifacts: GPT-002A, Action OpenAPI 3.0.0, Builder v1.3 Markdown/exact text, GPT-006 v1.2 routing, and deployment-manifest state.
-- Milestone evidence: this manifest, `CLOSEOUT.md`, and `ACCEPTANCE_EVIDENCE.md`.
+- Milestone evidence: this manifest, `CLOSEOUT.md`, `ACCEPTANCE_EVIDENCE.md`, and the reconciled `SCENARIO_COVERAGE.md` S01-S46 map.
 
 The exact final changed-file list and published head are confirmed by PR #40. Generated frontend `dist/`, Playwright reports/screenshots/traces/video, Firebase logs/state, emulator exports, downloaded CLI packages, and local browser session data are ignored and not durable artifacts.
 

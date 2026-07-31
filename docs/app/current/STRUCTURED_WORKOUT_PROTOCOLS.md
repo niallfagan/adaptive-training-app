@@ -2,43 +2,61 @@
 
 **Status: Current — Normative**
 
-Schema 4.0 adds timed block protocols and fixed intra-set protocols while preserving schema 3.0 plans and history. The shared validators and runtime service remain executable authority.
+Schema 4.0 adds block-owned structured protocols and fixed set-owned Cluster/RestPause while preserving schema 3.0 plans and history. Executable authority remains the shared validators, callable runtime service, Firestore rules, and tests.
 
 ## Prescription model
 
-Schema 4.0 keeps workout → block → exercise ordering and adds a persisted block document between the workout and exercise documents. `blockType` accepts `Straight`, `Superset`, `Circuit`, and `Complex`.
+Schema 4.0 persists workout → block → exercise → set ordering. `blockType` describes physical grouping (`Straight`, `Superset`, `Circuit`, or `Complex`) and is independent of timing.
 
-Block protocols are `RepeatingInterval` (including exact EMOM/E2MOM/E3MOM presets), `WorkRecovery` (including exact 20/10 × 8 Tabata with final recovery), `AMRAP`, `ForTime`, `FixedRounds`, `Ladder`, and `Chipper`. A block may omit `protocol` for ordinary structured work. Exercise `setProtocols` may attach `Cluster` or `RestPause` to specific set numbers. `coachingCues` is required on every schema-4 exercise; execution notes and actuals remain user-owned.
+Block protocol kinds are `RepeatingInterval`, `WorkRecovery`, `AMRAP`, `ForTime`, `FixedRounds`, `Ladder`, and `Chipper`. EMOM/E2MOM/E3MOM are exact RepeatingInterval presets. Tabata is exact 20/10 × 8 WorkRecovery with final recovery; HIIT is configurable WorkRecovery. `Complex` remains a block type. Fixed `Cluster` and `RestPause` attach only to prescribed sets.
 
-Only one clock-owning protocol may be active in a workout. A timed set protocol cannot be nested under a clock-owning block protocol. Untimed FixedRounds and Ladder blocks do not own the clock; ForTime and Chipper use a stopwatch when no cap is prescribed. Protocol presets constrain their explicit numeric fields rather than replacing them.
+Protocol-specific fields are strict: unknown/cross-variant fields, non-finite values, unsafe counts/durations, invalid target-load combinations, invalid exercise references, and runtime-owned data are rejected. A Superset has exactly two exercises. One clock-owning protocol may be active per workout, and a set recovery clock cannot be nested below a clock-owning block.
 
-## Persisted layout
+Exercise `coachingCues` is required prescription. `exerciseNotes` is the only general user-authored exercise note and is not accepted from GPT create/revise. Schema-4 sets and protocol actuals have no generic `notes` or `substitutionNotes` field.
 
-Schema-4 records use:
+## Persisted layout and ownership
 
 ```text
 users/{uid}/workouts/{workoutId}
 └── blocks/{blockId}
-    └── exercises/{exerciseId}
-        └── sets/{setId}
+    ├── exercises/{exerciseId}
+    │   └── sets/{setId}
+    └── protocolAttempts/{attemptId} (under the workout)
 ```
 
-The parent records `schemaVersion: "4.0"`. Blocks and prescribed sets store the immutable protocol prescription separately from runtime attempts and final results. Attempts retain timestamp-derived state and cancelled/reset attempts for auditability. Result categories are `AsPrescribed`, `EarlyPartial`, `Exception`, and `Skipped`; unresolved work is never silently converted to success.
+The workout records schema identity and the atomic active-protocol claim. Blocks and prescribed sets own immutable protocol prescriptions, a current-attempt pointer, lifecycle summary, and final result. Attempts retain backend-owned timestamps, pause accumulation, phase start, manual position, confirmed boundary, and explicit subordinate results. The final result copies a frozen resolution boundary and the result facts needed by History and coaching context.
 
-Schema 3.0 retains its existing direct workout/exercise/set layout and remains readable and executable. Create and revise are schema-isolated: revising a Planned workout fully replaces children in the selected schema and cannot combine schema-3 and schema-4 descendants.
+Subordinate statuses are `Recorded`, `Missed`, `Skipped`, and `Unrecorded`; they are never `Completed`. Owner result categories are `AsPrescribed`, `EarlyPartial`, `Exception`, and `Skipped`.
 
-## Runtime lifecycle
+## Runtime commands and truthfulness
 
-Starting a schema-4 workout and all protocol mutations use authenticated callable Functions. The backend owns clock claims, attempt identities, lifecycle timestamps, pause accumulation, cancellation/reset, resolution, and workout completion. Firestore rules allow owned reads but deny direct client mutation of schema-4 workout, block, exercise, set, attempt, and runtime-result records.
+All mutations use authenticated callable Functions. Stateful commands require the current `expectedAttemptId`; unknown command fields and stale attempts are rejected. The backend validates command/owner compatibility, manual position, exercise ownership, actual-field/unit compatibility, workout lifecycle, one-clock ownership, and legal transitions.
 
-Running time is derived from server-recorded timestamps. Pause freezes elapsed time; resume accumulates the paused interval. Natural expiry enters `AwaitingResolution` and requires an explicit result. Cancel releases the clock and records a `CancelledReset` attempt; restart creates a new attempt. Finishing the workout requires explicit resolution or explicit skipping of every unresolved block/set protocol and releases any remaining clock claim transactionally.
+- `start` creates a new attempt and atomically acquires the clock claim when needed.
+- `pause` freezes derived elapsed time; `resume` accumulates the paused duration.
+- `advance` records one explicit manual round/step/item/segment outcome and advances only when the protocol and phase permit it.
+- `record_unit` corrects an existing manual outcome while the workout remains In Progress and recalculates the owner result category.
+- `resolve_as_prescribed` is accepted only after a legitimate clock terminal or after all required manual units are explicitly Recorded. AMRAP additionally requires completed rounds.
+- paused `finish_early` always produces `EarlyPartial`; it cannot produce `AsPrescribed`.
+- `record_exception` stores selected exercise numeric actuals and an `Exception` result.
+- `cancel` records a reset/cancelled attempt, releases the claim, and permits a fresh start.
 
-## User experience
+Before resolution mutates lifecycle state, the service derives and freezes elapsed time, phase, position, exercise, within-unit position, and confirmed-through position from the live attempt. Natural clock expiry enters unresolved review state and never proves work occurred.
 
-The Workout view shows visible protocol name, phase, elapsed/remaining time, current position/exercise, next exercise where applicable, and explicit Start, Pause, Resume, Cancel, completion, and resolution controls. Fixed Cluster and RestPause sets expose segment progress and visible recovery timing. History renders the stored protocol prescription, attempt/result state, and completion category without active controls.
+Manual protocols (`FixedRounds`, `Ladder`, `Chipper`, uncapped/capped manual `ForTime`) retain one result per prescribed unit. ForTime stores a server-derived finish time. AMRAP stores required completed rounds and optional selected partial-round exercise actuals. Cluster/RestPause store one outcome per prescribed segment and derive recovery from the persisted phase-start timestamp.
 
-No audio, sound, notification, haptic, lock-screen, background-alert, or background-execution capability is part of this milestone. Timing cues are foreground-visible only. Browser suspension can delay repaint, but persisted timestamp derivation prevents the display clock from becoming the source of truth.
+## User experience, History, and coaching context
 
-## Compatibility and authority
+Workout start and protocol start are separate. The runner displays visible protocol status, current phase, elapsed/remaining time, position, current exercise, next transition, and compatible controls. Ordinary rest fields remain static guidance and start no timer. Cluster/RestPause appear inside their exercise card without changing set-level ownership.
 
-The v0.8 reference supersedes v0.6 where it changes, refines, or rejects an earlier pattern. Accepted v0.6 visual and interaction behavior remains applicable where v0.8 is silent. Neither visual reference overrides functional sources or defines persisted vocabulary. The implemented schema, validators, callable services, rules, and tests govern runtime truth.
+Exception/result entry exposes numeric actual fields only for selected exercises. Multi-exercise blocks require explicit affected-exercise selection; a single-exercise block is selected automatically. Optional prose is saved only to that exercise’s `exerciseNotes`. Exercise notes are editable only while the workout is In Progress.
+
+History renders prescription, final category, frozen boundary, AMRAP/ForTime aggregates, explicit manual-unit outcomes, exercise actuals, consolidated coaching cues, and exercise notes. It does not reconstruct transient timers. Coaching context exposes a pruned structured result summary rather than raw attempts, timer timestamps, or internal event state.
+
+No audio, sound, notification, haptic, lock-screen, background-alert, or background-execution capability is included. Browser suspension may delay repaint, but server-backed timestamp derivation remains authoritative.
+
+## Compatibility and visual authority
+
+Schema 3.0 retains its existing direct workout/exercise/set layout and legacy read path. No bulk migration or production cleanup is authorized. Schema-3 and schema-4 create/revise operations remain isolated and cannot cross-convert persisted workouts.
+
+The v0.6 HTML remains authoritative for accepted visual/interaction behavior that v0.8 does not change. The v0.8 HTML supersedes v0.6 where it changes, refines, or rejects an earlier pattern. Neither mockup overrides functional sources or independently defines persisted domain vocabulary.

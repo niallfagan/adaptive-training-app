@@ -158,6 +158,7 @@ export function validateSchema4WorkoutPayload(
   if (payload.source !== undefined && !['Custom GPT', 'Manual', 'Imported', 'Other'].includes(String(payload.source))) errors.push({ path: 'source', value: payload.source, message: 'source is not supported.' });
   for (const field of ['warmupPlan', 'cooldownPlan'] as const) if (payload[field] !== undefined && payload[field] !== null && typeof payload[field] !== 'string') errors.push({ path: field, value: payload[field], message: `${field} must be a string or null.` });
   if (!Array.isArray(payload.blocks) || payload.blocks.length === 0) return { valid: false, errors: [...errors, { path: 'blocks', value: payload.blocks, message: 'blocks must be a non-empty array.' }] };
+  if (payload.blocks.length > 50) errors.push({ path: 'blocks', value: payload.blocks.length, message: 'blocks may contain at most 50 entries.' });
 
   const mappedBlocks: Schema4MappedBlock[] = [];
   const exerciseNames: string[] = [];
@@ -182,6 +183,7 @@ export function validateSchema4WorkoutPayload(
       errors.push({ path: `${blockPath}.exercises`, value: rawBlock.exercises, message: 'exercises must be a non-empty array.' });
       return;
     }
+    if (rawBlock.exercises.length > 50) errors.push({ path: `${blockPath}.exercises`, value: rawBlock.exercises.length, message: 'A block may contain at most 50 exercises.' });
     const mappedExercises: Schema4MappedExercise[] = [];
     const exerciseOrders: number[] = [];
     rawBlock.exercises.forEach((rawExercise, exerciseIndex) => {
@@ -200,6 +202,8 @@ export function validateSchema4WorkoutPayload(
       for (const field of ['targetDurationSec', 'recommendedRestSec', 'restAfterExerciseSec'] as const) if (!isNonNegativeIntegerOrNull(rawExercise[field])) errors.push({ path: `${exercisePath}.${field}`, value: rawExercise[field], message: `${field} must be a non-negative integer or null.` });
       if (rawExercise.targetLoadValue !== undefined && rawExercise.targetLoadValue !== null && (typeof rawExercise.targetLoadValue !== 'number' || !Number.isFinite(rawExercise.targetLoadValue))) errors.push({ path: `${exercisePath}.targetLoadValue`, value: rawExercise.targetLoadValue, message: 'targetLoadValue must be a finite number or null.' });
       for (const field of ['targetLoadUnit', 'targetLoadType'] as const) if (rawExercise[field] !== undefined && rawExercise[field] !== null && (typeof rawExercise[field] !== 'string' || !rawExercise[field].trim())) errors.push({ path: `${exercisePath}.${field}`, value: rawExercise[field], message: `${field} must be a non-empty string or null.` });
+      if (typeof rawExercise.targetLoadValue === 'number' && (typeof rawExercise.targetLoadUnit !== 'string' || !rawExercise.targetLoadUnit.trim() || typeof rawExercise.targetLoadType !== 'string' || !rawExercise.targetLoadType.trim())) errors.push({ path: `${exercisePath}.targetLoadValue`, value: rawExercise.targetLoadValue, message: 'Numeric targetLoadValue requires non-empty targetLoadUnit and targetLoadType.' });
+      if ((rawExercise.targetLoadValue === null || rawExercise.targetLoadValue === undefined) && (rawExercise.targetLoadUnit !== null && rawExercise.targetLoadUnit !== undefined || rawExercise.targetLoadType !== null && rawExercise.targetLoadType !== undefined)) errors.push({ path: `${exercisePath}.targetLoadUnit`, value: rawExercise.targetLoadUnit, message: 'targetLoadUnit and targetLoadType must be null when targetLoadValue is null.' });
       if (rawExercise.targetRPE !== undefined && rawExercise.targetRPE !== null && (typeof rawExercise.targetRPE !== 'number' || rawExercise.targetRPE < 1 || rawExercise.targetRPE > 10)) errors.push({ path: `${exercisePath}.targetRPE`, value: rawExercise.targetRPE, message: 'targetRPE must be between 1 and 10 or null.' });
       if (rawExercise.setProtocols !== undefined && !Array.isArray(rawExercise.setProtocols)) errors.push({ path: `${exercisePath}.setProtocols`, value: rawExercise.setProtocols, message: 'setProtocols must be an array.' });
       const setPrescriptions: Schema4SetPrescription[] = [];
