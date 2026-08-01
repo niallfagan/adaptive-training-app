@@ -61,7 +61,7 @@ The absence of a complete committed source-input layer is a governance gap; see 
 
 ## Deployment boundaries
 
-Hosting, Function code, Firestore rules, indexes, secrets, GPT Builder instructions, Action schema, and catalog data migrations are independently reviewable/deployable. A merge does not authorize deployment; a deployment does not authorize a catalog data migration.
+Hosting, Function code, Firestore rules, indexes, secrets, GPT Builder instructions, Action schema, and catalog data migrations are independently reviewable/deployable. The current production Function boundary is exactly `coachingApi`, `startStructuredWorkout`, `controlStructuredProtocol`, `saveStructuredExerciseNotes`, and `finishStructuredWorkout`. A merge does not authorize deployment; a deployment does not authorize a catalog data migration.
 
 ## Deferred architecture
 
@@ -69,4 +69,4 @@ Multi-user tenancy, role/coach access, persistent coaching state, derived progra
 
 ## Deployment control plane
 
-GitHub Actions is the reviewed deployment control plane after merge. A shared guard enforces workflow-dispatch, main, exact current SHA, validation-before-authentication, WIF, explicit component targeting, concurrency, and audit records. Hosting, Functions, and Firestore use separate deployment identities. The `coachingApi` runtime identity is distinct from build/deploy identities and from the legacy default compute account.
+GitHub Actions is the reviewed deployment control plane after merge. A shared guard enforces workflow-dispatch, main, exact current SHA, validation-before-authentication, WIF, explicit component targeting, concurrency, and audit records. Hosting, Functions, and Firestore use separate deployment identities. The `coachingApi` runtime identity is distinct from build/deploy identities and from the legacy default compute account. A checked-in validator reconciles the intended Function list with the deployable exports and both guarded Functions workflow boundaries before authentication.

@@ -2,7 +2,7 @@
 
 Strength AI is a private, single-user adaptive training PWA for readiness check-ins, location-aware exercise selection, planned strength workouts, set logging, history, and GPT-assisted coaching.
 
-The implementation uses React, TypeScript, Vite, and PWA support; Firebase Authentication and Firestore; Cloud Functions for the coaching API and GPT Actions; and a versioned canonical exercise/equipment catalog.
+The implementation uses React, TypeScript, Vite, and PWA support; Firebase Authentication and Firestore; Cloud Functions for the coaching API, GPT Actions, and schema-4 structured-workout runtime; and a versioned canonical exercise/equipment catalog.
 
 Start with [docs/START_HERE.md](docs/START_HERE.md). Current documents describe intended behavior; deployed validators and Firestore rules govern what production accepts.
 

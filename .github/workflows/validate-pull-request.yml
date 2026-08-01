@@ -213,7 +213,7 @@ jobs:
           if (postAuth.includes('npx --yes firebase-tools')) {
             fail('Firebase package resolution appears after Google authentication');
           }
-          for (const target of ['hosting:adaptive-training-app-48892', 'functions:coachingApi', 'firestore:rules', 'firestore:indexes']) {
+          for (const target of ['hosting:adaptive-training-app-48892', 'functions:coachingApi,functions:startStructuredWorkout,functions:controlStructuredProtocol,functions:saveStructuredExerciseNotes,functions:finishStructuredWorkout', 'firestore:rules', 'firestore:indexes']) {
             const all = productionWorkflows.map(file => fs.readFileSync(file, 'utf8')).join('\n');
             if (!all.includes(target)) fail(`explicit deployment target is missing: ${target}`);
           }
