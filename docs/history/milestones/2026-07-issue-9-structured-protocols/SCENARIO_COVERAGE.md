@@ -65,6 +65,7 @@ This matrix reconciles the Issue #9 S01-S46 scenarios with the later accepted ru
 - Manual Today entry/correction binds expected exercises to each unit, preserves displayed actuals until explicit save, and rejects actuals for skipped/unrecorded outcomes (`R`, `B`, `D`).
 - The visible clock terminal label is exactly `Finished!` for block and set protocols (`B`, `D`).
 - Workout finish detects every unresolved block/set owner, preserves started attempt identity/boundary/outcomes/actuals, fills only the remainder skipped, resolves never-started owners wholly skipped, and releases the clock atomically (`R`, `B`).
+- Manual workout-close categories derive from the final preserved-and-completed unit set: performed partial work is `EarlyPartial`, skipped/unrecorded-only work without performance is `Skipped`, fully entered mixed deviation is `Exception`, and skipped-count metadata counts only final `Skipped` owners (`R`, `B`).
 - Automatic results use the frozen boundary as authoritative and omit synthetic unit-result rows (`R`, `B`).
 - History counts distinguish partial/exception outcomes from skipped and unresolved owners (`B`, `D`).
 - The runner uses current application styling and remains replaceable independently of persisted protocol vocabulary (`B`, `D`).

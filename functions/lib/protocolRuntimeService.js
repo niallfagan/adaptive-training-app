@@ -171,14 +171,17 @@ function correctedCategory(current, results) {
         return 'EarlyPartial';
     return 'Exception';
 }
-function unresolvedFinishCategory(protocol, exerciseCount, attempt, boundary) {
+function unresolvedFinishCategory(protocol, completedUnits, hadUnresolvedRemainder, boundary) {
     if ((0, protocols_1.supportsManualProgression)(protocol)) {
-        const count = (0, protocols_1.protocolUnitCount)(protocol, exerciseCount) ?? 0;
-        const explicit = attempt.unitResults;
-        if (count > 0 && explicit.length === count)
-            return correctedCategory('Exception', explicit);
-        if (explicit.some(result => result.status === 'Recorded' || result.status === 'Missed' || result.actuals.length > 0))
-            return 'EarlyPartial';
+        if (completedUnits.length && completedUnits.every(result => result.status === 'Recorded'))
+            return 'AsPrescribed';
+        if (completedUnits.length && completedUnits.every(result => result.status === 'Skipped'))
+            return 'Skipped';
+        if (hadUnresolvedRemainder) {
+            const performed = completedUnits.some(result => result.status === 'Recorded' || result.status === 'Missed' || result.actuals.length > 0);
+            return performed ? 'EarlyPartial' : 'Skipped';
+        }
+        return 'Exception';
     }
     if ((boundary?.elapsedSec ?? 0) > 0 || (boundary?.confirmedThroughPosition ?? 0) > 0)
         return 'EarlyPartial';
@@ -455,6 +458,7 @@ class ProtocolRuntimeService {
                     ...unresolvedSets.map(setDocument => ({ path: setDocument.ref.path, message: 'Resolve this set protocol or explicitly mark it skipped.' })),
                 ]);
             const nowMs = Date.now();
+            let skippedProtocolCount = 0;
             const attempts = new Map(unresolvedAttemptSnapshots.filter(snapshot => snapshot.exists).map(snapshot => [snapshot.id, { ref: snapshot.ref, attempt: toAttempt(snapshot.data()) }]));
             const finishOwner = (document, protocol, exerciseCount, isSet) => {
                 const data = document.data();
@@ -465,14 +469,19 @@ class ProtocolRuntimeService {
                 if (!saved) {
                     const result = resultPayload('Skipped', null, protocol, exerciseCount, nowMs, null, data.result?.actuals ?? [], data.result?.aggregate ?? null);
                     transaction.update(document.ref, { lifecycleState: 'Resolved', currentAttemptId: null, result, ...(isSet ? { unitStatus: 'Skipped' } : {}), updatedAt: new Date(nowMs) });
+                    skippedProtocolCount++;
                     return;
                 }
                 const view = (0, protocols_1.deriveProtocolView)(protocol, saved.attempt, exerciseCount, nowMs);
                 const boundary = (0, protocols_1.resolutionBoundaryFromView)(protocol, view, exerciseCount);
-                const category = unresolvedFinishCategory(protocol, exerciseCount, saved.attempt, boundary);
+                const prescribedUnitCount = (0, protocols_1.protocolUnitCount)(protocol, exerciseCount);
+                const recordedPositions = new Set(saved.attempt.unitResults.map(result => result.position));
+                const hadUnresolvedRemainder = (0, protocols_1.supportsManualProgression)(protocol) && prescribedUnitCount !== null
+                    && Array.from({ length: prescribedUnitCount }, (_, index) => index + 1).some(position => !recordedPositions.has(position));
                 const completedUnits = (0, protocols_1.supportsManualProgression)(protocol)
                     ? completeUnitResults(protocol, exerciseCount, saved.attempt.unitResults, 'Skipped', nowMs)
                     : [];
+                const category = unresolvedFinishCategory(protocol, completedUnits, hadUnresolvedRemainder, boundary);
                 const resultAttempt = { ...saved.attempt, unitResults: completedUnits };
                 const priorResult = data.result;
                 const aggregateInput = protocol.kind === 'AMRAP' && priorResult?.aggregate?.completedRounds !== null && priorResult?.aggregate?.completedRounds !== undefined
@@ -481,6 +490,8 @@ class ProtocolRuntimeService {
                 const result = resultPayload(category, resultAttempt, protocol, exerciseCount, nowMs, boundary, priorResult?.actuals ?? [], aggregateInput);
                 transaction.update(saved.ref, { state: 'Resolved', boundaryAtMs: saved.attempt.pausedAtMs ?? nowMs, resolvedAtMs: nowMs, pausedAtMs: null, resultCategory: category, unitResults: completedUnits, updatedAt: new Date(nowMs) });
                 transaction.update(document.ref, { lifecycleState: 'Resolved', currentAttemptId, result, ...(isSet ? { unitStatus: setUnitStatusFromResults(category, completedUnits) } : {}), updatedAt: new Date(nowMs) });
+                if (category === 'Skipped')
+                    skippedProtocolCount++;
             };
             for (const block of unresolved) {
                 const data = block.data();
@@ -496,7 +507,7 @@ class ProtocolRuntimeService {
             if (sessionRPE !== null && (typeof sessionRPE !== 'number' || !Number.isFinite(sessionRPE) || sessionRPE < 1 || sessionRPE > 10))
                 throw new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', 'sessionRPE must be from 1 through 10.');
             transaction.update(workoutRef, { workoutStatus: 'Completed', completedAt: new Date(nowMs), completedAtMs: nowMs, activeProtocolClaim: null, sessionRPE, howFeltPainIssues: String(feedback.howFeltPainIssues ?? '').slice(0, 4096), workoutNotes: String(feedback.workoutNotes ?? '').slice(0, 4096), updatedAt: new Date(nowMs) });
-            return { workoutStatus: 'Completed', completedAtMs: nowMs, skippedProtocolCount: unresolved.length + unresolvedSets.length };
+            return { workoutStatus: 'Completed', completedAtMs: nowMs, skippedProtocolCount };
         });
     }
 }
