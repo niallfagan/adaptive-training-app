@@ -169,9 +169,10 @@ class WorkoutRevisionService {
                 }
                 const readinessId = normalizeString(payload.readinessId);
                 const locationSnapshot = await this.resolveLocationSnapshot(transaction, userId, readinessId);
-                const blocksCreated = payload.blocks.length;
-                const exercisesCreated = payload.blocks.reduce((sum, block) => sum + block.exercises.length, 0);
-                const setsCreated = payload.blocks.reduce((sum, block) => sum + block.exercises.reduce((exerciseSum, exercise) => exerciseSum + exercise.targetSets, 0), 0);
+                const operationCounts = (0, schema4Workout_1.countSchema4PersistenceOperations)(payload);
+                const blocksCreated = operationCounts.blocks;
+                const exercisesCreated = operationCounts.exercises;
+                const setsCreated = operationCounts.sets;
                 const totalOperations = existingSetDocuments.length + existingExerciseDocuments.length + existingBlockDocuments.length + 1 + blocksCreated + exercisesCreated + setsCreated + 1;
                 if (totalOperations > 500)
                     throw new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', `Transaction operation count (${totalOperations}) exceeds the Firestore limit of 500.`);
@@ -201,18 +202,18 @@ class WorkoutRevisionService {
                     activeProtocolClaim: null,
                     updatedAt: firestore_1.FieldValue.serverTimestamp()
                 });
+                const timestamp = () => firestore_1.FieldValue.serverTimestamp();
                 for (const block of payload.blocks) {
-                    const blockId = `block_${block.blockOrder}`;
+                    const blockId = (0, schema4Workout_1.schema4BlockId)(block);
                     const blockRef = workoutRef.collection('blocks').doc(blockId);
-                    transaction.set(blockRef, { blockId, blockOrder: block.blockOrder, blockLabel: block.blockLabel, blockTitle: block.blockTitle, blockDescription: block.blockDescription, blockType: block.blockType, restBetweenExercisesSec: block.restBetweenExercisesSec, restBetweenRoundsSec: block.restBetweenRoundsSec, protocol: block.protocol, lifecycleState: 'NotStarted', currentAttemptId: null, result: null, createdAt: firestore_1.FieldValue.serverTimestamp(), updatedAt: firestore_1.FieldValue.serverTimestamp() });
+                    transaction.set(blockRef, (0, schema4Workout_1.buildSchema4BlockDocument)(block, timestamp));
                     for (const exercise of block.exercises) {
-                        const workoutExerciseId = `ex_${exercise.exerciseId}_${exercise.exerciseOrderInBlock}`;
+                        const workoutExerciseId = (0, schema4Workout_1.schema4ExerciseId)(exercise);
                         const exerciseRef = blockRef.collection('exercises').doc(workoutExerciseId);
-                        transaction.set(exerciseRef, { workoutExerciseId, exerciseId: exercise.exerciseId, exerciseNameSnapshot: exercise.exerciseNameSnapshot, exerciseOrderInBlock: exercise.exerciseOrderInBlock, targetSets: exercise.targetSets, targetReps: exercise.targetReps, targetDurationSec: exercise.targetDurationSec, targetLoadValue: exercise.targetLoadValue, targetLoadUnit: exercise.targetLoadUnit, targetLoadType: exercise.targetLoadType, targetRPE: exercise.targetRPE, recommendedRestSec: exercise.recommendedRestSec, restAfterExerciseSec: exercise.restAfterExerciseSec, coachingCues: exercise.coachingCues, exerciseNotes: '', createdAt: firestore_1.FieldValue.serverTimestamp(), updatedAt: firestore_1.FieldValue.serverTimestamp() });
+                        transaction.set(exerciseRef, (0, schema4Workout_1.buildSchema4ExerciseDocument)(exercise, timestamp));
                         for (let setNumber = 1; setNumber <= exercise.targetSets; setNumber += 1) {
-                            const setId = `set_${setNumber}`;
-                            const setProtocol = exercise.setPrescriptions.find(item => item.setNumber === setNumber)?.protocol ?? null;
-                            transaction.set(exerciseRef.collection('sets').doc(setId), { setId, setNumber, protocol: setProtocol, unitStatus: 'Unrecorded', actualLoadValue: null, actualLoadUnit: null, actualReps: null, actualDurationSec: null, actualRPE: null, completedAt: null, updatedAt: firestore_1.FieldValue.serverTimestamp() });
+                            const setId = (0, schema4Workout_1.schema4SetId)(setNumber);
+                            transaction.set(exerciseRef.collection('sets').doc(setId), (0, schema4Workout_1.buildSchema4SetDocument)(exercise, setNumber, timestamp));
                         }
                     }
                 }

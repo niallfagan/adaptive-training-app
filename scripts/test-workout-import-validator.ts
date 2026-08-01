@@ -98,6 +98,10 @@ assert(
   validResult.mappedPayload,
   'Valid payload should produce a mapped payload.'
 );
+assert(
+  validResult.mappedPayload.kind === 'schema3',
+  'Legacy payload should map with the schema-3 discriminant.'
+);
 assert(validResult.stats, 'Valid payload should produce stats.');
 assert(
   validResult.stats.totalBlocks === 2,
@@ -403,6 +407,10 @@ assert(
 assert(
   timedExerciseResult.mappedPayload,
   'Timed exercise should produce a mapped payload.'
+);
+assert(
+  timedExerciseResult.mappedPayload.kind === 'schema3',
+  'Timed legacy exercise should map with the schema-3 discriminant.'
 );
 assert(
   timedExerciseResult.mappedPayload.exercises[0].targetReps === '45 sec',

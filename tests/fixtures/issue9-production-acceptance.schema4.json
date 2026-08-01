@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "4.0",
+  "importRequestId": "issue9_prod_accept_20260801_a",
+  "workoutName": "Issue 9 Production Acceptance",
+  "workoutDate": "2026-08-01",
+  "workoutType": "Strength",
+  "coachSummary": "Production acceptance test for structured workout protocols.",
+  "warmupPlan": "Perform a brief general warm-up. This is test data; do not perform meaningful loaded exercise.",
+  "cooldownPlan": "Finish the test and review the stored protocol outcomes.",
+  "source": "Custom GPT",
+  "blocks": [
+    {
+      "blockOrder": 1,
+      "blockLabel": "A",
+      "blockTitle": "Automatic Work-Recovery Test",
+      "blockDescription": "Two very short work and recovery rounds.",
+      "blockType": "Straight",
+      "restBetweenExercisesSec": null,
+      "restBetweenRoundsSec": null,
+      "protocol": {
+        "kind": "WorkRecovery",
+        "workSec": 3,
+        "recoverySec": 2,
+        "rounds": 2,
+        "includeFinalRecovery": false,
+        "sequenceMode": "FullBlock"
+      },
+      "exercises": [
+        {
+          "exerciseId": "EX0001",
+          "exerciseName": "Barbell Back Squat",
+          "exerciseOrderInBlock": 1,
+          "targetSets": 1,
+          "targetReps": "Test only",
+          "targetDurationSec": null,
+          "targetLoadValue": null,
+          "targetLoadUnit": null,
+          "targetLoadType": null,
+          "targetRPE": 1,
+          "recommendedRestSec": null,
+          "restAfterExerciseSec": null,
+          "coachingCues": "Do not perform a loaded squat; operate the protocol controls only."
+        }
+      ]
+    },
+    {
+      "blockOrder": 2,
+      "blockLabel": "B",
+      "blockTitle": "Manual Fixed-Rounds Test",
+      "blockDescription": "Three manually recorded test rounds.",
+      "blockType": "Straight",
+      "restBetweenExercisesSec": null,
+      "restBetweenRoundsSec": null,
+      "protocol": {
+        "kind": "FixedRounds",
+        "rounds": 3,
+        "timeCapSec": null
+      },
+      "exercises": [
+        {
+          "exerciseId": "EX0001",
+          "exerciseName": "Barbell Back Squat",
+          "exerciseOrderInBlock": 1,
+          "targetSets": 1,
+          "targetReps": "5",
+          "targetDurationSec": null,
+          "targetLoadValue": null,
+          "targetLoadUnit": null,
+          "targetLoadType": null,
+          "targetRPE": 1,
+          "recommendedRestSec": null,
+          "restAfterExerciseSec": null,
+          "coachingCues": "Enter synthetic acceptance-test results only."
+        }
+      ]
+    },
+    {
+      "blockOrder": 3,
+      "blockLabel": "C",
+      "blockTitle": "Cluster Set Test",
+      "blockDescription": "Three test segments with short recovery.",
+      "blockType": "Straight",
+      "restBetweenExercisesSec": null,
+      "restBetweenRoundsSec": null,
+      "protocol": null,
+      "exercises": [
+        {
+          "exerciseId": "EX0001",
+          "exerciseName": "Barbell Back Squat",
+          "exerciseOrderInBlock": 1,
+          "targetSets": 1,
+          "targetReps": "2 + 2 + 2",
+          "targetDurationSec": null,
+          "targetLoadValue": null,
+          "targetLoadUnit": null,
+          "targetLoadType": null,
+          "targetRPE": 1,
+          "recommendedRestSec": null,
+          "restAfterExerciseSec": null,
+          "coachingCues": "Operate the segment and recovery controls without performing loaded exercise.",
+          "setProtocols": [
+            {
+              "setNumber": 1,
+              "protocol": {
+                "kind": "Cluster",
+                "segmentReps": [2, 2, 2],
+                "recoverySec": 3
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

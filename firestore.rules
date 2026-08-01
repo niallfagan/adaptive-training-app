@@ -218,7 +218,7 @@ service cloud.firestore {
 
     function isValidWorkout(data) {
       return data.keys().hasAll(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'source', 'schemaVersion', 'createdAt', 'updatedAt']) &&
-             data.keys().hasOnly(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'startedAt', 'completedAt', 'readinessId', 'trainingLocationId', 'trainingLocationNameSnapshot', 'equipmentIdsSnapshot', 'loadCapabilitiesSnapshot', 'sessionRPE', 'howFeltPainIssues', 'workoutNotes', 'coachSummary', 'warmupPlan', 'cooldownPlan', 'source', 'schemaVersion', 'planVersion', 'isTestWorkout', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['workoutId', 'workoutName', 'workoutDate', 'workoutType', 'workoutStatus', 'startedAt', 'completedAt', 'readinessId', 'trainingLocationId', 'trainingLocationNameSnapshot', 'equipmentIdsSnapshot', 'loadCapabilitiesSnapshot', 'sessionRPE', 'howFeltPainIssues', 'workoutNotes', 'coachSummary', 'warmupPlan', 'cooldownPlan', 'source', 'schemaVersion', 'planVersion', 'activeProtocolClaim', 'isTestWorkout', 'createdAt', 'updatedAt']) &&
              data.workoutId is string && data.workoutId.size() <= 128 &&
              data.workoutName is string && data.workoutName.size() <= 256 &&
              data.workoutDate is string && data.workoutDate.size() == 10 &&
@@ -227,6 +227,7 @@ service cloud.firestore {
              data.source is string && (data.source == 'Custom GPT' || data.source == 'Manual' || data.source == 'Imported' || data.source == 'Other') &&
              data.schemaVersion is string && data.schemaVersion.size() <= 32 &&
              (!('isTestWorkout' in data) || data.isTestWorkout is bool) &&
+             (!('activeProtocolClaim' in data) || (data.schemaVersion == '4.0' && data.activeProtocolClaim == null)) &&
              isValidPlanVersion(data) &&
              data.createdAt is timestamp &&
              data.updatedAt is timestamp &&
@@ -391,15 +392,75 @@ service cloud.firestore {
              getAfter(workoutPath).data.workoutStatus == 'Planned';
     }
 
+    function isNewSchema4TestWorkoutCreatedInBatch(userId, workoutId) {
+      let workoutPath = /databases/$(database)/documents/users/$(userId)/workouts/$(workoutId);
+      return isNewPlannedWorkoutCreatedInBatch(userId, workoutId) &&
+             getAfter(workoutPath).data.schemaVersion == '4.0' &&
+             getAfter(workoutPath).data.planVersion == 1 &&
+             getAfter(workoutPath).data.activeProtocolClaim == null &&
+             getAfter(workoutPath).data.isTestWorkout == true;
+    }
+
     function isValidWorkoutImportReceipt(data) {
       return data.keys().hasAll(['importRequestId', 'workoutId', 'payloadHash', 'status', 'schemaVersion', 'createdAt']) &&
-             data.keys().hasOnly(['importRequestId', 'workoutId', 'payloadHash', 'status', 'schemaVersion', 'createdAt']) &&
+             data.keys().hasOnly(['importRequestId', 'workoutId', 'payloadHash', 'status', 'schemaVersion', 'workoutSchemaVersion', 'createdAt']) &&
              data.importRequestId is string && data.importRequestId.size() <= 128 && data.importRequestId.matches('^[a-zA-Z0-9_\\-]+$') &&
              data.workoutId is string && data.workoutId.size() <= 128 && data.workoutId.matches('^[a-zA-Z0-9_\\-]+$') &&
              data.payloadHash is string && data.payloadHash.size() == 64 && data.payloadHash.matches('^[0-9a-f]{64}$') &&
              data.status == 'Completed' &&
              data.schemaVersion == '1.0' &&
+             (!('workoutSchemaVersion' in data) || data.workoutSchemaVersion == '4.0') &&
              data.createdAt is timestamp;
+    }
+
+    function isValidSchema4TestBlock(data) {
+      return data.keys().hasAll(['blockId', 'blockOrder', 'blockLabel', 'blockTitle', 'blockDescription', 'blockType', 'restBetweenExercisesSec', 'restBetweenRoundsSec', 'protocol', 'lifecycleState', 'currentAttemptId', 'result', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['blockId', 'blockOrder', 'blockLabel', 'blockTitle', 'blockDescription', 'blockType', 'restBetweenExercisesSec', 'restBetweenRoundsSec', 'protocol', 'lifecycleState', 'currentAttemptId', 'result', 'createdAt', 'updatedAt']) &&
+             isValidId(data.blockId) &&
+             data.blockOrder is int && data.blockOrder >= 1 && data.blockOrder <= 50 &&
+             (data.blockLabel == null || (data.blockLabel is string && data.blockLabel.size() <= 32)) &&
+             (data.blockTitle == null || (data.blockTitle is string && data.blockTitle.size() <= 256)) &&
+             (data.blockDescription == null || (data.blockDescription is string && data.blockDescription.size() <= 2048)) &&
+             data.blockType in ['Straight', 'Superset', 'Circuit', 'Complex'] &&
+             (data.restBetweenExercisesSec == null || (data.restBetweenExercisesSec is int && data.restBetweenExercisesSec >= 0)) &&
+             (data.restBetweenRoundsSec == null || (data.restBetweenRoundsSec is int && data.restBetweenRoundsSec >= 0)) &&
+             (data.protocol == null || data.protocol is map) &&
+             data.lifecycleState == 'NotStarted' &&
+             data.currentAttemptId == null && data.result == null &&
+             data.createdAt == request.time && data.updatedAt == request.time;
+    }
+
+    function isValidSchema4TestExercise(data) {
+      return data.keys().hasAll(['workoutExerciseId', 'exerciseId', 'exerciseNameSnapshot', 'exerciseOrderInBlock', 'targetSets', 'targetReps', 'targetDurationSec', 'targetLoadValue', 'targetLoadUnit', 'targetLoadType', 'targetRPE', 'recommendedRestSec', 'restAfterExerciseSec', 'coachingCues', 'exerciseNotes', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['workoutExerciseId', 'exerciseId', 'exerciseNameSnapshot', 'exerciseOrderInBlock', 'targetSets', 'targetReps', 'targetDurationSec', 'targetLoadValue', 'targetLoadUnit', 'targetLoadType', 'targetRPE', 'recommendedRestSec', 'restAfterExerciseSec', 'coachingCues', 'exerciseNotes', 'createdAt', 'updatedAt']) &&
+             isValidId(data.workoutExerciseId) && isValidId(data.exerciseId) &&
+             data.exerciseNameSnapshot is string && data.exerciseNameSnapshot.size() > 0 && data.exerciseNameSnapshot.size() <= 256 &&
+             data.exerciseOrderInBlock is int && data.exerciseOrderInBlock >= 1 && data.exerciseOrderInBlock <= 50 &&
+             data.targetSets is int && data.targetSets >= 1 && data.targetSets <= 100 &&
+             data.targetReps is string && data.targetReps.size() > 0 && data.targetReps.size() <= 128 &&
+             (data.targetDurationSec == null || (data.targetDurationSec is int && data.targetDurationSec >= 0)) &&
+             (data.targetLoadValue == null || data.targetLoadValue is number) &&
+             (data.targetLoadUnit == null || (data.targetLoadUnit is string && data.targetLoadUnit.size() <= 32)) &&
+             (data.targetLoadType == null || (data.targetLoadType is string && data.targetLoadType.size() <= 128)) &&
+             (data.targetRPE == null || (data.targetRPE is number && data.targetRPE >= 1 && data.targetRPE <= 10)) &&
+             (data.recommendedRestSec == null || (data.recommendedRestSec is int && data.recommendedRestSec >= 0)) &&
+             (data.restAfterExerciseSec == null || (data.restAfterExerciseSec is int && data.restAfterExerciseSec >= 0)) &&
+             data.coachingCues is string && data.coachingCues.size() > 0 && data.coachingCues.size() <= 4096 &&
+             data.exerciseNotes == '' &&
+             data.createdAt == request.time && data.updatedAt == request.time;
+    }
+
+    function isValidSchema4TestSet(data) {
+      return data.keys().hasAll(['setId', 'setNumber', 'protocol', 'unitStatus', 'actualLoadValue', 'actualLoadUnit', 'actualReps', 'actualDurationSec', 'actualRPE', 'completedAt', 'updatedAt']) &&
+             data.keys().hasOnly(['setId', 'setNumber', 'protocol', 'lifecycleState', 'currentAttemptId', 'result', 'unitStatus', 'actualLoadValue', 'actualLoadUnit', 'actualReps', 'actualDurationSec', 'actualRPE', 'completedAt', 'updatedAt']) &&
+             isValidId(data.setId) && data.setNumber is int && data.setNumber >= 1 && data.setNumber <= 100 &&
+             (data.protocol == null || data.protocol is map) &&
+             ((data.protocol == null && !data.keys().hasAny(['lifecycleState', 'currentAttemptId', 'result'])) ||
+              (data.protocol is map && data.lifecycleState == 'NotStarted' && data.currentAttemptId == null && data.result == null)) &&
+             data.unitStatus == 'Unrecorded' &&
+             data.actualLoadValue == null && data.actualLoadUnit == null && data.actualReps == null &&
+             data.actualDurationSec == null && data.actualRPE == null && data.completedAt == null &&
+             data.updatedAt == request.time;
     }
 
     function readinessLocationIsValid(userId, data) {
@@ -481,6 +542,8 @@ service cloud.firestore {
       allow create: if isAuthorizedUser(userId) && isValidId(workoutId) &&
                        isValidWorkout(incoming()) &&
                        incoming().workoutId == workoutId &&
+                       (incoming().schemaVersion != '4.0' ||
+                        (incoming().workoutStatus == 'Planned' && incoming().planVersion == 1 && incoming().activeProtocolClaim == null && incoming().isTestWorkout == true)) &&
                        incoming().createdAt == request.time &&
                        incoming().updatedAt == request.time;
       allow update: if isAuthorizedUser(userId) && isValidId(workoutId) &&
@@ -488,6 +551,7 @@ service cloud.firestore {
                          isWorkoutStartUpdate() ||
                          isWorkoutCancellationUpdate() ||
                          (
+                           existing().schemaVersion != '4.0' &&
                            isValidWorkout(incoming()) &&
                            incoming().workoutId == existing().workoutId &&
                            incoming().createdAt == existing().createdAt &&
@@ -538,32 +602,49 @@ service cloud.firestore {
                        isParentWorkoutDeletable(userId, workoutId);
     }
 
-    // 7a. Schema-4 prescriptions and runtime evidence are readable by the
-    // authorized owner but writable only by authenticated Cloud Functions.
-    // Admin SDK writes bypass rules; denying clients prevents transition and
-    // prescription validation from being bypassed.
+    // 7a. Schema-4 prescriptions and runtime evidence are normally writable
+    // only by authenticated Cloud Functions. The sole client-write exception
+    // is initial creation and later cleanup of an explicitly marked owner test
+    // workout; runtime updates remain denied.
     match /users/{userId}/workouts/{workoutId}/blocks/{blockId} {
       allow get: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId);
       allow list: if isAuthorizedUser(userId) && isValidId(workoutId);
-      allow create, update, delete: if false;
+      allow create: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId) &&
+                       incoming().blockId == blockId && isValidSchema4TestBlock(incoming()) &&
+                       isNewSchema4TestWorkoutCreatedInBatch(userId, workoutId);
+      allow update: if false;
+      allow delete: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId) &&
+                       isParentWorkoutDeletable(userId, workoutId);
     }
 
     match /users/{userId}/workouts/{workoutId}/blocks/{blockId}/exercises/{workoutExerciseId} {
       allow get: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId) && isValidId(workoutExerciseId);
       allow list: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId);
-      allow create, update, delete: if false;
+      allow create: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId) && isValidId(workoutExerciseId) &&
+                       incoming().workoutExerciseId == workoutExerciseId && isValidSchema4TestExercise(incoming()) &&
+                       isNewSchema4TestWorkoutCreatedInBatch(userId, workoutId);
+      allow update: if false;
+      allow delete: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId) && isValidId(workoutExerciseId) &&
+                       isParentWorkoutDeletable(userId, workoutId);
     }
 
     match /users/{userId}/workouts/{workoutId}/blocks/{blockId}/exercises/{workoutExerciseId}/sets/{setId} {
       allow get: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId) && isValidId(workoutExerciseId) && isValidId(setId);
       allow list: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId) && isValidId(workoutExerciseId);
-      allow create, update, delete: if false;
+      allow create: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId) && isValidId(workoutExerciseId) && isValidId(setId) &&
+                       incoming().setId == setId && isValidSchema4TestSet(incoming()) &&
+                       isNewSchema4TestWorkoutCreatedInBatch(userId, workoutId);
+      allow update: if false;
+      allow delete: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId) && isValidId(workoutExerciseId) && isValidId(setId) &&
+                       isParentWorkoutDeletable(userId, workoutId);
     }
 
     match /users/{userId}/workouts/{workoutId}/protocolAttempts/{attemptId} {
       allow get: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(attemptId);
       allow list: if isAuthorizedUser(userId) && isValidId(workoutId);
-      allow create, update, delete: if false;
+      allow create, update: if false;
+      allow delete: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(attemptId) &&
+                       isParentWorkoutDeletable(userId, workoutId);
     }
 
     // 8. Training Locations
@@ -619,7 +700,9 @@ service cloud.firestore {
                        isValidWorkoutImportReceipt(incoming()) &&
                        importRequestId == incoming().importRequestId &&
                        incoming().createdAt == request.time &&
-                       isNewPlannedWorkoutCreatedInBatch(userId, incoming().workoutId);
+                       isNewPlannedWorkoutCreatedInBatch(userId, incoming().workoutId) &&
+                       (!('workoutSchemaVersion' in incoming()) ||
+                        isNewSchema4TestWorkoutCreatedInBatch(userId, incoming().workoutId));
       allow list: if isAuthorizedUser(userId);
       allow update: if false;
       allow delete: if isAuthorizedUser(userId) && isValidId(importRequestId) &&

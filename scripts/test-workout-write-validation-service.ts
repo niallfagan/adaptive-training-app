@@ -195,7 +195,8 @@ async function run() {
 
   assert(validResult.valid, 'Valid payload should pass.');
   assert(
-    validResult.mappedPayload?.exercises[0].exerciseId ===
+    validResult.mappedPayload?.kind === 'schema3' &&
+      validResult.mappedPayload.exercises[0].exerciseId ===
       'EX0001',
     'Active canonical exercise should resolve.'
   );

@@ -51,6 +51,32 @@ async function main(): Promise<void> {
   const user = db.doc(`users/${USER_ID}`);
   const batch = db.batch();
   batch.set(user, {userId: USER_ID, email: EMAIL, displayName: 'Synthetic Local Athlete', schemaVersion: '3.0', createdAt: now, updatedAt: now});
+  batch.set(db.doc(`users/${USER_ID}/exercises/${SQUAT_IDENTITY.exerciseId}`), {
+    exerciseId: SQUAT_IDENTITY.exerciseId,
+    exerciseName: SQUAT_IDENTITY.exerciseNameSnapshot,
+    active: true,
+  });
+  batch.set(db.doc(`users/${USER_ID}/trainingLocations/local_test_location`), {
+    locationId: 'local_test_location',
+    name: 'Local Test Location',
+    normalizedName: 'local test location',
+    isActive: true,
+    equipmentIds: [],
+    loadCapabilities: {
+      dumbbells: {minLb: null, maxLb: null, incrementLb: null},
+      kettlebells: {weightsKg: []},
+      weightPlates: {maxTotalLoadLb: null},
+    },
+    notes: 'Synthetic emulator-only default used by the owner test-workout loader.',
+    schemaVersion: '1.0',
+    createdAt: now,
+    updatedAt: now,
+  });
+  batch.set(db.doc(`users/${USER_ID}/settings/training`), {
+    defaultTrainingLocationId: 'local_test_location',
+    schemaVersion: '1.0',
+    updatedAt: now,
+  });
   batch.set(db.doc(`users/${USER_ID}/workouts/${workoutId}`), {
     workoutId,
     workoutName: 'Local Foundation Strength Session',

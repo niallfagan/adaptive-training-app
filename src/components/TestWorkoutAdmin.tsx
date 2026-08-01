@@ -5,7 +5,7 @@ import { auth } from '../firebase';
 import {
   importWorkoutAtomics,
   validateWorkoutImportPayload,
-  type ImportWorkoutPayload,
+  type MappedWorkoutImportPlan,
   type ValidationError
 } from '../utils/workoutImporter';
 import {
@@ -19,7 +19,7 @@ import { createTestWorkoutExamplePayload } from '../utils/testWorkoutExample';
 export default function TestWorkoutAdmin() {
   const [json, setJson] = useState('');
   const [validatedText, setValidatedText] = useState<string | null>(null);
-  const [mappedPayload, setMappedPayload] = useState<ImportWorkoutPayload | null>(null);
+  const [mappedPayload, setMappedPayload] = useState<MappedWorkoutImportPlan | null>(null);
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
   const [loaderStatus, setLoaderStatus] = useState<string | null>(null);
   const [validating, setValidating] = useState(false);
@@ -119,10 +119,10 @@ export default function TestWorkoutAdmin() {
       <p className="text-xs font-bold">Explicitly marked test workouts ({workouts.length})</p>
       {workouts.length === 0 && !loading && <p className="rounded-xl border border-dashed p-4 text-center text-xs text-zinc-500">No explicitly marked test workouts found.</p>}
       <div className="space-y-2">{workouts.map(workout => <article key={workout.workoutId} className="rounded-xl border p-3 text-xs">
-        <div className="flex flex-wrap justify-between gap-2"><div><strong>{workout.workoutName}</strong><div className="mt-1 text-zinc-500">{workout.workoutDate} · {workout.workoutStatus} · {workout.source}</div><div className="font-mono text-[10px]">{workout.workoutId} · {workout.exerciseCount} exercises · {workout.setCount} sets · {workout.receiptCount} receipts</div></div><button type="button" data-testid={`preview-delete-test-workout-${workout.workoutId}`} onClick={() => setDeleteTarget(workout.workoutId)} disabled={loading} className="rounded-lg border border-red-300 px-3 py-1 font-bold text-red-700 disabled:opacity-40">Delete this test workout</button></div>
+        <div className="flex flex-wrap justify-between gap-2"><div><strong>{workout.workoutName}</strong><div className="mt-1 text-zinc-500">{workout.workoutDate} · {workout.workoutStatus} · {workout.source}</div><div className="font-mono text-[10px]">{workout.workoutId} · {workout.exerciseCount} exercises · {workout.setCount} sets · {workout.attemptCount} attempts · {workout.receiptCount} receipts</div></div><button type="button" data-testid={`preview-delete-test-workout-${workout.workoutId}`} onClick={() => setDeleteTarget(workout.workoutId)} disabled={loading} className="rounded-lg border border-red-300 px-3 py-1 font-bold text-red-700 disabled:opacity-40">Delete this test workout</button></div>
         {deleteTarget === workout.workoutId && <div data-testid={`delete-test-workout-confirmation-${workout.workoutId}`} className="mt-3 space-y-3 border-t border-red-300 pt-3">
           <div className="flex items-center gap-2 font-black text-red-800 dark:text-red-200"><AlertTriangle className="h-4 w-4" />Permanently delete this test workout?</div>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1"><dt className="font-bold">Workout</dt><dd>{workout.workoutName}</dd><dt className="font-bold">Date</dt><dd>{workout.workoutDate}</dd><dt className="font-bold">Status</dt><dd>{workout.workoutStatus}</dd><dt className="font-bold">Workout ID</dt><dd className="font-mono text-[10px]">{workout.workoutId}</dd><dt className="font-bold">Owned records</dt><dd>{workout.exerciseCount} exercises · {workout.setCount} sets · {workout.receiptCount} receipts</dd></dl>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1"><dt className="font-bold">Workout</dt><dd>{workout.workoutName}</dd><dt className="font-bold">Date</dt><dd>{workout.workoutDate}</dd><dt className="font-bold">Status</dt><dd>{workout.workoutStatus}</dd><dt className="font-bold">Workout ID</dt><dd className="font-mono text-[10px]">{workout.workoutId}</dd><dt className="font-bold">Owned records</dt><dd>{workout.exerciseCount} exercises · {workout.setCount} sets · {workout.attemptCount} attempts · {workout.receiptCount} receipts</dd></dl>
           <p className="font-bold text-red-800 dark:text-red-200">This deletion is permanent and cannot be undone.</p>
           <div className="flex gap-2"><button type="button" data-testid={`cancel-delete-test-workout-${workout.workoutId}`} onClick={() => setDeleteTarget(null)} disabled={loading} className="rounded-lg border px-3 py-2 font-bold">Cancel</button><button type="button" data-testid={`confirm-delete-test-workout-${workout.workoutId}`} onClick={() => void removeOne(workout)} disabled={loading} className="rounded-lg bg-red-700 px-3 py-2 font-bold text-white disabled:opacity-40">Yes, permanently delete</button></div>
         </div>}

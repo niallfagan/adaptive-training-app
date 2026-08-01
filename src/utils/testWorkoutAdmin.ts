@@ -21,6 +21,7 @@ export interface TestWorkoutSummary {
   source: string;
   exerciseCount: number;
   setCount: number;
+  attemptCount: number;
   receiptCount: number;
 }
 
@@ -36,7 +37,6 @@ export interface TestWorkoutDeletionAdapter {
   isMarkedParent(): Promise<boolean>;
   collectOwnedRecordIds(): Promise<string[]>;
   deleteOwnedRecordBatch(recordIds: string[]): Promise<void>;
-  findExistingOwnedRecordIds(recordIds: string[]): Promise<string[]>;
   deleteParent(): Promise<void>;
   parentExists(): Promise<boolean>;
   findReceiptIds(): Promise<string[]>;
@@ -56,10 +56,25 @@ export function chunkForFirestore<T>(items: T[], size = DELETE_CHUNK_SIZE): T[][
 }
 
 async function loadSummary(userId: string, workoutId: string, data: Record<string, unknown>): Promise<TestWorkoutSummary> {
-  const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises'));
+  let exerciseCount = 0;
   let setCount = 0;
-  for (const exercise of exercises.docs) {
-    setCount += (await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises', exercise.id, 'sets'))).size;
+  let attemptCount = 0;
+  if (data.schemaVersion === '4.0') {
+    const blocks = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'blocks'));
+    for (const block of blocks.docs) {
+      const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'blocks', block.id, 'exercises'));
+      exerciseCount += exercises.size;
+      for (const exercise of exercises.docs) {
+        setCount += (await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'blocks', block.id, 'exercises', exercise.id, 'sets'))).size;
+      }
+    }
+    attemptCount = (await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'protocolAttempts'))).size;
+  } else {
+    const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises'));
+    exerciseCount = exercises.size;
+    for (const exercise of exercises.docs) {
+      setCount += (await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises', exercise.id, 'sets'))).size;
+    }
   }
   const receipts = await getDocs(query(collection(db, 'users', userId, 'workoutImports'), where('workoutId', '==', workoutId)));
   return {
@@ -68,8 +83,9 @@ async function loadSummary(userId: string, workoutId: string, data: Record<strin
     workoutDate: String(data.workoutDate ?? '(Unknown date)'),
     workoutStatus: String(data.workoutStatus ?? '(Unknown status)'),
     source: String(data.source ?? '(Unknown source)'),
-    exerciseCount: exercises.size,
+    exerciseCount,
     setCount,
+    attemptCount,
     receiptCount: receipts.size
   };
 }
@@ -87,6 +103,34 @@ function createFirestoreDeletionAdapter(userId: string, workoutId: string): Test
   const references = new Map<string, DocumentReference>();
 
   const receiptQuery = () => query(collection(db, 'users', userId, 'workoutImports'), where('workoutId', '==', workoutId));
+  const collectOwnedReferences = async () => {
+    references.clear();
+    const parent = await getDoc(parentRef);
+    if (parent.data()?.schemaVersion === '4.0') {
+      const blocks = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'blocks'));
+      for (const block of blocks.docs) {
+        const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'blocks', block.id, 'exercises'));
+        for (const exercise of exercises.docs) {
+          const sets = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'blocks', block.id, 'exercises', exercise.id, 'sets'));
+          for (const item of sets.docs) references.set(item.ref.path, item.ref);
+          references.set(exercise.ref.path, exercise.ref);
+        }
+        references.set(block.ref.path, block.ref);
+      }
+      const attempts = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'protocolAttempts'));
+      for (const attempt of attempts.docs) references.set(attempt.ref.path, attempt.ref);
+    } else {
+      const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises'));
+      for (const exercise of exercises.docs) {
+        const sets = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises', exercise.id, 'sets'));
+        for (const item of sets.docs) references.set(item.ref.path, item.ref);
+        references.set(exercise.ref.path, exercise.ref);
+      }
+    }
+    const receipts = await getDocs(receiptQuery());
+    for (const item of receipts.docs) references.set(item.ref.path, item.ref);
+    return [...references.keys()];
+  };
 
   return {
     workoutId,
@@ -95,16 +139,7 @@ function createFirestoreDeletionAdapter(userId: string, workoutId: string): Test
       return parent.exists() && isExplicitTestWorkout(parent.data());
     },
     async collectOwnedRecordIds() {
-      references.clear();
-      const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises'));
-      for (const exercise of exercises.docs) {
-        const sets = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises', exercise.id, 'sets'));
-        for (const item of sets.docs) references.set(item.ref.path, item.ref);
-        references.set(exercise.ref.path, exercise.ref);
-      }
-      const receipts = await getDocs(receiptQuery());
-      for (const item of receipts.docs) references.set(item.ref.path, item.ref);
-      return [...references.keys()];
+      return collectOwnedReferences();
     },
     async deleteOwnedRecordBatch(recordIds) {
       const batch = writeBatch(db);
@@ -114,14 +149,6 @@ function createFirestoreDeletionAdapter(userId: string, workoutId: string): Test
         batch.delete(reference);
       }
       await batch.commit();
-    },
-    async findExistingOwnedRecordIds(recordIds) {
-      const snapshots = await Promise.all(recordIds.map(recordId => {
-        const reference = references.get(recordId);
-        if (!reference) throw new Error(`Verification reference is missing: ${recordId}`);
-        return getDoc(reference);
-      }));
-      return recordIds.filter((_, index) => snapshots[index].exists());
     },
     async deleteParent() {
       const batch = writeBatch(db);
@@ -150,7 +177,9 @@ export async function executeTestWorkoutDeletion(adapter: TestWorkoutDeletionAda
       deletedDocuments += chunk.length;
     }
 
-    const remainingOwned = await adapter.findExistingOwnedRecordIds(ownedRecordIds);
+    // Re-query the complete owned hierarchy while the marked parent still exists.
+    // This catches failed deletions and any record not present in the first manifest.
+    const remainingOwned = await adapter.collectOwnedRecordIds();
     if (remainingOwned.length > 0) {
       throw new Error(`Verification failed: ${remainingOwned.length} owned record(s) remain; the parent workout was not deleted. Retry cleanup.`);
     }

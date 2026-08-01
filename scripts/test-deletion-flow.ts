@@ -39,7 +39,6 @@ class InMemoryDeletionAdapter implements TestWorkoutDeletionAdapter {
       if (recordId !== this.stickyRecordId) this.records.delete(recordId);
     }
   }
-  async findExistingOwnedRecordIds(recordIds: string[]) { return recordIds.filter(recordId => this.records.has(recordId)); }
   async deleteParent() { this.parentDeleteCalls += 1; this.parentPresent = false; }
   async parentExists() { return this.parentPresent; }
   async findReceiptIds() { return [...this.records].filter(recordId => recordId.startsWith('receipt/')); }
@@ -92,6 +91,24 @@ async function run() {
   assert(residualResult.error?.includes('owned record(s) remain'), 'Residual failure must be explicit.');
   assert(residualAdapter.parentPresent && residualAdapter.parentDeleteCalls === 0, 'Parent must remain when owned-record verification fails.');
   console.log('[PASS] Residual records prevent false success and preserve the parent.');
+
+  const residualAttemptAdapter = new InMemoryDeletionAdapter('residual-attempt', [
+    'attempt/running', 'block/1', 'receipt/import-attempt'
+  ]);
+  residualAttemptAdapter.stickyRecordId = 'attempt/running';
+  const residualAttemptResult = await executeTestWorkoutDeletion(residualAttemptAdapter);
+  assert(!residualAttemptResult.success, 'A residual protocol attempt must produce failure.');
+  assert(residualAttemptResult.error?.includes('owned record(s) remain'), 'Residual attempt failure must be explicit.');
+  assert(residualAttemptAdapter.parentPresent && residualAttemptAdapter.parentDeleteCalls === 0, 'Parent must remain when an attempt remains.');
+  console.log('[PASS] Residual protocol attempts prevent false success and parent deletion.');
+
+  const failedAttemptAdapter = new InMemoryDeletionAdapter('failed-attempt', ['attempt/paused']);
+  failedAttemptAdapter.failBatchNumber = 1;
+  const failedAttemptResult = await executeTestWorkoutDeletion(failedAttemptAdapter);
+  assert(!failedAttemptResult.success, 'A failed protocol-attempt deletion batch must produce failure.');
+  assert(failedAttemptResult.deletedDocuments === 0, 'A failed attempt batch must not report an uncommitted deletion.');
+  assert(failedAttemptAdapter.parentPresent && failedAttemptAdapter.parentDeleteCalls === 0, 'Parent must remain after an attempt deletion failure.');
+  console.log('[PASS] Failed protocol-attempt deletion never claims success or removes the parent.');
 
   const retryAdapter = new InMemoryDeletionAdapter('retry', Array.from({ length: 451 }, (_, index) => `set/${index}`));
   retryAdapter.failBatchNumber = 2;
