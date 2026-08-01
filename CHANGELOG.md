@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-08-01 — Correct structured-protocol Functions deployment boundary
+
+- Recorded the Issue #9 production acceptance incident from main SHA `16cbcaa0dab8cb30934551b11a31cee2dc92acef`: Firestore rules [run 30715062651](https://github.com/niallfagan/adaptive-training-app/actions/runs/30715062651), Functions [run 30715221490](https://github.com/niallfagan/adaptive-training-app/actions/runs/30715221490), and Hosting [run 30715802372](https://github.com/niallfagan/adaptive-training-app/actions/runs/30715802372) succeeded, and test workout `imported_workout_1785615338184_9ydyy5` was created and rendered, but Start Workout returned `internal` on desktop and phone.
+- Confirmed that the Functions run executed only `functions:coachingApi` while the schema-4 frontend requires `startStructuredWorkout`, `controlStructuredProtocol`, `saveStructuredExerciseNotes`, and `finishStructuredWorkout`; corrected both the focused Functions workflow and the full-release workflow to deploy exactly those five production Functions.
+- Added an automatic export-to-workflow boundary validator that fails ordinary fast tests and the guarded pre-authentication deployment validation when a production Function is missing, extra, duplicated, or out of the approved workflow order.
+- Existing WIF and Functions-deployer evidence is sufficient for the added callables, which bind no secrets or custom runtime identity; no IAM change is included. Implementation is complete; an owner-approved Functions redeployment and resumed acceptance using the preserved production test workout remain pending. This patch does not deploy, clean up production data, or modify the live Strength AI GPT.
+
 ## 2026-08-01 — Correct schema-4 owner test-workout insertion
 
 - Corrected the owner-only test-workout loader to preserve the validator's explicit schema-3/schema-4 discriminant and atomically persist schema-4 workout, block, exercise, set, and import-receipt documents instead of entering the flat schema-3 importer path.

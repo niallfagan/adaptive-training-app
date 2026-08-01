@@ -62,3 +62,9 @@ No audio, sound, notification, haptic, lock-screen, background-alert, or backgro
 Schema 3.0 retains its existing direct workout/exercise/set layout and legacy read path. No bulk migration or production cleanup is authorized. Schema-3 and schema-4 create/revise operations remain isolated and cannot cross-convert persisted workouts.
 
 The v0.6 HTML remains authoritative for accepted visual/interaction behavior that v0.8 does not change. The v0.8 HTML supersedes v0.6 where it changes, refines, or rejects an earlier pattern. Neither mockup overrides functional sources or independently defines persisted domain vocabulary.
+
+## Production rollout status
+
+The controlled Issue #9 rollout from main SHA `16cbcaa0dab8cb30934551b11a31cee2dc92acef` successfully deployed Firestore rules, Functions, and Hosting, then created and rendered production test workout `imported_workout_1785615338184_9ydyy5`. Start Workout returned `internal` on desktop and phone because the guarded Functions command deployed only `coachingApi`; none of the four callable runtime exports named above was included.
+
+The corrected release boundary is exactly `coachingApi`, `startStructuredWorkout`, `controlStructuredProtocol`, `saveStructuredExerciseNotes`, and `finishStructuredWorkout`. Implementation is complete; deployment is pending a separate owner-approved Functions workflow dispatch, after which acceptance must resume against the preserved test workout. This correction authorizes neither production cleanup nor a live Strength AI GPT change.

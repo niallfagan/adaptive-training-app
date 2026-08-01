@@ -64,9 +64,9 @@ jobs:
           project_number: ${{ vars.GCP_PROJECT_NUMBER }}
           provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_FUNCTIONS_DEPLOYER_SA }}
-          firebase_only: functions:coachingApi
+          firebase_only: functions:coachingApi,functions:startStructuredWorkout,functions:controlStructuredProtocol,functions:saveStructuredExerciseNotes,functions:finishStructuredWorkout
           component: functions
-          target: ${{ vars.FUNCTION_NAME }} in ${{ vars.FUNCTION_REGION }}
+          target: coachingApi and structured-workout callables in ${{ vars.FUNCTION_REGION }}
           build_functions: "true"
 
   rules:

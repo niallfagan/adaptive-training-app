@@ -9,7 +9,7 @@ This guide describes reusable deployment and recovery procedures. It is not auth
 Strength AI has separate deployable surfaces:
 
 - Firebase Hosting for the React/Vite PWA;
-- the `coachingApi` second-generation Cloud Function;
+- the exact second-generation Cloud Functions set: `coachingApi`, `startStructuredWorkout`, `controlStructuredProtocol`, `saveStructuredExerciseNotes`, and `finishStructuredWorkout`;
 - Firestore security rules;
 - Firestore composite indexes;
 - GPT Builder instructions and Action schema, configured outside Firebase;
@@ -62,6 +62,7 @@ From the repository root:
 
 ```bash
 npm ci
+npm run validate:production-functions
 npm run lint
 npm run build
 ```
@@ -130,17 +131,17 @@ After rules deployment, run authorized and negative access checks. After index d
 
 ## Functions deployment
 
-Build before deployment, then deploy only the coaching API:
+Build before deployment, then deploy only the exact production Function set:
 
 ```bash
 cd functions
 npm ci
 npm run build
 cd ..
-firebase deploy --only functions:coachingApi
+firebase deploy --only functions:coachingApi,functions:startStructuredWorkout,functions:controlStructuredProtocol,functions:saveStructuredExerciseNotes,functions:finishStructuredWorkout
 ```
 
-Verify the deployed endpoint with invalid/missing authentication first, then with an approved credential through a secure client. Confirm all five route families, stable error envelopes, bounded catalog reads, and create/revise behavior using disposable Planned-workout test data only when a write test is separately authorized.
+The boundary validator must print the same ordered target list before deployment. Verify the coaching endpoint with invalid/missing authentication first, then with an approved credential through a secure client. Confirm all five route families, stable error envelopes, bounded catalog reads, and create/revise behavior. Verify each structured-workout callable through the application, beginning with Start Workout, using only the separately authorized acceptance workout.
 
 ## Hosting deployment
 
@@ -167,7 +168,7 @@ cd functions
 npm ci
 npm run build
 cd ..
-firebase deploy --only hosting,functions:coachingApi
+firebase deploy --only hosting,functions:coachingApi,functions:startStructuredWorkout,functions:controlStructuredProtocol,functions:saveStructuredExerciseNotes,functions:finishStructuredWorkout
 ```
 
 Rules, indexes, and catalog migrations remain separately reviewable production changes.
@@ -209,7 +210,7 @@ Never preserve a revoked credential value merely to document that it was revoked
 ## Rollback
 
 - **Hosting:** redeploy the last accepted repository commit or use the prior Hosting release through Firebase tooling.
-- **Functions:** restore the last accepted commit and redeploy `functions:coachingApi`, or route traffic to the prior Cloud Run revision when operationally appropriate.
+- **Functions:** restore the last accepted commit and redeploy the exact five-Function boundary, or route traffic to the prior Cloud Run revisions when operationally appropriate.
 - **Rules/indexes:** redeploy the last reviewed files; validate access and queries immediately.
 - **Secrets:** restore an approved secret version and redeploy the Function, then update the Action credential if required.
 - **Catalog migration:** use the migration-specific backup and rollback evidence; do not improvise reverse writes.
@@ -222,9 +223,15 @@ Give the product owner one safe command group at a time. State the expected resu
 
 ## GitHub production release boundary
 
-Production deployments are manual-only GitHub Actions. Focused workflows deploy Hosting, `coachingApi`, Firestore rules, or indexes independently; the full-release workflow sequences the same boundaries with separate jobs and identities. Every run requires the expected full current-main SHA, refuses other refs/events or stale commits, validates before WIF authentication, serializes through `production-deployment`, targets project `adaptive-training-app-48892` explicitly, and records an audit artifact.
+Production deployments are manual-only GitHub Actions. Focused workflows deploy Hosting, the exact five-Function boundary, Firestore rules, or indexes independently; the full-release workflow sequences the same boundaries with separate jobs and identities. Every run requires the expected full current-main SHA, refuses other refs/events or stale commits, validates before WIF authentication, serializes through `production-deployment`, targets project `adaptive-training-app-48892` explicitly, and records an audit artifact.
 
-Required repository variables are `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_HOSTING_DEPLOYER_SA`, `GCP_FUNCTIONS_DEPLOYER_SA`, `GCP_FIRESTORE_DEPLOYER_SA`, `FUNCTION_REGION`, `FUNCTION_NAME`, and `HOSTING_URL`. One-time WIF, identity, IAM, repository-variable, runtime-secret-access, and operational acceptance setup is complete. Routine releases require a separate owner-approved dispatch and do not require Cloud Shell.
+Required repository variables are `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_HOSTING_DEPLOYER_SA`, `GCP_FUNCTIONS_DEPLOYER_SA`, `GCP_FIRESTORE_DEPLOYER_SA`, `FUNCTION_REGION`, and `HOSTING_URL`. One-time WIF, identity, IAM, repository-variable, runtime-secret-access, and operational acceptance setup is complete. Routine releases require a separate owner-approved dispatch and do not require Cloud Shell.
+
+### Issue #9 callable-boundary recovery
+
+The rollout from main SHA `16cbcaa0dab8cb30934551b11a31cee2dc92acef` succeeded for Firestore rules [run 30715062651](https://github.com/niallfagan/adaptive-training-app/actions/runs/30715062651), Functions [run 30715221490](https://github.com/niallfagan/adaptive-training-app/actions/runs/30715221490), and Hosting [run 30715802372](https://github.com/niallfagan/adaptive-training-app/actions/runs/30715802372). Production acceptance created and rendered `imported_workout_1785615338184_9ydyy5`, but Start Workout returned `internal` on desktop and phone. The Functions log proves that the guarded command targeted only `functions:coachingApi`, omitting all four structured-workout callables exported by the deployed source.
+
+After this correction is merged, recovery requires a separately approved **Deploy Functions to production** dispatch for the exact current-main SHA and the five-Function boundary above. Resume acceptance with the preserved production test workout: verify Start Workout, protocol control, exercise-note save, and workout finish before considering cleanup. This repository task neither authorizes deployment nor production cleanup.
 
 Production application commit `5df594d78ece550faec798ad209561dee487918c` completed the controlled full release in [run 29425624578](https://github.com/niallfagan/adaptive-training-app/actions/runs/29425624578). All four component results were successful. PR #25 was subsequently deployed across Hosting and Firestore rules for the owner-only test-workout loader and cleanup capability, and PR #26's correction was deployed Hosting-only from main SHA `d5cdc377c8681d0cdbf4bf65412c3a4f9f318a6f`.
 
@@ -236,4 +243,4 @@ Rollback is a new deliberate focused dispatch after the desired previously revie
 
 ## Pull-request validation
 
-Pull requests targeting `main` automatically run a read-only validation workflow covering the root install/lint/build, Functions install/build, production workflow YAML, and static deployment-safety invariants. It has no OIDC permission, Google authentication, Firebase deployment, or production effect. Automatic validation is permitted; automatic deployment remains prohibited.
+Pull requests targeting `main` automatically run a read-only validation workflow covering fast tests, the production Function boundary, root install/lint/build, Functions install/build, production workflow YAML, and static deployment-safety invariants. It has no OIDC permission, Google authentication, Firebase deployment, or production effect. Automatic validation is permitted; automatic deployment remains prohibited.
