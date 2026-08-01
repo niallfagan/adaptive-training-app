@@ -56,10 +56,23 @@ export function chunkForFirestore<T>(items: T[], size = DELETE_CHUNK_SIZE): T[][
 }
 
 async function loadSummary(userId: string, workoutId: string, data: Record<string, unknown>): Promise<TestWorkoutSummary> {
-  const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises'));
+  let exerciseCount = 0;
   let setCount = 0;
-  for (const exercise of exercises.docs) {
-    setCount += (await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises', exercise.id, 'sets'))).size;
+  if (data.schemaVersion === '4.0') {
+    const blocks = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'blocks'));
+    for (const block of blocks.docs) {
+      const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'blocks', block.id, 'exercises'));
+      exerciseCount += exercises.size;
+      for (const exercise of exercises.docs) {
+        setCount += (await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'blocks', block.id, 'exercises', exercise.id, 'sets'))).size;
+      }
+    }
+  } else {
+    const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises'));
+    exerciseCount = exercises.size;
+    for (const exercise of exercises.docs) {
+      setCount += (await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises', exercise.id, 'sets'))).size;
+    }
   }
   const receipts = await getDocs(query(collection(db, 'users', userId, 'workoutImports'), where('workoutId', '==', workoutId)));
   return {
@@ -68,7 +81,7 @@ async function loadSummary(userId: string, workoutId: string, data: Record<strin
     workoutDate: String(data.workoutDate ?? '(Unknown date)'),
     workoutStatus: String(data.workoutStatus ?? '(Unknown status)'),
     source: String(data.source ?? '(Unknown source)'),
-    exerciseCount: exercises.size,
+    exerciseCount,
     setCount,
     receiptCount: receipts.size
   };
@@ -96,11 +109,25 @@ function createFirestoreDeletionAdapter(userId: string, workoutId: string): Test
     },
     async collectOwnedRecordIds() {
       references.clear();
-      const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises'));
-      for (const exercise of exercises.docs) {
-        const sets = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises', exercise.id, 'sets'));
-        for (const item of sets.docs) references.set(item.ref.path, item.ref);
-        references.set(exercise.ref.path, exercise.ref);
+      const parent = await getDoc(parentRef);
+      if (parent.data()?.schemaVersion === '4.0') {
+        const blocks = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'blocks'));
+        for (const block of blocks.docs) {
+          const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'blocks', block.id, 'exercises'));
+          for (const exercise of exercises.docs) {
+            const sets = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'blocks', block.id, 'exercises', exercise.id, 'sets'));
+            for (const item of sets.docs) references.set(item.ref.path, item.ref);
+            references.set(exercise.ref.path, exercise.ref);
+          }
+          references.set(block.ref.path, block.ref);
+        }
+      } else {
+        const exercises = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises'));
+        for (const exercise of exercises.docs) {
+          const sets = await getDocs(collection(db, 'users', userId, 'workouts', workoutId, 'exercises', exercise.id, 'sets'));
+          for (const item of sets.docs) references.set(item.ref.path, item.ref);
+          references.set(exercise.ref.path, exercise.ref);
+        }
       }
       const receipts = await getDocs(receiptQuery());
       for (const item of receipts.docs) references.set(item.ref.path, item.ref);

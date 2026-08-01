@@ -32,10 +32,17 @@ export interface ValidationStats {
   exerciseNames: string[];
 }
 
+export type Schema3MappedPlan = ImportWorkoutPayload & {
+  kind: 'schema3';
+  schemaVersion: '3.0';
+};
+
+export type MappedWorkoutImportPlan = Schema3MappedPlan | Schema4MappedPlan;
+
 export interface ValidationResult {
   valid: boolean;
   errors: ValidationError[];
-  mappedPayload?: ImportWorkoutPayload | Schema4MappedPlan | any;
+  mappedPayload?: MappedWorkoutImportPlan;
   stats?: ValidationStats;
 }
 
@@ -743,7 +750,9 @@ const allowedBlockKeys = [
     return { valid: false, errors };
   }
 
-  const mappedPayload: ImportWorkoutPayload = {
+  const mappedPayload: Schema3MappedPlan = {
+    kind: 'schema3',
+    schemaVersion: '3.0',
     importRequestId: payload.importRequestId,
     workoutName: payload.workoutName,
     workoutDate: payload.workoutDate,

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-08-01 — Correct schema-4 owner test-workout insertion
+
+- Corrected the owner-only test-workout loader to preserve the validator's explicit schema-3/schema-4 discriminant and atomically persist schema-4 workout, block, exercise, set, and import-receipt documents instead of entering the flat schema-3 importer path.
+- Centralized schema-4 persistence document construction so GPT create/revise and the owner loader initialize the same planned hierarchy, lifecycle fields, canonical snapshots, and fixed set-protocol units.
+- Added a narrow Firestore-rule exception for authenticated client creation of explicitly marked Planned schema-4 test workouts and their initial hierarchy while retaining callable-only schema-4 runtime mutation and strict-marker-only cleanup.
+- Added the literal production acceptance payload as a regression fixture, exact 11-write emulator coverage, rollback/idempotency/conflict/cleanup checks, and two clean full local browser runs from reset with preserved schema-3 coverage.
+- This patch is implementation-complete but not deployed. It changes no production data, catalog data, live Strength AI GPT configuration, notification/audio behavior, or persisted production workout.
+
 ## 2026-07-31 — Correct Issue #9 result truthfulness and validation
 
 - Added truthful manual unit progression and correction for FixedRounds, Ladder, Chipper, ForTime, Cluster, and RestPause, plus required AMRAP aggregate and server-derived ForTime results.
@@ -16,7 +24,7 @@
 - Added authenticated callable-only foreground execution with timestamp-derived attempts, one active clock, pause/resume, cancel/reset/restart, natural and early result resolution, explicit unresolved skipping, user-owned notes, and transactional workout finish.
 - Added visible Workout protocol phase/timing/current-next cues, set-segment recovery controls, and schema-aware History/coaching context. No audio, sound, notification, haptic, lock-screen, background-alert, or background-execution functionality was added.
 - Extended the coaching contract with GPT-002A, Action OpenAPI 3.0.0, and updated derived Builder/knowledge routing artifacts so Strength AI GPT can prescribe schema-4 workouts without owning runtime truth.
-- Added unit, service/emulator, Firestore-rule, and production-isolated browser acceptance coverage. Implementation is complete on draft PR #40; merge and all Hosting, Functions, Firestore-rules, and live GPT deployment remain separately controlled and pending.
+- Added unit, service/emulator, Firestore-rule, and production-isolated browser acceptance coverage. PR #40 is merged at `ed41802eccfeb96c9c7a85ac1c003f652ba5301d`; deployment and live Strength AI GPT changes remain separately controlled and are not established by the repository merge.
 
 ## 2026-07-30 — Clarify acceptance-first testing governance
 

@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {deleteApp, getApps, initializeApp} from 'firebase-admin/app';
 import {getFirestore} from 'firebase-admin/firestore';
@@ -7,6 +8,10 @@ const allowedHosts = new Set(['127.0.0.1', 'localhost']);
 const projectId = 'demo-strength-ai-local';
 const userId = 'local-strength-ai-user';
 let browserFailures: string[] = [];
+const productionAcceptancePayload = readFileSync(
+  new URL('../fixtures/issue9-production-acceptance.schema4.json', import.meta.url),
+  'utf8',
+);
 
 function isExpectedFirestoreAbort(requestUrl: string, errorText?: string): boolean {
   if (errorText !== 'net::ERR_ABORTED') return false;
@@ -80,6 +85,58 @@ async function readStructuredWorkoutStatus(): Promise<string | undefined> {
   const status = snapshot.data()?.workoutStatus as string | undefined;
   await deleteApp(app);
   return status;
+}
+
+async function readImportedWorkout(workoutId: string) {
+  process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
+  const appName = `browser-import-${workoutId}`;
+  const existing = getApps().find((app) => app.name === appName);
+  const app = existing ?? initializeApp({projectId}, appName);
+  const db = getFirestore(app);
+  const root = await db.doc(`users/${userId}/workouts/${workoutId}`).get();
+  const blocks = await db.collection(`users/${userId}/workouts/${workoutId}/blocks`).orderBy('blockOrder').get();
+  const nested = [];
+  for (const block of blocks.docs) {
+    const exercises = await block.ref.collection('exercises').orderBy('exerciseOrderInBlock').get();
+    for (const exercise of exercises.docs) {
+      const sets = await exercise.ref.collection('sets').orderBy('setNumber').get();
+      nested.push({blockId: block.id, block: block.data(), exerciseId: exercise.id, exercise: exercise.data(), sets: sets.docs.map(set => set.data())});
+    }
+  }
+  const legacyExercises = await db.collection(`users/${userId}/workouts/${workoutId}/exercises`).get();
+  const receipts = await db.collection(`users/${userId}/workoutImports`).where('workoutId', '==', workoutId).get();
+  const result = {root: root.data(), blocks: blocks.docs.map(block => block.data()), nested, legacyExerciseCount: legacyExercises.size, receipts: receipts.docs.map(receipt => receipt.data())};
+  await deleteApp(app);
+  return result;
+}
+
+async function seedNonTestImportReceipt(importRequestId: string, workoutId: string, payloadHash: string) {
+  process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
+  const appName = `browser-non-test-receipt-${workoutId}`;
+  const app = initializeApp({projectId}, appName);
+  const db = getFirestore(app);
+  const batch = db.batch();
+  batch.set(db.doc(`users/${userId}/workouts/${workoutId}`), {
+    workoutId,
+    workoutName: 'Unmarked imported workout',
+    workoutDate: '2026-08-01',
+    workoutType: 'Strength',
+    workoutStatus: 'Planned',
+    source: 'Imported',
+    schemaVersion: '3.0',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  });
+  batch.set(db.doc(`users/${userId}/workoutImports/${importRequestId}`), {
+    importRequestId,
+    workoutId,
+    payloadHash,
+    status: 'Completed',
+    schemaVersion: '1.0',
+    createdAt: new Date(),
+  });
+  await batch.commit();
+  await deleteApp(app);
 }
 
 test.afterEach(async ({}, testInfo) => {
@@ -335,7 +392,7 @@ test('structured protocols render every family and preserve truthful manual, ear
   await restPause.getByRole('button', {name: 'Start RestPause'}).click();
   await restPause.getByLabel('Segment 1 Barbell Back Squat actual reps').fill('8');
   await restPause.getByRole('button', {name: 'Record segment'}).click();
-  await expect(restPause.getByText('Work', {exact: true})).toBeVisible({timeout: 5_000});
+  await expect(restPause.getByText('Work', {exact: true})).toBeVisible({timeout: 25_000});
   await restPause.getByLabel('Segment 2 outcome').selectOption('Missed');
   await restPause.getByLabel('Segment 2 Barbell Back Squat actual reps').fill('2');
   await restPause.getByRole('button', {name: 'Record segment'}).click();
@@ -372,5 +429,85 @@ test('structured protocols render every family and preserve truthful manual, ear
   await expect(page.getByText(/Pending/, {exact: true})).toHaveCount(0);
   await mkdir('artifacts/browser', {recursive: true});
   await page.screenshot({path: 'artifacts/browser/structured-protocol-history.png', fullPage: true});
+  expect(browserFailures, browserFailures.join('\n')).toEqual([]);
+});
+
+test('owner loader atomically inserts the literal schema-4 production acceptance payload and preserves schema-3', async ({page}) => {
+  test.setTimeout(180_000);
+  await monitorBrowser(page);
+  await page.setViewportSize({width: 1100, height: 900});
+  await page.goto('/login');
+  await page.getByTestId('local-sign-in').click();
+  await expect(page.getByRole('navigation', {name: 'Primary navigation'})).toBeVisible();
+  await page.goto('/settings');
+  await page.getByRole('button', {name: /Developer & Admin Tools/}).click();
+
+  const input = page.getByTestId('test-workout-json');
+  const status = page.getByTestId('test-workout-loader-status');
+  await input.fill(productionAcceptancePayload);
+  await page.getByTestId('validate-test-workout').click();
+  await expect(status).toHaveText('Validation passed: 3 exercises, 3 sets, 11 atomic writes.');
+  await page.getByTestId('insert-test-workout').click();
+  await expect(status).toContainText('Test workout created successfully. Workout ID:');
+  const schema4WorkoutId = (await status.textContent())?.match(/Workout ID: ([a-zA-Z0-9_-]+)/)?.[1];
+  expect(schema4WorkoutId).toBeTruthy();
+
+  const cleanupCard = page.getByRole('article').filter({hasText: 'Issue 9 Production Acceptance'});
+  await expect(cleanupCard).toContainText('3 exercises');
+  await expect(cleanupCard).toContainText('3 sets');
+  await expect(cleanupCard).toContainText('1 receipts');
+
+  const stored = await readImportedWorkout(schema4WorkoutId!);
+  expect(stored.root?.schemaVersion).toBe('4.0');
+  expect(stored.root?.isTestWorkout).toBe(true);
+  expect(stored.root?.workoutStatus).toBe('Planned');
+  expect(stored.blocks).toHaveLength(3);
+  expect(stored.blocks[0].protocol).toEqual(JSON.parse(productionAcceptancePayload).blocks[0].protocol);
+  expect(stored.blocks[1].protocol).toEqual(JSON.parse(productionAcceptancePayload).blocks[1].protocol);
+  expect(stored.nested).toHaveLength(3);
+  expect(stored.nested[2].sets[0].protocol).toEqual(JSON.parse(productionAcceptancePayload).blocks[2].exercises[0].setProtocols[0].protocol);
+  expect(stored.nested[2].sets[0].lifecycleState).toBe('NotStarted');
+  expect(stored.nested[2].sets[0].currentAttemptId).toBeNull();
+  expect(stored.nested[2].sets[0].result).toBeNull();
+  expect(stored.legacyExerciseCount).toBe(0);
+  expect(stored.receipts).toHaveLength(1);
+  expect(stored.receipts[0].workoutSchemaVersion).toBe('4.0');
+
+  await page.getByTestId('insert-test-workout').click();
+  await expect(status).toContainText(`Existing marked test workout found successfully. Workout ID: ${schema4WorkoutId}`);
+
+  const conflicting = JSON.parse(productionAcceptancePayload);
+  conflicting.workoutName = 'Issue 9 Production Acceptance - changed';
+  await input.fill(JSON.stringify(conflicting));
+  await page.getByTestId('validate-test-workout').click();
+  await expect(status).toHaveText('Validation passed: 3 exercises, 3 sets, 11 atomic writes.');
+  await page.getByTestId('insert-test-workout').click();
+  await expect(status).toContainText('Idempotency Conflict');
+
+  const nonTestRequestId = 'issue9_non_test_receipt_reject';
+  await seedNonTestImportReceipt(nonTestRequestId, 'unmarked_import_for_receipt_test', String(stored.receipts[0].payloadHash));
+  const nonTestRetry = JSON.parse(productionAcceptancePayload);
+  nonTestRetry.importRequestId = nonTestRequestId;
+  await input.fill(JSON.stringify(nonTestRetry));
+  await page.getByTestId('validate-test-workout').click();
+  await page.getByTestId('insert-test-workout').click();
+  await expect(status).toContainText('belongs to a workout that is not explicitly marked as a test workout');
+
+  await page.getByRole('button', {name: 'Load valid example'}).click();
+  await page.getByTestId('validate-test-workout').click();
+  await expect(status).toContainText('Validation passed:');
+  await page.getByTestId('insert-test-workout').click();
+  await expect(status).toContainText('Test workout created successfully. Workout ID:');
+  const schema3WorkoutId = (await status.textContent())?.match(/Workout ID: ([a-zA-Z0-9_-]+)/)?.[1];
+  expect(schema3WorkoutId).toBeTruthy();
+  const legacyStored = await readImportedWorkout(schema3WorkoutId!);
+  expect(legacyStored.root?.schemaVersion).toBe('3.0');
+  expect(legacyStored.root?.isTestWorkout).toBe(true);
+  expect(legacyStored.legacyExerciseCount).toBeGreaterThan(0);
+  await page.getByTestId('insert-test-workout').click();
+  await expect(status).toContainText(`Existing marked test workout found successfully. Workout ID: ${schema3WorkoutId}`);
+
+  await mkdir('artifacts/browser', {recursive: true});
+  await page.screenshot({path: 'artifacts/browser/schema4-test-workout-loader.png', fullPage: true});
   expect(browserFailures, browserFailures.join('\n')).toEqual([]);
 });

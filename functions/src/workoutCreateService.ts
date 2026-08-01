@@ -10,6 +10,15 @@ import {
   type ImportWorkoutPayload
 } from './shared/workoutImportCore';
 import {
+  buildSchema4BlockDocument,
+  buildSchema4ExerciseDocument,
+  buildSchema4ImportReceiptDocument,
+  buildSchema4SetDocument,
+  buildSchema4WorkoutDocument,
+  countSchema4PersistenceOperations,
+  schema4BlockId,
+  schema4ExerciseId,
+  schema4SetId,
   serializeSchema4Plan,
   type Schema4MappedPlan
 } from './shared/schema4Workout';
@@ -209,102 +218,39 @@ export class WorkoutCreateService {
         );
 
       if (isSchema4Plan(payload)) {
-        const blockCount = payload.blocks.length;
-        const exerciseCount = payload.blocks.reduce((sum, block) => sum + block.exercises.length, 0);
-        const setCount = payload.blocks.reduce((sum, block) => sum + block.exercises.reduce((exerciseSum, exercise) => exerciseSum + exercise.targetSets, 0), 0);
-        const totalOperations = 2 + blockCount + exerciseCount + setCount;
+        const operationCounts = countSchema4PersistenceOperations(payload);
+        const blockCount = operationCounts.blocks;
+        const exerciseCount = operationCounts.exercises;
+        const setCount = operationCounts.sets;
+        const totalOperations = operationCounts.total;
         if (totalOperations > 500) throw new ApiError(400, 'VALIDATION_ERROR', `Transaction operation count (${totalOperations}) exceeds the Firestore limit of 500.`);
 
         const workoutId = proposedWorkoutId;
         const workoutRef = userRef.collection('workouts').doc(workoutId);
-        transaction.set(workoutRef, {
+        const timestamp = () => FieldValue.serverTimestamp();
+        transaction.set(workoutRef, buildSchema4WorkoutDocument({
+          plan: payload,
           workoutId,
-          workoutName: payload.workoutName,
-          workoutDate: payload.workoutDate,
-          workoutType: payload.workoutType,
-          workoutStatus: 'Planned',
-          planVersion: 1,
-          startedAt: null,
-          completedAt: null,
           readinessId,
-          trainingLocationId: locationSnapshot.trainingLocationId,
-          trainingLocationNameSnapshot: locationSnapshot.trainingLocationNameSnapshot,
-          equipmentIdsSnapshot: locationSnapshot.equipmentIdsSnapshot,
-          loadCapabilitiesSnapshot: locationSnapshot.loadCapabilitiesSnapshot,
-          sessionRPE: null,
-          howFeltPainIssues: '',
-          workoutNotes: '',
-          coachSummary: payload.coachSummary,
-          warmupPlan: payload.warmupPlan,
-          cooldownPlan: payload.cooldownPlan,
-          source: normalizeSource(payload.source),
-          schemaVersion: '4.0',
-          activeProtocolClaim: null,
-          createdAt: FieldValue.serverTimestamp(),
-          updatedAt: FieldValue.serverTimestamp()
-        });
+          location: locationSnapshot,
+          timestamp,
+        }));
 
         for (const block of payload.blocks) {
-          const blockId = `block_${block.blockOrder}`;
+          const blockId = schema4BlockId(block);
           const blockRef = workoutRef.collection('blocks').doc(blockId);
-          transaction.set(blockRef, {
-            blockId,
-            blockOrder: block.blockOrder,
-            blockLabel: block.blockLabel,
-            blockTitle: block.blockTitle,
-            blockDescription: block.blockDescription,
-            blockType: block.blockType,
-            restBetweenExercisesSec: block.restBetweenExercisesSec,
-            restBetweenRoundsSec: block.restBetweenRoundsSec,
-            protocol: block.protocol,
-            lifecycleState: 'NotStarted',
-            currentAttemptId: null,
-            result: null,
-            createdAt: FieldValue.serverTimestamp(),
-            updatedAt: FieldValue.serverTimestamp()
-          });
+          transaction.set(blockRef, buildSchema4BlockDocument(block, timestamp));
           for (const exercise of block.exercises) {
-            const workoutExerciseId = `ex_${exercise.exerciseId}_${exercise.exerciseOrderInBlock}`;
+            const workoutExerciseId = schema4ExerciseId(exercise);
             const exerciseRef = blockRef.collection('exercises').doc(workoutExerciseId);
-            transaction.set(exerciseRef, {
-              workoutExerciseId,
-              exerciseId: exercise.exerciseId,
-              exerciseNameSnapshot: exercise.exerciseNameSnapshot,
-              exerciseOrderInBlock: exercise.exerciseOrderInBlock,
-              targetSets: exercise.targetSets,
-              targetReps: exercise.targetReps,
-              targetDurationSec: exercise.targetDurationSec,
-              targetLoadValue: exercise.targetLoadValue,
-              targetLoadUnit: exercise.targetLoadUnit,
-              targetLoadType: exercise.targetLoadType,
-              targetRPE: exercise.targetRPE,
-              recommendedRestSec: exercise.recommendedRestSec,
-              restAfterExerciseSec: exercise.restAfterExerciseSec,
-              coachingCues: exercise.coachingCues,
-              exerciseNotes: '',
-              createdAt: FieldValue.serverTimestamp(),
-              updatedAt: FieldValue.serverTimestamp()
-            });
+            transaction.set(exerciseRef, buildSchema4ExerciseDocument(exercise, timestamp));
             for (let setNumber = 1; setNumber <= exercise.targetSets; setNumber += 1) {
-              const setId = `set_${setNumber}`;
-              const setProtocol = exercise.setPrescriptions.find(item => item.setNumber === setNumber)?.protocol ?? null;
-              transaction.set(exerciseRef.collection('sets').doc(setId), {
-                setId,
-                setNumber,
-                protocol: setProtocol,
-                unitStatus: 'Unrecorded',
-                actualLoadValue: null,
-                actualLoadUnit: null,
-                actualReps: null,
-                actualDurationSec: null,
-                actualRPE: null,
-                completedAt: null,
-                updatedAt: FieldValue.serverTimestamp()
-              });
+              const setId = schema4SetId(setNumber);
+              transaction.set(exerciseRef.collection('sets').doc(setId), buildSchema4SetDocument(exercise, setNumber, timestamp));
             }
           }
         }
-        transaction.set(receiptRef, { importRequestId, workoutId, payloadHash, status: 'Completed', schemaVersion: '1.0', workoutSchemaVersion: '4.0', createdAt: FieldValue.serverTimestamp() });
+        transaction.set(receiptRef, buildSchema4ImportReceiptDocument({importRequestId, workoutId, payloadHash, timestamp}));
         return {
           success: true,
           status: 'created',

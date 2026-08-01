@@ -22,6 +22,20 @@ import {
   computeSha256
 } from '../src/utils/workoutImporter';
 import { WorkoutType, BlockType, CompletionStatus } from '../src/types';
+import {
+  buildSchema4BlockDocument,
+  buildSchema4ExerciseDocument,
+  buildSchema4ImportReceiptDocument,
+  buildSchema4SetDocument,
+  buildSchema4WorkoutDocument,
+  countSchema4PersistenceOperations,
+  schema4BlockId,
+  schema4ExerciseId,
+  schema4SetId,
+  serializeSchema4Plan,
+  type Schema4MappedPlan,
+} from '../shared/schema4Workout';
+import {validateWorkoutImportPayloadCore} from '../shared/workoutImportValidation';
 
 async function runTests() {
   console.log("=== STARTING FIRESTORE SECURITY RULES UNIT TESTS ===");
@@ -1301,6 +1315,86 @@ async function runTests() {
 
     const schema4UnauthorizedDb = testEnv.authenticatedContext('other_user', {email: 'someone@example.com', email_verified: true}).firestore();
     await assertFails(getDoc(doc(schema4UnauthorizedDb, schema4BlockRef.path)), 'A different account cannot read schema-4 protocol data');
+
+    console.log("\n15. Testing the narrow owner schema-4 test-loader batch exception...");
+    const acceptancePayload = JSON.parse(readFileSync('tests/fixtures/issue9-production-acceptance.schema4.json', 'utf8'));
+    const acceptanceValidation = validateWorkoutImportPayloadCore(acceptancePayload, [
+      {exerciseId: 'EX0001', exerciseName: 'Barbell Back Squat', active: true},
+    ]);
+    assert(acceptanceValidation.valid && acceptanceValidation.mappedPayload?.kind === 'schema4', `Exact production acceptance payload must map as schema 4: ${JSON.stringify(acceptanceValidation.errors)}`);
+    const acceptancePlan = acceptanceValidation.mappedPayload as Schema4MappedPlan;
+    assert(countSchema4PersistenceOperations(acceptancePlan).total === 11, 'Exact production acceptance payload must retain 11 writes.');
+    const acceptanceHash = await computeSha256(serializeSchema4Plan(acceptancePlan));
+    const acceptanceWorkoutId = 'schema4_test_loader_acceptance';
+    const acceptanceWorkoutRef = doc(db, 'users', userId, 'workouts', acceptanceWorkoutId);
+    const acceptanceReceiptRef = doc(db, 'users', userId, 'workoutImports', acceptancePlan.importRequestId);
+    const location = {
+      trainingLocationId: 'rules_test_location',
+      trainingLocationNameSnapshot: 'Rules Test Location',
+      equipmentIdsSnapshot: [],
+      loadCapabilitiesSnapshot: {
+        dumbbells: {minLb: null, maxLb: null, incrementLb: null},
+        kettlebells: {weightsKg: []},
+        weightPlates: {maxTotalLoadLb: null},
+      },
+    };
+    const queueSchema4TestBatch = (workoutId: string, requestId: string, invalidBlock = false, marked = true) => {
+      const testBatch = writeBatch(db);
+      const workoutRef = doc(db, 'users', userId, 'workouts', workoutId);
+      const timestamp = () => serverTimestamp();
+      testBatch.set(workoutRef, buildSchema4WorkoutDocument({plan: acceptancePlan, workoutId, readinessId: null, location, timestamp, isTestWorkout: marked}));
+      for (const block of acceptancePlan.blocks) {
+        const blockId = schema4BlockId(block);
+        const blockRef = doc(db, 'users', userId, 'workouts', workoutId, 'blocks', blockId);
+        const blockDocument = buildSchema4BlockDocument(block, timestamp);
+        testBatch.set(blockRef, invalidBlock && block.blockOrder === 2 ? {...blockDocument, lifecycleState: 'Running'} : blockDocument);
+        for (const exercise of block.exercises) {
+          const exerciseId = schema4ExerciseId(exercise);
+          const exerciseRef = doc(db, 'users', userId, 'workouts', workoutId, 'blocks', blockId, 'exercises', exerciseId);
+          testBatch.set(exerciseRef, buildSchema4ExerciseDocument(exercise, timestamp));
+          for (let setNumber = 1; setNumber <= exercise.targetSets; setNumber += 1) {
+            testBatch.set(doc(db, 'users', userId, 'workouts', workoutId, 'blocks', blockId, 'exercises', exerciseId, 'sets', schema4SetId(setNumber)), buildSchema4SetDocument(exercise, setNumber, timestamp));
+          }
+        }
+      }
+      testBatch.set(doc(db, 'users', userId, 'workoutImports', requestId), buildSchema4ImportReceiptDocument({importRequestId: requestId, workoutId, payloadHash: acceptanceHash, timestamp}));
+      return testBatch;
+    };
+
+    await assertSucceeds(queueSchema4TestBatch(acceptanceWorkoutId, acceptancePlan.importRequestId).commit(), 'Exact 11-write schema-4 owner test workout batch succeeds');
+    const acceptanceRoot = await getDoc(acceptanceWorkoutRef);
+    assert(acceptanceRoot.data()?.schemaVersion === '4.0' && acceptanceRoot.data()?.isTestWorkout === true, 'Schema-4 test root is explicitly marked and versioned.');
+    const acceptanceBlocks = await getDocs(collection(db, 'users', userId, 'workouts', acceptanceWorkoutId, 'blocks'));
+    assert(acceptanceBlocks.size === 3, 'All three schema-4 blocks exist at nested paths.');
+    const acceptanceLegacyExercises = await getDocs(collection(db, 'users', userId, 'workouts', acceptanceWorkoutId, 'exercises'));
+    assert(acceptanceLegacyExercises.size === 0, 'Schema-4 insertion creates no legacy flat exercise documents.');
+    const acceptanceClusterSet = await getDoc(doc(db, 'users', userId, 'workouts', acceptanceWorkoutId, 'blocks', 'block_3', 'exercises', 'ex_EX0001_1', 'sets', 'set_1'));
+    assert(acceptanceClusterSet.data()?.protocol?.kind === 'Cluster' && acceptanceClusterSet.data()?.lifecycleState === 'NotStarted', 'Cluster protocol and set lifecycle initialization survive exactly.');
+
+    const unmarkedSchema4Id = 'schema4_unmarked_client_batch';
+    const unmarkedReceiptId = 'schema4_unmarked_client_receipt';
+    await assertFails(queueSchema4TestBatch(unmarkedSchema4Id, unmarkedReceiptId, false, false).commit(), 'Schema-4 client batch without the loader-assigned marker is denied');
+    assert(!(await getDoc(doc(db, 'users', userId, 'workouts', unmarkedSchema4Id))).exists(), 'Denied unmarked schema-4 batch leaves no workout.');
+
+    const failedSchema4Id = 'schema4_forced_batch_failure';
+    const failedSchema4ReceiptId = 'schema4_forced_batch_failure_receipt';
+    await assertFails(queueSchema4TestBatch(failedSchema4Id, failedSchema4ReceiptId, true).commit(), 'One invalid schema-4 child forces full batch rejection');
+    assert(!(await getDoc(doc(db, 'users', userId, 'workouts', failedSchema4Id))).exists(), 'Forced schema-4 failure leaves no workout root.');
+    assert(!(await getDoc(doc(db, 'users', userId, 'workoutImports', failedSchema4ReceiptId))).exists(), 'Forced schema-4 failure leaves no import receipt.');
+
+    const cleanupBatch = writeBatch(db);
+    for (const block of acceptancePlan.blocks) {
+      const blockId = schema4BlockId(block);
+      for (const exercise of block.exercises) {
+        const exerciseId = schema4ExerciseId(exercise);
+        for (let setNumber = 1; setNumber <= exercise.targetSets; setNumber += 1) cleanupBatch.delete(doc(db, 'users', userId, 'workouts', acceptanceWorkoutId, 'blocks', blockId, 'exercises', exerciseId, 'sets', schema4SetId(setNumber)));
+        cleanupBatch.delete(doc(db, 'users', userId, 'workouts', acceptanceWorkoutId, 'blocks', blockId, 'exercises', exerciseId));
+      }
+      cleanupBatch.delete(doc(db, 'users', userId, 'workouts', acceptanceWorkoutId, 'blocks', blockId));
+    }
+    cleanupBatch.delete(acceptanceReceiptRef);
+    await assertSucceeds(cleanupBatch.commit(), 'Marked schema-4 test hierarchy and receipt can be cleaned while the parent exists');
+    await assertSucceeds(deleteDoc(acceptanceWorkoutRef), 'Marked schema-4 test parent can be deleted after verified child cleanup');
 
     console.log("\n=======================================================");
     console.log("ALL FIRESTORE SECURITY RULES UNIT TESTS COMPLETED SUCCESSFULLY!");

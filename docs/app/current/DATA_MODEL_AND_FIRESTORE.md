@@ -37,7 +37,7 @@ Readiness uses a local `YYYY-MM-DD` identity/date plus implemented scales, time,
 
 Important fields include workout identity/name/date/type/status; lifecycle timestamps; readiness link; training-location/equipment/load-capability snapshots; session RPE/feedback/notes; coach summary; warm-up/cooldown; source/schema version; creation/update timestamps; and backend `planVersion` where present.
 
-`isTestWorkout` is optional persisted boolean metadata. Only explicit boolean `true` identifies a test workout; missing or `false` means non-test. Firestore rejects a present null or non-boolean value. The owner-only loader assigns `true`; it is not part of the pasted workout payload, and existing workouts require no migration.
+`isTestWorkout` is optional persisted boolean metadata. Only explicit boolean `true` identifies a test workout; missing or `false` means non-test. Firestore rejects a present null or non-boolean value. The owner-only loader assigns `true`; it is not part of the pasted workout payload, and existing workouts require no migration. Schema-4 loader insertion initializes a Planned root and nested block/exercise/set documents in one batch with the matching import receipt; the operation count includes every document in that batch.
 
 Stored frontend types tolerate historical nullable warm-up/cooldown values. Current GPT create/revise validation requires non-empty strings.
 
@@ -51,7 +51,7 @@ Schema 4.0 uses nested `blocks/{blockId}/exercises/{exerciseId}/sets/{setId}` de
 
 ## Status and plan version
 
-Statuses are Planned, In Progress, Completed, and Cancelled. Browser rules constrain schema-3 writes and immutable fields; schema-4 execution is callable-only. GPT create initializes Planned with plan version 1. GPT revision requires exact `expectedPlanVersion`, fully replaces only a Planned plan within its schema, and increments the version transactionally.
+Statuses are Planned, In Progress, Completed, and Cancelled. Browser rules constrain schema-3 writes and immutable fields. The only direct schema-4 creation path is the owner-only, explicitly marked Planned test-workout batch; all schema-4 execution and lifecycle mutation remains callable-only. GPT create initializes Planned with plan version 1. GPT revision requires exact `expectedPlanVersion`, fully replaces only a Planned plan within its schema, and increments the version transactionally.
 
 ## Canonical identity and validation
 

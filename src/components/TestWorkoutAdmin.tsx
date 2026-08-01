@@ -5,7 +5,7 @@ import { auth } from '../firebase';
 import {
   importWorkoutAtomics,
   validateWorkoutImportPayload,
-  type ImportWorkoutPayload,
+  type MappedWorkoutImportPlan,
   type ValidationError
 } from '../utils/workoutImporter';
 import {
@@ -19,7 +19,7 @@ import { createTestWorkoutExamplePayload } from '../utils/testWorkoutExample';
 export default function TestWorkoutAdmin() {
   const [json, setJson] = useState('');
   const [validatedText, setValidatedText] = useState<string | null>(null);
-  const [mappedPayload, setMappedPayload] = useState<ImportWorkoutPayload | null>(null);
+  const [mappedPayload, setMappedPayload] = useState<MappedWorkoutImportPlan | null>(null);
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
   const [loaderStatus, setLoaderStatus] = useState<string | null>(null);
   const [validating, setValidating] = useState(false);

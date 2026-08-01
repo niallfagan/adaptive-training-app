@@ -30,6 +30,23 @@ import type {
   ImportSetPayload,
   ImportWorkoutPayload
 } from '../../shared/workoutImportCore';
+import {
+  buildSchema4BlockDocument,
+  buildSchema4ExerciseDocument,
+  buildSchema4ImportReceiptDocument,
+  buildSchema4SetDocument,
+  buildSchema4WorkoutDocument,
+  countSchema4PersistenceOperations,
+  schema4BlockId,
+  schema4ExerciseId,
+  schema4SetId,
+  serializeSchema4Plan,
+  type Schema4MappedPlan
+} from '../../shared/schema4Workout';
+import type {
+  MappedWorkoutImportPlan,
+  Schema3MappedPlan
+} from '../../shared/workoutImportValidation';
 
 export {
   computeSha256,
@@ -164,15 +181,16 @@ function normalizeSource(
   return 'Imported';
 }
 
-/**
- * Calculates operation count and executes an atomic multi-collection batch write for a workout.
- * 
- * totalOperations = 1 Workout + N WorkoutExercises + M SetLogs + 1 WorkoutImportReceipt
- * totalOperations = 2 + N + M
- */
+function mappedPlanSchema(payload: MappedWorkoutImportPlan): '3.0' | '4.0' {
+  if (payload.kind === 'schema3' && payload.schemaVersion === '3.0') return '3.0';
+  if (payload.kind === 'schema4' && payload.schemaVersion === '4.0') return '4.0';
+  throw new Error('Validated workout plan has an unsupported mapped schema discriminant.');
+}
+
+/** Executes one atomic workout hierarchy + receipt import for an authoritative mapped plan. */
 export async function importWorkoutAtomics(
   userId: string,
-  payload: ImportWorkoutPayload,
+  payload: MappedWorkoutImportPlan,
   options: { isTestWorkout?: boolean } = {}
 ): Promise<ImportResult> {
   const importRequestId = payload.importRequestId;
@@ -187,7 +205,10 @@ export async function importWorkoutAtomics(
 
   try {
     // 2. Compute canonical payload hash
-    const serialized = sanitizeAndSerializePayload(payload);
+    const schemaVersion = mappedPlanSchema(payload);
+    const serialized = schemaVersion === '4.0'
+      ? serializeSchema4Plan(payload as Schema4MappedPlan)
+      : sanitizeAndSerializePayload(payload as Schema3MappedPlan);
     const payloadHash = await computeSha256(serialized);
 
     // 3. Idempotency Check (Pre-batch read by exact importRequestId)
@@ -226,10 +247,11 @@ export async function importWorkoutAtomics(
     const readinessId = normalizeString(payload.readinessId);
     const locationSnapshot = await resolveWorkoutLocationSnapshot(userId, readinessId);
 
-    // 5. Calculate Operation Count
-    const N = payload.exercises.length;
-    const M = payload.exercises.reduce((sum, ex) => sum + (ex.sets ? ex.sets.length : 0), 0);
-    const totalOperations = 2 + N + M;
+    // 5. Calculate the exact hierarchy + receipt operation count before creating a batch.
+    const totalOperations = schemaVersion === '4.0'
+      ? countSchema4PersistenceOperations(payload as Schema4MappedPlan).total
+      : 2 + (payload as Schema3MappedPlan).exercises.length
+        + (payload as Schema3MappedPlan).exercises.reduce((sum, ex) => sum + (ex.sets?.length ?? 0), 0);
 
     if (totalOperations > 500) {
       return {
@@ -249,12 +271,42 @@ export async function importWorkoutAtomics(
     const workoutId = `imported_workout_${Date.now()}_${randomSuffix}`;
     const workoutRef = doc(db, 'users', userId, 'workouts', workoutId);
 
-    // 6b. Queue Parent Workout Document
-    const workoutRecord: Record<string, unknown> = {
+    if (schemaVersion === '4.0') {
+      const schema4 = payload as Schema4MappedPlan;
+      const timestamp = () => serverTimestamp();
+      batch.set(workoutRef, buildSchema4WorkoutDocument({
+        plan: schema4,
+        workoutId,
+        readinessId,
+        location: locationSnapshot,
+        timestamp,
+        isTestWorkout: options.isTestWorkout === true,
+      }));
+
+      for (const block of schema4.blocks) {
+        const blockId = schema4BlockId(block);
+        const blockRef = doc(db, 'users', userId, 'workouts', workoutId, 'blocks', blockId);
+        batch.set(blockRef, buildSchema4BlockDocument(block, timestamp));
+        for (const exercise of block.exercises) {
+          const workoutExerciseId = schema4ExerciseId(exercise);
+          const exerciseRef = doc(db, 'users', userId, 'workouts', workoutId, 'blocks', blockId, 'exercises', workoutExerciseId);
+          batch.set(exerciseRef, buildSchema4ExerciseDocument(exercise, timestamp));
+          for (let setNumber = 1; setNumber <= exercise.targetSets; setNumber += 1) {
+            const setId = schema4SetId(setNumber);
+            const setRef = doc(db, 'users', userId, 'workouts', workoutId, 'blocks', blockId, 'exercises', workoutExerciseId, 'sets', setId);
+            batch.set(setRef, buildSchema4SetDocument(exercise, setNumber, timestamp));
+          }
+        }
+      }
+      batch.set(receiptRef, buildSchema4ImportReceiptDocument({importRequestId, workoutId, payloadHash, timestamp}));
+    } else {
+      const legacy = payload as Schema3MappedPlan;
+      // 6b. Queue Parent Workout Document
+      const workoutRecord: Record<string, unknown> = {
       workoutId,
-      workoutName: payload.workoutName,
-      workoutDate: payload.workoutDate,
-      workoutType: payload.workoutType,
+      workoutName: legacy.workoutName,
+      workoutDate: legacy.workoutDate,
+      workoutType: legacy.workoutType,
       workoutStatus: WorkoutStatus.Planned,
       startedAt: null,
       completedAt: null,
@@ -266,19 +318,19 @@ export async function importWorkoutAtomics(
       sessionRPE: null,
       howFeltPainIssues: '',
       workoutNotes: '',
-      coachSummary: payload.coachSummary || '',
-      warmupPlan: normalizeString(payload.warmupPlan),
-      cooldownPlan: normalizeString(payload.cooldownPlan),
-      source: normalizeSource(payload.source),
+      coachSummary: legacy.coachSummary || '',
+      warmupPlan: normalizeString(legacy.warmupPlan),
+      cooldownPlan: normalizeString(legacy.cooldownPlan),
+      source: normalizeSource(legacy.source),
       schemaVersion: '3.0',
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp()
     };
-    if (options.isTestWorkout === true) workoutRecord.isTestWorkout = true;
-    batch.set(workoutRef, workoutRecord);
+      if (options.isTestWorkout === true) workoutRecord.isTestWorkout = true;
+      batch.set(workoutRef, workoutRecord);
 
-    // 6c. Queue Workout Exercises
-    payload.exercises.forEach((ex, exIndex) => {
+      // 6c. Queue Workout Exercises
+      legacy.exercises.forEach((ex, exIndex) => {
       const workoutExerciseId = `ex_${ex.exerciseId}_${exIndex}`;
       const exRef = doc(db, 'users', userId, 'workouts', workoutId, 'exercises', workoutExerciseId);
 
@@ -333,17 +385,18 @@ export async function importWorkoutAtomics(
           });
         });
       }
-    });
+      });
 
-    // 6e. Queue WorkoutImportReceipt Document with the payloadHash inside
-    batch.set(receiptRef, {
-      importRequestId,
-      workoutId,
-      payloadHash,
-      status: 'Completed',
-      schemaVersion: '1.0',
-      createdAt: serverTimestamp()
-    });
+      // 6e. Queue WorkoutImportReceipt Document with the payloadHash inside
+      batch.set(receiptRef, {
+        importRequestId,
+        workoutId,
+        payloadHash,
+        status: 'Completed',
+        schemaVersion: '1.0',
+        createdAt: serverTimestamp()
+      });
+    }
 
     // 6. Commit Batch Atomically with race condition recovery
     try {
@@ -406,6 +459,8 @@ export async function importWorkoutAtomics(
 
 export type {
   CanonicalExercise,
+  MappedWorkoutImportPlan,
+  Schema3MappedPlan,
   ValidationError,
   ValidationResult,
   ValidationStats

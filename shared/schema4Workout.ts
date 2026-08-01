@@ -69,6 +69,22 @@ export interface Schema4MappedPlan {
   blocks: Schema4MappedBlock[];
 }
 
+export interface Schema4LocationSnapshot {
+  trainingLocationId: string;
+  trainingLocationNameSnapshot: string;
+  equipmentIdsSnapshot: string[];
+  loadCapabilitiesSnapshot: unknown;
+}
+
+export interface Schema4OperationCounts {
+  blocks: number;
+  exercises: number;
+  sets: number;
+  total: number;
+}
+
+export type Schema4TimestampFactory = () => unknown;
+
 export interface Schema4ValidationResult {
   valid: boolean;
   errors: Schema4ValidationError[];
@@ -282,4 +298,153 @@ export function serializeSchema4Plan(plan: Schema4MappedPlan): string {
       })),
     })),
   });
+}
+
+export function countSchema4PersistenceOperations(plan: Schema4MappedPlan): Schema4OperationCounts {
+  const blocks = plan.blocks.length;
+  const exercises = plan.blocks.reduce((sum, block) => sum + block.exercises.length, 0);
+  const sets = plan.blocks.reduce(
+    (sum, block) => sum + block.exercises.reduce(
+      (exerciseSum, exercise) => exerciseSum + exercise.targetSets,
+      0,
+    ),
+    0,
+  );
+  return {blocks, exercises, sets, total: 2 + blocks + exercises + sets};
+}
+
+export function schema4BlockId(block: Schema4MappedBlock): string {
+  return `block_${block.blockOrder}`;
+}
+
+export function schema4ExerciseId(exercise: Schema4MappedExercise): string {
+  return `ex_${exercise.exerciseId}_${exercise.exerciseOrderInBlock}`;
+}
+
+export function schema4SetId(setNumber: number): string {
+  return `set_${setNumber}`;
+}
+
+export function buildSchema4WorkoutDocument(input: {
+  plan: Schema4MappedPlan;
+  workoutId: string;
+  readinessId: string | null;
+  location: Schema4LocationSnapshot;
+  timestamp: Schema4TimestampFactory;
+  isTestWorkout?: boolean;
+}): Record<string, unknown> {
+  const {plan, workoutId, readinessId, location, timestamp} = input;
+  return {
+    workoutId,
+    workoutName: plan.workoutName,
+    workoutDate: plan.workoutDate,
+    workoutType: plan.workoutType,
+    workoutStatus: 'Planned',
+    planVersion: 1,
+    startedAt: null,
+    completedAt: null,
+    readinessId,
+    trainingLocationId: location.trainingLocationId,
+    trainingLocationNameSnapshot: location.trainingLocationNameSnapshot,
+    equipmentIdsSnapshot: [...location.equipmentIdsSnapshot],
+    loadCapabilitiesSnapshot: location.loadCapabilitiesSnapshot,
+    sessionRPE: null,
+    howFeltPainIssues: '',
+    workoutNotes: '',
+    coachSummary: plan.coachSummary,
+    warmupPlan: plan.warmupPlan,
+    cooldownPlan: plan.cooldownPlan,
+    source: plan.source,
+    schemaVersion: '4.0',
+    activeProtocolClaim: null,
+    ...(input.isTestWorkout === true ? {isTestWorkout: true} : {}),
+    createdAt: timestamp(),
+    updatedAt: timestamp(),
+  };
+}
+
+export function buildSchema4BlockDocument(
+  block: Schema4MappedBlock,
+  timestamp: Schema4TimestampFactory,
+): Record<string, unknown> {
+  return {
+    blockId: schema4BlockId(block),
+    blockOrder: block.blockOrder,
+    blockLabel: block.blockLabel,
+    blockTitle: block.blockTitle,
+    blockDescription: block.blockDescription,
+    blockType: block.blockType,
+    restBetweenExercisesSec: block.restBetweenExercisesSec,
+    restBetweenRoundsSec: block.restBetweenRoundsSec,
+    protocol: block.protocol,
+    lifecycleState: 'NotStarted',
+    currentAttemptId: null,
+    result: null,
+    createdAt: timestamp(),
+    updatedAt: timestamp(),
+  };
+}
+
+export function buildSchema4ExerciseDocument(
+  exercise: Schema4MappedExercise,
+  timestamp: Schema4TimestampFactory,
+): Record<string, unknown> {
+  return {
+    workoutExerciseId: schema4ExerciseId(exercise),
+    exerciseId: exercise.exerciseId,
+    exerciseNameSnapshot: exercise.exerciseNameSnapshot,
+    exerciseOrderInBlock: exercise.exerciseOrderInBlock,
+    targetSets: exercise.targetSets,
+    targetReps: exercise.targetReps,
+    targetDurationSec: exercise.targetDurationSec,
+    targetLoadValue: exercise.targetLoadValue,
+    targetLoadUnit: exercise.targetLoadUnit,
+    targetLoadType: exercise.targetLoadType,
+    targetRPE: exercise.targetRPE,
+    recommendedRestSec: exercise.recommendedRestSec,
+    restAfterExerciseSec: exercise.restAfterExerciseSec,
+    coachingCues: exercise.coachingCues,
+    exerciseNotes: '',
+    createdAt: timestamp(),
+    updatedAt: timestamp(),
+  };
+}
+
+export function buildSchema4SetDocument(
+  exercise: Schema4MappedExercise,
+  setNumber: number,
+  timestamp: Schema4TimestampFactory,
+): Record<string, unknown> {
+  const protocol = exercise.setPrescriptions.find(item => item.setNumber === setNumber)?.protocol ?? null;
+  return {
+    setId: schema4SetId(setNumber),
+    setNumber,
+    protocol,
+    ...(protocol ? {lifecycleState: 'NotStarted', currentAttemptId: null, result: null} : {}),
+    unitStatus: 'Unrecorded',
+    actualLoadValue: null,
+    actualLoadUnit: null,
+    actualReps: null,
+    actualDurationSec: null,
+    actualRPE: null,
+    completedAt: null,
+    updatedAt: timestamp(),
+  };
+}
+
+export function buildSchema4ImportReceiptDocument(input: {
+  importRequestId: string;
+  workoutId: string;
+  payloadHash: string;
+  timestamp: Schema4TimestampFactory;
+}): Record<string, unknown> {
+  return {
+    importRequestId: input.importRequestId,
+    workoutId: input.workoutId,
+    payloadHash: input.payloadHash,
+    status: 'Completed',
+    schemaVersion: '1.0',
+    workoutSchemaVersion: '4.0',
+    createdAt: input.timestamp(),
+  };
 }
