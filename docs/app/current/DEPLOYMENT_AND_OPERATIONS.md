@@ -26,6 +26,7 @@ Deploy only the surface explicitly approved. A documentation change requires no 
 - a reviewed commit on an approved branch;
 - current backups or a known rollback revision for the affected boundary;
 - `COACH_API_KEY` and `AUTHORIZED_USER_UID` stored in Secret Manager for production.
+- for production Functions deployment, the Functions deployer has the narrowly documented Cloud Run service IAM-policy permissions in addition to its accepted Cloud Functions, service-account, and secret-metadata access.
 
 Select and verify the project before consequential commands:
 
@@ -141,7 +142,9 @@ cd ..
 firebase deploy --only functions:coachingApi,functions:startStructuredWorkout,functions:controlStructuredProtocol,functions:saveStructuredExerciseNotes,functions:finishStructuredWorkout
 ```
 
-The boundary validator must print the same ordered target list before deployment. Verify the coaching endpoint with invalid/missing authentication first, then with an approved credential through a secure client. Confirm all five route families, stable error envelopes, bounded catalog reads, and create/revise behavior. Verify each structured-workout callable through the application, beginning with Start Workout, using only the separately authorized acceptance workout.
+The boundary validator must print the same ordered target list before deployment. Firebase CLI `14.22.0` creates a second-generation callable through the Cloud Functions v2 API and then separately sets `roles/run.invoker` on the underlying Cloud Run service. Its new-service path calls Cloud Run `services.setIamPolicy`; safe inspection or read-modify-write repair also requires `services.getIamPolicy`. The durable least-privilege deployer role therefore contains only `run.services.setIamPolicy` and `run.services.getIamPolicy`. See the pinned CLI's [`setInvokerCreate`](https://github.com/firebase/firebase-tools/blob/v14.22.0/src/gcp/run.ts) implementation and the [Cloud Run service IAM permission reference](https://cloud.google.com/run/docs/reference/iam/permissions).
+
+Verify the coaching endpoint with invalid/missing authentication first, then with an approved credential through a secure client. Confirm all five route families, stable error envelopes, bounded catalog reads, and create/revise behavior. Verify each structured-workout callable through the application, beginning with Start Workout, using only the separately authorized acceptance workout.
 
 ## Hosting deployment
 
@@ -225,13 +228,163 @@ Give the product owner one safe command group at a time. State the expected resu
 
 Production deployments are manual-only GitHub Actions. Focused workflows deploy Hosting, the exact five-Function boundary, Firestore rules, or indexes independently; the full-release workflow sequences the same boundaries with separate jobs and identities. Every run requires the expected full current-main SHA, refuses other refs/events or stale commits, validates before WIF authentication, serializes through `production-deployment`, targets project `adaptive-training-app-48892` explicitly, and records an audit artifact.
 
-Required repository variables are `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_HOSTING_DEPLOYER_SA`, `GCP_FUNCTIONS_DEPLOYER_SA`, `GCP_FIRESTORE_DEPLOYER_SA`, `FUNCTION_REGION`, and `HOSTING_URL`. One-time WIF, identity, IAM, repository-variable, runtime-secret-access, and operational acceptance setup is complete. Routine releases require a separate owner-approved dispatch and do not require Cloud Shell.
+Required repository variables are `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_HOSTING_DEPLOYER_SA`, `GCP_FUNCTIONS_DEPLOYER_SA`, `GCP_FIRESTORE_DEPLOYER_SA`, `FUNCTION_REGION`, and `HOSTING_URL`. WIF, identities, repository variables, runtime secret access, and the original single-Function deployment posture are accepted. The one-time Functions-deployer custom role below remains required before the five-Function boundary can be recovered. Routine releases require a separate owner-approved dispatch and normally do not require Cloud Shell.
 
-### Issue #9 callable-boundary recovery
+### Issue #9 callable-boundary and invoker-IAM recovery
 
-The rollout from main SHA `16cbcaa0dab8cb30934551b11a31cee2dc92acef` succeeded for Firestore rules [run 30715062651](https://github.com/niallfagan/adaptive-training-app/actions/runs/30715062651), Functions [run 30715221490](https://github.com/niallfagan/adaptive-training-app/actions/runs/30715221490), and Hosting [run 30715802372](https://github.com/niallfagan/adaptive-training-app/actions/runs/30715802372). Production acceptance created and rendered `imported_workout_1785615338184_9ydyy5`, but Start Workout returned `internal` on desktop and phone. The Functions log proves that the guarded command targeted only `functions:coachingApi`, omitting all four structured-workout callables exported by the deployed source.
+The rollout from main SHA `16cbcaa0dab8cb30934551b11a31cee2dc92acef` succeeded for Firestore rules [run 30715062651](https://github.com/niallfagan/adaptive-training-app/actions/runs/30715062651), Functions [run 30715221490](https://github.com/niallfagan/adaptive-training-app/actions/runs/30715221490), and Hosting [run 30715802372](https://github.com/niallfagan/adaptive-training-app/actions/runs/30715802372). Production acceptance created and rendered `imported_workout_1785615338184_9ydyy5`, but Start Workout returned `internal` because that Functions run targeted only `coachingApi`.
 
-After this correction is merged, recovery requires a separately approved **Deploy Functions to production** dispatch for the exact current-main SHA and the five-Function boundary above. Resume acceptance with the preserved production test workout: verify Start Workout, protocol control, exercise-note save, and workout finish before considering cleanup. This repository task neither authorizes deployment nor production cleanup.
+PR #42 corrected the target and was squash-merged as `79600d8407522819b551de68a19a129784c7f10e`. Focused Functions [run 30719468591](https://github.com/niallfagan/adaptive-training-app/actions/runs/30719468591) validated the exact five-Function boundary, authenticated through WIF, uploaded source, successfully updated `coachingApi`, and completed each new callable creation far enough to receive its underlying Cloud Run service. Firebase CLI `14.22.0` then failed to set the four service invoker policies because `github-deploy-functions@adaptive-training-app-48892.iam.gserviceaccount.com` lacks `run.services.setIamPolicy` under the documented posture.
+
+At the failure time the four Cloud Functions and Cloud Run services had been created; Firebase CLI performs no compensating deletion after this policy error. They are therefore likely still present without `allUsers` in `roles/run.invoker`, but repository and Actions evidence cannot prove their current state. A rerun must not assume absence: Firebase CLI `14.22.0` applies the callable invoker policy on create, while its pinned [`updateV2Function`](https://github.com/firebase/firebase-tools/blob/v14.22.0/src/deploy/functions/release/fabricator.ts) path does not reapply that missing callable binding.
+
+Run 30719468591 named these exact underlying services:
+
+| Callable Function | Cloud Run service |
+|---|---|
+| `startStructuredWorkout` | `startstructuredworkout` |
+| `controlStructuredProtocol` | `controlstructuredprotocol` |
+| `saveStructuredExerciseNotes` | `savestructuredexercisenotes` |
+| `finishStructuredWorkout` | `finishstructuredworkout` |
+
+#### 1. Apply the one-time least-privilege deployer role
+
+This is a production IAM change and requires separate owner authorization. Use an authorized Google Cloud administrator in Cloud Shell. Do not grant `roles/run.admin` or `roles/cloudfunctions.admin`: both include the required permission but also grant broad service/function administration already outside or duplicated by the deployer's accepted responsibilities.
+
+First inspect whether the custom role already exists. `NOT_FOUND` is expected before first creation:
+
+```bash
+PROJECT_ID="adaptive-training-app-48892"
+DEPLOYER_SA="github-deploy-functions@${PROJECT_ID}.iam.gserviceaccount.com"
+ROLE_ID="firebaseFunctionsInvokerPolicyManager"
+ROLE_NAME="projects/${PROJECT_ID}/roles/${ROLE_ID}"
+
+gcloud iam roles describe "$ROLE_ID" \
+  --project="$PROJECT_ID" \
+  --format="yaml(name,title,stage,includedPermissions)"
+```
+
+If the role is absent, create it with exactly the two Cloud Run service IAM permissions:
+
+```bash
+gcloud iam roles create "$ROLE_ID" \
+  --project="$PROJECT_ID" \
+  --title="Firebase Functions Invoker Policy Manager" \
+  --description="Allows the Functions deployer to read and set Cloud Run service IAM policies." \
+  --permissions="run.services.getIamPolicy,run.services.setIamPolicy" \
+  --stage="GA"
+```
+
+If it already exists but differs, update only its title, description, permissions, and stage:
+
+```bash
+gcloud iam roles update "$ROLE_ID" \
+  --project="$PROJECT_ID" \
+  --title="Firebase Functions Invoker Policy Manager" \
+  --description="Allows the Functions deployer to read and set Cloud Run service IAM policies." \
+  --permissions="run.services.getIamPolicy,run.services.setIamPolicy" \
+  --stage="GA"
+```
+
+Bind that custom role only to the Functions deployer at project scope. Project scope is required because a service-level binding cannot authorize policy setup for a service that does not yet exist:
+
+```bash
+gcloud projects add-iam-policy-binding "$PROJECT_ID" \
+  --member="serviceAccount:${DEPLOYER_SA}" \
+  --role="$ROLE_NAME" \
+  --condition=None
+```
+
+#### 2. Verify the role definition and deployer binding
+
+```bash
+gcloud iam roles describe "$ROLE_ID" \
+  --project="$PROJECT_ID" \
+  --format="yaml(name,title,stage,includedPermissions)"
+
+gcloud projects get-iam-policy "$PROJECT_ID" \
+  --flatten="bindings[].members" \
+  --filter="bindings.role='${ROLE_NAME}' AND bindings.members='serviceAccount:${DEPLOYER_SA}'" \
+  --format="table(bindings.role,bindings.members)"
+```
+
+Expected result: the role contains exactly `run.services.getIamPolicy` and `run.services.setIamPolicy`, is not disabled, and the single displayed member is the Functions deployer.
+
+#### 3. Inspect the partial callable state before redeployment
+
+These commands are read-only. Run all five descriptions so the existing `coachingApi` update and every callable are visible:
+
+```bash
+PROJECT_ID="adaptive-training-app-48892"
+REGION="us-central1"
+FUNCTIONS=(
+  coachingApi
+  startStructuredWorkout
+  controlStructuredProtocol
+  saveStructuredExerciseNotes
+  finishStructuredWorkout
+)
+
+for FUNCTION in "${FUNCTIONS[@]}"; do
+  echo "== ${FUNCTION} =="
+  gcloud functions describe "$FUNCTION" \
+    --v2 \
+    --region="$REGION" \
+    --project="$PROJECT_ID" \
+    --format="yaml(name,state,updateTime,serviceConfig.service,serviceConfig.uri)"
+done
+```
+
+For each function that exists, inspect its underlying Cloud Run service. Run the following once per service name returned by `serviceConfig.service`:
+
+```bash
+gcloud run services describe SERVICE_NAME \
+  --region="$REGION" \
+  --project="$PROJECT_ID" \
+  --format="yaml(metadata.name,status.url,status.conditions)"
+
+gcloud run services get-iam-policy SERVICE_NAME \
+  --region="$REGION" \
+  --project="$PROJECT_ID" \
+  --flatten="bindings[].members" \
+  --filter="bindings.role='roles/run.invoker' AND bindings.members='allUsers'" \
+  --format="table(bindings.role,bindings.members)"
+```
+
+Classify each callable before continuing:
+
+- `NOT_FOUND`: absent; do not create it manually. The focused workflow should take the create path after IAM correction.
+- `ACTIVE` with `allUsers` / `roles/run.invoker`: present and invokable; no manual policy repair is needed.
+- `ACTIVE` with no matching binding: present but not usable by the Firebase callable client; repair the missing binding in the next step.
+- any non-`ACTIVE` state, missing underlying service, or other discrepancy: stop. Do not delete or recreate the function; investigate before redeployment.
+
+#### 4. Repair only existing services with a missing invoker binding
+
+This is a production IAM-policy mutation and requires separate owner authorization. For each service classified as `ACTIVE` without the binding, run this command individually using the exact service name returned above:
+
+```bash
+gcloud run services add-iam-policy-binding SERVICE_NAME \
+  --region="$REGION" \
+  --project="$PROJECT_ID" \
+  --member="allUsers" \
+  --role="roles/run.invoker"
+```
+
+Re-run `get-iam-policy` and require exactly the expected `allUsers` / `roles/run.invoker` result. Do not change ingress, disable the invoker IAM check, delete a Function, or grant another principal. Public Cloud Run reachability is required for Firebase callable transport; callable authentication and authorization remain enforced by the Function implementation.
+
+#### 5. Rerun the guarded focused Functions workflow
+
+After this corrective pull request is merged and the IAM/state steps above are complete, open **Actions → Deploy Functions to production**. Select `main`, copy the exact then-current 40-character `main` SHA into `expected_sha`, and verify the workflow displays this exact boundary before approving the run:
+
+`functions:coachingApi,functions:startStructuredWorkout,functions:controlStructuredProtocol,functions:saveStructuredExerciseNotes,functions:finishStructuredWorkout`
+
+Run only that focused workflow. Do not dispatch the full release, Hosting, Firestore, a rollback, or a second Functions run concurrently. Require successful validation, WIF authentication, source upload, all five Function results, and the deployment audit artifact.
+
+#### 6. Confirm all five Functions and resume acceptance
+
+Repeat the five `gcloud functions describe` commands and the Cloud Run invoker-policy checks. Require all five Functions to be `ACTIVE`, each expected service URI to be present, and every HTTP/callable service that requires public transport to show `allUsers` in `roles/run.invoker`.
+
+Do not delete or replace production workout `imported_workout_1785615338184_9ydyy5`; leave it unchanged until resumed acceptance is separately authorized. Then reopen that existing workout and proceed in order: Start Workout, exercise a representative structured-protocol control, save an exercise note, and finish the structured workout. Record the workflow run, Function state, invoker-policy evidence, and acceptance result. Do not clean up the workout or any production data without separate authorization, and do not modify the live Strength AI GPT as part of this recovery.
 
 Production application commit `5df594d78ece550faec798ad209561dee487918c` completed the controlled full release in [run 29425624578](https://github.com/niallfagan/adaptive-training-app/actions/runs/29425624578). All four component results were successful. PR #25 was subsequently deployed across Hosting and Firestore rules for the owner-only test-workout loader and cleanup capability, and PR #26's correction was deployed Hosting-only from main SHA `d5cdc377c8681d0cdbf4bf65412c3a4f9f318a6f`.
 
