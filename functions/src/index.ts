@@ -1,4 +1,4 @@
-import { onRequest } from 'firebase-functions/v2/https';
+import { HttpsError, onCall, onRequest } from 'firebase-functions/v2/https';
 import { defineSecret } from 'firebase-functions/params';
 import * as admin from 'firebase-admin';
 import express from 'express';
@@ -12,6 +12,7 @@ import {
 import { WorkoutImportValidationService } from './workoutImportValidationService';
 import { WorkoutCreateService } from './workoutCreateService';
 import { WorkoutRevisionService } from './workoutRevisionService';
+import { ProtocolRuntimeService, type ProtocolCommandInput } from './protocolRuntimeService';
 import { ApiError, sendApiError, sendUnexpectedError, validationErrorsToDetails } from './apiErrors';
 import {
   validateWorkoutId,
@@ -634,6 +635,74 @@ app.use((req, res) => {
       message: 'Resource not found.'
     }
   });
+});
+
+function requireAuthorizedCallableUser(request: { auth?: { uid: string; token: Record<string, unknown> } | null }): string {
+  const email = request.auth?.token.email;
+  const emailVerified = request.auth?.token.email_verified;
+  if (!request.auth) throw new HttpsError('unauthenticated', 'Sign in is required.');
+  if (email !== 'njfagan@gmail.com' || emailVerified !== true) throw new HttpsError('permission-denied', 'This account is not authorized.');
+  return request.auth.uid;
+}
+
+function callableError(error: unknown): never {
+  if (error instanceof HttpsError) throw error;
+  if (error instanceof ApiError) {
+    const code = error.statusCode === 400 ? 'invalid-argument'
+      : error.statusCode === 403 ? 'permission-denied'
+      : error.statusCode === 404 ? 'not-found'
+      : error.statusCode === 409 ? 'failed-precondition'
+      : 'internal';
+    throw new HttpsError(code, error.message, { errorCode: error.code, details: error.details });
+  }
+  console.error('Unexpected structured protocol callable error:', error);
+  throw new HttpsError('internal', 'The structured protocol operation failed.');
+}
+
+const runtimeCallableOptions = { cors: true, maxInstances: 2 } as const;
+
+export const startStructuredWorkout = onCall(runtimeCallableOptions, async request => {
+  try {
+    const userId = requireAuthorizedCallableUser(request);
+    const workoutId = (request.data as { workoutId?: unknown })?.workoutId;
+    if (typeof workoutId !== 'string') throw new ApiError(400, 'VALIDATION_ERROR', 'workoutId is required.');
+    return await new ProtocolRuntimeService(db).startWorkout(userId, workoutId);
+  } catch (error) {
+    callableError(error);
+  }
+});
+
+export const controlStructuredProtocol = onCall(runtimeCallableOptions, async request => {
+  try {
+    const userId = requireAuthorizedCallableUser(request);
+    return await new ProtocolRuntimeService(db).command(userId, request.data as ProtocolCommandInput);
+  } catch (error) {
+    callableError(error);
+  }
+});
+
+export const saveStructuredExerciseNotes = onCall(runtimeCallableOptions, async request => {
+  try {
+    const userId = requireAuthorizedCallableUser(request);
+    const data = request.data as Record<string, unknown>;
+    return await new ProtocolRuntimeService(db).recordExerciseNotes(userId, String(data.workoutId ?? ''), String(data.blockId ?? ''), String(data.exerciseId ?? ''), String(data.exerciseNotes ?? ''));
+  } catch (error) {
+    callableError(error);
+  }
+});
+
+export const finishStructuredWorkout = onCall(runtimeCallableOptions, async request => {
+  try {
+    const userId = requireAuthorizedCallableUser(request);
+    const data = request.data as Record<string, unknown>;
+    return await new ProtocolRuntimeService(db).finishWorkout(userId, String(data.workoutId ?? ''), data.skipUnresolved === true, {
+      sessionRPE: data.sessionRPE as number | null | undefined,
+      howFeltPainIssues: typeof data.howFeltPainIssues === 'string' ? data.howFeltPainIssues : '',
+      workoutNotes: typeof data.workoutNotes === 'string' ? data.workoutNotes : '',
+    });
+  } catch (error) {
+    callableError(error);
+  }
 });
 
 // Expose HTTPS Cloud Function trigger with cost controls (maxInstances) and disabled CORS (server-to-server)

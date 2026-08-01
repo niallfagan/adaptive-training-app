@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-07-31 — Correct Issue #9 result truthfulness and validation
+
+- Added truthful manual unit progression and correction for FixedRounds, Ladder, Chipper, ForTime, Cluster, and RestPause, plus required AMRAP aggregate and server-derived ForTime results.
+- Preserved partial attempts, boundaries, explicit unit outcomes, and numeric actuals when finishing with unresolved work; only the remaining units are skipped, automatic progress remains boundary-only, and the active clock is released atomically.
+- Added explicit-save Today actual entry/correction, synchronized resolved set status/category corrections, the exact visible `Finished!` terminal label, and History owner counts that distinguish partial/exception results from skipped work.
+- Based workout-close manual categories on the final preserved unit-result set, keeping unrecorded work distinct from performed partial work and reporting only genuinely skipped owners in skipped-count metadata.
+- Made paused “I’m finished” unconditionally `EarlyPartial`, froze terminal boundaries before resolution, and tightened command/prescription validation against unknown, cross-variant, stale-attempt, exercise-reference, and actual-unit errors.
+- Routed all user prose through per-exercise `exerciseNotes`, added selected-exercise exception entry, and expanded History/coaching summaries and all-family local acceptance evidence.
+- Added no audio, notification, haptic, lock-screen, background-alert, ordinary-rest-timer, deployment, production-data, or live Strength AI GPT changes.
+
+## 2026-07-31 — Implement timed and structured workout protocols
+
+- Added schema 4.0 planned-workout creation/revision with explicit block persistence, seven block-protocol families, fixed Cluster/RestPause set protocols, canonical validation, strict prescription/runtime ownership, and schema-3 compatibility.
+- Added authenticated callable-only foreground execution with timestamp-derived attempts, one active clock, pause/resume, cancel/reset/restart, natural and early result resolution, explicit unresolved skipping, user-owned notes, and transactional workout finish.
+- Added visible Workout protocol phase/timing/current-next cues, set-segment recovery controls, and schema-aware History/coaching context. No audio, sound, notification, haptic, lock-screen, background-alert, or background-execution functionality was added.
+- Extended the coaching contract with GPT-002A, Action OpenAPI 3.0.0, and updated derived Builder/knowledge routing artifacts so Strength AI GPT can prescribe schema-4 workouts without owning runtime truth.
+- Added unit, service/emulator, Firestore-rule, and production-isolated browser acceptance coverage. Implementation is complete on draft PR #40; merge and all Hosting, Functions, Firestore-rules, and live GPT deployment remain separately controlled and pending.
+
 ## 2026-07-30 — Clarify acceptance-first testing governance
 
 - Established an acceptance-first, risk-proportionate standard that keeps scenario, fixture, viewport, exploratory, and test-layer selection within Codex's engineering judgment while avoiding fixed counts and universal heavyweight testing.

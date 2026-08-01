@@ -7,6 +7,8 @@ const sourceDir = path.join(repositoryDir, 'shared');
 const destinationDir = path.join(functionsDir, 'src', 'shared');
 
 const files = [
+  'protocols.ts',
+  'schema4Workout.ts',
   'workoutImportCore.ts',
   'workoutImportValidation.ts'
 ];

@@ -1272,6 +1272,36 @@ async function runTests() {
       throw new Error("importRequestId exclusion test failed");
     }
 
+    console.log("\n14. Testing schema-4 read access and callable-only mutation boundary...");
+    const schema4WorkoutRef = doc(db, 'users', userId, 'workouts', 'schema4_rules_workout');
+    const schema4BlockRef = doc(db, 'users', userId, 'workouts', 'schema4_rules_workout', 'blocks', 'block_1');
+    const schema4ExerciseRef = doc(db, 'users', userId, 'workouts', 'schema4_rules_workout', 'blocks', 'block_1', 'exercises', 'exercise_1');
+    const schema4SetRef = doc(db, 'users', userId, 'workouts', 'schema4_rules_workout', 'blocks', 'block_1', 'exercises', 'exercise_1', 'sets', 'set_1');
+    const schema4AttemptRef = doc(db, 'users', userId, 'workouts', 'schema4_rules_workout', 'protocolAttempts', 'attempt_1');
+    await testEnv.withSecurityRulesDisabled(async context => {
+      const adminDb = context.firestore();
+      const adminBatch = writeBatch(adminDb);
+      adminBatch.set(doc(adminDb, schema4WorkoutRef.path), {workoutId: 'schema4_rules_workout', workoutName: 'Rules Protocol', workoutDate: '2026-07-31', workoutType: 'Strength', workoutStatus: 'In Progress', source: 'Manual', schemaVersion: '4.0', activeProtocolClaim: {scope: 'Block', ownerId: 'block_1', attemptId: 'attempt_1', acquiredAtMs: 1, generation: 1}, createdAt: serverTimestamp(), updatedAt: serverTimestamp()});
+      adminBatch.set(doc(adminDb, schema4BlockRef.path), {blockId: 'block_1', blockOrder: 1, blockType: 'Straight', protocol: {kind: 'AMRAP', durationSec: 60}, lifecycleState: 'Running', currentAttemptId: 'attempt_1'});
+      adminBatch.set(doc(adminDb, schema4ExerciseRef.path), {workoutExerciseId: 'exercise_1', exerciseId: 'EX0001', exerciseNameSnapshot: 'Barbell Back Squat', exerciseOrderInBlock: 1, coachingCues: 'Brace', exerciseNotes: ''});
+      adminBatch.set(doc(adminDb, schema4SetRef.path), {setId: 'set_1', setNumber: 1, protocol: null, unitStatus: 'Unrecorded'});
+      adminBatch.set(doc(adminDb, schema4AttemptRef.path), {attemptId: 'attempt_1', scope: 'Block', ownerId: 'block_1', state: 'Running', startedAtMs: 1, accumulatedPauseMs: 0});
+      await adminBatch.commit();
+    });
+    await assertSucceeds(getDoc(schema4WorkoutRef), 'Authorized owner can read a schema-4 workout');
+    await assertSucceeds(getDoc(schema4BlockRef), 'Authorized owner can read schema-4 blocks');
+    await assertSucceeds(getDoc(schema4ExerciseRef), 'Authorized owner can read schema-4 exercises');
+    await assertSucceeds(getDoc(schema4SetRef), 'Authorized owner can read schema-4 sets');
+    await assertSucceeds(getDoc(schema4AttemptRef), 'Authorized owner can read protocol attempts');
+    await assertFails(updateDoc(schema4WorkoutRef, {activeProtocolClaim: null, updatedAt: serverTimestamp()}), 'Client cannot bypass callable validation by changing the schema-4 clock claim');
+    await assertFails(updateDoc(schema4BlockRef, {lifecycleState: 'Resolved'}), 'Client cannot mutate schema-4 lifecycle state directly');
+    await assertFails(updateDoc(schema4ExerciseRef, {exerciseNotes: 'direct write'}), 'Client cannot mutate schema-4 user notes directly');
+    await assertFails(updateDoc(schema4SetRef, {unitStatus: 'Recorded'}), 'Client cannot mutate schema-4 set results directly');
+    await assertFails(updateDoc(schema4AttemptRef, {state: 'Resolved'}), 'Client cannot mutate attempt evidence directly');
+
+    const schema4UnauthorizedDb = testEnv.authenticatedContext('other_user', {email: 'someone@example.com', email_verified: true}).firestore();
+    await assertFails(getDoc(doc(schema4UnauthorizedDb, schema4BlockRef.path)), 'A different account cannot read schema-4 protocol data');
+
     console.log("\n=======================================================");
     console.log("ALL FIRESTORE SECURITY RULES UNIT TESTS COMPLETED SUCCESSFULLY!");
     console.log("=======================================================");

@@ -1,7 +1,7 @@
 # GPT-006 — Strength AI GPT Knowledge Map
 
 **Document ID:** GPT-006  
-**Version:** 1.1  
+**Version:** 1.2
 **Status:** Final — Reference  
 **Authority:** Authoritative for GPT-facing document roles, lookup routing, and conflict resolution  
 **Depends on:** GPT-001 through GPT-005  
@@ -64,7 +64,13 @@ Consult GPT-002 for:
 - pre-write validation;
 - prohibited and backend-owned fields.
 
-GPT-002 is the sole human-readable authority for payload semantics.
+GPT-002 is the human-readable authority for legacy schema-3 payload semantics and shared write rules.
+
+### GPT-002A — Structured Workout Protocols Contract
+
+**Governs:** Schema-4 public prescription additions.
+
+Consult GPT-002A with GPT-002 when a workout uses a timed block protocol, fixed Cluster/RestPause set protocol, Complex block, or another schema-4 field. GPT-002A controls schema-4 shape and ownership where a legacy GPT-002 statement differs. It does not govern runtime results or coaching judgment.
 
 ### GPT-003 — Strength AI Coaching Doctrine
 
@@ -149,6 +155,7 @@ Do not edit GPT-005 first. Update the governing source document, then regenerate
 | What are Niall’s stable preferences? | GPT-004 | GPT-003 |
 | What pain issues are watch items? | GPT-004 | GPT-003 |
 | Which fields are required? | GPT-002 | Current OpenAPI |
+| How is a structured/timed protocol serialized? | GPT-002A + GPT-002 | Current OpenAPI |
 | Where does a rest value belong? | GPT-002 | Current OpenAPI |
 | How is Per Hand serialized? | GPT-002 | Current OpenAPI |
 | What canonical exercise pair may be written? | Live exercise-library result | GPT-002 |
@@ -319,13 +326,14 @@ Upload the following current files:
 
 1. `GPT-001_OPERATING_SPECIFICATION.md`
 2. `GPT-002_WORKOUT_WRITE_AND_EXPORT_CONTRACT.md`
-3. `GPT-003_COACHING_DOCTRINE.md`
-4. `GPT-004_NIALL_ATHLETE_PROFILE.md`
-5. `GPT-006_KNOWLEDGE_MAP.md`
+3. `GPT-002A_STRUCTURED_PROTOCOLS_CONTRACT.md`
+4. `GPT-003_COACHING_DOCTRINE.md`
+5. `GPT-004_NIALL_ATHLETE_PROFILE.md`
+6. `GPT-006_KNOWLEDGE_MAP.md`
 
 Install separately in the Builder instruction field:
 
-6. `GPT-005_BUILDER_INSTRUCTIONS_EXACT.txt`
+7. `GPT-005_BUILDER_INSTRUCTIONS_EXACT.txt`
 
 Configure `ACTION_OPENAPI_CURRENT.yaml` in the GPT Action editor. It is an Action configuration artifact, not a GPT Knowledge file.
 

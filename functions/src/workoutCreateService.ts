@@ -9,6 +9,10 @@ import {
   sanitizeAndSerializePayload,
   type ImportWorkoutPayload
 } from './shared/workoutImportCore';
+import {
+  serializeSchema4Plan,
+  type Schema4MappedPlan
+} from './shared/schema4Workout';
 
 import {
   ApiError
@@ -24,6 +28,7 @@ export interface WorkoutCreateResult {
   workoutStatus: 'Planned';
   operations: {
     workoutsCreated: number;
+    blocksCreated?: number;
     exercisesCreated: number;
     setsCreated: number;
     receiptsCreated: number;
@@ -85,12 +90,16 @@ function createWorkoutId(): string {
   return `imported_workout_${Date.now()}_${randomSuffix}`;
 }
 
+function isSchema4Plan(payload: ImportWorkoutPayload | Schema4MappedPlan): payload is Schema4MappedPlan {
+  return 'kind' in payload && payload.kind === 'schema4';
+}
+
 export class WorkoutCreateService {
   constructor(private readonly db: Firestore) {}
 
   async create(
     userId: string,
-    payload: ImportWorkoutPayload
+    payload: ImportWorkoutPayload | Schema4MappedPlan
   ): Promise<WorkoutCreateResult> {
     if (!userId || userId.trim() === '') {
       throw new ApiError(
@@ -112,7 +121,9 @@ export class WorkoutCreateService {
       );
     }
 
-    const serialized = sanitizeAndSerializePayload(payload);
+    const serialized = isSchema4Plan(payload)
+      ? serializeSchema4Plan(payload)
+      : sanitizeAndSerializePayload(payload);
     const payloadHash = await computeSha256(serialized);
     const proposedWorkoutId = createWorkoutId();
     const createdAtIso = new Date().toISOString();
@@ -197,8 +208,119 @@ export class WorkoutCreateService {
           readinessId
         );
 
-      const exerciseCount = payload.exercises.length;
-      const setCount = payload.exercises.reduce(
+      if (isSchema4Plan(payload)) {
+        const blockCount = payload.blocks.length;
+        const exerciseCount = payload.blocks.reduce((sum, block) => sum + block.exercises.length, 0);
+        const setCount = payload.blocks.reduce((sum, block) => sum + block.exercises.reduce((exerciseSum, exercise) => exerciseSum + exercise.targetSets, 0), 0);
+        const totalOperations = 2 + blockCount + exerciseCount + setCount;
+        if (totalOperations > 500) throw new ApiError(400, 'VALIDATION_ERROR', `Transaction operation count (${totalOperations}) exceeds the Firestore limit of 500.`);
+
+        const workoutId = proposedWorkoutId;
+        const workoutRef = userRef.collection('workouts').doc(workoutId);
+        transaction.set(workoutRef, {
+          workoutId,
+          workoutName: payload.workoutName,
+          workoutDate: payload.workoutDate,
+          workoutType: payload.workoutType,
+          workoutStatus: 'Planned',
+          planVersion: 1,
+          startedAt: null,
+          completedAt: null,
+          readinessId,
+          trainingLocationId: locationSnapshot.trainingLocationId,
+          trainingLocationNameSnapshot: locationSnapshot.trainingLocationNameSnapshot,
+          equipmentIdsSnapshot: locationSnapshot.equipmentIdsSnapshot,
+          loadCapabilitiesSnapshot: locationSnapshot.loadCapabilitiesSnapshot,
+          sessionRPE: null,
+          howFeltPainIssues: '',
+          workoutNotes: '',
+          coachSummary: payload.coachSummary,
+          warmupPlan: payload.warmupPlan,
+          cooldownPlan: payload.cooldownPlan,
+          source: normalizeSource(payload.source),
+          schemaVersion: '4.0',
+          activeProtocolClaim: null,
+          createdAt: FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp()
+        });
+
+        for (const block of payload.blocks) {
+          const blockId = `block_${block.blockOrder}`;
+          const blockRef = workoutRef.collection('blocks').doc(blockId);
+          transaction.set(blockRef, {
+            blockId,
+            blockOrder: block.blockOrder,
+            blockLabel: block.blockLabel,
+            blockTitle: block.blockTitle,
+            blockDescription: block.blockDescription,
+            blockType: block.blockType,
+            restBetweenExercisesSec: block.restBetweenExercisesSec,
+            restBetweenRoundsSec: block.restBetweenRoundsSec,
+            protocol: block.protocol,
+            lifecycleState: 'NotStarted',
+            currentAttemptId: null,
+            result: null,
+            createdAt: FieldValue.serverTimestamp(),
+            updatedAt: FieldValue.serverTimestamp()
+          });
+          for (const exercise of block.exercises) {
+            const workoutExerciseId = `ex_${exercise.exerciseId}_${exercise.exerciseOrderInBlock}`;
+            const exerciseRef = blockRef.collection('exercises').doc(workoutExerciseId);
+            transaction.set(exerciseRef, {
+              workoutExerciseId,
+              exerciseId: exercise.exerciseId,
+              exerciseNameSnapshot: exercise.exerciseNameSnapshot,
+              exerciseOrderInBlock: exercise.exerciseOrderInBlock,
+              targetSets: exercise.targetSets,
+              targetReps: exercise.targetReps,
+              targetDurationSec: exercise.targetDurationSec,
+              targetLoadValue: exercise.targetLoadValue,
+              targetLoadUnit: exercise.targetLoadUnit,
+              targetLoadType: exercise.targetLoadType,
+              targetRPE: exercise.targetRPE,
+              recommendedRestSec: exercise.recommendedRestSec,
+              restAfterExerciseSec: exercise.restAfterExerciseSec,
+              coachingCues: exercise.coachingCues,
+              exerciseNotes: '',
+              createdAt: FieldValue.serverTimestamp(),
+              updatedAt: FieldValue.serverTimestamp()
+            });
+            for (let setNumber = 1; setNumber <= exercise.targetSets; setNumber += 1) {
+              const setId = `set_${setNumber}`;
+              const setProtocol = exercise.setPrescriptions.find(item => item.setNumber === setNumber)?.protocol ?? null;
+              transaction.set(exerciseRef.collection('sets').doc(setId), {
+                setId,
+                setNumber,
+                protocol: setProtocol,
+                unitStatus: 'Unrecorded',
+                actualLoadValue: null,
+                actualLoadUnit: null,
+                actualReps: null,
+                actualDurationSec: null,
+                actualRPE: null,
+                completedAt: null,
+                updatedAt: FieldValue.serverTimestamp()
+              });
+            }
+          }
+        }
+        transaction.set(receiptRef, { importRequestId, workoutId, payloadHash, status: 'Completed', schemaVersion: '1.0', workoutSchemaVersion: '4.0', createdAt: FieldValue.serverTimestamp() });
+        return {
+          success: true,
+          status: 'created',
+          schemaVersion: '1.0',
+          importRequestId,
+          workoutId,
+          payloadHash,
+          workoutStatus: 'Planned',
+          operations: { workoutsCreated: 1, blocksCreated: blockCount, exercisesCreated: exerciseCount, setsCreated: setCount, receiptsCreated: 1, total: totalOperations },
+          createdAt: createdAtIso
+        } as WorkoutCreateResult;
+      }
+
+      const legacyPayload = payload as ImportWorkoutPayload;
+      const exerciseCount = legacyPayload.exercises.length;
+      const setCount = legacyPayload.exercises.reduce(
         (sum, exercise) =>
           sum + (exercise.sets?.length ?? 0),
         0
@@ -249,7 +371,7 @@ export class WorkoutCreateService {
         updatedAt: FieldValue.serverTimestamp()
       });
 
-      payload.exercises.forEach(
+      legacyPayload.exercises.forEach(
         (exercise, exerciseIndex) => {
           const workoutExerciseId =
             `ex_${exercise.exerciseId}_${exerciseIndex}`;

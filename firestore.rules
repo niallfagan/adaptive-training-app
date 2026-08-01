@@ -175,7 +175,8 @@ service cloud.firestore {
     }
 
     function isWorkoutStartUpdate() {
-      return existing().workoutStatus == 'Planned' &&
+      return existing().schemaVersion != '4.0' &&
+             existing().workoutStatus == 'Planned' &&
              incoming().workoutStatus == 'In Progress' &&
              (!('startedAt' in existing()) || existing().startedAt == null) &&
              incoming().startedAt == request.time &&
@@ -201,7 +202,8 @@ service cloud.firestore {
     }
 
     function isWorkoutCancellationUpdate() {
-      return (existing().workoutStatus == 'Planned' || existing().workoutStatus == 'In Progress') &&
+      return existing().schemaVersion != '4.0' &&
+             (existing().workoutStatus == 'Planned' || existing().workoutStatus == 'In Progress') &&
              incoming().workoutStatus == 'Cancelled' &&
              incoming().completedAt == null &&
              incoming().workoutId == existing().workoutId &&
@@ -534,6 +536,34 @@ service cloud.firestore {
                        isExistingWorkoutMutable(userId, workoutId);
       allow delete: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(workoutExerciseId) && isValidId(setId) &&
                        isParentWorkoutDeletable(userId, workoutId);
+    }
+
+    // 7a. Schema-4 prescriptions and runtime evidence are readable by the
+    // authorized owner but writable only by authenticated Cloud Functions.
+    // Admin SDK writes bypass rules; denying clients prevents transition and
+    // prescription validation from being bypassed.
+    match /users/{userId}/workouts/{workoutId}/blocks/{blockId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId);
+      allow list: if isAuthorizedUser(userId) && isValidId(workoutId);
+      allow create, update, delete: if false;
+    }
+
+    match /users/{userId}/workouts/{workoutId}/blocks/{blockId}/exercises/{workoutExerciseId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId) && isValidId(workoutExerciseId);
+      allow list: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId);
+      allow create, update, delete: if false;
+    }
+
+    match /users/{userId}/workouts/{workoutId}/blocks/{blockId}/exercises/{workoutExerciseId}/sets/{setId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId) && isValidId(workoutExerciseId) && isValidId(setId);
+      allow list: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(blockId) && isValidId(workoutExerciseId);
+      allow create, update, delete: if false;
+    }
+
+    match /users/{userId}/workouts/{workoutId}/protocolAttempts/{attemptId} {
+      allow get: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(attemptId);
+      allow list: if isAuthorizedUser(userId) && isValidId(workoutId);
+      allow create, update, delete: if false;
     }
 
     // 8. Training Locations

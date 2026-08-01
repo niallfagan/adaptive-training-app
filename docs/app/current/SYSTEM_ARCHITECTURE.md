@@ -7,7 +7,7 @@
 - **PWA:** React 19, TypeScript, Vite, React Router, Tailwind tooling, and PWA support.
 - **Identity:** Firebase Authentication for the private browser application.
 - **Database:** Firestore for user profile, readiness, locations/settings, program state, workouts, exercises/sets, and import/revision receipts.
-- **Backend:** Node.js 22 second-generation Cloud Function hosting an Express API.
+- **Backend:** Node.js 22 second-generation Cloud Functions hosting an Express API and authenticated structured-workout lifecycle callables.
 - **Coaching layer:** private Strength AI GPT using GPT Actions.
 - **Catalog:** committed generated v1.2 artifacts, application projections, reconciliation data, manifest, and migration/validation scripts.
 - **Hosting/operations:** Firebase Hosting, Cloud Functions/Cloud Run infrastructure, Firestore rules/indexes, and Secret Manager.
@@ -17,7 +17,7 @@
 1. Firebase Authentication establishes the current user.
 2. React services read/write user-scoped Firestore paths allowed by `firestore.rules`.
 3. Readiness and location data constrain the current coaching context.
-4. Workout components render stored plan snapshots and record lifecycle/set updates.
+4. Workout components render stored plan snapshots; schema-3 lifecycle/set changes use the existing client path, while schema-4 protocol execution uses callable Functions and timestamp-derived runtime state.
 5. History reads closed workout snapshots through indexed status/date queries.
 
 ## GPT read flow
@@ -36,6 +36,8 @@
 4. Backend transaction enforces idempotency, Planned status, and plan-version rules.
 5. Backend snapshots the resolved location/equipment context and writes workout, exercises, sets, and receipt atomically.
 6. GPT reports success only from a confirmed Action result.
+
+Schema-4 create/revise stores explicit block descendants and fixed protocol prescriptions. Foreground execution callables enforce one active clock, immutable attempt history, pause accounting, explicit result resolution, and transactional workout finish. See [structured workout protocols](STRUCTURED_WORKOUT_PROTOCOLS.md).
 
 The backend does not currently load `requiredEquipmentIds` into the workout validator, so snapshotting location context must not be described as complete compatibility enforcement.
 

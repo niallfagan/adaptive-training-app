@@ -36,7 +36,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.app = exports.coachingApi = void 0;
+exports.app = exports.coachingApi = exports.finishStructuredWorkout = exports.saveStructuredExerciseNotes = exports.controlStructuredProtocol = exports.startStructuredWorkout = void 0;
 exports.setTestDb = setTestDb;
 const https_1 = require("firebase-functions/v2/https");
 const params_1 = require("firebase-functions/params");
@@ -47,6 +47,7 @@ const coachingContextService_1 = require("./coachingContextService");
 const workoutImportValidationService_1 = require("./workoutImportValidationService");
 const workoutCreateService_1 = require("./workoutCreateService");
 const workoutRevisionService_1 = require("./workoutRevisionService");
+const protocolRuntimeService_1 = require("./protocolRuntimeService");
 const apiErrors_1 = require("./apiErrors");
 const workoutRevisionValidation_1 = require("./workoutRevisionValidation");
 const localEmulatorSafety_1 = require("./localEmulatorSafety");
@@ -461,6 +462,75 @@ app.use((req, res) => {
             message: 'Resource not found.'
         }
     });
+});
+function requireAuthorizedCallableUser(request) {
+    const email = request.auth?.token.email;
+    const emailVerified = request.auth?.token.email_verified;
+    if (!request.auth)
+        throw new https_1.HttpsError('unauthenticated', 'Sign in is required.');
+    if (email !== 'njfagan@gmail.com' || emailVerified !== true)
+        throw new https_1.HttpsError('permission-denied', 'This account is not authorized.');
+    return request.auth.uid;
+}
+function callableError(error) {
+    if (error instanceof https_1.HttpsError)
+        throw error;
+    if (error instanceof apiErrors_1.ApiError) {
+        const code = error.statusCode === 400 ? 'invalid-argument'
+            : error.statusCode === 403 ? 'permission-denied'
+                : error.statusCode === 404 ? 'not-found'
+                    : error.statusCode === 409 ? 'failed-precondition'
+                        : 'internal';
+        throw new https_1.HttpsError(code, error.message, { errorCode: error.code, details: error.details });
+    }
+    console.error('Unexpected structured protocol callable error:', error);
+    throw new https_1.HttpsError('internal', 'The structured protocol operation failed.');
+}
+const runtimeCallableOptions = { cors: true, maxInstances: 2 };
+exports.startStructuredWorkout = (0, https_1.onCall)(runtimeCallableOptions, async (request) => {
+    try {
+        const userId = requireAuthorizedCallableUser(request);
+        const workoutId = request.data?.workoutId;
+        if (typeof workoutId !== 'string')
+            throw new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', 'workoutId is required.');
+        return await new protocolRuntimeService_1.ProtocolRuntimeService(db).startWorkout(userId, workoutId);
+    }
+    catch (error) {
+        callableError(error);
+    }
+});
+exports.controlStructuredProtocol = (0, https_1.onCall)(runtimeCallableOptions, async (request) => {
+    try {
+        const userId = requireAuthorizedCallableUser(request);
+        return await new protocolRuntimeService_1.ProtocolRuntimeService(db).command(userId, request.data);
+    }
+    catch (error) {
+        callableError(error);
+    }
+});
+exports.saveStructuredExerciseNotes = (0, https_1.onCall)(runtimeCallableOptions, async (request) => {
+    try {
+        const userId = requireAuthorizedCallableUser(request);
+        const data = request.data;
+        return await new protocolRuntimeService_1.ProtocolRuntimeService(db).recordExerciseNotes(userId, String(data.workoutId ?? ''), String(data.blockId ?? ''), String(data.exerciseId ?? ''), String(data.exerciseNotes ?? ''));
+    }
+    catch (error) {
+        callableError(error);
+    }
+});
+exports.finishStructuredWorkout = (0, https_1.onCall)(runtimeCallableOptions, async (request) => {
+    try {
+        const userId = requireAuthorizedCallableUser(request);
+        const data = request.data;
+        return await new protocolRuntimeService_1.ProtocolRuntimeService(db).finishWorkout(userId, String(data.workoutId ?? ''), data.skipUnresolved === true, {
+            sessionRPE: data.sessionRPE,
+            howFeltPainIssues: typeof data.howFeltPainIssues === 'string' ? data.howFeltPainIssues : '',
+            workoutNotes: typeof data.workoutNotes === 'string' ? data.workoutNotes : '',
+        });
+    }
+    catch (error) {
+        callableError(error);
+    }
 });
 // Expose HTTPS Cloud Function trigger with cost controls (maxInstances) and disabled CORS (server-to-server)
 exports.coachingApi = (0, https_1.onRequest)({

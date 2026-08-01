@@ -7,6 +7,7 @@ import { initializeApp } from 'firebase/app';
 import { connectAuthEmulator, getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { connectFirestoreEmulator } from 'firebase/firestore';
+import { connectFunctionsEmulator, getFunctions } from 'firebase/functions';
 import firebaseConfig from './firebase-applet-config.json';
 import {
   assertSafeLocalFirebaseEnvironment,
@@ -37,10 +38,12 @@ const app = initializeApp(activeFirebaseConfig);
 // Initialize Cloud Firestore with real-time synchronization and offline persistence
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId || '(default)');
 export const auth = getAuth(app);
+export const functions = getFunctions(app, 'us-central1');
 
 if (localFirebaseRouting) {
   connectAuthEmulator(auth, localFirebaseRouting.auth.origin, {disableWarnings: true});
   connectFirestoreEmulator(db, localFirebaseRouting.firestore.hostname, localFirebaseRouting.firestore.port);
+  connectFunctionsEmulator(functions, localFirebaseRouting.functions.hostname, localFirebaseRouting.functions.port);
   console.info(`Local Firebase isolation active for ${LOCAL_FIREBASE_PROJECT_ID}; Auth, Firestore, and Functions are loopback-only (${localFirebaseRouting.functions.authority}).`);
 }
 

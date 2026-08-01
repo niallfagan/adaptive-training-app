@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.WorkoutCreateService = void 0;
 const firestore_1 = require("firebase-admin/firestore");
 const workoutImportCore_1 = require("./shared/workoutImportCore");
+const schema4Workout_1 = require("./shared/schema4Workout");
 const apiErrors_1 = require("./apiErrors");
 function normalizeString(value) {
     if (value === null || value === undefined) {
@@ -27,6 +28,9 @@ function createWorkoutId() {
         .substring(2, 8);
     return `imported_workout_${Date.now()}_${randomSuffix}`;
 }
+function isSchema4Plan(payload) {
+    return 'kind' in payload && payload.kind === 'schema4';
+}
 class WorkoutCreateService {
     db;
     constructor(db) {
@@ -40,7 +44,9 @@ class WorkoutCreateService {
         if (!importRequestId) {
             throw new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', 'Missing or invalid importRequestId.');
         }
-        const serialized = (0, workoutImportCore_1.sanitizeAndSerializePayload)(payload);
+        const serialized = isSchema4Plan(payload)
+            ? (0, schema4Workout_1.serializeSchema4Plan)(payload)
+            : (0, workoutImportCore_1.sanitizeAndSerializePayload)(payload);
         const payloadHash = await (0, workoutImportCore_1.computeSha256)(serialized);
         const proposedWorkoutId = createWorkoutId();
         const createdAtIso = new Date().toISOString();
@@ -94,8 +100,117 @@ class WorkoutCreateService {
             }
             const readinessId = normalizeString(payload.readinessId);
             const locationSnapshot = await this.resolveLocationSnapshot(transaction, userId, readinessId);
-            const exerciseCount = payload.exercises.length;
-            const setCount = payload.exercises.reduce((sum, exercise) => sum + (exercise.sets?.length ?? 0), 0);
+            if (isSchema4Plan(payload)) {
+                const blockCount = payload.blocks.length;
+                const exerciseCount = payload.blocks.reduce((sum, block) => sum + block.exercises.length, 0);
+                const setCount = payload.blocks.reduce((sum, block) => sum + block.exercises.reduce((exerciseSum, exercise) => exerciseSum + exercise.targetSets, 0), 0);
+                const totalOperations = 2 + blockCount + exerciseCount + setCount;
+                if (totalOperations > 500)
+                    throw new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', `Transaction operation count (${totalOperations}) exceeds the Firestore limit of 500.`);
+                const workoutId = proposedWorkoutId;
+                const workoutRef = userRef.collection('workouts').doc(workoutId);
+                transaction.set(workoutRef, {
+                    workoutId,
+                    workoutName: payload.workoutName,
+                    workoutDate: payload.workoutDate,
+                    workoutType: payload.workoutType,
+                    workoutStatus: 'Planned',
+                    planVersion: 1,
+                    startedAt: null,
+                    completedAt: null,
+                    readinessId,
+                    trainingLocationId: locationSnapshot.trainingLocationId,
+                    trainingLocationNameSnapshot: locationSnapshot.trainingLocationNameSnapshot,
+                    equipmentIdsSnapshot: locationSnapshot.equipmentIdsSnapshot,
+                    loadCapabilitiesSnapshot: locationSnapshot.loadCapabilitiesSnapshot,
+                    sessionRPE: null,
+                    howFeltPainIssues: '',
+                    workoutNotes: '',
+                    coachSummary: payload.coachSummary,
+                    warmupPlan: payload.warmupPlan,
+                    cooldownPlan: payload.cooldownPlan,
+                    source: normalizeSource(payload.source),
+                    schemaVersion: '4.0',
+                    activeProtocolClaim: null,
+                    createdAt: firestore_1.FieldValue.serverTimestamp(),
+                    updatedAt: firestore_1.FieldValue.serverTimestamp()
+                });
+                for (const block of payload.blocks) {
+                    const blockId = `block_${block.blockOrder}`;
+                    const blockRef = workoutRef.collection('blocks').doc(blockId);
+                    transaction.set(blockRef, {
+                        blockId,
+                        blockOrder: block.blockOrder,
+                        blockLabel: block.blockLabel,
+                        blockTitle: block.blockTitle,
+                        blockDescription: block.blockDescription,
+                        blockType: block.blockType,
+                        restBetweenExercisesSec: block.restBetweenExercisesSec,
+                        restBetweenRoundsSec: block.restBetweenRoundsSec,
+                        protocol: block.protocol,
+                        lifecycleState: 'NotStarted',
+                        currentAttemptId: null,
+                        result: null,
+                        createdAt: firestore_1.FieldValue.serverTimestamp(),
+                        updatedAt: firestore_1.FieldValue.serverTimestamp()
+                    });
+                    for (const exercise of block.exercises) {
+                        const workoutExerciseId = `ex_${exercise.exerciseId}_${exercise.exerciseOrderInBlock}`;
+                        const exerciseRef = blockRef.collection('exercises').doc(workoutExerciseId);
+                        transaction.set(exerciseRef, {
+                            workoutExerciseId,
+                            exerciseId: exercise.exerciseId,
+                            exerciseNameSnapshot: exercise.exerciseNameSnapshot,
+                            exerciseOrderInBlock: exercise.exerciseOrderInBlock,
+                            targetSets: exercise.targetSets,
+                            targetReps: exercise.targetReps,
+                            targetDurationSec: exercise.targetDurationSec,
+                            targetLoadValue: exercise.targetLoadValue,
+                            targetLoadUnit: exercise.targetLoadUnit,
+                            targetLoadType: exercise.targetLoadType,
+                            targetRPE: exercise.targetRPE,
+                            recommendedRestSec: exercise.recommendedRestSec,
+                            restAfterExerciseSec: exercise.restAfterExerciseSec,
+                            coachingCues: exercise.coachingCues,
+                            exerciseNotes: '',
+                            createdAt: firestore_1.FieldValue.serverTimestamp(),
+                            updatedAt: firestore_1.FieldValue.serverTimestamp()
+                        });
+                        for (let setNumber = 1; setNumber <= exercise.targetSets; setNumber += 1) {
+                            const setId = `set_${setNumber}`;
+                            const setProtocol = exercise.setPrescriptions.find(item => item.setNumber === setNumber)?.protocol ?? null;
+                            transaction.set(exerciseRef.collection('sets').doc(setId), {
+                                setId,
+                                setNumber,
+                                protocol: setProtocol,
+                                unitStatus: 'Unrecorded',
+                                actualLoadValue: null,
+                                actualLoadUnit: null,
+                                actualReps: null,
+                                actualDurationSec: null,
+                                actualRPE: null,
+                                completedAt: null,
+                                updatedAt: firestore_1.FieldValue.serverTimestamp()
+                            });
+                        }
+                    }
+                }
+                transaction.set(receiptRef, { importRequestId, workoutId, payloadHash, status: 'Completed', schemaVersion: '1.0', workoutSchemaVersion: '4.0', createdAt: firestore_1.FieldValue.serverTimestamp() });
+                return {
+                    success: true,
+                    status: 'created',
+                    schemaVersion: '1.0',
+                    importRequestId,
+                    workoutId,
+                    payloadHash,
+                    workoutStatus: 'Planned',
+                    operations: { workoutsCreated: 1, blocksCreated: blockCount, exercisesCreated: exerciseCount, setsCreated: setCount, receiptsCreated: 1, total: totalOperations },
+                    createdAt: createdAtIso
+                };
+            }
+            const legacyPayload = payload;
+            const exerciseCount = legacyPayload.exercises.length;
+            const setCount = legacyPayload.exercises.reduce((sum, exercise) => sum + (exercise.sets?.length ?? 0), 0);
             const totalOperations = 1 + exerciseCount + setCount + 1;
             if (totalOperations > 500) {
                 throw new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', `Transaction operation count (${totalOperations}) exceeds the Firestore limit of 500.`);
@@ -129,7 +244,7 @@ class WorkoutCreateService {
                 createdAt: firestore_1.FieldValue.serverTimestamp(),
                 updatedAt: firestore_1.FieldValue.serverTimestamp()
             });
-            payload.exercises.forEach((exercise, exerciseIndex) => {
+            legacyPayload.exercises.forEach((exercise, exerciseIndex) => {
                 const workoutExerciseId = `ex_${exercise.exerciseId}_${exerciseIndex}`;
                 const exerciseRef = workoutRef
                     .collection('exercises')

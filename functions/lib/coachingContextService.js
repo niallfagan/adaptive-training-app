@@ -366,6 +366,69 @@ class CoachingContextService {
                 .doc(userId)
                 .collection('workouts')
                 .doc(workoutId);
+            if (workout.schemaVersion === '4.0') {
+                const blocksSnap = await workoutDocRef.collection('blocks').orderBy('blockOrder', 'asc').get();
+                const blocks = await Promise.all(blocksSnap.docs.map(async (blockDocument) => {
+                    const block = blockDocument.data();
+                    const exercisesSnap = await blockDocument.ref.collection('exercises').orderBy('exerciseOrderInBlock', 'asc').get();
+                    const exercises = await Promise.all(exercisesSnap.docs.map(async (exerciseDocument) => {
+                        const exercise = exerciseDocument.data();
+                        const setsSnap = await exerciseDocument.ref.collection('sets').orderBy('setNumber', 'asc').get();
+                        return {
+                            workoutExerciseId: exercise.workoutExerciseId,
+                            exerciseId: exercise.exerciseId,
+                            exerciseNameSnapshot: exercise.exerciseNameSnapshot,
+                            exerciseOrderInBlock: exercise.exerciseOrderInBlock,
+                            targetSets: exercise.targetSets,
+                            targetReps: exercise.targetReps,
+                            targetDurationSec: exercise.targetDurationSec ?? null,
+                            targetLoadValue: exercise.targetLoadValue ?? null,
+                            targetLoadUnit: exercise.targetLoadUnit ?? null,
+                            targetLoadType: exercise.targetLoadType ?? null,
+                            targetRPE: exercise.targetRPE ?? null,
+                            coachingCues: exercise.coachingCues,
+                            exerciseNotes: exercise.exerciseNotes ?? '',
+                            sets: setsSnap.docs.map(setDocument => {
+                                const set = setDocument.data();
+                                return {
+                                    setId: set.setId,
+                                    setNumber: set.setNumber,
+                                    protocol: set.protocol ?? null,
+                                    lifecycleState: set.lifecycleState ?? null,
+                                    unitStatus: set.unitStatus,
+                                    result: set.result ? {
+                                        category: set.result.category,
+                                        boundary: set.result.boundary ?? null,
+                                        aggregate: set.result.aggregate ?? null,
+                                        prescribedUnitCount: set.result.prescribedUnitCount ?? null,
+                                        unitResults: set.result.unitResults ?? [],
+                                        actuals: set.result.actuals ?? []
+                                    } : null
+                                };
+                            })
+                        };
+                    }));
+                    return {
+                        blockId: block.blockId,
+                        blockOrder: block.blockOrder,
+                        blockLabel: block.blockLabel ?? null,
+                        blockTitle: block.blockTitle ?? null,
+                        blockType: block.blockType,
+                        protocol: block.protocol ?? null,
+                        lifecycleState: block.lifecycleState,
+                        result: block.result ? {
+                            category: block.result.category,
+                            boundary: block.result.boundary ?? null,
+                            aggregate: block.result.aggregate ?? null,
+                            prescribedUnitCount: block.result.prescribedUnitCount ?? null,
+                            unitResults: block.result.unitResults ?? [],
+                            actuals: block.result.actuals ?? []
+                        } : null,
+                        exercises
+                    };
+                }));
+                return { ...workout, blocks };
+            }
             // Fetch exercises
             const exercisesSnap = await workoutDocRef
                 .collection('exercises')
