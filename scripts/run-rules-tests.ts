@@ -1311,7 +1311,9 @@ async function runTests() {
     await assertFails(updateDoc(schema4BlockRef, {lifecycleState: 'Resolved'}), 'Client cannot mutate schema-4 lifecycle state directly');
     await assertFails(updateDoc(schema4ExerciseRef, {exerciseNotes: 'direct write'}), 'Client cannot mutate schema-4 user notes directly');
     await assertFails(updateDoc(schema4SetRef, {unitStatus: 'Recorded'}), 'Client cannot mutate schema-4 set results directly');
+    await assertFails(setDoc(doc(db, 'users', userId, 'workouts', 'schema4_rules_workout', 'protocolAttempts', 'attempt_2'), {attemptId: 'attempt_2', state: 'Running'}), 'Client cannot create attempt evidence directly');
     await assertFails(updateDoc(schema4AttemptRef, {state: 'Resolved'}), 'Client cannot mutate attempt evidence directly');
+    await assertFails(deleteDoc(schema4AttemptRef), 'Client cannot delete attempt evidence beneath an unmarked workout');
 
     const schema4UnauthorizedDb = testEnv.authenticatedContext('other_user', {email: 'someone@example.com', email_verified: true}).firestore();
     await assertFails(getDoc(doc(schema4UnauthorizedDb, schema4BlockRef.path)), 'A different account cannot read schema-4 protocol data');
@@ -1371,6 +1373,27 @@ async function runTests() {
     const acceptanceClusterSet = await getDoc(doc(db, 'users', userId, 'workouts', acceptanceWorkoutId, 'blocks', 'block_3', 'exercises', 'ex_EX0001_1', 'sets', 'set_1'));
     assert(acceptanceClusterSet.data()?.protocol?.kind === 'Cluster' && acceptanceClusterSet.data()?.lifecycleState === 'NotStarted', 'Cluster protocol and set lifecycle initialization survive exactly.');
 
+    const acceptanceAttemptStates = ['Running', 'Paused', 'Cancelled', 'Resolved', 'AwaitingResolution'];
+    const acceptanceAttemptRefs = acceptanceAttemptStates.map((state, index) =>
+      doc(db, 'users', userId, 'workouts', acceptanceWorkoutId, 'protocolAttempts', `cleanup_${state.toLowerCase()}_${index + 1}`)
+    );
+    await testEnv.withSecurityRulesDisabled(async context => {
+      const adminDb = context.firestore();
+      const adminBatch = writeBatch(adminDb);
+      acceptanceAttemptRefs.forEach((attemptRef, index) => {
+        adminBatch.set(doc(adminDb, attemptRef.path), {
+          attemptId: attemptRef.id,
+          scope: index % 2 === 0 ? 'Block' : 'Set',
+          ownerId: index % 2 === 0 ? 'block_1' : 'block_3/ex_EX0001_1/set_1',
+          state: acceptanceAttemptStates[index],
+        });
+      });
+      await adminBatch.commit();
+    });
+    assert((await getDocs(collection(db, 'users', userId, 'workouts', acceptanceWorkoutId, 'protocolAttempts'))).size === acceptanceAttemptStates.length, 'All protocol-attempt runtime states are present before cleanup.');
+    await assertFails(setDoc(doc(db, 'users', userId, 'workouts', acceptanceWorkoutId, 'protocolAttempts', 'client_created'), {attemptId: 'client_created', state: 'Running'}), 'Marked-test cleanup permission does not allow client attempt creation');
+    await assertFails(updateDoc(acceptanceAttemptRefs[0], {state: 'Resolved'}), 'Marked-test cleanup permission does not allow client attempt updates');
+
     const unmarkedSchema4Id = 'schema4_unmarked_client_batch';
     const unmarkedReceiptId = 'schema4_unmarked_client_receipt';
     await assertFails(queueSchema4TestBatch(unmarkedSchema4Id, unmarkedReceiptId, false, false).commit(), 'Schema-4 client batch without the loader-assigned marker is denied');
@@ -1383,6 +1406,7 @@ async function runTests() {
     assert(!(await getDoc(doc(db, 'users', userId, 'workoutImports', failedSchema4ReceiptId))).exists(), 'Forced schema-4 failure leaves no import receipt.');
 
     const cleanupBatch = writeBatch(db);
+    for (const attemptRef of acceptanceAttemptRefs) cleanupBatch.delete(attemptRef);
     for (const block of acceptancePlan.blocks) {
       const blockId = schema4BlockId(block);
       for (const exercise of block.exercises) {
@@ -1393,7 +1417,8 @@ async function runTests() {
       cleanupBatch.delete(doc(db, 'users', userId, 'workouts', acceptanceWorkoutId, 'blocks', blockId));
     }
     cleanupBatch.delete(acceptanceReceiptRef);
-    await assertSucceeds(cleanupBatch.commit(), 'Marked schema-4 test hierarchy and receipt can be cleaned while the parent exists');
+    await assertSucceeds(cleanupBatch.commit(), 'Marked schema-4 test attempts, hierarchy, and receipt can be cleaned while the parent exists');
+    assert((await getDocs(collection(db, 'users', userId, 'workouts', acceptanceWorkoutId, 'protocolAttempts'))).size === 0, 'No protocol attempt remains before the marked parent is deleted.');
     await assertSucceeds(deleteDoc(acceptanceWorkoutRef), 'Marked schema-4 test parent can be deleted after verified child cleanup');
 
     console.log("\n=======================================================");

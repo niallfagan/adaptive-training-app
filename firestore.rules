@@ -642,7 +642,9 @@ service cloud.firestore {
     match /users/{userId}/workouts/{workoutId}/protocolAttempts/{attemptId} {
       allow get: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(attemptId);
       allow list: if isAuthorizedUser(userId) && isValidId(workoutId);
-      allow create, update, delete: if false;
+      allow create, update: if false;
+      allow delete: if isAuthorizedUser(userId) && isValidId(workoutId) && isValidId(attemptId) &&
+                       isParentWorkoutDeletable(userId, workoutId);
     }
 
     // 8. Training Locations

@@ -104,8 +104,9 @@ async function readImportedWorkout(workoutId: string) {
     }
   }
   const legacyExercises = await db.collection(`users/${userId}/workouts/${workoutId}/exercises`).get();
+  const attempts = await db.collection(`users/${userId}/workouts/${workoutId}/protocolAttempts`).get();
   const receipts = await db.collection(`users/${userId}/workoutImports`).where('workoutId', '==', workoutId).get();
-  const result = {root: root.data(), blocks: blocks.docs.map(block => block.data()), nested, legacyExerciseCount: legacyExercises.size, receipts: receipts.docs.map(receipt => receipt.data())};
+  const result = {root: root.data(), blocks: blocks.docs.map(block => block.data()), nested, legacyExerciseCount: legacyExercises.size, attempts: attempts.docs.map(attempt => attempt.data()), receipts: receipts.docs.map(receipt => receipt.data())};
   await deleteApp(app);
   return result;
 }
@@ -433,7 +434,7 @@ test('structured protocols render every family and preserve truthful manual, ear
 });
 
 test('owner loader atomically inserts the literal schema-4 production acceptance payload and preserves schema-3', async ({page}) => {
-  test.setTimeout(180_000);
+  test.setTimeout(240_000);
   await monitorBrowser(page);
   await page.setViewportSize({width: 1100, height: 900});
   await page.goto('/login');
@@ -455,6 +456,7 @@ test('owner loader atomically inserts the literal schema-4 production acceptance
   const cleanupCard = page.getByRole('article').filter({hasText: 'Issue 9 Production Acceptance'});
   await expect(cleanupCard).toContainText('3 exercises');
   await expect(cleanupCard).toContainText('3 sets');
+  await expect(cleanupCard).toContainText('0 attempts');
   await expect(cleanupCard).toContainText('1 receipts');
 
   const stored = await readImportedWorkout(schema4WorkoutId!);
@@ -506,6 +508,53 @@ test('owner loader atomically inserts the literal schema-4 production acceptance
   expect(legacyStored.legacyExerciseCount).toBeGreaterThan(0);
   await page.getByTestId('insert-test-workout').click();
   await expect(status).toContainText(`Existing marked test workout found successfully. Workout ID: ${schema3WorkoutId}`);
+
+  await page.goto('/today');
+  await page.locator('#workout-chooser-empty').selectOption(schema4WorkoutId!);
+  await expect(page.getByText('Issue 9 Production Acceptance', {exact: true})).toBeVisible();
+  await page.getByRole('button', {name: 'Start Workout'}).click();
+  const workRecovery = page.getByTestId('protocol-block-block_1');
+  await workRecovery.getByRole('button', {name: 'Start Protocol'}).click();
+  await expect(workRecovery.getByText('Work', {exact: true})).toBeVisible();
+  await workRecovery.getByRole('button', {name: 'Cancel'}).click();
+  await expect(workRecovery).toContainText('Cancelled / reset');
+  const cluster = page.getByTestId('set-protocol-set_1');
+  await cluster.getByRole('button', {name: 'Start Cluster'}).click();
+  await expect(cluster.getByText('Work', {exact: true})).toBeVisible();
+  await expect.poll(async () => (await readImportedWorkout(schema4WorkoutId!)).attempts.length).toBe(2);
+  const executed = await readImportedWorkout(schema4WorkoutId!);
+  expect(executed.attempts.map(attempt => attempt.state).sort()).toEqual(['CancelledReset', 'Running']);
+
+  await page.goto('/settings');
+  await page.getByRole('button', {name: /Developer & Admin Tools/}).click();
+  const executedCleanupCard = page.getByRole('article').filter({hasText: 'Issue 9 Production Acceptance'});
+  await expect(executedCleanupCard).toContainText('2 attempts');
+  await page.getByTestId(`preview-delete-test-workout-${schema4WorkoutId}`).click();
+  const confirmation = page.getByTestId(`delete-test-workout-confirmation-${schema4WorkoutId}`);
+  await expect(confirmation).toContainText('2 attempts');
+  await page.getByTestId(`confirm-delete-test-workout-${schema4WorkoutId}`).click();
+  await expect(page.getByText(`Deleted test workout ${schema4WorkoutId} and 12 owned records; verification passed.`, {exact: true})).toBeVisible();
+  await expect(executedCleanupCard).toHaveCount(0);
+  const cleanedSchema4 = await readImportedWorkout(schema4WorkoutId!);
+  expect(cleanedSchema4.root).toBeUndefined();
+  expect(cleanedSchema4.blocks).toHaveLength(0);
+  expect(cleanedSchema4.nested).toHaveLength(0);
+  expect(cleanedSchema4.legacyExerciseCount).toBe(0);
+  expect(cleanedSchema4.attempts).toHaveLength(0);
+  expect(cleanedSchema4.receipts).toHaveLength(0);
+  await mkdir('artifacts/browser', {recursive: true});
+  await page.screenshot({path: 'artifacts/browser/schema4-test-workout-attempt-cleanup.png', fullPage: true});
+
+  const schema3CleanupCard = page.getByRole('article').filter({hasText: schema3WorkoutId!});
+  await expect(schema3CleanupCard).toContainText('0 attempts');
+  await page.getByTestId(`preview-delete-test-workout-${schema3WorkoutId}`).click();
+  await page.getByTestId(`confirm-delete-test-workout-${schema3WorkoutId}`).click();
+  await expect(schema3CleanupCard).toHaveCount(0);
+  const cleanedSchema3 = await readImportedWorkout(schema3WorkoutId!);
+  expect(cleanedSchema3.root).toBeUndefined();
+  expect(cleanedSchema3.legacyExerciseCount).toBe(0);
+  expect(cleanedSchema3.attempts).toHaveLength(0);
+  expect(cleanedSchema3.receipts).toHaveLength(0);
 
   await mkdir('artifacts/browser', {recursive: true});
   await page.screenshot({path: 'artifacts/browser/schema4-test-workout-loader.png', fullPage: true});

@@ -30,7 +30,7 @@ The repository must not reproduce unnecessary personal identifiers in documentat
 | Training settings | Only the `training` document is directly accessible; list/delete forbidden |
 | Program state | Authorized get/list/create/update; deletion forbidden |
 | Import receipts | Authorized get/create/list; update forbidden; deletion requires an existing explicitly marked test parent |
-| Schema-4 workout hierarchy | Authorized reads; direct creation is limited to an explicitly marked Planned test-workout batch and its validated initial block/exercise/set hierarchy; runtime update remains callable-only; deletion requires the existing strict test marker |
+| Schema-4 workout hierarchy | Authorized reads; direct creation is limited to an explicitly marked Planned test-workout batch and its validated initial block/exercise/set hierarchy; runtime and protocol-attempt create/update remain callable-only; hierarchy and attempt deletion require the existing strict test marker |
 
 Firestore rules validate stored shapes and transitions. They do not query the canonical exercise collection to cross-check an exact `exerciseId`/`exerciseName` pair.
 
@@ -38,7 +38,7 @@ Firestore rules validate stored shapes and transitions. They do not query the ca
 
 Rules and application logic distinguish Planned, In Progress, Completed, and Cancelled. Client updates must preserve immutable identity/creation fields and follow allowed lifecycle shapes. Starting a Planned workout records the transition to In Progress. Completion/cancellation close a session through the implemented UI/service flows. GPT write routes are narrower: create produces Planned, and revision requires the workout to remain Planned.
 
-The optional `isTestWorkout` field must be boolean when present and cannot be added, removed, or changed by ordinary lifecycle updates. Only strict true authorizes cleanup; source, name, date, status, and a missing/false marker never do. The cleanup implementation keeps the marked parent present while deleting owned children and receipts, chunks large operations below Firestore limits, then deletes and verifies the parent.
+The optional `isTestWorkout` field must be boolean when present and cannot be added, removed, or changed by ordinary lifecycle updates. Only strict true authorizes cleanup; source, name, date, status, and a missing/false marker never do. The cleanup implementation keeps the marked parent present while deleting owned children, protocol attempts in any state, and receipts; chunks large operations below Firestore limits; re-queries the owned hierarchy; and only then deletes and verifies the parent. Direct client creation or update of protocol attempts remains denied, and an unmarked parent grants no attempt-deletion permission.
 
 Schema-3 frontend workout execution uses partial parent updates for lifecycle transitions and set-log timestamp touches. The owner-only loader may directly create a schema-4 hierarchy only when the root is explicitly marked `isTestWorkout: true`, Planned at plan version 1, has no active protocol claim, and the same atomic batch supplies rule-valid initial descendants and receipt. Schema-4 execution still uses authenticated callable Functions, which bind the path UID to the authenticated caller and transactionally enforce active-clock, attempt, lifecycle, and resolution invariants. Neither execution flow reconstructs the workout root from untrusted client data.
 
