@@ -34,8 +34,8 @@ All mutations use authenticated callable Functions. Stateful commands require th
 
 - `start` creates a new attempt and atomically acquires the clock claim when needed.
 - `pause` freezes derived elapsed time; `resume` accumulates the paused duration.
-- `advance` records one explicit manual round/step/item/segment outcome and advances only when the protocol and phase permit it.
-- `record_unit` corrects an existing manual outcome while the workout remains In Progress and recalculates the owner result category.
+- `advance` records one explicit manual round/step/item/segment outcome, with optional exercise-bound numeric actuals for `Recorded` or `Missed`, and advances only when the protocol and phase permit it. `Skipped` and `Unrecorded` reject numeric actuals.
+- `record_unit` explicitly saves a correction to status and numeric actuals while the workout remains In Progress, recalculates the owner result category, and synchronizes set `unitStatus` without changing the resolved lifecycle.
 - `resolve_as_prescribed` is accepted only after a legitimate clock terminal or after all required manual units are explicitly Recorded. AMRAP additionally requires completed rounds.
 - paused `finish_early` always produces `EarlyPartial`; it cannot produce `AsPrescribed`.
 - `record_exception` stores selected exercise numeric actuals and an `Exception` result.
@@ -43,15 +43,17 @@ All mutations use authenticated callable Functions. Stateful commands require th
 
 Before resolution mutates lifecycle state, the service derives and freezes elapsed time, phase, position, exercise, within-unit position, and confirmed-through position from the live attempt. Natural clock expiry enters unresolved review state and never proves work occurred.
 
+Workout close with `skipUnresolved` preserves every started attempt ID, frozen boundary, explicit unit outcome, numeric actual, and available aggregate. A partially performed owner resolves truthfully and only its unrecorded remainder is filled as `Skipped`; a never-started owner may resolve wholly `Skipped`. The active clock claim is released in the same transaction. Automatically derived protocols use their frozen boundary as the authoritative progress summary and do not manufacture per-unit `Unrecorded` results.
+
 Manual protocols (`FixedRounds`, `Ladder`, `Chipper`, uncapped/capped manual `ForTime`) retain one result per prescribed unit. ForTime stores a server-derived finish time. AMRAP stores required completed rounds and optional selected partial-round exercise actuals. Cluster/RestPause store one outcome per prescribed segment and derive recovery from the persisted phase-start timestamp.
 
 ## User experience, History, and coaching context
 
 Workout start and protocol start are separate. The runner displays visible protocol status, current phase, elapsed/remaining time, position, current exercise, next transition, and compatible controls. Ordinary rest fields remain static guidance and start no timer. Cluster/RestPause appear inside their exercise card without changing set-level ownership.
 
-Exception/result entry exposes numeric actual fields only for selected exercises. Multi-exercise blocks require explicit affected-exercise selection; a single-exercise block is selected automatically. Optional prose is saved only to that exercise’s `exerciseNotes`. Exercise notes are editable only while the workout is In Progress.
+Manual-unit entry and correction expose status plus relevant numeric actual fields for the expected exercise or exercises. Changing a correction status does not persist or erase actuals until the user explicitly saves; `Recorded` may omit actuals, while `Missed` may retain them. Exception/result entry exposes numeric actual fields only for selected exercises. Multi-exercise blocks require explicit affected-exercise selection; a single-exercise block is selected automatically. Optional prose is saved only to that exercise’s `exerciseNotes`. Exercise notes are editable only while the workout is In Progress. A clock terminal is visibly labeled exactly `Finished!` before result resolution.
 
-History renders prescription, final category, frozen boundary, AMRAP/ForTime aggregates, explicit manual-unit outcomes, exercise actuals, consolidated coaching cues, and exercise notes. It does not reconstruct transient timers. Coaching context exposes a pruned structured result summary rather than raw attempts, timer timestamps, or internal event state.
+History renders prescription, final category, frozen boundary, AMRAP/ForTime aggregates, explicit manual-unit outcomes, every stored numeric actual, consolidated coaching cues, and exercise notes. Its owner summary distinguishes `AsPrescribed`, partial/exception, `Skipped`, and genuinely unresolved work, so `EarlyPartial` and `Exception` are never reported as skipped. It does not reconstruct transient timers. Coaching context exposes the same pruned structured result summary rather than raw attempts, timer timestamps, or internal event state.
 
 No audio, sound, notification, haptic, lock-screen, background-alert, or background-execution capability is included. Browser suspension may delay repaint, but server-backed timestamp derivation remains authoritative.
 

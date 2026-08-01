@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { deleteApp, initializeApp } from 'firebase-admin/app';
 import { getFirestore, type DocumentReference } from 'firebase-admin/firestore';
 import { ProtocolRuntimeService, type ProtocolCommandInput, type ProtocolOwnerInput } from '../functions/src/protocolRuntimeService';
+import { CoachingContextService } from '../functions/src/coachingContextService';
 
 async function main() {
   if (!process.env.FIRESTORE_EMULATOR_HOST) throw new Error('FIRESTORE_EMULATOR_HOST is required.');
@@ -27,6 +28,9 @@ async function main() {
   addBlock('block_5', { kind: 'Chipper', timeCapSec: null }, 2);
   addBlock('block_6', { kind: 'ForTime', targetRounds: 2, timeCapSec: 60 }, 2);
   addBlock('block_7', { kind: 'AMRAP', durationSec: 1 }, 2);
+  addBlock('block_9', { kind: 'FixedRounds', rounds: 3, timeCapSec: null }, 2);
+  addBlock('block_10', { kind: 'RepeatingInterval', intervalSec: 1, intervalCount: 10, sequenceMode: 'FullBlock' });
+  addBlock('block_11', { kind: 'WorkRecovery', workSec: 10, recoverySec: 5, rounds: 3, includeFinalRecovery: false, sequenceMode: 'FullBlock' });
   const setBlock = addBlock('block_8', null);
   batch.set(setBlock.collection('exercises').doc('exercise_1').collection('sets').doc('set_1'), { setId: 'set_1', setNumber: 1, protocol: { kind: 'Cluster', segmentReps: [2, 2, 2], recoverySec: 1 }, lifecycleState: 'NotStarted', currentAttemptId: null, result: null, unitStatus: 'Unrecorded' });
   batch.set(setBlock.collection('exercises').doc('exercise_1').collection('sets').doc('set_2'), { setId: 'set_2', setNumber: 2, protocol: { kind: 'RestPause', initialReps: 8, miniSetReps: [3, 3], recoverySec: 1 }, lifecycleState: 'NotStarted', currentAttemptId: null, result: null, unitStatus: 'Unrecorded' });
@@ -73,6 +77,7 @@ async function main() {
   assert.equal(automaticComplete.result?.category, 'AsPrescribed');
   assert.equal(automaticComplete.result?.boundary?.phase, 'Work');
   assert.equal(automaticComplete.result?.boundary?.position, 1);
+  assert.deepEqual(automaticComplete.result?.unitResults, []);
 
   // Fixed rounds record subordinate outcomes; paused finish is always EarlyPartial.
   const fixed = blockOwner('block_3');
@@ -93,9 +98,10 @@ async function main() {
   const ladderResult = await command(ladder, { command: 'record_exception' });
   assert.equal(ladderResult.result?.category, 'Exception');
   assert.deepEqual(ladderResult.result?.unitResults.map((unit: any) => unit.status), ['Recorded', 'Missed']);
-  const correctedLadder = await command(ladder, { command: 'record_unit', manualPosition: 2, unitStatus: 'Recorded' });
+  const correctedLadder = await command(ladder, { command: 'record_unit', manualPosition: 2, unitStatus: 'Recorded', actuals: [{ exerciseOrderInBlock: 2, actualReps: 4 }] });
   assert.equal(correctedLadder.result?.category, 'AsPrescribed');
   assert.deepEqual(correctedLadder.result?.unitResults.map((unit: any) => unit.status), ['Recorded', 'Recorded']);
+  assert.equal(correctedLadder.result?.unitResults[1].actuals[0].actualReps, 4);
 
   const chipper = blockOwner('block_5');
   await command(chipper, { command: 'start' });
@@ -136,10 +142,18 @@ async function main() {
   const clusterPartial = await command(cluster, { command: 'finish_early' });
   assert.equal(clusterPartial.result?.category, 'EarlyPartial');
   assert.deepEqual(clusterPartial.result?.unitResults.map((unit: any) => unit.status), ['Recorded', 'Missed', 'Unrecorded']);
+  await command(cluster, { command: 'record_unit', manualPosition: 2, unitStatus: 'Recorded', actuals: [{ exerciseOrderInBlock: 1, actualReps: 2, actualLoadValue: 24, actualLoadUnit: 'kg' }] });
+  const correctedCluster = await command(cluster, { command: 'record_unit', manualPosition: 3, unitStatus: 'Recorded', actuals: [{ exerciseOrderInBlock: 1, actualReps: 2, actualLoadValue: 24, actualLoadUnit: 'kg' }] });
+  assert.equal(correctedCluster.result?.category, 'AsPrescribed');
+  assert.equal((await ownerRef(cluster).get()).data()?.unitStatus, 'Recorded');
+  const reversedCluster = await command(cluster, { command: 'record_unit', manualPosition: 2, unitStatus: 'Missed', actuals: [{ exerciseOrderInBlock: 1, actualReps: 1, actualLoadValue: 24, actualLoadUnit: 'kg' }] });
+  assert.equal(reversedCluster.result?.category, 'Exception');
+  assert.equal(reversedCluster.result?.unitResults[1].actuals[0].actualReps, 1);
+  assert.equal((await ownerRef(cluster).get()).data()?.unitStatus, 'Missed');
 
   const restPause = setOwner('set_2');
   await command(restPause, { command: 'start' });
-  await command(restPause, { command: 'advance', manualPosition: 1, unitStatus: 'Recorded' });
+  await command(restPause, { command: 'advance', manualPosition: 1, unitStatus: 'Recorded', actuals: [{ exerciseOrderInBlock: 1, actualReps: 8, actualLoadValue: 24, actualLoadUnit: 'kg' }] });
   const restAttempt = (await ownerRef(restPause).get()).data()?.currentAttemptId;
   await workoutRef.collection('protocolAttempts').doc(restAttempt).update({ phaseStartedAtMs: Date.now() - 1_100 });
   await command(restPause, { command: 'advance', manualPosition: 2, unitStatus: 'Skipped' });
@@ -147,17 +161,78 @@ async function main() {
   await command(restPause, { command: 'advance', manualPosition: 3, unitStatus: 'Unrecorded' });
   const restResult = await command(restPause, { command: 'record_exception' });
   assert.deepEqual(restResult.result?.unitResults.map((unit: any) => unit.status), ['Recorded', 'Skipped', 'Unrecorded']);
+  const correctedRest = await command(restPause, { command: 'record_unit', manualPosition: 2, unitStatus: 'Missed', actuals: [{ exerciseOrderInBlock: 1, actualReps: 2 }] });
+  assert.equal(correctedRest.result?.unitResults[1].actuals[0].actualReps, 2);
 
   // Unknown actual fields and post-close writes are rejected.
   await assert.rejects(service.command(userId, { workoutId, owner: fixed, expectedAttemptId: (await ownerRef(fixed).get()).data()?.currentAttemptId, command: 'record_unit', manualPosition: 1, unitStatus: 'Recorded', actuals: [{ exerciseOrderInBlock: 1, actualReps: 1, notes: 'forbidden' } as any] }), /unsupported field/i);
+  await assert.rejects(command(fixed, { command: 'record_unit', manualPosition: 1, unitStatus: 'Skipped', actuals: [{ exerciseOrderInBlock: 1, actualReps: 1 }] }), /cannot contain numeric actuals/i);
+
+  // Workout close preserves partial manual work and active automatic boundaries while skipping only the remainder.
+  const finishPartial = blockOwner('block_9');
+  await command(finishPartial, { command: 'start' });
+  await command(finishPartial, { command: 'advance', manualPosition: 1, unitStatus: 'Missed', actuals: [{ exerciseOrderInBlock: 1, actualReps: 6, actualLoadValue: 20, actualLoadUnit: 'kg' }] });
+  const finishPartialAttemptId = (await ownerRef(finishPartial).get()).data()?.currentAttemptId;
+  const finishAutomatic = blockOwner('block_10');
+  await command(finishAutomatic, { command: 'start' });
+  await forceElapsed(finishAutomatic, 2_500);
+  const finishAutomaticAttemptId = (await ownerRef(finishAutomatic).get()).data()?.currentAttemptId;
   await service.recordExerciseNotes(userId, workoutId, 'block_3', 'exercise_1', 'Adjusted stance.');
   const finish = await service.finishWorkout(userId, workoutId, true, { sessionRPE: 7, workoutNotes: 'Protocol runtime emulator test.' });
   assert.equal(finish.workoutStatus, 'Completed');
+  const preservedPartial = (await ownerRef(finishPartial).get()).data();
+  assert.equal(preservedPartial?.currentAttemptId, finishPartialAttemptId);
+  assert.equal(preservedPartial?.result.category, 'EarlyPartial');
+  assert.deepEqual(preservedPartial?.result.unitResults.map((unit: any) => unit.status), ['Missed', 'Skipped', 'Skipped']);
+  assert.equal(preservedPartial?.result.unitResults[0].actuals[0].actualReps, 6);
+  const preservedAutomatic = (await ownerRef(finishAutomatic).get()).data();
+  assert.equal(preservedAutomatic?.currentAttemptId, finishAutomaticAttemptId);
+  assert.equal(preservedAutomatic?.result.category, 'EarlyPartial');
+  assert.equal(preservedAutomatic?.result.boundary.phase, 'Work');
+  assert.equal(preservedAutomatic?.result.boundary.position, 3);
+  assert.equal(preservedAutomatic?.result.boundary.confirmedThroughPosition, 2);
+  assert.deepEqual(preservedAutomatic?.result.unitResults, []);
+  const neverStarted = (await ownerRef(blockOwner('block_11')).get()).data();
+  assert.equal(neverStarted?.result.category, 'Skipped');
+  assert.equal(neverStarted?.result.attemptId, null);
+  const coachingWorkout = (await (new CoachingContextService(db) as any).populateWorkoutDetails(userId, [{ workoutId, schemaVersion: '4.0' }]))[0];
+  const coachingPartial = coachingWorkout.blocks.find((block: any) => block.blockId === 'block_9').result;
+  assert.equal(coachingPartial.category, 'EarlyPartial');
+  assert.equal(coachingPartial.unitResults[0].actuals[0].actualReps, 6);
+  const coachingAutomatic = coachingWorkout.blocks.find((block: any) => block.blockId === 'block_10').result;
+  assert.equal(coachingAutomatic.boundary.confirmedThroughPosition, 2);
+  assert.deepEqual(coachingAutomatic.unitResults, []);
   await assert.rejects(service.recordExerciseNotes(userId, workoutId, 'block_3', 'exercise_1', 'Too late'), /immutable/i);
   await assert.rejects(command(fixed, { command: 'record_unit', manualPosition: 1, unitStatus: 'Recorded' }), /immutable/i);
   assert.equal((await workoutRef.get()).data()?.activeProtocolClaim, null);
   const attempts = await workoutRef.collection('protocolAttempts').get();
   assert.ok(attempts.size >= 10, 'attempt history must retain cancel/restart and all protocol families');
+
+  // A separate close transaction covers a partially recorded set protocol without competing clock owners.
+  const setFinishWorkoutId = 'protocol_runtime_set_finish';
+  const setFinishWorkoutRef = db.doc(`users/${userId}/workouts/${setFinishWorkoutId}`);
+  const setFinishBlockRef = setFinishWorkoutRef.collection('blocks').doc('block_1');
+  const setFinishExerciseRef = setFinishBlockRef.collection('exercises').doc('exercise_1');
+  const setFinishRef = setFinishExerciseRef.collection('sets').doc('set_1');
+  await Promise.all([
+    setFinishWorkoutRef.set({ workoutId: setFinishWorkoutId, schemaVersion: '4.0', workoutStatus: 'Planned', activeProtocolClaim: null, protocolClaimGeneration: 0 }),
+    setFinishBlockRef.set({ blockId: 'block_1', blockOrder: 1, blockType: 'Straight', protocol: null, lifecycleState: 'Resolved', currentAttemptId: null, result: null }),
+    setFinishExerciseRef.set({ workoutExerciseId: 'exercise_1', exerciseOrderInBlock: 1, targetLoadUnit: 'kg', exerciseNotes: '' }),
+    setFinishRef.set({ setId: 'set_1', setNumber: 1, protocol: { kind: 'Cluster', segmentReps: [2, 2, 2], recoverySec: 1 }, lifecycleState: 'NotStarted', currentAttemptId: null, result: null, unitStatus: 'Unrecorded' }),
+  ]);
+  await service.startWorkout(userId, setFinishWorkoutId);
+  const setFinishOwner: ProtocolOwnerInput = { scope: 'Set', blockId: 'block_1', exerciseId: 'exercise_1', setId: 'set_1' };
+  const setFinishCommand = async (input: Omit<ProtocolCommandInput, 'workoutId' | 'owner' | 'expectedAttemptId'>) => service.command(userId, { workoutId: setFinishWorkoutId, owner: setFinishOwner, expectedAttemptId: input.command === 'start' ? undefined : (await setFinishRef.get()).data()?.currentAttemptId, ...input });
+  await setFinishCommand({ command: 'start' });
+  await setFinishCommand({ command: 'advance', manualPosition: 1, unitStatus: 'Recorded', actuals: [{ exerciseOrderInBlock: 1, actualReps: 2, actualLoadValue: 24, actualLoadUnit: 'kg' }] });
+  const setFinishAttemptId = (await setFinishRef.get()).data()?.currentAttemptId;
+  await service.finishWorkout(userId, setFinishWorkoutId, true, {});
+  const preservedSet = (await setFinishRef.get()).data();
+  assert.equal(preservedSet?.currentAttemptId, setFinishAttemptId);
+  assert.equal(preservedSet?.result.category, 'EarlyPartial');
+  assert.deepEqual(preservedSet?.result.unitResults.map((unit: any) => unit.status), ['Recorded', 'Skipped', 'Skipped']);
+  assert.equal(preservedSet?.result.unitResults[0].actuals[0].actualLoadValue, 24);
+  assert.equal((await setFinishWorkoutRef.get()).data()?.activeProtocolClaim, null);
 
   await deleteApp(app);
   console.log('Protocol runtime emulator transaction and truthful-result tests passed.');

@@ -3,6 +3,8 @@
 ## 2026-07-31 — Correct Issue #9 result truthfulness and validation
 
 - Added truthful manual unit progression and correction for FixedRounds, Ladder, Chipper, ForTime, Cluster, and RestPause, plus required AMRAP aggregate and server-derived ForTime results.
+- Preserved partial attempts, boundaries, explicit unit outcomes, and numeric actuals when finishing with unresolved work; only the remaining units are skipped, automatic progress remains boundary-only, and the active clock is released atomically.
+- Added explicit-save Today actual entry/correction, synchronized resolved set status/category corrections, the exact visible `Finished!` terminal label, and History owner counts that distinguish partial/exception results from skipped work.
 - Made paused “I’m finished” unconditionally `EarlyPartial`, froze terminal boundaries before resolution, and tightened command/prescription validation against unknown, cross-variant, stale-attempt, exercise-reference, and actual-unit errors.
 - Routed all user prose through per-exercise `exerciseNotes`, added selected-exercise exception entry, and expanded History/coaching summaries and all-family local acceptance evidence.
 - Added no audio, notification, haptic, lock-screen, background-alert, ordinary-rest-timer, deployment, production-data, or live Strength AI GPT changes.

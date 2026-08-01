@@ -29,13 +29,13 @@ This matrix reconciles the Issue #9 S01-S46 scenarios with the later accepted ru
 | S21 | Concurrent attempts to start a second clock-owning protocol produce exactly one atomic winner. | R | Pass |
 | S22 | Pause/resume preserves accumulated pause and timestamp-derived elapsed time. | P, R | Pass |
 | S23 | Reload/re-entry reconstructs attempt state and phase from persisted timestamps, not display ticks. | P, B, D | Pass |
-| S24 | Catch-up derives the current phase after crossed boundaries without inventing subordinate results; cues remain visible-only. | P, R, D | Pass |
+| S24 | Catch-up derives the current phase and confirmed boundary after crossed boundaries without inventing automatic subordinate results; cues remain visible-only. | P, R, B, D | Pass |
 | S25 | Natural terminal state is unresolved (`AwaitingResolution`) and requires an explicit result. | R, B | Pass |
 | S26 | The accepted paused “I’m finished” path always freezes the live boundary and records `EarlyPartial`; cancel/reset is separate. | R, B | Pass |
-| S27 | `Recorded`, `Missed`, `Skipped`, and `Unrecorded` remain distinct subordinate outcomes. | R, B | Pass |
+| S27 | `Recorded`, `Missed`, `Skipped`, and `Unrecorded` remain distinct subordinate outcomes; Recorded may omit actuals, Missed may retain numeric actuals, and Skipped/Unrecorded reject them. | R, B | Pass |
 | S28 | A one-exercise protocol resolves only through its owning protocol result, never subordinate completion. | R, B | Pass |
 | S29 | An interwoven protocol resolves once at block ownership and derives exercise-facing truth from that result. | R, B | Pass |
-| S30 | Manual unit outcomes can be corrected while the workout is In Progress and the owner category is recalculated. | R, B | Pass |
+| S30 | Manual unit status and numeric actuals can be explicitly corrected while the workout is In Progress; owner category and set `unitStatus` are recalculated without leaving Resolved. | R, B | Pass |
 | S31 | Result/note writes after workout close are rejected. | R, F | Pass |
 | S32 | GPT prescription input rejects runtime state, IDs, actuals, result data, notes, hashes, and receipts. | P, C, G | Pass |
 | S33 | Later-approved schema isolation supersedes the original conversion expectation: schema-3 and schema-4 revisions cannot cross-convert a stored workout. | C, L | Pass as reconciled |
@@ -62,7 +62,11 @@ This matrix reconciles the Issue #9 S01-S46 scenarios with the later accepted ru
 - The resolution boundary is frozen before the attempt is marked resolved (`R`).
 - Multi-exercise exception entry requires explicit exercise selection; single-exercise entry skips that question (`D`).
 - Numeric actuals are tied to selected prescribed exercises; free-form user feedback routes only to `exerciseNotes` (`R`, `D`).
-- Workout finish detects every unresolved block/set owner and can only close by explicit skipped resolution (`R`, `B`).
+- Manual Today entry/correction binds expected exercises to each unit, preserves displayed actuals until explicit save, and rejects actuals for skipped/unrecorded outcomes (`R`, `B`, `D`).
+- The visible clock terminal label is exactly `Finished!` for block and set protocols (`B`, `D`).
+- Workout finish detects every unresolved block/set owner, preserves started attempt identity/boundary/outcomes/actuals, fills only the remainder skipped, resolves never-started owners wholly skipped, and releases the clock atomically (`R`, `B`).
+- Automatic results use the frozen boundary as authoritative and omit synthetic unit-result rows (`R`, `B`).
+- History counts distinguish partial/exception outcomes from skipped and unresolved owners (`B`, `D`).
 - The runner uses current application styling and remains replaceable independently of persisted protocol vocabulary (`B`, `D`).
 
 ## Evidence boundary

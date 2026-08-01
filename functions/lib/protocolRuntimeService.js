@@ -137,6 +137,8 @@ function upsertUnitResult(existing, next) {
     return [...existing.filter(item => item.position !== next.position), next].sort((left, right) => left.position - right.position);
 }
 function completeUnitResults(protocol, exerciseCount, existing, category, nowMs) {
+    if (!(0, protocols_1.supportsManualProgression)(protocol))
+        return [];
     const count = (0, protocols_1.protocolUnitCount)(protocol, exerciseCount);
     if (count === null)
         return existing;
@@ -150,6 +152,37 @@ function completeUnitResults(protocol, exerciseCount, existing, category, nowMs)
         const orders = (0, protocols_1.expectedExerciseOrders)(protocol, position, exerciseCount);
         return { position, kind, status, exerciseOrderInBlock: orders.length === 1 ? orders[0] : null, actuals: [], recordedAtMs: status === 'Unrecorded' ? null : nowMs };
     });
+}
+function setUnitStatusFromResults(category, results) {
+    if (results.length && results.every(result => result.status === 'Recorded'))
+        return 'Recorded';
+    if (results.some(result => result.status === 'Missed'))
+        return 'Missed';
+    if (category === 'Skipped' || (results.length && results.every(result => result.status === 'Skipped')))
+        return 'Skipped';
+    return 'Unrecorded';
+}
+function correctedCategory(current, results) {
+    if (results.length && results.every(result => result.status === 'Recorded'))
+        return 'AsPrescribed';
+    if (results.length && results.every(result => result.status === 'Skipped'))
+        return 'Skipped';
+    if (current === 'EarlyPartial' && results.some(result => result.status === 'Unrecorded'))
+        return 'EarlyPartial';
+    return 'Exception';
+}
+function unresolvedFinishCategory(protocol, exerciseCount, attempt, boundary) {
+    if ((0, protocols_1.supportsManualProgression)(protocol)) {
+        const count = (0, protocols_1.protocolUnitCount)(protocol, exerciseCount) ?? 0;
+        const explicit = attempt.unitResults;
+        if (count > 0 && explicit.length === count)
+            return correctedCategory('Exception', explicit);
+        if (explicit.some(result => result.status === 'Recorded' || result.status === 'Missed' || result.actuals.length > 0))
+            return 'EarlyPartial';
+    }
+    if ((boundary?.elapsedSec ?? 0) > 0 || (boundary?.confirmedThroughPosition ?? 0) > 0)
+        return 'EarlyPartial';
+    return 'Skipped';
 }
 function makeAggregate(protocol, input, elapsedSec) {
     return {
@@ -290,6 +323,8 @@ class ProtocolRuntimeService {
                     throw new apiErrors_1.ApiError(409, 'PLAN_VERSION_CONFLICT', 'Manual results can be corrected only on the current attempt while the workout is in progress.');
                 const allowedOrders = (0, protocols_1.expectedExerciseOrders)(protocol, input.manualPosition, exerciseCount);
                 const actuals = validateActuals(input.actuals, exercises, protocol, allowedOrders);
+                if (['Skipped', 'Unrecorded'].includes(input.unitStatus) && actuals.length)
+                    throw new apiErrors_1.ApiError(400, 'VALIDATION_ERROR', `${input.unitStatus} units cannot contain numeric actuals.`);
                 const unitResult = { position: input.manualPosition, kind: (0, protocols_1.protocolUnitKind)(protocol), status: input.unitStatus, exerciseOrderInBlock: allowedOrders.length === 1 ? allowedOrders[0] : null, actuals, recordedAtMs: nowMs };
                 const unitResults = upsertUnitResult(attempt.unitResults, unitResult);
                 const nextPosition = input.command === 'advance' ? Math.min(count, input.manualPosition + 1) : attempt.manualPosition;
@@ -302,13 +337,10 @@ class ProtocolRuntimeService {
                 if (attempt.state === 'Resolved') {
                     const currentResult = owner.result;
                     const complete = completeUnitResults(protocol, exerciseCount, unitResults, currentResult.category, nowMs);
-                    const recorded = allUnitsRecorded(protocol, exerciseCount, unitResults);
-                    const category = currentResult.category === 'EarlyPartial' || currentResult.category === 'Skipped'
-                        ? currentResult.category
-                        : recorded ? 'AsPrescribed' : 'Exception';
+                    const category = correctedCategory(currentResult.category, complete);
                     correctedResult = { ...currentResult, category, unitResults: complete };
                     transaction.update(attemptRef, { resultCategory: category, updatedAt: new Date(nowMs) });
-                    transaction.update(ownerRef, { result: correctedResult, updatedAt: new Date(nowMs) });
+                    transaction.update(ownerRef, { lifecycleState: 'Resolved', result: correctedResult, ...(input.owner.scope === 'Set' ? { unitStatus: setUnitStatusFromResults(category, complete) } : {}), updatedAt: new Date(nowMs) });
                 }
                 else if (reachedEnd) {
                     transaction.update(ownerRef, { lifecycleState: 'AwaitingResolution', updatedAt: new Date(nowMs) });
@@ -366,7 +398,7 @@ class ProtocolRuntimeService {
             const resolvedAttempt = { ...attempt, state: 'Resolved', boundaryAtMs, resolvedAtMs: nowMs, pausedAtMs: null };
             const result = resultPayload(category, attempt, protocol, exerciseCount, nowMs, frozenBoundary, actuals, aggregate);
             transaction.update(attemptRef, { state: 'Resolved', boundaryAtMs, resolvedAtMs: nowMs, pausedAtMs: null, resultCategory: category, updatedAt: new Date(nowMs) });
-            transaction.update(ownerRef, { lifecycleState: 'Resolved', currentAttemptId: attempt.attemptId, result, ...(input.owner.scope === 'Set' ? { unitStatus: category === 'AsPrescribed' ? 'Recorded' : category === 'Skipped' ? 'Skipped' : category === 'Exception' ? 'Missed' : 'Unrecorded' } : {}), updatedAt: new Date(nowMs) });
+            transaction.update(ownerRef, { lifecycleState: 'Resolved', currentAttemptId: attempt.attemptId, result, ...(input.owner.scope === 'Set' ? { unitStatus: setUnitStatusFromResults(category, result.unitResults) } : {}), updatedAt: new Date(nowMs) });
             if (clockOwning)
                 transaction.update(workoutRef, { activeProtocolClaim: null, updatedAt: new Date(nowMs) });
             return { attempt: resolvedAttempt, result, activeProtocolClaim: clockOwning ? null : claim };
@@ -413,28 +445,52 @@ class ProtocolRuntimeService {
                     unresolvedSets.push(...setsSnapshot.docs.filter(setDocument => setDocument.data().protocol && !['Resolved', 'Skipped'].includes(setDocument.data().lifecycleState)));
                 }
             }
-            const unresolvedAttemptRefs = [...unresolved, ...unresolvedSets].map(document => document.data().currentAttemptId).filter((attemptId) => typeof attemptId === 'string').map(attemptId => workoutRef.collection('protocolAttempts').doc(attemptId));
+            const unresolvedAttemptIds = [...new Set([...unresolved, ...unresolvedSets].map(document => document.data().currentAttemptId).filter((attemptId) => typeof attemptId === 'string'))];
             const unresolvedAttemptSnapshots = [];
-            for (const attemptRef of unresolvedAttemptRefs)
-                unresolvedAttemptSnapshots.push(await transaction.get(attemptRef));
+            for (const attemptId of unresolvedAttemptIds)
+                unresolvedAttemptSnapshots.push(await transaction.get(workoutRef.collection('protocolAttempts').doc(attemptId)));
             if ((unresolved.length || unresolvedSets.length) && !skipUnresolved)
                 throw new apiErrors_1.ApiError(409, 'PLAN_VERSION_CONFLICT', 'Unresolved protocol work must be reviewed before finishing.', [
                     ...unresolved.map(block => ({ path: `blocks/${block.id}`, message: 'Resolve this protocol or explicitly mark it skipped.' })),
                     ...unresolvedSets.map(setDocument => ({ path: setDocument.ref.path, message: 'Resolve this set protocol or explicitly mark it skipped.' })),
                 ]);
             const nowMs = Date.now();
-            for (const attemptSnapshot of unresolvedAttemptSnapshots)
-                if (attemptSnapshot.exists)
-                    transaction.update(attemptSnapshot.ref, { state: 'Resolved', resolvedAtMs: nowMs, resultCategory: 'Skipped', updatedAt: new Date(nowMs) });
+            const attempts = new Map(unresolvedAttemptSnapshots.filter(snapshot => snapshot.exists).map(snapshot => [snapshot.id, { ref: snapshot.ref, attempt: toAttempt(snapshot.data()) }]));
+            const finishOwner = (document, protocol, exerciseCount, isSet) => {
+                const data = document.data();
+                const currentAttemptId = typeof data.currentAttemptId === 'string' ? data.currentAttemptId : null;
+                if (currentAttemptId && !attempts.has(currentAttemptId))
+                    throw new apiErrors_1.ApiError(409, 'PLAN_VERSION_CONFLICT', `Current protocol attempt ${currentAttemptId} is missing.`);
+                const saved = currentAttemptId ? attempts.get(currentAttemptId) : null;
+                if (!saved) {
+                    const result = resultPayload('Skipped', null, protocol, exerciseCount, nowMs, null, data.result?.actuals ?? [], data.result?.aggregate ?? null);
+                    transaction.update(document.ref, { lifecycleState: 'Resolved', currentAttemptId: null, result, ...(isSet ? { unitStatus: 'Skipped' } : {}), updatedAt: new Date(nowMs) });
+                    return;
+                }
+                const view = (0, protocols_1.deriveProtocolView)(protocol, saved.attempt, exerciseCount, nowMs);
+                const boundary = (0, protocols_1.resolutionBoundaryFromView)(protocol, view, exerciseCount);
+                const category = unresolvedFinishCategory(protocol, exerciseCount, saved.attempt, boundary);
+                const completedUnits = (0, protocols_1.supportsManualProgression)(protocol)
+                    ? completeUnitResults(protocol, exerciseCount, saved.attempt.unitResults, 'Skipped', nowMs)
+                    : [];
+                const resultAttempt = { ...saved.attempt, unitResults: completedUnits };
+                const priorResult = data.result;
+                const aggregateInput = protocol.kind === 'AMRAP' && priorResult?.aggregate?.completedRounds !== null && priorResult?.aggregate?.completedRounds !== undefined
+                    ? { completedRounds: priorResult.aggregate.completedRounds, partialRoundActuals: priorResult.aggregate.partialRoundActuals }
+                    : null;
+                const result = resultPayload(category, resultAttempt, protocol, exerciseCount, nowMs, boundary, priorResult?.actuals ?? [], aggregateInput);
+                transaction.update(saved.ref, { state: 'Resolved', boundaryAtMs: saved.attempt.pausedAtMs ?? nowMs, resolvedAtMs: nowMs, pausedAtMs: null, resultCategory: category, unitResults: completedUnits, updatedAt: new Date(nowMs) });
+                transaction.update(document.ref, { lifecycleState: 'Resolved', currentAttemptId, result, ...(isSet ? { unitStatus: setUnitStatusFromResults(category, completedUnits) } : {}), updatedAt: new Date(nowMs) });
+            };
             for (const block of unresolved) {
                 const data = block.data();
                 const protocol = data.protocol;
                 const exerciseCount = blockExerciseCounts.get(block.id) ?? 1;
-                transaction.update(block.ref, { lifecycleState: 'Skipped', currentAttemptId: null, result: resultPayload('Skipped', null, protocol, Math.max(1, exerciseCount), nowMs, null, [], null), updatedAt: new Date(nowMs) });
+                finishOwner(block, protocol, Math.max(1, exerciseCount), false);
             }
             for (const setDocument of unresolvedSets) {
                 const data = setDocument.data();
-                transaction.update(setDocument.ref, { lifecycleState: 'Skipped', currentAttemptId: null, unitStatus: 'Skipped', result: resultPayload('Skipped', null, data.protocol, 1, nowMs, null, [], null), updatedAt: new Date(nowMs) });
+                finishOwner(setDocument, data.protocol, 1, true);
             }
             const sessionRPE = feedback.sessionRPE ?? null;
             if (sessionRPE !== null && (typeof sessionRPE !== 'number' || !Number.isFinite(sessionRPE) || sessionRPE < 1 || sessionRPE > 10))

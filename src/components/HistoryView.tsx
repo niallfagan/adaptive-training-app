@@ -52,6 +52,16 @@ import {
   Bookmark
 } from 'lucide-react';
 
+const formatProtocolActual = (actual: { exerciseOrderInBlock: number; actualReps?: number | null; actualLoadValue?: number | null; actualLoadUnit?: string | null; actualDurationSec?: number | null; actualRPE?: number | null }) => {
+  const values = [
+    actual.actualReps === null || actual.actualReps === undefined ? null : `${actual.actualReps} reps`,
+    actual.actualLoadValue === null || actual.actualLoadValue === undefined ? null : `${actual.actualLoadValue} ${actual.actualLoadUnit ?? ''}`.trim(),
+    actual.actualDurationSec === null || actual.actualDurationSec === undefined ? null : `${actual.actualDurationSec}s`,
+    actual.actualRPE === null || actual.actualRPE === undefined ? null : `RPE ${actual.actualRPE}`,
+  ].filter(Boolean);
+  return `Exercise ${actual.exerciseOrderInBlock}: ${values.join(' · ')}`;
+};
+
 export default function HistoryView() {
   const { user } = useAuth();
   
@@ -308,6 +318,7 @@ export default function HistoryView() {
     if (!detail) return null;
 
     let completed = 0;
+    let partial = 0;
     let skipped = 0;
     let pending = 0;
     let total = 0;
@@ -316,7 +327,8 @@ export default function HistoryView() {
       const addResult = (category: string | undefined, lifecycleState: string | undefined) => {
         total++;
         if (category === 'AsPrescribed') completed++;
-        else if (category || lifecycleState === 'Skipped' || lifecycleState === 'Resolved') skipped++;
+        else if (category === 'EarlyPartial' || category === 'Exception') partial++;
+        else if (category === 'Skipped' || lifecycleState === 'Skipped') skipped++;
         else pending++;
       };
       for (const block of detail.protocolBlocks) {
@@ -325,7 +337,7 @@ export default function HistoryView() {
           if (set.protocol) addResult(set.result?.category, set.lifecycleState);
         }
       }
-      return { completed, skipped, pending, total };
+      return { completed, partial, skipped, pending, total };
     }
 
     detail.exercises.forEach(ex => {
@@ -338,7 +350,7 @@ export default function HistoryView() {
       });
     });
 
-    return { completed, skipped, pending, total };
+    return { completed, partial, skipped, pending, total };
   };
 
   const handleCancelHistoricalWorkout = async () => {
@@ -943,6 +955,7 @@ export default function HistoryView() {
                       return (
                         <span className="space-y-0.5 block">
                           <span className="font-bold text-emerald-600 dark:text-emerald-400 block">{c.completed} Done</span>
+                          {c.partial > 0 && <span className="font-bold text-amber-600 dark:text-amber-400 block">{c.partial} Partial / Exception</span>}
                           <span className="text-zinc-400 block">{c.skipped} Skipped</span>
                           {c.pending > 0 && <span className="text-amber-500 font-bold block">{c.pending} Pending</span>}
                           <span className="text-zinc-500 block">({c.total} {workout.schemaVersion === '4.0' ? 'Protocol Owners' : 'Total Sets'})</span>
@@ -1000,10 +1013,10 @@ export default function HistoryView() {
                       {result?.boundary && <div className="mt-3 rounded-xl bg-zinc-50 p-3 text-xs font-bold text-zinc-600 dark:bg-zinc-950/50"><p>Elapsed {Math.floor(result.boundary.elapsedSec / 60)}:{String(result.boundary.elapsedSec % 60).padStart(2, '0')} · {result.boundary.phase}{result.boundary.position ? ` · position ${result.boundary.position}` : ''}{result.boundary.exerciseOrderInBlock ? ` · exercise ${result.boundary.exerciseOrderInBlock}` : ''}</p><p className="mt-1">Confirmed through {result.boundary.confirmedThroughPosition}{result.boundary.withinUnitPosition !== null ? ` · within-unit ${result.boundary.withinUnitPosition}s` : ''}</p></div>}
                       {result?.aggregate?.completedRounds !== null && result?.aggregate?.completedRounds !== undefined && <p className="mt-3 text-sm font-black">AMRAP: {result.aggregate.completedRounds} completed rounds{result.aggregate.partialRoundActuals.length ? ` · ${result.aggregate.partialRoundActuals.length} partial-round exercise result(s)` : ' · no partial round'}</p>}
                       {result?.aggregate?.finishTimeSec !== null && result?.aggregate?.finishTimeSec !== undefined && <p className="mt-3 text-sm font-black">Finish time: {Math.floor(result.aggregate.finishTimeSec / 60)}:{String(result.aggregate.finishTimeSec % 60).padStart(2, '0')}</p>}
-                      {!!result?.unitResults.length && <div className="mt-3 grid gap-2 sm:grid-cols-2">{result.unitResults.map(unit => <div key={`${unit.kind}-${unit.position}`} className="rounded-xl border border-zinc-200 p-3 text-xs dark:border-zinc-700"><strong>{unit.kind} {unit.position}: {unit.status}</strong>{unit.actuals.length > 0 && <p className="mt-1 text-zinc-500">{unit.actuals.map(actual => `Exercise ${actual.exerciseOrderInBlock}: ${actual.actualReps ?? '—'} reps`).join(' · ')}</p>}</div>)}</div>}
+                      {!!result?.unitResults.length && <div className="mt-3 grid gap-2 sm:grid-cols-2">{result.unitResults.map(unit => <div key={`${unit.kind}-${unit.position}`} className="rounded-xl border border-zinc-200 p-3 text-xs dark:border-zinc-700"><strong>{unit.kind} {unit.position}: {unit.status}</strong>{unit.actuals.length > 0 && <p className="mt-1 text-zinc-500">{unit.actuals.map(formatProtocolActual).join(' · ')}</p>}</div>)}</div>}
                       <div className="mt-4 space-y-3">{block.exercises.map(exercise => {
                         const actual = result?.actuals.find(item => item.exerciseOrderInBlock === exercise.exerciseOrderInBlock) ?? result?.aggregate?.partialRoundActuals.find(item => item.exerciseOrderInBlock === exercise.exerciseOrderInBlock);
-                        return <div key={exercise.workoutExerciseId} className="rounded-2xl bg-zinc-50 p-4 dark:bg-zinc-950/50"><h5 className="font-black">{exercise.exerciseNameSnapshot}</h5><p className="mt-1 text-sm text-zinc-600 dark:text-zinc-300">Prescription: {exercise.targetSets} × {exercise.targetReps}{exercise.targetLoadValue !== null ? ` · ${exercise.targetLoadValue} ${exercise.targetLoadUnit ?? ''}` : ''}</p><p className="mt-2 text-sm text-zinc-500">{exercise.coachingCues}</p>{actual && <p className="mt-3 text-sm font-semibold">Actual: {actual.actualReps ?? '—'} reps{actual.actualLoadValue !== null && actual.actualLoadValue !== undefined ? ` · ${actual.actualLoadValue} ${actual.actualLoadUnit ?? ''}` : ''}{actual.actualDurationSec !== null && actual.actualDurationSec !== undefined ? ` · ${actual.actualDurationSec}s` : ''}{actual.actualRPE !== null && actual.actualRPE !== undefined ? ` · RPE ${actual.actualRPE}` : ''}</p>}{exercise.exerciseNotes && <p className="mt-2 text-sm italic text-zinc-500">Athlete note: {exercise.exerciseNotes}</p>}{exercise.sets.filter(set => set.protocol).map(set => <div key={set.setId} className="mt-3 rounded-xl border border-zinc-200 p-3 text-xs dark:border-zinc-700"><p className="font-black">Set {set.setNumber} · {set.protocol?.kind} · {set.result?.category ?? set.lifecycleState}</p>{set.result?.unitResults.map(unit => <p key={unit.position} className="mt-1">Segment {unit.position}: {unit.status}</p>)}</div>)}</div>;
+                        return <div key={exercise.workoutExerciseId} className="rounded-2xl bg-zinc-50 p-4 dark:bg-zinc-950/50"><h5 className="font-black">{exercise.exerciseNameSnapshot}</h5><p className="mt-1 text-sm text-zinc-600 dark:text-zinc-300">Prescription: {exercise.targetSets} × {exercise.targetReps}{exercise.targetLoadValue !== null ? ` · ${exercise.targetLoadValue} ${exercise.targetLoadUnit ?? ''}` : ''}</p><p className="mt-2 text-sm text-zinc-500">{exercise.coachingCues}</p>{actual && <p className="mt-3 text-sm font-semibold">Actual: {formatProtocolActual(actual).replace(/^Exercise \d+: /, '')}</p>}{exercise.exerciseNotes && <p className="mt-2 text-sm italic text-zinc-500">Athlete note: {exercise.exerciseNotes}</p>}{exercise.sets.filter(set => set.protocol).map(set => <div key={set.setId} className="mt-3 rounded-xl border border-zinc-200 p-3 text-xs dark:border-zinc-700"><p className="font-black">Set {set.setNumber} · {set.protocol?.kind} · {set.result?.category ?? set.lifecycleState}</p>{set.result?.unitResults.map(unit => <div key={unit.position} className="mt-1"><p>Segment {unit.position}: {unit.status}</p>{unit.actuals.length > 0 && <p className="text-zinc-500">{unit.actuals.map(formatProtocolActual).join(' · ')}</p>}</div>)}</div>)}</div>;
                       })}</div>
                     </section>;
                   })}
@@ -1476,6 +1489,7 @@ export default function HistoryView() {
                         {counts ? (
                           <span className="flex items-center gap-2">
                             <span className="text-emerald-600 dark:text-emerald-450 font-bold">{counts.completed} Done</span>
+                            {counts.partial > 0 && <><span>·</span><span className="text-amber-600 dark:text-amber-400 font-bold">{counts.partial} Partial / Exception</span></>}
                             <span>·</span>
                             <span className="text-zinc-450">{counts.skipped} Skipped</span>
                             {counts.pending > 0 && (
