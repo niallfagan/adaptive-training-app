@@ -918,7 +918,7 @@ export default function TodayView() {
         setWorkout(originalWorkout);
 
         setSyncStatus(prev => ({ ...prev, [compositeKey]: 'error' }));
-        setWriteError(prev => ({ ...prev, [compositeKey]: 'Could not mark set complete. Please try again.' }));
+        setWriteError(prev => ({ ...prev, [compositeKey]: 'Could not record this set. Please try again.' }));
         throw err;
       });
 
@@ -1603,7 +1603,7 @@ export default function TodayView() {
             </div>
             <div className="flex flex-wrap gap-2">
               <span className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 px-3 py-1 rounded-full text-xs font-bold tracking-tight border border-emerald-200/50">
-                {completedCount} / {totalCount} Sets Completed
+                {completedCount} / {totalCount} Sets Recorded
               </span>
               {skippedCount > 0 && (
                 <span className="bg-zinc-100 dark:bg-zinc-850 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full text-xs font-bold tracking-tight border border-zinc-200/40 dark:border-zinc-800">
@@ -1922,7 +1922,7 @@ export default function TodayView() {
               </p>
 
               <ul className="text-sm text-zinc-600 dark:text-zinc-400 space-y-2 list-disc pl-5">
-                <li>Completed sets will be preserved.</li>
+                <li>Recorded sets will be preserved.</li>
                 <li>Already skipped sets will be preserved.</li>
                 <li>Remaining pending sets will be marked skipped.</li>
                 <li>No workout, exercise, or set records will be deleted.</li>
@@ -1965,7 +1965,7 @@ export default function TodayView() {
             {/* Modal Header */}
             <div className="p-6 border-b border-zinc-150 dark:border-zinc-800 flex justify-between items-center bg-zinc-50/50 dark:bg-zinc-950/20">
               <h3 className="text-lg font-black text-zinc-900 dark:text-zinc-50">
-                {finishStep === 'gate' ? 'Incomplete Sets Remaining' : 'Finish Your Session'}
+                {finishStep === 'gate' ? 'Unrecorded Sets Remaining' : 'Finish Your Session'}
               </h3>
               <button
                 onClick={() => setIsFinishModalOpen(false)}
@@ -1997,7 +1997,7 @@ export default function TodayView() {
               {finishStep === 'gate' ? (
                 <div className="space-y-4">
                   <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-                    You still have <strong className="text-zinc-900 dark:text-zinc-100">{pendingCount} sets</strong> that are not completed or skipped.
+                    You still have <strong className="text-zinc-900 dark:text-zinc-100">{pendingCount} sets</strong> that are not recorded or skipped.
                   </p>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">
                     Would you like to go back and log them, or mark them as skipped and proceed to finish your session?

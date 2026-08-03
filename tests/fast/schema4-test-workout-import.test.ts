@@ -21,7 +21,10 @@ const exactPayload = JSON.parse(readFileSync(
   new URL('../fixtures/issue9-production-acceptance.schema4.json', import.meta.url),
   'utf8',
 ));
-const catalog = [{exerciseId: 'EX0001', exerciseName: 'Barbell Back Squat', active: true}];
+const catalog = [
+  {exerciseId: 'EX0001', exerciseName: 'Barbell Back Squat', active: true},
+  {exerciseId: 'EX0323', exerciseName: 'Jumping Jack', active: true},
+];
 const location = {
   trainingLocationId: 'local_test_location',
   trainingLocationNameSnapshot: 'Local Test Location',
@@ -44,6 +47,8 @@ test('literal production payload maps to the exact 3/3/11 schema-4 write plan', 
   const plan = mappedExactPlan();
   assert.deepEqual(countSchema4PersistenceOperations(plan), {blocks: 3, exercises: 3, sets: 3, total: 11});
   assert.equal(plan.blocks[0].protocol?.kind, 'WorkRecovery');
+  assert.equal(plan.blocks[0].exercises[0].exerciseId, 'EX0323');
+  assert.equal(plan.blocks[0].exercises[0].exerciseNameSnapshot, 'Jumping Jack');
   assert.deepEqual(plan.blocks[0].protocol, exactPayload.blocks[0].protocol);
   assert.deepEqual(plan.blocks[1].protocol, exactPayload.blocks[1].protocol);
   assert.deepEqual(plan.blocks[2].exercises[0].setPrescriptions[0].protocol, exactPayload.blocks[2].exercises[0].setProtocols[0].protocol);

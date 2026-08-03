@@ -136,6 +136,30 @@ test('Tabata includes the prescribed final Rest phase', () => {
   assert.equal(boundary.confirmedThroughPosition, 8);
 });
 
+test('short Work / Recovery starts in Work 1, uses phase countdowns, and has no final recovery', () => {
+  const protocol: BlockProtocol = { kind: 'WorkRecovery', workSec: 3, recoverySec: 2, rounds: 2, includeFinalRecovery: false, sequenceMode: 'FullBlock' };
+  const running = attempt({ startedAtMs: 10_000, phaseStartedAtMs: 10_000 });
+
+  assert.deepEqual(
+    [10_000, 12_999, 13_000, 14_999, 15_000, 17_999].map(nowMs => {
+      const view = deriveProtocolView(protocol, running, 1, nowMs);
+      return [view.phase, view.position, view.remainingSec];
+    }),
+    [
+      ['Work', 1, 3],
+      ['Work', 1, 1],
+      ['Rest', 1, 2],
+      ['Rest', 1, 1],
+      ['Work', 2, 3],
+      ['Work', 2, 1],
+    ],
+  );
+  const finished = deriveProtocolView(protocol, running, 1, 18_000);
+  assert.equal(finished.state, 'AwaitingResolution');
+  assert.equal(finished.phase, 'Finished');
+  assert.equal(finished.position, 2);
+});
+
 test('protocol validation rejects timed set nesting and malformed Tabata', () => {
   const errors = validateProtocolBlock({
     blockOrder: 1,

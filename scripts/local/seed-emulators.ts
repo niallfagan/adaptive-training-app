@@ -12,6 +12,7 @@ const INCLINE_PRESS_IDENTITY = resolveCatalogExerciseIdentity('EX0014');
 const SUPPORTED_ROW_IDENTITY = resolveCatalogExerciseIdentity('EX0017');
 const KETTLEBELL_SWING_IDENTITY = resolveCatalogExerciseIdentity('EX0022');
 const PUSH_UP_IDENTITY = resolveCatalogExerciseIdentity('EX0068');
+const JUMPING_JACK_IDENTITY = resolveCatalogExerciseIdentity('EX0323');
 
 function localDate(): string {
   return new Intl.DateTimeFormat('en-CA', {
@@ -54,6 +55,11 @@ async function main(): Promise<void> {
   batch.set(db.doc(`users/${USER_ID}/exercises/${SQUAT_IDENTITY.exerciseId}`), {
     exerciseId: SQUAT_IDENTITY.exerciseId,
     exerciseName: SQUAT_IDENTITY.exerciseNameSnapshot,
+    active: true,
+  });
+  batch.set(db.doc(`users/${USER_ID}/exercises/${JUMPING_JACK_IDENTITY.exerciseId}`), {
+    exerciseId: JUMPING_JACK_IDENTITY.exerciseId,
+    exerciseName: JUMPING_JACK_IDENTITY.exerciseNameSnapshot,
     active: true,
   });
   batch.set(db.doc(`users/${USER_ID}/trainingLocations/local_test_location`), {

@@ -34,6 +34,7 @@ async function main() {
   addBlock('block_12', { kind: 'FixedRounds', rounds: 3, timeCapSec: null }, 2);
   addBlock('block_13', { kind: 'FixedRounds', rounds: 3, timeCapSec: null }, 2);
   addBlock('block_14', { kind: 'FixedRounds', rounds: 2, timeCapSec: null }, 2);
+  addBlock('block_15', { kind: 'AMRAP', durationSec: 60 }, 2);
   const setBlock = addBlock('block_8', null);
   batch.set(setBlock.collection('exercises').doc('exercise_1').collection('sets').doc('set_1'), { setId: 'set_1', setNumber: 1, protocol: { kind: 'Cluster', segmentReps: [2, 2, 2], recoverySec: 1 }, lifecycleState: 'NotStarted', currentAttemptId: null, result: null, unitStatus: 'Unrecorded' });
   batch.set(setBlock.collection('exercises').doc('exercise_1').collection('sets').doc('set_2'), { setId: 'set_2', setNumber: 2, protocol: { kind: 'RestPause', initialReps: 8, miniSetReps: [3, 3], recoverySec: 1 }, lifecycleState: 'NotStarted', currentAttemptId: null, result: null, unitStatus: 'Unrecorded' });
@@ -81,6 +82,8 @@ async function main() {
   assert.equal(automaticComplete.result?.boundary?.phase, 'Work');
   assert.equal(automaticComplete.result?.boundary?.position, 1);
   assert.deepEqual(automaticComplete.result?.unitResults, []);
+  const notedAutomatic = await command(blockOwner(waitingBlock), { command: 'record_note', note: 'Optional protocol note.' });
+  assert.equal(notedAutomatic.result?.note, 'Optional protocol note.');
 
   // Fixed rounds record subordinate outcomes; paused finish is always EarlyPartial.
   const fixed = blockOwner('block_3');
@@ -128,10 +131,19 @@ async function main() {
   const amrap = blockOwner('block_7');
   await command(amrap, { command: 'start' });
   await forceElapsed(amrap, 1_100);
-  await assert.rejects(command(amrap, { command: 'resolve_as_prescribed' }), /completed-round/i);
+  await assert.rejects(command(amrap, { command: 'resolve_as_prescribed' }), /round-count aggregate/i);
   const amrapResult = await command(amrap, { command: 'resolve_as_prescribed', aggregate: { completedRounds: 4, partialRoundActuals: [{ exerciseOrderInBlock: 1, actualReps: 7, actualLoadValue: 24, actualLoadUnit: 'kg' }] } });
   assert.equal(amrapResult.result?.aggregate.completedRounds, 4);
   assert.equal(amrapResult.result?.aggregate.partialRoundActuals[0].actualReps, 7);
+
+  // Paused AMRAP can finish immediately without making aggregate review mandatory.
+  const pausedAmrap = blockOwner('block_15');
+  await command(pausedAmrap, { command: 'start' });
+  await command(pausedAmrap, { command: 'pause' });
+  const pausedAmrapResult = await command(pausedAmrap, { command: 'finish_early' });
+  assert.equal(pausedAmrapResult.result?.category, 'EarlyPartial');
+  assert.equal(pausedAmrapResult.result?.aggregate.completedRounds, null);
+  assert.deepEqual(pausedAmrapResult.result?.aggregate.partialRoundActuals, []);
 
   // Cluster and RestPause use clock-driven recovery and subordinate status vocabulary.
   const cluster = setOwner('set_1');
@@ -248,6 +260,8 @@ async function main() {
   assert.equal(coachingAutomatic.boundary.position, preservedAutomatic?.result.boundary.position);
   assert.equal(coachingAutomatic.boundary.confirmedThroughPosition, preservedAutomatic?.result.boundary.position - 1);
   assert.deepEqual(coachingAutomatic.unitResults, []);
+  const coachingNoted = coachingWorkout.blocks.find((block: any) => block.blockId === waitingBlock).result;
+  assert.equal(coachingNoted.note, 'Optional protocol note.');
   await assert.rejects(service.recordExerciseNotes(userId, workoutId, 'block_3', 'exercise_1', 'Too late'), /immutable/i);
   await assert.rejects(command(fixed, { command: 'record_unit', manualPosition: 1, unitStatus: 'Recorded' }), /immutable/i);
   assert.equal((await workoutRef.get()).data()?.activeProtocolClaim, null);
