@@ -165,6 +165,13 @@ async function main() {
   assert.equal(reversedCluster.result?.category, 'Exception');
   assert.equal(reversedCluster.result?.unitResults[1].actuals[0].actualReps, 1);
   assert.equal((await ownerRef(cluster).get()).data()?.unitStatus, 'Missed');
+  const createdClusterNote = await command(cluster, { command: 'record_note', note: 'Cluster setup felt stable.' });
+  assert.equal(createdClusterNote.result?.note, 'Cluster setup felt stable.');
+  const editedClusterNote = await command(cluster, { command: 'record_note', note: 'Cluster setup felt very stable.' });
+  assert.equal(editedClusterNote.result?.note, 'Cluster setup felt very stable.');
+  await assert.rejects(command(cluster, { command: 'record_note', note: 'x'.repeat(2_001) }), /at most 2000 characters/i);
+  const clearedClusterNote = await command(cluster, { command: 'record_note', note: '' });
+  assert.equal(clearedClusterNote.result?.note, '');
 
   const restPause = setOwner('set_2');
   await command(restPause, { command: 'start' });
@@ -178,6 +185,8 @@ async function main() {
   assert.deepEqual(restResult.result?.unitResults.map((unit: any) => unit.status), ['Recorded', 'Skipped', 'Unrecorded']);
   const correctedRest = await command(restPause, { command: 'record_unit', manualPosition: 2, unitStatus: 'Missed', actuals: [{ exerciseOrderInBlock: 1, actualReps: 2 }] });
   assert.equal(correctedRest.result?.unitResults[1].actuals[0].actualReps, 2);
+  const notedRestPause = await command(restPause, { command: 'record_note', note: 'Rest-pause note for coaching.' });
+  assert.equal(notedRestPause.result?.note, 'Rest-pause note for coaching.');
 
   // Unknown actual fields and post-close writes are rejected.
   await assert.rejects(service.command(userId, { workoutId, owner: fixed, expectedAttemptId: (await ownerRef(fixed).get()).data()?.currentAttemptId, command: 'record_unit', manualPosition: 1, unitStatus: 'Recorded', actuals: [{ exerciseOrderInBlock: 1, actualReps: 1, notes: 'forbidden' } as any] }), /unsupported field/i);
@@ -262,6 +271,8 @@ async function main() {
   assert.deepEqual(coachingAutomatic.unitResults, []);
   const coachingNoted = coachingWorkout.blocks.find((block: any) => block.blockId === waitingBlock).result;
   assert.equal(coachingNoted.note, 'Optional protocol note.');
+  const coachingRestPause = coachingWorkout.blocks.find((block: any) => block.blockId === 'block_8').exercises[0].sets.find((set: any) => set.setId === 'set_2').result;
+  assert.equal(coachingRestPause.note, 'Rest-pause note for coaching.');
   await assert.rejects(service.recordExerciseNotes(userId, workoutId, 'block_3', 'exercise_1', 'Too late'), /immutable/i);
   await assert.rejects(command(fixed, { command: 'record_unit', manualPosition: 1, unitStatus: 'Recorded' }), /immutable/i);
   assert.equal((await workoutRef.get()).data()?.activeProtocolClaim, null);

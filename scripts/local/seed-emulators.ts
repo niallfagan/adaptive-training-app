@@ -246,7 +246,7 @@ async function main(): Promise<void> {
   seedStructuredBlock('block_7', 7, 'Fixed Rounds Manual', 'Superset', {kind: 'FixedRounds', rounds: 2, timeCapSec: null}, [KETTLEBELL_SWING_IDENTITY, PUSH_UP_IDENTITY]);
   seedStructuredBlock('block_8', 8, 'Ladder Pyramid', 'Superset', {kind: 'Ladder', timeCapSec: null, steps: [{targets: [{exerciseOrderInBlock: 1, targetReps: 2}, {exerciseOrderInBlock: 2, targetReps: 2}]}, {targets: [{exerciseOrderInBlock: 1, targetReps: 4}, {exerciseOrderInBlock: 2, targetReps: 4}]}]}, [KETTLEBELL_SWING_IDENTITY, PUSH_UP_IDENTITY]);
   seedStructuredBlock('block_9', 9, 'Chipper Items', 'Superset', {kind: 'Chipper', timeCapSec: null}, [KETTLEBELL_SWING_IDENTITY, PUSH_UP_IDENTITY]);
-  seedStructuredBlock('block_10', 10, 'Complex HIIT Flow', 'Complex', {kind: 'WorkRecovery', workSec: 2, recoverySec: 1, rounds: 2, includeFinalRecovery: false, sequenceMode: 'FullBlock'}, [KETTLEBELL_SWING_IDENTITY, SQUAT_IDENTITY]);
+  seedStructuredBlock('block_10', 10, 'Complex HIIT Flow', 'Complex', {kind: 'WorkRecovery', workSec: 3, recoverySec: 2, rounds: 2, includeFinalRecovery: false, sequenceMode: 'FullBlock'}, [KETTLEBELL_SWING_IDENTITY, SQUAT_IDENTITY]);
   seedStructuredBlock('block_11', 11, 'Single E2MOM', 'Straight', {kind: 'RepeatingInterval', preset: 'E2MOM', intervalSec: 120, intervalCount: 2, sequenceMode: 'FullBlock'}, [SUPPORTED_ROW_IDENTITY]);
   seedStructuredBlock('block_12', 12, 'Rest-Pause Strength', 'Straight', null, [SQUAT_IDENTITY], null, {kind: 'RestPause', initialReps: 8, miniSetReps: [3, 3], recoverySec: 1});
   await batch.commit();
