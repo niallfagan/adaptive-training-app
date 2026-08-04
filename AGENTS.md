@@ -204,8 +204,8 @@ A task is complete only when approved scope is done and discovered follow-up wor
 
 1. **Implementation candidate:** validated work, required documentation, and a confirmed Draft PR are ready for independent acceptance review. For qualifying substantial work, this is the strongest pre-review claim.
 2. **Implementation accepted for first live release:** independent review has accepted the exact published candidate head. This permits the Project to present the first merge/deployment decision for an enhancement or milestone; it does not prove merge, deployment, live acceptance, or completion.
-3. **Live result candidate:** the authorized production iteration is complete to Codex's best judgment, the cumulative deployed repository state and evidence are identified, deployment or rollback and marked-test cleanup are verified as applicable, and the result is ready for cumulative independent review and owner inspection.
-4. **Repository accepted:** required corrections are complete and the applicable pull request has explicit approval and is merged. Merge alone does not prove deployment or production state.
+3. **Repository accepted:** required corrections are complete and the applicable pull request has explicit approval and is merged. Merge alone does not prove deployment or production state.
+4. **Live result candidate:** the authorized production iteration is complete to Codex's best judgment, the cumulative deployed repository state and evidence are identified, deployment or rollback and marked-test cleanup are verified as applicable, and the result is ready for cumulative independent review and owner inspection.
 5. **Operationally closed:** the owner has inspected the live application and explicitly accepted completion, and any required deployment, cumulative review, production evidence, cleanup, and durable follow-up are reconciled. Operational closure never precedes that live inspection and explicit acceptance.
 
 ## Production deployment automation
