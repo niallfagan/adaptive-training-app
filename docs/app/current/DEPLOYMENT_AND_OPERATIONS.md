@@ -19,7 +19,7 @@ Deploy only the surface explicitly approved. A documentation change requires no 
 
 ## Authority model and current activation gaps
 
-[Owner workflow](../../OWNER_WORKFLOW.md) governs class-based authority. A production-deploying patch may receive one bounded launch authorization for implementation through live iteration. An enhancement or milestone requires exact-head independent acceptance and explicit first-live-release authorization before its deployment iteration window opens. The active authorization must name the accepted head, outcome, exact workflow and Firebase boundaries, expected current `main`, browser and marked-test pathways, rollback path, and expiry. This operating model never bypasses the technical safeguards below.
+[Owner workflow](../../OWNER_WORKFLOW.md) governs class-based authority. Every patch requires the canonical patch launch; when its approved plan includes production release, that authorization may cover implementation through bounded live iteration. An enhancement or milestone requires exact-head independent acceptance and explicit first-live-release authorization before its deployment iteration window opens. The active authorization must name the accepted head, outcome, exact workflow and Firebase boundaries, expected current `main`, browser and marked-test pathways, rollback path, and expiry. This operating model never bypasses the technical safeguards below.
 
 Current repository and connector evidence establishes only part of that loop:
 
