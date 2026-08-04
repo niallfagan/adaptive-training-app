@@ -98,7 +98,7 @@ Screenshots may supplement the prototype or serve as an explicitly justified pra
 Keep two pathways strictly separate:
 
 - **Codex implementation testing** uses only repository-approved synthetic emulator fixtures and never production. Detailed fixture identity, marker, reset, reuse, isolation, and teardown rules are in [local Firebase and browser testing](app/current/LOCAL_BROWSER_TESTING.md).
-- **Owner production acceptance** requires separate authorization and uses the owner-only Test Workout Loader and cleanup UI. A normal Strength AI GPT or submitted workout payload must not include or infer `isTestWorkout`; only the trusted loader assigns strict boolean `true`. A marked production test workout may remain across a bounded set of closely related acceptance iterations when reuse avoids unnecessary setup, but the owner must delete it through the strict-marker cleanup path when that cycle ends and before production acceptance or task closeout is declared complete. Cleanup eligibility is based only on strict `isTestWorkout === true`, never name, source, status, or date heuristics.
+- **Authorized production acceptance** uses the owner-only Test Workout Loader and cleanup UI. Codex may operate that pathway only when an active class-based authorization expressly covers production inspection and marked test records; otherwise the product owner remains the actor. A normal Strength AI GPT or submitted workout payload must not include or infer `isTestWorkout`; only the trusted loader assigns strict boolean `true`. A marked production test workout may remain across one bounded related acceptance cycle when reuse avoids unnecessary setup, but it must be deleted through the strict-marker cleanup path before final owner acceptance or formal closeout. Codex verifies exact cleanup when it is the authorized actor. Cleanup eligibility is based only on strict `isTestWorkout === true`, never name, source, status, or date heuristics. Genuine records must never be altered.
 
 ## Browser-validation acceptance
 
@@ -135,6 +135,38 @@ Use only these canonical authorizations when their stated condition applies:
 
 After launch approval or a valid small-and-clear classification, Codex works autonomously. Ordinary technical discoveries, failed checks, bugs, dependent changes, and plan revisions are Codex’s responsibility. Interrupt only for a genuine owner-governed decision, separately controlled authority, or actual external blocker; identify the decision, options, consequences, and recommendation without asking the owner to engineer the solution. Do not invent additional mandatory canonical phrases: merge, deployment, production, live-data, destructive, and security-sensitive actions remain separately controlled.
 
+## Class-based production authority
+
+The proportional launch model remains one gate. Production authority is never inferred from launch classification, work classification, tool availability, mergeability, or an open production environment; it exists only through the applicable express authorization below. An authorization can activate only capabilities that are currently verified. When dispatch, merge, production-browser, permission, cleanup, rollback, or verification prerequisites are absent or uncertain, record the activation gap and stop rather than treating the approved operating model as implemented capability.
+
+### Production-deploying patch
+
+A patch that may deploy presents its outcome understanding, patch classification, plan, verification strategy, approved deployment boundaries, and recovery approach and waits for:
+
+> **Patch launch approved. Proceed through bounded production iteration and return only when the live result is ready for acceptance.**
+
+That one approval may authorize Codex to implement and validate the bounded patch; publish and merge validated corrective pull requests through the approved GitHub path; dispatch the exact allowlisted current-main-SHA-guarded workflow; verify its run, deployed SHA, and Firebase boundary; inspect the authenticated live application through an approved Codex Desktop browser path; create and exactly delete clearly marked test records through approved application pathways when necessary; correct bounded defects; redeploy; and perform and verify rollback to the intended last-known-good state. It creates no intervening independent-review, merge, deployment, or routine correction gate. Codex returns only with a live result candidate or a hard stop.
+
+### Enhancement or milestone
+
+Ordinary launch approval authorizes implementation, validation, documentation, and publication of an implementation candidate. It does not authorize the first merge or production deployment. The ChatGPT Project first independently reviews the exact published candidate head. If accepted, the state is **implementation accepted for first live release**, and the owner may authorize:
+
+> **First live release approved. Merge and deploy the independently accepted implementation, then continue within this deployment iteration window until the live result is ready for final acceptance.**
+
+The authorization identifies the exact accepted PR head, approved outcome, allowlisted workflow, Firebase boundary, expected current `main` SHA, and any time or scope limit. It opens a bounded deployment iteration window in which Codex may inspect production, use and exactly clean up marked test records, make bounded corrections, publish and merge validated corrective pull requests, redeploy, and perform a verified rollback without repeated owner approval or independent review before every corrective cycle.
+
+### Window controls and review sequence
+
+The active allowlist consists only of the named outcome, accepted or corrective repository heads, workflow and Firebase boundaries, marked-test pathway, browser-inspection pathway, rollback path, scope, and time limit. Authority expires when the owner accepts completion, revokes it, the approved outcome changes, the stated window expires, or a hard stop occurs.
+
+The initial qualifying enhancement or milestone receives independent review of the exact published candidate before first release. A patch has no intervening independent-review gate after patch launch approval. Bounded corrective pull requests inside an open window need no repeated independent review before merge or redeployment. Before final owner acceptance for every classification, the ChatGPT Project independently reviews the cumulative exact deployed repository state and evidence once. Codex then presents a **live result candidate**; the owner inspects the live application and explicitly accepts completion before formal closeout can begin.
+
+### Verification and hard stops
+
+Workflow dispatch is an action, not a verified deployment. After deployment, verify successful workflow completion, the intended SHA at every affected approved boundary, live application load and authentication, proportionate intended behavior, absence of obvious console, network, or backend errors, and exact marked-test disposition. A rollback is complete only after verifying the rollback workflow, last-known-good SHA and boundary, live load and authentication, restoration of critical behavior, and absence of obvious console, network, or backend failure.
+
+Fresh owner approval is required for material product-scope expansion; destructive or difficult-to-reverse migration; alteration of genuine workout history or other genuine records; weakened authentication, authorization, privacy, or security; IAM, credential, secret, billing, service-account, Workload Identity Federation, or comparable cloud-administration change; a workflow or Firebase boundary outside the allowlist; material compatibility or data loss; a locked Strength AI GPT baseline change; destructive external action outside the approved rollback path; or uncertainty preventing reliable deployment, recovery, verification, or exact test-data cleanup.
+
 ## ChatGPT Library and downloadable handoffs
 
 When ChatGPT Library capability is available, Codex saves its final handoff report and appropriate non-repository evidence there and reports the exact filenames in the closeout. External read-only assessments, redacted browser or configuration test evidence, and temporary review packages are appropriate when they do not belong in GitHub. Do not create Library copies of authoritative GitHub documents merely for handoff; duplicate authorities become stale.
@@ -167,30 +199,28 @@ After a merge changes the repository baseline, any new repository-writing lifecy
 
 ## Documentation and operational closeout timing
 
-Keep three states distinct. **Implementation complete and ready for review** means validated work, required documentation, and a confirmed draft pull request. **Repository accepted** means required corrections are complete and the pull request has explicit approval and is merged; merge alone does not prove deployment or production state. **Operationally closed** means any required deployment was separately authorized and proportionally verified, with production evidence and durable follow-up reconciled. Repository acceptance and operational closure may coincide only when deployment is not required.
+Keep five states distinct. **Implementation candidate** means validated work, required documentation, and a confirmed Draft PR are ready for independent acceptance review. **Implementation accepted for first live release** means the ChatGPT Project accepted the exact published candidate head; it is not completion or deployment. **Live result candidate** means Codex has identified the cumulative deployed state and believes the authorized live iteration is ready for final review and inspection. **Repository accepted** means the applicable pull request has explicit approval and is merged; merge alone does not prove deployment or production state. **Operationally closed** means final cumulative review, owner live inspection and explicit completion acceptance, verified deployment or rollback, exact marked-test cleanup, and durable follow-up are reconciled. Repository acceptance and operational closure may coincide only when no live release or inspection is required.
 
 Implementation pull requests update the specifications, security guidance, operating instructions, and other documents required to review the implementation accurately. If deployment remains necessary, the changelog and milestone record must say `implementation complete; deployment pending` or use equally explicit wording.
 
-After the implementation is merged, deployment is separately approved, and production is verified, final production-state claims, operational acceptance evidence, artifact manifests, and milestone closeout are completed in a separate documentation task and pull request. Failed attempts may remain as chronological evidence, but provisional evidence is not final closeout evidence.
+After cumulative independent review, owner live inspection, and explicit owner completion acceptance, final production-state claims, operational acceptance evidence, artifact manifests, and milestone closeout are completed in a fresh documentation task and pull request when durable closeout work remains. Failed attempts may remain as chronological evidence, but provisional evidence is not final closeout evidence.
 
-Merge approval, deployment approval, and final closeout are separate steps. A documentation-only post-deployment closeout pull request does not itself require deployment.
+The applicable patch launch or first-live-release authorization may combine bounded merge and deployment authority. Without that express grant, merge and deployment remain separately owner-controlled. Final owner acceptance and formal closeout are later boundaries for every classification. A documentation-only post-acceptance closeout pull request does not itself require deployment.
 
 ## Standard closeout and lifecycle flow
 
-1. Codex completes the approved work, proportional validation, documentation-impact review, and follow-up classification.
-2. Codex verifies its required-base ancestry, intended changed-file scope, and validation, then publishes a confirmed draft pull request.
-3. When access is available, the ChatGPT Project independently inspects the actual published pull request: repository, base, published head, ancestry, changed files, diff scope, title/body, draft state, checks, reviews, unresolved threads, mergeability, acceptance evidence, and newly introduced external links.
-4. Review deficiencies are corrected in the same task, branch, and pull request while that task remains valid.
-5. Once the published result is accepted, the product owner separately authorizes the exact merge action. Merge authority is not implied by launch approval.
-6. Verify the merge and new `main` SHA, reconcile the implementation Issue as appropriate, and immediately determine deployment disposition.
-7. If no deployment is required and no durable closeout remains, repository acceptance and operational closure may coincide.
-8. If deployment is required, preserve an explicit pending status. The manual handoff must identify the owner as actor, exact workflow, branch, expected current-`main` SHA, approved deployment boundary, excluded boundaries, and the run or other evidence to return.
-9. The product owner deliberately dispatches only the separately authorized workflow. ChatGPT Project or Codex must not claim dispatch or success without confirmation.
-10. Verify the completed run, deployed SHA, approved boundary, failures or skipped boundaries, and relevant deployment evidence.
-11. Obtain proportional product-owner production acceptance; deployment success alone is not product acceptance.
-12. If production-state or milestone records remain, launch a fresh documentation-only closeout task from the latest verified `main`.
-13. Independently review and, after separate approval, merge the closeout pull request.
-14. Reconcile Issues, backlog, follow-up, supersession, and final handoff, then declare the project operationally closed.
+1. Codex completes the approved implementation, proportionate validation, documentation-impact review, follow-up classification, and any required internal traceability and adversarial acceptance sweep.
+2. Codex verifies required-base ancestry, intended changed-file scope, and validation, then publishes a confirmed Draft PR as an implementation candidate.
+3. For a qualifying enhancement or milestone, the ChatGPT Project independently inspects the exact published candidate head, ancestry, diff, checks, reviews, threads, mergeability, evidence, and external links. Review deficiencies are corrected in the same valid task, branch, and Draft PR without another launch gate.
+4. When the candidate is independently accepted, record **implementation accepted for first live release**. A production-deploying patch proceeds instead under its approved patch launch without this intervening review.
+5. If no deployment or live inspection is required, obtain the applicable merge authority and complete proportional repository acceptance and closeout.
+6. If production iteration is required, confirm the applicable patch launch or first-live-release authorization and its exact head, outcome, allowlisted workflow and Firebase boundaries, expected current `main`, browser and test-data pathways, rollback path, and expiry. Verify every technical prerequisite before acting.
+7. Within the active window, merge and deploy only as authorized, verify each external result, inspect the live application, use and exactly clean up marked test records only when needed, and correct bounded defects through validated corrective pull requests without repeated routine approval.
+8. Stop for any hard-stop condition or material expansion. Otherwise continue until Codex can identify the cumulative exact deployed repository state and evidence as a **live result candidate**.
+9. The ChatGPT Project independently reviews that cumulative exact deployed state and evidence once. Correct any bounded deficiency while the window remains open; a hard stop or expanded outcome returns to controlled review and fresh authority.
+10. Verify successful deployment or rollback, the exact deployed SHA and approved boundaries, live load and authentication, proportionate behavior, error state, and exact marked-test cleanup.
+11. The owner inspects the live application and explicitly accepts the project as complete. Deployment success and independent review alone are not owner acceptance.
+12. Only after that acceptance, begin formal closeout. If production-state or milestone records remain, launch a fresh documentation-only closeout task from latest verified `main`, independently review it, merge only with applicable authority, reconcile Issues, backlog, supersession, and follow-up, and then declare operational closure.
 
 Detailed repository execution checks live in [AGENTS.md](../AGENTS.md). Evidence-record standards live in [docs/history/README.md](history/README.md).
 
@@ -251,4 +281,4 @@ At closeout, the product owner should be able to answer:
 
 ## Routine deployment after one-time setup
 
-Review and merge a pull request first. Deployment is a separate approval: open Actions, select the focused production workflow (or the controlled full release), choose `main`, paste the exact current full main SHA, and deliberately run it. Review the job summary and deployment-record artifact. Do not use Cloud Shell for routine releases and never add a Google key or `FIREBASE_TOKEN`.
+The current operational route remains a deliberate manual `workflow_dispatch`: open Actions, select the focused production workflow (or controlled full release), choose `main`, paste the exact current full main SHA, and run it. Review the job summary and deployment-record artifact. A person performs this step unless a then-current, verified Codex-capable dispatch route is included in the active class-based authorization; governance approval alone does not create that capability. Do not use Cloud Shell for routine releases and never add a Google key or `FIREBASE_TOKEN`.
