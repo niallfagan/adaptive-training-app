@@ -125,7 +125,7 @@ The normal pattern is: understand the outcome and present a work plan → obtain
 
 Small-and-clear is a launch decision, not a patch/feature/milestone classification. A one-line security or schema change can be substantial; a mechanical wording correction across several files can be small and clear.
 
-Use only these canonical authorizations when their stated condition applies:
+Use these general launch authorizations when their stated condition applies. The class-based patch launch and first-live-release authorizations are defined separately below:
 
 - **“Outcome approved. Proceed with repository investigation and prepare your engineering work plan. Do not begin implementation yet.”** authorizes investigation and planning after a Project Understanding Gate, not implementation.
 - **“Launch approved. Proceed to completion.”** authorizes implementation, testing, debugging, technical-plan revision, required documentation, final-diff review, and confirmed draft-PR publication.
