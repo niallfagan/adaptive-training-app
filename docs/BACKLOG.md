@@ -10,6 +10,10 @@ The current system is single-user. Future design must resolve account ownership,
 
 Future work must separate universal doctrine, profile facts, derived user coaching policy, runtime readiness/history/preferences, and deployment instructions. Niall-derived rules intentionally remain distributed across GPT-003, GPT-004, and GPT-005.
 
+## Isolated staging environment before additional genuine users
+
+Before another genuine user depends on Strength AI, create a separate Firebase staging project, URL, users, credentials, and disposable data with production-like but isolated deployment and verification boundaries. A Firebase Hosting preview connected to production backend resources is not staging. This architecture is not required to use the current owner-approved bounded production-iteration model while the product owner remains the sole user, and this governance decision does not authorize staging implementation.
+
 ## Catalog source-input provenance
 
 The v1.2 tree contains generated JSON, reconciliation data, application projections, manifests, and migration scripts, but no complete committed reviewed source-input CSV/workbook layer. Define and commit a governed input format in a later catalog change, with provenance and deterministic regeneration tests. Do not promote the omitted historical workbook: some of its decisions conflict with the accepted final baseline.
@@ -20,11 +24,11 @@ Review, but do not delete without separate authorization: `metadata.json`, incom
 
 ## Deferred Codex deployment-dispatch feasibility
 
-Phase 1 is deferred and is not the approved next architecture. Read-only discovery confirmed that the installed GitHub integration can inspect repository and Actions information but does not expose the required narrowly constrained production workflow-dispatch capability. A custom control plane involving a narrow MCP/app, OAuth, Cloud Run, Auth0, a dedicated GitHub App, transactional challenges, audit storage, and revocation controls was assessed but not implemented. Controlled surface-feasibility attempts failed closed and did not reach a production workflow dispatch.
+The historical custom-control-plane Phase 1 remains deferred and is not the approved architecture. Read-only discovery still confirms that the installed GitHub integration can inspect repository and Actions information and merge an exact pull-request head but does not expose the required narrowly constrained initial production workflow-dispatch capability. The earlier possible MCP/app, OAuth, Cloud Run, Auth0, dedicated GitHub App, transactional challenge, audit-storage, and revocation design was assessed but not implemented. Controlled feasibility attempts failed closed and did not reach production dispatch.
 
-The custom approach imposed disproportionate identity, hosting, credential, security, maintenance, testing, and operational burden for the limited convenience gained. Manual GitHub `workflow_dispatch` therefore remains the approved routine deployment method.
+The owner has since approved a class-based bounded production-iteration operating model, but governance approval does not create its technical prerequisites. Manual GitHub `workflow_dispatch` remains the current routine route. The narrowest activation task is to verify or add a supportable Codex-capable initial dispatch operation that enforces the active window, expiry, exact SHA, and boundary, then establish a governed authenticated Codex Desktop production-browser procedure, permission preflight, automatic or reliably repeatable post-deployment smoke verification, exact marked-test cleanup verification, and a verified rollback route. Do not revive the historical custom service by default.
 
-Reconsider only if a native, supportable OpenAI/GitHub action provides narrow dispatch with reliable per-call owner approval; GitHub offers a materially simpler suitable native approval model; deployment frequency makes the manual step meaningfully costly; or the product owner separately reauthorizes a custom service after reviewing its ongoing burden. Any future work must verify then-current capabilities and obtain fresh approval rather than treating the historical custom-service design as committed.
+Prefer a native, supportable OpenAI/GitHub action with reliable active-window scope and expiry enforcement or a materially simpler GitHub-native route. Any capability task must verify then-current tools and permissions, preserve deliberate workflow triggers, current-main-SHA and boundary guards, WIF, audit, revocation, hard stops, and current production safeguards, and obtain separate implementation authorization. The class-based governance decision supplies the operating outcome but does not authorize production use during capability development.
 
 ## Temporary unpublished previews and deployment checks
 

@@ -6,7 +6,7 @@ This file governs work classification, milestone records, closeout evidence, chr
 
 ## Work classification and proportional closeout
 
-Apply closeout requirements proportionately. Launch classification is separate: the small-and-clear determination controls whether Codex waits before implementation, while patch, feature/enhancement, and milestone describe significance and closeout burden. A patch may require substantial-work launch review and extensive validation. Codex may recommend reclassification when scope grows materially, but the product owner approves it when governance, scope, closeout burden, or release significance changes.
+Apply closeout requirements proportionately. Launch classification is separate from significance and closeout burden, but the small-and-clear path is limited to qualifying non-patch work with no production release or delegated merge or deployment authority implicated. Every patch waits for owner launch approval. Codex may recommend reclassification when scope grows materially, but the product owner approves it when governance, scope, closeout burden, or release significance changes.
 
 ### Patch
 
@@ -22,15 +22,18 @@ A major release, migration, architecture change, locked baseline, or independent
 
 ## Evidence chronology and final-head verification
 
-Keep evidence in the order it was actually established:
+For production-requiring work, keep evidence in the order it was actually established:
 
 1. initial review or validation;
 2. corrections;
 3. post-correction validation;
-4. repository acceptance;
-5. merge;
-6. deployment, when required; and
-7. operational acceptance and closeout.
+4. implementation-candidate publication;
+5. exact-head independent acceptance when required before first release;
+6. merge and deployment under the applicable authority;
+7. bounded live corrections, redeployments, or rollback;
+8. live-result-candidate identification and cumulative independent review;
+9. owner live inspection and explicit completion acceptance; and
+10. formal closeout.
 
 Evidence proves only the state that existed when it was gathered. Pre-correction checks, reviews, screenshots, or reports cannot validate later corrections; rerun or repeat the relevant verification after the change.
 
@@ -38,7 +41,9 @@ Do not require a file inside a commit to contain that same commit's final publis
 
 ## Definition of Done and closeout checklist
 
-Use this checklist for every material milestone and adapt it proportionately for smaller changes. Keep three states distinct: **implementation complete and ready for review** (validated work in a confirmed draft pull request); **repository accepted** (explicitly approved and merged); and **operationally closed** (any required deployment separately authorized and verified, with final evidence and durable follow-up reconciled). Merge alone does not establish production state. For work without a deployment requirement, repository acceptance and operational closure may coincide.
+Use this checklist for every material milestone and adapt it proportionately for smaller changes. For production-requiring work, keep five states distinct: **implementation candidate** (validated work in a confirmed Draft PR awaiting independent acceptance); **implementation accepted for first live release** (exact-head independent acceptance for a qualifying enhancement or milestone); **repository accepted** (the applicable pull request is explicitly approved and merged); **live result candidate** (the cumulative deployed state and evidence are ready for final review and owner inspection); and **operationally closed** (cumulative review, owner live inspection and explicit completion acceptance, verified deployment or rollback, cleanup, and durable follow-up are reconciled). Merge alone does not establish production state, and operational closure for that work never precedes owner live inspection and explicit acceptance.
+
+For work requiring no deployment or live-app inspection, implementation acceptance and operational closeout may occur together after the owner explicitly accepts the result.
 
 ### 1. Scope and implementation record
 
@@ -46,7 +51,7 @@ Record the work classification, objective and approved scope, branch, pull reque
 
 ### 2. Validation and acceptance
 
-Record automated tests, static checks, build results, schema or contract validation, security or negative tests, manual verification, separately authorized production verification, known test gaps, and acceptance status as complete, conditional, or rejected. Never claim deployment, write success, or production acceptance without direct confirmation.
+Record automated tests, static checks, build results, schema or contract validation, security or negative tests, manual verification, production verification under the applicable class-based authorization, known test gaps, and acceptance status as candidate, independently accepted, live candidate, owner accepted, conditional, or rejected. Never claim deployment, write success, cleanup, rollback, or production acceptance without direct confirmation.
 
 Material acceptance evidence for features, milestones, and closeouts distinguishes locally run checks from CI-enforced checks; scripted browser assertions from direct exploratory operation; screenshots generated from screenshots actually inspected; material fixture scenarios represented from those intentionally omitted; residual uncertainty; and production-acceptance matters. State the limited claim established by each material fixture. Artifact generation, emulator success, deployment, or owner acceptance must not be presented as proof of untested variation.
 
@@ -126,7 +131,7 @@ Record exactly one:
 - deployment completed and verified; or
 - deployment failed or rolled back.
 
-Merge and deployment are separate approval steps unless explicitly combined.
+Merge and deployment are separately controlled unless expressly combined by an applicable patch launch or first-live-release authorization. For production-requiring work, formal closeout remains blocked until cumulative independent review, owner live inspection, and explicit owner completion acceptance. The non-live closeout exception above applies when neither deployment nor live-app inspection is required.
 
 ### 11. Final closeout report
 
@@ -134,4 +139,4 @@ State the work classification; what changed and was validated; documentation cha
 
 ### 12. Closeout acceptance gate
 
-A milestone is ready to close only when approved scope is complete, validation is adequate, documentation is accurate, follow-up work is durably captured, current state and changelog are reconciled, milestone evidence is complete where required, supersession is recorded, repository structure remains coherent, deployment status is explicit, unresolved items are visible and classified, and the product owner has enough information to approve merge and any later deployment.
+A production-requiring milestone is ready to close only when approved scope is complete, validation is adequate, documentation is accurate, follow-up work is durably captured, current state and changelog are reconciled, milestone evidence is complete where required, supersession is recorded, repository structure remains coherent, deployment or rollback and marked-test cleanup are verified as applicable, unresolved items are visible and classified, the cumulative exact deployed state has received final independent review, and the product owner has inspected the live application and explicitly accepted completion. A non-live milestone follows the exception above and does not require inspection of an unchanged application.

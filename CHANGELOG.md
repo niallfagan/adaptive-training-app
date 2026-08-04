@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-08-03 — Synchronize traceability and class-based production governance
+
+- Added early internal requirement-to-implementation-and-proof traceability for milestone-scale or comparably consequential substantial work, acceptance coverage before aggregate test-success claims, and a distinct adversarial cross-layer acceptance sweep while keeping ordinary patches and bounded features proportionate.
+- Replaced premature completion language with implementation candidate, implementation accepted for first live release, live result candidate, repository accepted, and operationally closed states; pre-release review corrections remain in the same task and Draft PR.
+- Established the Project Operating Playbook v1.8 patch, enhancement-or-milestone implementation, and first-live-release authorizations. Every patch now waits for owner launch approval; the small-and-clear path is limited to qualifying non-patch work with no production release or delegated merge or deployment authority implicated. Bounded corrective merge, deployment, inspection, marked-test, redeployment, and rollback actions may proceed without repeated routine approval only inside an expressly allowlisted, unexpired authorization; hard stops and genuine-data protection remain mandatory.
+- Required one cumulative independent review of the exact deployed state, verified deployment or rollback, exact marked-test cleanup, owner live inspection, and explicit owner completion acceptance before formal closeout for production-requiring work. For work requiring no deployment or live-app inspection, implementation acceptance and operational closeout may occur together after the owner explicitly accepts the result.
+- Archived WI-2026-11 and WI-2026-12 as implemented/adopted and recorded the future isolated-staging boundary before additional genuine users.
+- Documented that the approved production-iteration model is not fully technically active: current GitHub production workflows still require manual `workflow_dispatch`, no governed authenticated Codex production-browser path or automatic smoke check exists, and rollback requires the intended reviewed revision to become current `main` before a focused dispatch.
+- This documentation-only governance enhancement changes no application code, Firebase configuration, workflows, permissions, production state, live data, or locked Strength AI GPT baseline. No deployment is required.
+
 ## 2026-08-01 — Correct structured-callable invoker IAM recovery
 
 - Recorded the failed focused Functions deployment from main SHA `79600d8407522819b551de68a19a129784c7f10e`: [run 30719468591](https://github.com/niallfagan/adaptive-training-app/actions/runs/30719468591) validated and uploaded the exact five-Function boundary, updated `coachingApi`, and created the four schema-4 callable resources far enough to reach their underlying Cloud Run services, but failed when Firebase CLI `14.22.0` attempted to set each new service's invoker IAM policy.
