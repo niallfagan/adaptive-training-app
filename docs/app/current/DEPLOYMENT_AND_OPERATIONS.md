@@ -17,6 +17,22 @@ Strength AI has separate deployable surfaces:
 
 Deploy only the surface explicitly approved. A documentation change requires no deployment.
 
+## Authority model and current activation gaps
+
+[Owner workflow](../../OWNER_WORKFLOW.md) governs class-based authority. A production-deploying patch may receive one bounded launch authorization for implementation through live iteration. An enhancement or milestone requires exact-head independent acceptance and explicit first-live-release authorization before its deployment iteration window opens. The active authorization must name the accepted head, outcome, exact workflow and Firebase boundaries, expected current `main`, browser and marked-test pathways, rollback path, and expiry. This operating model never bypasses the technical safeguards below.
+
+Current repository and connector evidence establishes only part of that loop:
+
+- the installed GitHub connector can inspect pull requests, Actions runs, evidence, and merge an exact pull-request head, but does not expose initial `workflow_dispatch`;
+- all five production workflows currently require a deliberate manual dispatch from current `main` with the exact full SHA;
+- repository files do not establish production-environment approval settings or every merge permission, so those must be verified before use;
+- the owner-only Test Workout Loader and strict-marker cleanup UI are implemented application pathways, but production use still requires an active authorization and exact cleanup verification;
+- the production-isolated local browser foundation is implemented, but it is not an authenticated production-inspection path; no current repository authority establishes Codex Desktop Chrome/Developer-mode setup, authentication state, or production-safe operating procedure;
+- deployment records establish workflow outcome and target metadata, but no automatic post-deployment production smoke check is implemented; and
+- no dedicated rollback workflow exists. The current guard deploys only exact current `main`, so rollback requires the intended reviewed revision to become current `main` through an authorized repository change before the matching focused workflow can deploy it.
+
+Do not describe the bounded loop as technically active until the required dispatch, production-browser, permission, verification, cleanup, and rollback prerequisites for the exact authorized action have been checked. Do not weaken a current-main guard, substitute direct Firebase deployment, use Cloud Shell routinely, or improvise production access.
+
 ## Prerequisites
 
 - approved access to Firebase project `adaptive-training-app-48892`;
@@ -218,15 +234,15 @@ Never preserve a revoked credential value merely to document that it was revoked
 - **Secrets:** restore an approved secret version and redeploy the Function, then update the Action credential if required.
 - **Catalog migration:** use the migration-specific backup and rollback evidence; do not improvise reverse writes.
 
-Rollback does not replace root-cause review. Record the failed revision, symptoms, restored revision, data impact, and follow-up work.
+Rollback does not replace root-cause review. Record the failed revision, symptoms, restored revision, data impact, and follow-up work. Starting or dispatching rollback is not recovery. Verify the rollback workflow result, intended last-known-good SHA and Firebase boundary, live application load and authentication, restoration of critical behavior, and absence of obvious console, network, or backend failure before reporting recovery.
 
 ## Owner-facing workflow
 
-Give the product owner one safe command group at a time. State the expected result and stop point. Separate repository merge approval, deployment authorization, and live-data migration authorization; none implies the others.
+Give the product owner one safe command group at a time when the owner remains the actor. State the expected result and stop point. Without an active class-based authorization, repository merge, deployment, production inspection, and live-data authority remain separate. Within an active window, follow its exact allowlist and expiry; migration, IAM, security-sensitive, and genuine-data actions remain hard stops unless separately authorized.
 
 ## GitHub production release boundary
 
-Production deployments are manual-only GitHub Actions. Focused workflows deploy Hosting, the exact five-Function boundary, Firestore rules, or indexes independently; the full-release workflow sequences the same boundaries with separate jobs and identities. Every run requires the expected full current-main SHA, refuses other refs/events or stale commits, validates before WIF authentication, serializes through `production-deployment`, targets project `adaptive-training-app-48892` explicitly, and records an audit artifact.
+Production deployments currently use manual `workflow_dispatch` GitHub Actions. Focused workflows deploy Hosting, the exact five-Function boundary, Firestore rules, or indexes independently; the full-release workflow sequences the same boundaries with separate jobs and identities. Every run requires the expected full current-main SHA, refuses other refs/events or stale commits, validates before WIF authentication, serializes through `production-deployment`, targets project `adaptive-training-app-48892` explicitly, and records an audit artifact.
 
 Required repository variables are `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_HOSTING_DEPLOYER_SA`, `GCP_FUNCTIONS_DEPLOYER_SA`, `GCP_FIRESTORE_DEPLOYER_SA`, `FUNCTION_REGION`, and `HOSTING_URL`. WIF, identities, repository variables, runtime secret access, and the original single-Function deployment posture are accepted. The one-time Functions-deployer custom role below remains required before the five-Function boundary can be recovered. Routine releases require a separate owner-approved dispatch and normally do not require Cloud Shell.
 

@@ -18,7 +18,7 @@ Codex Cloud is limited to read-only repository investigations, independent clean
 
 Use the installed GitHub integration for authenticated repository and pull-request operations it supports. If a local GitHub tool is unavailable, Codex uses the available connector or reports the exact capability limitation rather than asking the owner to create another credential. Cloud Shell remains available only for exceptional IAM, secret, billing, architecture, or emergency operations.
 
-Instructions for the product owner must be plain, safe, concise, and copy-paste ready. Separate review from execution, group safe commands, identify the expected result, and stop before deployments, destructive operations, secret changes, or material scope changes unless the product owner explicitly authorizes them. Merge and deployment are separate approved actions.
+Instructions for the product owner must be plain, safe, concise, and copy-paste ready. Separate review from execution, group safe commands, identify the expected result, and stop before deployments, destructive operations, secret changes, or material scope changes unless the product owner explicitly authorizes them. Merge and deployment are separately controlled unless the applicable class-based authorization expressly combines them inside a bounded window.
 
 GitHub is authoritative for code, repository documentation, milestone records, backlog and current state, and other durable technical truth. Codex tasks and ChatGPT conversations are working environments, not the permanent task list.
 
@@ -137,7 +137,7 @@ After launch approval or a valid small-and-clear classification, Codex works aut
 
 ## Class-based production authority
 
-The proportional launch model remains one gate. Production authority is never inferred from launch classification, work classification, tool availability, mergeability, or an open production environment; it exists only through the applicable express authorization below. An authorization can activate only capabilities that are currently verified. When dispatch, merge, production-browser, permission, cleanup, rollback, or verification prerequisites are absent or uncertain, record the activation gap and stop rather than treating the approved operating model as implemented capability.
+The proportional launch model remains one gate. While the product owner remains the sole application user, the project intentionally accepts bounded, reversible production instability when it reduces routine owner involvement and accelerates learning; it does not accept uncontrolled consequences, data loss, weakened security, altered genuine records, uncertain recovery, or unbounded scope. Production authority is never inferred from launch classification, work classification, tool availability, mergeability, or an open production environment; it exists only through the applicable express authorization below. An authorization can activate only capabilities that are currently verified. When dispatch, merge, production-browser, permission, cleanup, rollback, or verification prerequisites are absent or uncertain, record the activation gap and stop rather than treating the approved operating model as implemented capability.
 
 ### Production-deploying patch
 
@@ -199,7 +199,7 @@ After a merge changes the repository baseline, any new repository-writing lifecy
 
 ## Documentation and operational closeout timing
 
-Keep five states distinct. **Implementation candidate** means validated work, required documentation, and a confirmed Draft PR are ready for independent acceptance review. **Implementation accepted for first live release** means the ChatGPT Project accepted the exact published candidate head; it is not completion or deployment. **Live result candidate** means Codex has identified the cumulative deployed state and believes the authorized live iteration is ready for final review and inspection. **Repository accepted** means the applicable pull request has explicit approval and is merged; merge alone does not prove deployment or production state. **Operationally closed** means final cumulative review, owner live inspection and explicit completion acceptance, verified deployment or rollback, exact marked-test cleanup, and durable follow-up are reconciled. Repository acceptance and operational closure may coincide only when no live release or inspection is required.
+Keep five states distinct. **Implementation candidate** means validated work, required documentation, and a confirmed Draft PR are ready for independent acceptance review. **Implementation accepted for first live release** means the ChatGPT Project accepted the exact published candidate head; it is not completion or deployment. **Live result candidate** means Codex has identified the cumulative deployed state and believes the authorized live iteration is ready for final review and inspection. **Repository accepted** means the applicable pull request has explicit approval and is merged; merge alone does not prove deployment or production state. **Operationally closed** means final cumulative review, owner live inspection and explicit completion acceptance, verified deployment or rollback, exact marked-test cleanup, and durable follow-up are reconciled. Operational closure never precedes owner live inspection and explicit acceptance.
 
 Implementation pull requests update the specifications, security guidance, operating instructions, and other documents required to review the implementation accurately. If deployment remains necessary, the changelog and milestone record must say `implementation complete; deployment pending` or use equally explicit wording.
 
@@ -213,7 +213,7 @@ The applicable patch launch or first-live-release authorization may combine boun
 2. Codex verifies required-base ancestry, intended changed-file scope, and validation, then publishes a confirmed Draft PR as an implementation candidate.
 3. For a qualifying enhancement or milestone, the ChatGPT Project independently inspects the exact published candidate head, ancestry, diff, checks, reviews, threads, mergeability, evidence, and external links. Review deficiencies are corrected in the same valid task, branch, and Draft PR without another launch gate.
 4. When the candidate is independently accepted, record **implementation accepted for first live release**. A production-deploying patch proceeds instead under its approved patch launch without this intervening review.
-5. If no deployment or live inspection is required, obtain the applicable merge authority and complete proportional repository acceptance and closeout.
+5. If no deployment is required, obtain the applicable merge authority and complete proportional repository acceptance; final cumulative review, owner live inspection, and explicit completion acceptance still precede formal closeout.
 6. If production iteration is required, confirm the applicable patch launch or first-live-release authorization and its exact head, outcome, allowlisted workflow and Firebase boundaries, expected current `main`, browser and test-data pathways, rollback path, and expiry. Verify every technical prerequisite before acting.
 7. Within the active window, merge and deploy only as authorized, verify each external result, inspect the live application, use and exactly clean up marked test records only when needed, and correct bounded defects through validated corrective pull requests without repeated routine approval.
 8. Stop for any hard-stop condition or material expansion. Otherwise continue until Codex can identify the cumulative exact deployed repository state and evidence as a **live result candidate**.
@@ -275,7 +275,7 @@ At closeout, the product owner should be able to answer:
 - Which proposed Issues should be created, and are any ready for Codex?
 - Did the project state materially change?
 - Is a milestone record required?
-- Is deployment required and separately authorized?
+- Is deployment required, and what active class-based or separate authorization covers it?
 - Is the repository still organized clearly?
 - Is the pull request safe to merge?
 

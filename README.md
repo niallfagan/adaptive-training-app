@@ -36,4 +36,4 @@ Pull requests that change an integrated browser-runtime dependency automatically
 
 ## Production deployment
 
-Production deploys are separate from merge and run only through the manual GitHub Actions workflows documented in [deployment operations](docs/app/current/DEPLOYMENT_AND_OPERATIONS.md). They use an approved current-main SHA and short-lived Workload Identity Federation credentials; Codex tasks, pushes, pull requests, merges, and schedules do not deploy.
+Production deploys run only through the guarded GitHub Actions workflows documented in [deployment operations](docs/app/current/DEPLOYMENT_AND_OPERATIONS.md). They use an approved current-main SHA and short-lived Workload Identity Federation credentials; pushes, pull requests, merges, and schedules never deploy automatically. The applicable class-based owner authorization may combine bounded merge, deployment, inspection, correction, and rollback authority, but it can activate only verified technical capabilities. The current dispatch route remains a deliberate manual `workflow_dispatch` because no Codex-capable initial dispatch operation is installed.

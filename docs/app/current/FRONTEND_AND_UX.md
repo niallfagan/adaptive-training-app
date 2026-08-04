@@ -55,7 +55,7 @@ Developer & Admin Tools includes an owner-only structured JSON loader with examp
 
 The cleanup view globally lists only explicitly marked test workouts. Individual deletion requires an intervening confirmation panel that identifies the workout and offers **Cancel** or **Yes, permanently delete**. Global deletion retains its preview of count, names, dates, and statuses, then offers **Cancel** or **Yes, delete all test workouts**. Cleanup traverses both flat schema-3 and nested schema-4 descendants, inventories schema-4 protocol-attempt counts, deletes owned sets, exercises, blocks, attempts, import receipts, and parents in bounded batches, and re-queries all owned records before parent deletion so residual attempts cannot be hidden by parent removal. It reports partial failures without claiming success. Production-isolated browser automation covers validation, schema-specific insertion, real block/set attempt creation, idempotency, conflict rejection, stored hierarchy, complete cleanup, and legacy schema-3 compatibility; it does not access production.
 
-Test workouts are intentionally **not** excluded from history, coaching context, recommendations, progression calculations, or other training reads. The owner must delete them promptly after testing.
+Test workouts are intentionally **not** excluded from history, coaching context, recommendations, progression calculations, or other training reads. The authorized actor must delete them through the strict-marker cleanup pathway after the bounded related acceptance cycle and verify cleanup before final owner acceptance or formal closeout.
 
 ## Implementation status distinctions
 
