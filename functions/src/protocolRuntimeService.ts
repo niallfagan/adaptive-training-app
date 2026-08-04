@@ -30,7 +30,8 @@ export type ProtocolRuntimeCommand =
   | 'record_exception'
   | 'skip'
   | 'advance'
-  | 'record_unit';
+  | 'record_unit'
+  | 'record_note';
 
 export interface ProtocolOwnerInput {
   scope: 'Block' | 'Set';
@@ -53,6 +54,7 @@ export interface ProtocolCommandInput {
   unitStatus?: ProtocolUnitStatus;
   actuals?: ProtocolActual[];
   aggregate?: ProtocolAggregateInput;
+  note?: string;
 }
 
 interface ExerciseMetadata {
@@ -62,7 +64,7 @@ interface ExerciseMetadata {
 
 const validId = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,128}$/.test(value);
 const isRecord = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
-const COMMANDS: ProtocolRuntimeCommand[] = ['start', 'pause', 'resume', 'cancel', 'resolve_as_prescribed', 'finish_early', 'record_exception', 'skip', 'advance', 'record_unit'];
+const COMMANDS: ProtocolRuntimeCommand[] = ['start', 'pause', 'resume', 'cancel', 'resolve_as_prescribed', 'finish_early', 'record_exception', 'skip', 'advance', 'record_unit', 'record_note'];
 const UNIT_STATUSES: ProtocolUnitStatus[] = ['Recorded', 'Missed', 'Skipped', 'Unrecorded'];
 
 function rejectUnknownKeys(value: Record<string, unknown>, allowed: string[], label: string): void {
@@ -116,7 +118,7 @@ function ownerReference(workoutRef: DocumentReference, owner: ProtocolOwnerInput
 
 function validateInputShape(input: ProtocolCommandInput): void {
   if (!isRecord(input)) throw new ApiError(400, 'VALIDATION_ERROR', 'Protocol command input must be an object.');
-  rejectUnknownKeys(input, ['workoutId', 'owner', 'command', 'expectedAttemptId', 'manualPosition', 'unitStatus', 'actuals', 'aggregate'], 'Protocol command');
+  rejectUnknownKeys(input, ['workoutId', 'owner', 'command', 'expectedAttemptId', 'manualPosition', 'unitStatus', 'actuals', 'aggregate', 'note'], 'Protocol command');
   if (!validId(input.workoutId) || !isRecord(input.owner) || !['Block', 'Set'].includes(String(input.owner.scope)) || !COMMANDS.includes(input.command)) throw new ApiError(400, 'VALIDATION_ERROR', 'A valid workout, owner, and command are required.');
   rejectUnknownKeys(input.owner as unknown as Record<string, unknown>, input.owner.scope === 'Block' ? ['scope', 'blockId'] : ['scope', 'blockId', 'exerciseId', 'setId'], 'Protocol owner');
   if (input.command !== 'start' && !validId(input.expectedAttemptId)) throw new ApiError(409, 'PLAN_VERSION_CONFLICT', 'expectedAttemptId is required for stateful protocol commands.');
@@ -124,13 +126,15 @@ function validateInputShape(input: ProtocolCommandInput): void {
     start: [], pause: [], resume: [], cancel: [], skip: [],
     advance: ['manualPosition', 'unitStatus', 'actuals'],
     record_unit: ['manualPosition', 'unitStatus', 'actuals'],
-    resolve_as_prescribed: ['aggregate'],
-    finish_early: ['aggregate'],
-    record_exception: ['actuals', 'aggregate'],
+    record_note: ['note'],
+    resolve_as_prescribed: ['aggregate', 'note'],
+    finish_early: ['aggregate', 'note'],
+    record_exception: ['actuals', 'aggregate', 'note'],
   };
-  const supplied = ['manualPosition', 'unitStatus', 'actuals', 'aggregate'].filter(key => (input as unknown as Record<string, unknown>)[key] !== undefined);
+  const supplied = ['manualPosition', 'unitStatus', 'actuals', 'aggregate', 'note'].filter(key => (input as unknown as Record<string, unknown>)[key] !== undefined);
   const incompatible = supplied.filter(key => !allowedByCommand[input.command].includes(key));
   if (incompatible.length) throw new ApiError(400, 'VALIDATION_ERROR', `${input.command} does not accept: ${incompatible.join(', ')}.`);
+  if (input.note !== undefined && (typeof input.note !== 'string' || input.note.length > 2000)) throw new ApiError(400, 'VALIDATION_ERROR', 'Protocol notes must be a string of at most 2000 characters.');
 }
 
 function validateActuals(actuals: unknown, exercises: ExerciseMetadata[], protocol: BlockProtocol | IntraSetProtocol, allowedOrders?: number[]): ProtocolActual[] {
@@ -229,11 +233,12 @@ function makeAggregate(protocol: BlockProtocol | IntraSetProtocol, input: Protoc
   };
 }
 
-function resultPayload(category: ProtocolResultCategory, attempt: ProtocolAttempt | null, protocol: BlockProtocol | IntraSetProtocol, exerciseCount: number, nowMs: number, boundary: ProtocolResult['boundary'], actuals: ProtocolActual[], aggregateInput: ProtocolAggregateInput | null): ProtocolResult {
+function resultPayload(category: ProtocolResultCategory, attempt: ProtocolAttempt | null, protocol: BlockProtocol | IntraSetProtocol, exerciseCount: number, nowMs: number, boundary: ProtocolResult['boundary'], actuals: ProtocolActual[], aggregateInput: ProtocolAggregateInput | null, note = ''): ProtocolResult {
   return {
     category,
     attemptId: attempt?.attemptId ?? null,
     resolvedAtMs: nowMs,
+    note,
     boundary,
     actuals,
     aggregate: makeAggregate(protocol, aggregateInput, boundary?.elapsedSec ?? 0),
@@ -374,11 +379,18 @@ export class ProtocolRuntimeService {
         return { attempt: updated, result: null, activeProtocolClaim: clockOwning ? null : claim };
       }
 
+      if (input.command === 'record_note') {
+        if (attempt.state !== 'Resolved' || !isRecord(owner.result)) throw new ApiError(409, 'PLAN_VERSION_CONFLICT', 'A protocol note can be saved only after this protocol has a result.');
+        const correctedResult = { ...(owner.result as unknown as ProtocolResult), note: input.note ?? '' };
+        transaction.update(ownerRef, { result: correctedResult, updatedAt: new Date(nowMs) });
+        return { attempt, result: correctedResult, activeProtocolClaim: claim };
+      }
+
       const aggregate = validateAggregate(input.aggregate, protocol, exercises);
       const actuals = validateActuals(input.actuals, exercises, protocol);
       let category: ProtocolResultCategory;
       if (input.command === 'resolve_as_prescribed') {
-        if (protocol.kind === 'AMRAP' && aggregate === null) throw new ApiError(400, 'VALIDATION_ERROR', 'AMRAP completion requires completed-round and partial-round results.');
+        if (protocol.kind === 'AMRAP' && aggregate === null) throw new ApiError(400, 'VALIDATION_ERROR', 'An AMRAP result saved as planned requires a round-count aggregate.');
         const automaticTerminal = ['RepeatingInterval', 'WorkRecovery'].includes(protocol.kind) && view.state === 'AwaitingResolution';
         const amrapTerminal = protocol.kind === 'AMRAP' && view.state === 'AwaitingResolution' && aggregate !== null;
         const manualTerminal = supportsManualProgression(protocol) && attempt.state === 'AwaitingResolution' && allUnitsRecorded(protocol, exerciseCount, attempt.unitResults);
@@ -386,11 +398,10 @@ export class ProtocolRuntimeService {
         category = 'AsPrescribed';
       } else if (input.command === 'finish_early') {
         if (attempt.state !== 'Paused') throw new ApiError(409, 'PLAN_VERSION_CONFLICT', 'Early finish is available only while paused.');
-        if (protocol.kind === 'AMRAP' && aggregate === null) throw new ApiError(400, 'VALIDATION_ERROR', 'AMRAP early finish requires completed-round and partial-round results.');
         category = 'EarlyPartial';
       } else if (input.command === 'record_exception') {
         if (!['Paused', 'AwaitingResolution'].includes(view.state)) throw new ApiError(409, 'PLAN_VERSION_CONFLICT', 'Exceptions can be recorded only while paused or awaiting resolution.');
-        if (protocol.kind === 'AMRAP' && aggregate === null) throw new ApiError(400, 'VALIDATION_ERROR', 'AMRAP exception results require completed-round and partial-round results.');
+        if (protocol.kind === 'AMRAP' && aggregate === null) throw new ApiError(400, 'VALIDATION_ERROR', 'An adjusted AMRAP result requires a round-count aggregate.');
         category = 'Exception';
       } else if (input.command === 'skip') {
         if (!['CancelledReset', 'AwaitingResolution'].includes(view.state)) throw new ApiError(409, 'PLAN_VERSION_CONFLICT', 'Only cancelled or unresolved protocol work can be skipped.');
@@ -403,7 +414,7 @@ export class ProtocolRuntimeService {
       const frozenBoundary = resolutionBoundaryFromView(protocol, view, exerciseCount);
       const boundaryAtMs = attempt.pausedAtMs ?? nowMs;
       const resolvedAttempt = { ...attempt, state: 'Resolved' as const, boundaryAtMs, resolvedAtMs: nowMs, pausedAtMs: null };
-      const result = resultPayload(category, attempt, protocol, exerciseCount, nowMs, frozenBoundary, actuals, aggregate);
+      const result = resultPayload(category, attempt, protocol, exerciseCount, nowMs, frozenBoundary, actuals, aggregate, input.note ?? '');
       transaction.update(attemptRef, { state: 'Resolved', boundaryAtMs, resolvedAtMs: nowMs, pausedAtMs: null, resultCategory: category, updatedAt: new Date(nowMs) });
       transaction.update(ownerRef, { lifecycleState: 'Resolved', currentAttemptId: attempt.attemptId, result, ...(input.owner.scope === 'Set' ? { unitStatus: setUnitStatusFromResults(category, result.unitResults) } : {}), updatedAt: new Date(nowMs) });
       if (clockOwning) transaction.update(workoutRef, { activeProtocolClaim: null, updatedAt: new Date(nowMs) });
@@ -482,7 +493,7 @@ export class ProtocolRuntimeService {
         const aggregateInput = protocol.kind === 'AMRAP' && priorResult?.aggregate?.completedRounds !== null && priorResult?.aggregate?.completedRounds !== undefined
           ? { completedRounds: priorResult.aggregate.completedRounds, partialRoundActuals: priorResult.aggregate.partialRoundActuals }
           : null;
-        const result = resultPayload(category, resultAttempt, protocol, exerciseCount, nowMs, boundary, priorResult?.actuals ?? [], aggregateInput);
+        const result = resultPayload(category, resultAttempt, protocol, exerciseCount, nowMs, boundary, priorResult?.actuals ?? [], aggregateInput, priorResult?.note ?? '');
         transaction.update(saved.ref, { state: 'Resolved', boundaryAtMs: saved.attempt.pausedAtMs ?? nowMs, resolvedAtMs: nowMs, pausedAtMs: null, resultCategory: category, unitResults: completedUnits, updatedAt: new Date(nowMs) });
         transaction.update(document.ref, { lifecycleState: 'Resolved', currentAttemptId, result, ...(isSet ? { unitStatus: setUnitStatusFromResults(category, completedUnits) } : {}), updatedAt: new Date(nowMs) });
         if (category === 'Skipped') skippedProtocolCount++;

@@ -27,11 +27,11 @@
       },
       "exercises": [
         {
-          "exerciseId": "EX0001",
-          "exerciseName": "Barbell Back Squat",
+          "exerciseId": "EX0323",
+          "exerciseName": "Jumping Jack",
           "exerciseOrderInBlock": 1,
           "targetSets": 1,
-          "targetReps": "Test only",
+          "targetReps": "3 seconds",
           "targetDurationSec": null,
           "targetLoadValue": null,
           "targetLoadUnit": null,
@@ -39,7 +39,7 @@
           "targetRPE": 1,
           "recommendedRestSec": null,
           "restAfterExerciseSec": null,
-          "coachingCues": "Do not perform a loaded squat; operate the protocol controls only."
+          "coachingCues": "Move gently or operate the protocol controls without performing the movement."
         }
       ]
     },

@@ -483,6 +483,7 @@ export class CoachingContextService {
                     unitStatus: set.unitStatus,
                     result: set.result ? {
                       category: set.result.category,
+                      note: set.result.note ?? '',
                       boundary: set.result.boundary ?? null,
                       aggregate: set.result.aggregate ?? null,
                       prescribedUnitCount: set.result.prescribedUnitCount ?? null,
@@ -503,6 +504,7 @@ export class CoachingContextService {
               lifecycleState: block.lifecycleState,
               result: block.result ? {
                 category: block.result.category,
+                note: block.result.note ?? '',
                 boundary: block.result.boundary ?? null,
                 aggregate: block.result.aggregate ?? null,
                 prescribedUnitCount: block.result.prescribedUnitCount ?? null,

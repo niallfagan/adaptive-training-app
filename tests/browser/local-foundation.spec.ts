@@ -8,10 +8,13 @@ const allowedHosts = new Set(['127.0.0.1', 'localhost']);
 const projectId = 'demo-strength-ai-local';
 const userId = 'local-strength-ai-user';
 let browserFailures: string[] = [];
-const productionAcceptancePayload = readFileSync(
+const productionAcceptanceFixture = JSON.parse(readFileSync(
   new URL('../fixtures/issue9-production-acceptance.schema4.json', import.meta.url),
   'utf8',
-);
+));
+// The literal fixture stays date-pinned for deterministic import tests; browser execution needs an actionable local-date workout.
+productionAcceptanceFixture.workoutDate = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+const productionAcceptancePayload = JSON.stringify(productionAcceptanceFixture);
 
 function isExpectedFirestoreAbort(requestUrl: string, errorText?: string): boolean {
   if (errorText !== 'net::ERR_ABORTED') return false;
@@ -325,115 +328,187 @@ test('structured protocols render every family and preserve truthful manual, ear
   await expect(page.locator('audio')).toHaveCount(0);
 
   await page.getByRole('button', {name: 'Start Workout'}).click();
+  const delayedOwnerCommands: string[] = [];
+  await page.route('**/controlStructuredProtocol', async route => {
+    const payload = route.request().postDataJSON() as {data?: {command?: string; owner?: {blockId?: string}}} | null;
+    if (payload?.data?.owner?.blockId === 'block_10' && payload.data.command) {
+      delayedOwnerCommands.push(payload.data.command);
+    }
+    if (payload?.data?.command === 'start' && payload.data.owner?.blockId === 'block_10' && delayedOwnerCommands.length === 1) {
+      const response = await route.fetch();
+      await new Promise(resolve => setTimeout(resolve, 3_800));
+      await route.fulfill({response});
+      return;
+    }
+    await route.continue();
+  });
+  const activeAutomatic = page.getByTestId('protocol-block-block_10');
+  await activeAutomatic.getByRole('button', {name: 'Start Protocol'}).click();
+  await expect(activeAutomatic.getByRole('status')).toContainText('Starting');
+  await expect(activeAutomatic.getByText('Work', {exact: true})).toBeVisible();
+  await expect(activeAutomatic.getByText('Round 1', {exact: true})).toBeVisible();
+  await expect(activeAutomatic.getByText('Current work', {exact: true})).toBeVisible();
+  await expect(activeAutomatic.getByRole('button', {name: 'Pause'})).toBeDisabled();
+  await expect(activeAutomatic.getByRole('button', {name: 'Cancel protocol'})).toBeDisabled();
+  await expect(page.getByTestId('protocol-block-block_1').getByRole('button', {name: 'Start Protocol'})).toBeDisabled();
+  await expect(page.getByRole('status')).toHaveCount(1);
+  await expect(page.getByText('Loading protocol prescription…')).toHaveCount(0);
+  await expect(page.getByText('Tabata Finisher', {exact: true})).toBeVisible();
+  await expect(activeAutomatic.getByText('Recovery', {exact: true})).toBeVisible({timeout: 10_000});
+  await expect(activeAutomatic.getByRole('status')).toHaveCount(0, {timeout: 10_000});
+  await expect(activeAutomatic.getByText('Recovery', {exact: true})).toBeVisible();
+  await expect(activeAutomatic.getByText('Round 1', {exact: true})).toBeVisible();
+  expect(delayedOwnerCommands).toEqual(['start']);
+  await expect(activeAutomatic.getByText('Work', {exact: true})).toBeVisible({timeout: 4_000});
+  await expect(activeAutomatic.getByText('Round 2', {exact: true})).toBeVisible();
+  await activeAutomatic.getByRole('button', {name: 'Pause'}).click();
+  await activeAutomatic.getByRole('button', {name: 'Cancel protocol'}).click();
   const interval = page.getByTestId('protocol-block-block_1');
-  await interval.getByRole('button', {name: 'Start Protocol'}).focus();
-  await page.keyboard.press('Enter');
+  await interval.getByRole('button', {name: 'Start Protocol'}).click();
   await expect(interval.getByText('Current work', {exact: true})).toBeVisible();
   await expect(interval.getByText('Next: Push-Up', {exact: true})).toBeVisible();
   await interval.getByRole('button', {name: 'Pause'}).click();
-  await expect(interval.getByText(/records EarlyPartial/)).toBeVisible();
-  await interval.getByRole('button', {name: 'Cancel'}).click();
+  await expect(interval.getByText(/save everything recorded so far/)).toBeVisible();
+  await interval.getByRole('button', {name: 'Cancel protocol'}).click();
   await interval.getByRole('button', {name: 'Start Protocol'}).click();
   await expect(interval.getByText('Finished!', {exact: true})).toBeVisible({timeout: 10_000});
   await interval.getByRole('button', {name: 'I did it!'}).click();
-  await expect(interval.getByText('AsPrescribed', {exact: true})).toBeVisible();
+  await expect(interval.getByText('Completed as planned', {exact: true})).toBeVisible();
+  await expect(interval.getByTestId('block-status-block_1')).toHaveText('Completed');
+  await expect(page.getByTestId('workout-status-pill')).toHaveText('In Progress');
 
   const e2mom = page.getByTestId('protocol-block-block_11');
   await e2mom.getByRole('button', {name: 'Start Protocol'}).click();
   await e2mom.getByRole('button', {name: 'Pause'}).click();
   await e2mom.getByRole('button', {name: "I'm finished"}).click();
-  await expect(e2mom.getByText('EarlyPartial', {exact: true})).toBeVisible();
+  await expect(e2mom.getByText('Finished early', {exact: true})).toBeVisible();
 
   const fixed = page.getByTestId('protocol-block-block_7');
   await fixed.getByRole('button', {name: 'Start Protocol'}).click();
-  await fixed.getByLabel('Round 1 outcome').selectOption('Recorded');
-  await fixed.getByRole('button', {name: 'Record outcome'}).click();
+  await fixed.getByRole('button', {name: 'Record Round 1'}).click();
+  await fixed.getByRole('button', {name: 'Add details'}).click();
   await fixed.getByLabel('Round 2 outcome').selectOption('Missed');
   await fixed.getByLabel('Round 2 Kettlebell Swing actual reps').fill('6');
-  await fixed.getByRole('button', {name: 'Record outcome'}).click();
-  await fixed.getByRole('button', {name: 'Save recorded outcomes'}).click();
-  await expect(fixed.getByText('Exception', {exact: true})).toBeVisible();
-  await fixed.getByLabel('Correct round 2 outcome').selectOption('Recorded');
-  await expect(fixed.getByText('Exception', {exact: true})).toBeVisible();
-  await expect(fixed.getByLabel('Correct round 2 Kettlebell Swing actual reps')).toHaveValue('6');
-  await fixed.getByRole('button', {name: 'Save correction'}).nth(1).click();
-  await expect(fixed.getByLabel('Correct round 2 outcome')).toHaveValue('Recorded');
-  await expect(fixed.getByText('AsPrescribed', {exact: true})).toBeVisible();
+  await fixed.getByRole('button', {name: 'Save Round 2'}).click();
+  await fixed.getByRole('button', {name: 'Save protocol results'}).click();
+  await expect(fixed.getByText('Didn’t go as planned', {exact: true})).toBeVisible();
+  await fixed.getByRole('button', {name: 'Review or edit details'}).click();
+  await fixed.getByLabel('Round 2 outcome').selectOption('Recorded');
+  await expect(fixed.getByLabel('Round 2 Kettlebell Swing actual reps')).toHaveValue('6');
+  await fixed.getByRole('button', {name: 'Save changes'}).nth(1).click();
+  await expect(fixed.getByLabel('Round 2 outcome')).toHaveValue('Recorded');
+  await expect(fixed.getByText('Completed as planned', {exact: true})).toBeVisible();
 
   const forTime = page.getByTestId('protocol-block-block_6');
   await forTime.getByRole('button', {name: 'Start Protocol'}).click();
-  await forTime.getByRole('button', {name: 'Record outcome'}).click();
-  await forTime.getByRole('button', {name: 'Record outcome'}).click();
-  await forTime.getByRole('button', {name: 'Confirm as prescribed'}).click();
-  await expect(forTime.getByText('AsPrescribed', {exact: true})).toBeVisible();
+  await forTime.getByRole('button', {name: 'Record Round 1'}).click();
+  await forTime.getByRole('button', {name: 'Record Round 2'}).click();
+  await forTime.getByRole('button', {name: 'Save protocol results'}).click();
+  await expect(forTime.getByText('Completed as planned', {exact: true})).toBeVisible();
 
   const amrap = page.getByTestId('protocol-block-block_5');
   await amrap.getByRole('button', {name: 'Start Protocol'}).click();
   await expect(amrap.getByText('Finished!', {exact: true})).toBeVisible({timeout: 10_000});
-  await amrap.getByRole('button', {name: 'Record AMRAP result'}).click();
-  await amrap.getByLabel('AMRAP completed rounds').fill('4');
-  await amrap.getByRole('button', {name: 'Save'}).click();
-  await expect(amrap.getByText('4 completed rounds', {exact: true})).toBeVisible();
+  await amrap.getByRole('button', {name: 'I did it!'}).click();
+  await amrap.getByLabel('AMRAP rounds recorded').fill('4');
+  await amrap.getByRole('button', {name: 'Save result'}).click();
+  await expect(amrap.getByText('Rounds recorded: 4', {exact: true})).toBeVisible();
 
   const cluster = page.getByTestId('set-protocol-set_1').first();
-  await cluster.getByRole('button', {name: 'Start Cluster'}).click();
+  await expect(cluster.getByRole('button', {name: 'Add protocol note'})).toHaveCount(0);
+  await cluster.getByRole('button', {name: 'Start cluster set'}).click();
+  await expect(cluster.getByRole('button', {name: 'Add protocol note'})).toHaveCount(0);
+  await cluster.getByRole('button', {name: 'Cancel protocol'}).click();
+  await expect(cluster.getByRole('button', {name: 'Add protocol note'})).toHaveCount(0);
+  await cluster.getByRole('button', {name: 'Start cluster set'}).click();
   await cluster.getByLabel('Segment 1 Barbell Back Squat actual reps').fill('2');
   await cluster.getByLabel('Segment 1 Barbell Back Squat actual load').fill('40');
-  await cluster.getByRole('button', {name: 'Record segment'}).click();
+  await cluster.getByRole('button', {name: 'Record Segment 1'}).click();
   await expect(cluster.getByText('Rest', {exact: true})).toBeVisible();
   await expect(cluster.getByText('Work', {exact: true})).toBeVisible({timeout: 25_000});
   await cluster.getByLabel('Segment 2 outcome').selectOption('Missed');
   await cluster.getByLabel('Segment 2 Barbell Back Squat actual reps').fill('1');
-  await cluster.getByRole('button', {name: 'Record segment'}).click();
+  await cluster.getByRole('button', {name: 'Record Segment 2'}).click();
   await cluster.getByRole('button', {name: 'Pause'}).click();
+  await expect(cluster.getByRole('button', {name: 'Add protocol note'})).toHaveCount(0);
   await cluster.getByRole('button', {name: "I'm finished"}).click();
-  await expect(cluster.getByText('EarlyPartial', {exact: true})).toBeVisible();
+  await expect(cluster.getByText('Finished early', {exact: true})).toBeVisible();
+  await cluster.getByRole('button', {name: 'Add protocol note'}).click();
+  await cluster.getByLabel('Set 1 protocol note').fill('Cluster note one.');
+  await cluster.getByRole('button', {name: 'Save note'}).click();
+  await expect(cluster.getByText('Cluster note one.', {exact: true})).toBeVisible();
+  await cluster.getByRole('button', {name: 'Edit protocol note'}).click();
+  await cluster.getByLabel('Set 1 protocol note').fill('Cluster note two.');
+  await cluster.getByRole('button', {name: 'Save note'}).click();
+  await expect(cluster.getByText('Cluster note two.', {exact: true})).toBeVisible();
+  await cluster.getByRole('button', {name: 'Edit protocol note'}).click();
+  await cluster.getByLabel('Set 1 protocol note').fill('');
+  await cluster.getByRole('button', {name: 'Save note'}).click();
+  await expect(cluster.getByText('Cluster note two.', {exact: true})).toHaveCount(0);
+  await expect(cluster.getByRole('button', {name: 'Add protocol note'})).toBeVisible();
 
   const restPause = page.getByTestId('set-protocol-set_1').last();
-  await restPause.getByRole('button', {name: 'Start RestPause'}).click();
+  await expect(restPause.getByRole('button', {name: 'Add protocol note'})).toHaveCount(0);
+  await restPause.getByRole('button', {name: 'Start rest-pause set'}).click();
+  await expect(restPause.getByRole('button', {name: 'Add protocol note'})).toHaveCount(0);
   await restPause.getByLabel('Segment 1 Barbell Back Squat actual reps').fill('8');
-  await restPause.getByRole('button', {name: 'Record segment'}).click();
+  await restPause.getByRole('button', {name: 'Record Segment 1'}).click();
   await expect(restPause.getByText('Work', {exact: true})).toBeVisible({timeout: 25_000});
   await restPause.getByLabel('Segment 2 outcome').selectOption('Missed');
   await restPause.getByLabel('Segment 2 Barbell Back Squat actual reps').fill('2');
-  await restPause.getByRole('button', {name: 'Record segment'}).click();
-  await restPause.getByRole('button', {name: 'Pause'}).click();
-  await restPause.getByRole('button', {name: "I'm finished"}).click();
-  await restPause.getByLabel('Correct segment 2 Barbell Back Squat actual reps').fill('3');
-  await restPause.getByRole('button', {name: 'Save correction'}).nth(1).click();
-  await expect(restPause.getByLabel('Correct segment 2 Barbell Back Squat actual reps')).toHaveValue('3');
+  await restPause.getByRole('button', {name: 'Record Segment 2'}).click();
+  await expect(restPause.getByText('Work', {exact: true})).toBeVisible({timeout: 5_000});
+  await restPause.getByRole('button', {name: 'Record Segment 3'}).click();
+  await expect(restPause.getByRole('button', {name: 'Add protocol note'})).toHaveCount(0);
+  await restPause.getByRole('button', {name: 'Save set results'}).click();
+  await restPause.getByLabel('Segment 2 Barbell Back Squat actual reps').fill('3');
+  await restPause.getByRole('button', {name: 'Save changes'}).nth(1).click();
+  await expect(restPause.getByLabel('Segment 2 Barbell Back Squat actual reps')).toHaveValue('3');
+  await restPause.getByRole('button', {name: 'Add protocol note'}).click();
+  await restPause.getByLabel('Set 1 protocol note').fill('Rest-pause note shown in History.');
+  await restPause.getByRole('button', {name: 'Save note'}).click();
+  await expect(restPause.getByText('Rest-pause note shown in History.', {exact: true})).toBeVisible();
 
   const ladder = page.getByTestId('protocol-block-block_8');
   await ladder.getByRole('button', {name: 'Start Protocol'}).click();
+  await ladder.getByRole('button', {name: 'Add details'}).click();
   await ladder.getByLabel('Step 1 outcome').selectOption('Missed');
   await ladder.getByLabel('Step 1 Kettlebell Swing actual reps').fill('1');
-  await ladder.getByRole('button', {name: 'Record outcome'}).click();
+  await ladder.getByRole('button', {name: 'Save Step 1'}).click();
 
-  const activeAutomatic = page.getByTestId('protocol-block-block_10');
   await activeAutomatic.getByRole('button', {name: 'Start Protocol'}).click();
   await expect(activeAutomatic.getByText('Work', {exact: true})).toBeVisible();
 
   await page.getByRole('button', {name: 'Finish Workout'}).click();
   await expect(page.getByText(/protocol owners unresolved/)).toBeVisible();
   await expect(page.getByText(/Recorded progress and actuals will be preserved/)).toBeVisible();
+  await page.getByLabel('Session RPE').selectOption('7');
+  await page.getByLabel('Workout notes').fill('Acceptance notes preserved.');
   await page.getByRole('button', {name: 'Mark Remaining Skipped & Finish'}).click();
   await expect.poll(readStructuredWorkoutStatus).toBe('Completed');
-  await page.goto('/history');
-  await page.getByText('Kettlebell / Push-Up Protocol Session', {exact: true}).click();
+  await expect(page.getByTestId('workout-status-pill')).toHaveText('Completed');
+  await expect(page.getByTestId('workout-completion-confirmation')).toContainText('Session RPE: 7');
+  await expect(page.getByTestId('workout-completion-confirmation')).toContainText('Acceptance notes preserved.');
+  await expect(page.getByRole('button', {name: 'Finish Workout'})).toHaveCount(0);
+  await page.getByRole('button', {name: 'View in History'}).click();
+  await expect(page).toHaveURL(/\/history\?workoutId=local_protocol_workout_/);
+  await expect(page.getByText('Workout Performance Detail', {exact: true})).toBeVisible();
   await expect(page.getByTestId('structured-history-results')).toBeVisible();
-  await expect(page.getByText(/AMRAP: 4 completed rounds/)).toBeVisible();
-  await expect(page.getByText('EarlyPartial', {exact: true}).first()).toBeVisible();
-  const missedStep = page.getByText('Step 1: Missed', {exact: true}).locator('..');
+  await expect(page.getByText(/Rounds recorded: 4/)).toBeVisible();
+  await expect(page.getByText('Finished early', {exact: true}).first()).toBeVisible();
+  const missedStep = page.getByText('Step 1: Didn’t go as planned', {exact: true}).locator('..');
   await expect(missedStep).toContainText('Exercise 1: 1 reps');
   await expect(page.getByText('Step 2: Skipped', {exact: true})).toBeVisible();
-  await expect(page.getByText(/Partial \/ Exception/).first()).toBeVisible();
+  await expect(page.getByText(/adjusted result/).first()).toBeVisible();
+  await expect(page.getByText('Protocol note: Rest-pause note shown in History.', {exact: true})).toBeVisible();
   await expect(page.getByText(/Pending/, {exact: true})).toHaveCount(0);
+  await expect(page.getByText(/AsPrescribed|EarlyPartial|CancelledReset|Exception/, {exact: true})).toHaveCount(0);
   await mkdir('artifacts/browser', {recursive: true});
   await page.screenshot({path: 'artifacts/browser/structured-protocol-history.png', fullPage: true});
   expect(browserFailures, browserFailures.join('\n')).toEqual([]);
 });
 
-test('owner loader atomically inserts the literal schema-4 production acceptance payload and preserves schema-3', async ({page}) => {
+test('owner loader atomically inserts the schema-4 production acceptance payload and preserves schema-3', async ({page}) => {
   test.setTimeout(240_000);
   await monitorBrowser(page);
   await page.setViewportSize({width: 1100, height: 900});
@@ -516,10 +591,10 @@ test('owner loader atomically inserts the literal schema-4 production acceptance
   const workRecovery = page.getByTestId('protocol-block-block_1');
   await workRecovery.getByRole('button', {name: 'Start Protocol'}).click();
   await expect(workRecovery.getByText('Work', {exact: true})).toBeVisible();
-  await workRecovery.getByRole('button', {name: 'Cancel'}).click();
-  await expect(workRecovery).toContainText('Cancelled / reset');
+  await workRecovery.getByRole('button', {name: 'Cancel protocol'}).click();
+  await expect(workRecovery).toContainText('Protocol cancelled');
   const cluster = page.getByTestId('set-protocol-set_1');
-  await cluster.getByRole('button', {name: 'Start Cluster'}).click();
+  await cluster.getByRole('button', {name: 'Start cluster set'}).click();
   await expect(cluster.getByText('Work', {exact: true})).toBeVisible();
   await expect.poll(async () => (await readImportedWorkout(schema4WorkoutId!)).attempts.length).toBe(2);
   const executed = await readImportedWorkout(schema4WorkoutId!);

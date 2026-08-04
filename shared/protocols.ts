@@ -74,6 +74,7 @@ export interface ProtocolResult {
   category: ProtocolResultCategory;
   attemptId: string | null;
   resolvedAtMs: number;
+  note?: string;
   boundary: ProtocolBoundary | null;
   actuals: ProtocolActual[];
   aggregate: ProtocolAggregateResult;
@@ -308,7 +309,8 @@ export function deriveProtocolView(protocol: BlockProtocol | IntraSetProtocol, a
   if (protocol.kind === 'RepeatingInterval') {
     const intervalIndex = Math.min(protocol.intervalCount - 1, Math.floor(elapsedSec / protocol.intervalSec));
     const current = protocol.sequenceMode === 'RotateExercises' ? (intervalIndex % exerciseCount) + 1 : 1;
-    return { ...base, phase: 'Work', position: intervalIndex + 1, exerciseOrderInBlock: current, nextExerciseOrderInBlock: protocol.sequenceMode === 'RotateExercises' ? ((intervalIndex + 1) % exerciseCount) + 1 : null, withinUnitPosition: elapsedSec % protocol.intervalSec, confirmedThroughPosition: intervalIndex };
+    const withinInterval = elapsedSec % protocol.intervalSec;
+    return { ...base, phase: 'Work', position: intervalIndex + 1, remainingSec: protocol.intervalSec - withinInterval, exerciseOrderInBlock: current, nextExerciseOrderInBlock: protocol.sequenceMode === 'RotateExercises' ? ((intervalIndex + 1) % exerciseCount) + 1 : null, withinUnitPosition: withinInterval, confirmedThroughPosition: intervalIndex };
   }
   if (protocol.kind === 'WorkRecovery') {
     const cycleSec = protocol.workSec + protocol.recoverySec;
@@ -316,7 +318,9 @@ export function deriveProtocolView(protocol: BlockProtocol | IntraSetProtocol, a
     const cyclePosition = elapsedSec % cycleSec;
     const isWork = cyclePosition < protocol.workSec;
     const current = protocol.sequenceMode === 'RotateExercises' ? (roundIndex % exerciseCount) + 1 : 1;
-    return { ...base, phase: isWork ? 'Work' : 'Rest', position: roundIndex + 1, exerciseOrderInBlock: isWork ? current : null, nextExerciseOrderInBlock: isWork ? (protocol.sequenceMode === 'RotateExercises' ? ((roundIndex + 1) % exerciseCount) + 1 : 1) : current, withinUnitPosition: isWork ? cyclePosition : cyclePosition - protocol.workSec, confirmedThroughPosition: roundIndex };
+    const withinPhase = isWork ? cyclePosition : cyclePosition - protocol.workSec;
+    const phaseDuration = isWork ? protocol.workSec : protocol.recoverySec;
+    return { ...base, phase: isWork ? 'Work' : 'Rest', position: roundIndex + 1, remainingSec: phaseDuration - withinPhase, exerciseOrderInBlock: isWork ? current : null, nextExerciseOrderInBlock: isWork ? (protocol.sequenceMode === 'RotateExercises' ? ((roundIndex + 1) % exerciseCount) + 1 : 1) : current, withinUnitPosition: withinPhase, confirmedThroughPosition: roundIndex };
   }
   const manualPosition = Math.min(attempt.manualPosition ?? 1, unitCount ?? 1);
   const exerciseOrder = protocol.kind === 'Chipper' ? manualPosition : protocol.kind === 'Ladder' ? (protocol.steps[manualPosition - 1]?.targets[0]?.exerciseOrderInBlock ?? null) : 1;
