@@ -17,21 +17,33 @@ Strength AI has separate deployable surfaces:
 
 Deploy only the surface explicitly approved. A documentation change requires no deployment.
 
-## Authority model and current activation gaps
+## Authority model and current capability boundaries
 
 [Owner workflow](../../OWNER_WORKFLOW.md) governs class-based authority. Every patch requires the canonical patch launch; when its approved plan includes production release, that authorization may cover implementation through bounded live iteration. An enhancement or milestone requires exact-head independent acceptance and explicit first-live-release authorization before its deployment iteration window opens. The active authorization must name the accepted head, outcome, exact workflow and Firebase boundaries, expected current `main`, browser and marked-test pathways, rollback path, and expiry. This operating model never bypasses the technical safeguards below.
 
-Current repository and connector evidence establishes only part of that loop:
+Current repository and tool evidence establishes the following boundaries:
 
-- the installed GitHub connector can inspect pull requests, Actions runs, evidence, and merge an exact pull-request head, but does not expose initial `workflow_dispatch`;
-- all five production workflows currently require a deliberate manual dispatch from current `main` with the exact full SHA;
+- the installed GitHub connector can inspect pull requests, Actions runs, evidence, and merge an exact pull-request head, but does not expose initial `workflow_dispatch`; authenticated Chrome controlled from Codex Desktop is the verified Codex dispatch route when the applicable authorization and session preflight succeed;
+- all five production workflows require deliberate `workflow_dispatch` from current `main` with the exact full SHA, whether the authorized actor is Codex through Chrome or the product owner;
 - repository files do not establish production-environment approval settings or every merge permission, so those must be verified before use;
 - the owner-only Test Workout Loader and strict-marker cleanup UI are implemented application pathways, but production use still requires an active authorization and exact cleanup verification;
-- the production-isolated local browser foundation is implemented, but it is not an authenticated production-inspection path; no current repository authority establishes Codex Desktop Chrome/Developer-mode setup, authentication state, or production-safe operating procedure;
+- authenticated Chrome can inspect the private production application's visible rendered state, navigation, authentication, approved interactions, reload behavior, and exposed console messages; it does not provide first-class network-request or page-error capture, and the live application exposes no authoritative deployed-SHA marker;
+- the production-isolated local browser foundation remains a separate emulator-only pathway and must never be adapted to production;
 - deployment records establish workflow outcome and target metadata, but no automatic post-deployment production smoke check is implemented; and
 - no dedicated rollback workflow exists. The current guard deploys only exact current `main`, so rollback requires the intended reviewed revision to become current `main` through an authorized repository change before the matching focused workflow can deploy it.
 
-Do not describe the bounded loop as technically active until the required dispatch, production-browser, permission, verification, cleanup, and rollback prerequisites for the exact authorized action have been checked. Do not weaken a current-main guard, substitute direct Firebase deployment, use Cloud Shell routinely, or improvise production access.
+The dispatch and authenticated-application-inspection portions of the bounded loop are technically available through Chrome, but each use remains contingent on its exact authorization, session, target, permission, verification, cleanup, and rollback preflight. Do not weaken a current-main guard, substitute direct Firebase deployment, use Cloud Shell routinely, or improvise production access.
+
+### Authenticated Chrome dispatch and inspection
+
+The security and session boundary is governed by [deployment security](DEPLOYMENT_SECURITY.md). For an authorized production action:
+
+1. Confirm that the active authorization names the outcome, repository head, exact workflow and Firebase boundary, expected current `main`, Chrome inspection and marked-test pathways, rollback path, and expiry.
+2. Independently verify GitHub `main`, then confirm the existing Chrome session shows the intended GitHub account and `niallfagan/adaptive-training-app`. Stop for reauthentication, step-up, account mismatch, or uncertain session state; Codex must not handle session credentials.
+3. Open the exact allowlisted Actions workflow, select `main`, enter the independently verified full current-main SHA in `expected_sha`, and reread the visible form before one deliberate submission.
+4. Identify the resulting run and verify its workflow, event, actor, head SHA, jobs, conclusion, summary, deployment boundary, and deployment-record artifact. Submission alone is not success.
+5. Open only the approved production application URL in the existing authenticated application session. Inspect the allowlisted behavior and available console evidence; do not alter genuine records, and use marked test records only when expressly authorized with exact cleanup verification.
+6. Correlate the live inspection with the workflow evidence, disclose the lack of first-class network/page-error capture and a live deployed-SHA marker, and stop when unavailable evidence prevents the required claim.
 
 ## Prerequisites
 
@@ -242,9 +254,9 @@ Give the product owner one safe command group at a time when the owner remains t
 
 ## GitHub production release boundary
 
-Production deployments currently use manual `workflow_dispatch` GitHub Actions. Focused workflows deploy Hosting, the exact five-Function boundary, Firestore rules, or indexes independently; the full-release workflow sequences the same boundaries with separate jobs and identities. Every run requires the expected full current-main SHA, refuses other refs/events or stale commits, validates before WIF authentication, serializes through `production-deployment`, targets project `adaptive-training-app-48892` explicitly, and records an audit artifact.
+Production deployments use deliberate `workflow_dispatch` GitHub Actions. Focused workflows deploy Hosting, the exact five-Function boundary, Firestore rules, or indexes independently; the full-release workflow sequences the same boundaries with separate jobs and identities. Every run requires the expected full current-main SHA, refuses other refs/events or stale commits, validates before WIF authentication, serializes through `production-deployment`, targets project `adaptive-training-app-48892` explicitly, and records an audit artifact. The authorized actor may be Codex through the verified authenticated Chrome pathway or the product owner; actor choice never changes the workflow safeguards or evidence requirements.
 
-Required repository variables are `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_HOSTING_DEPLOYER_SA`, `GCP_FUNCTIONS_DEPLOYER_SA`, `GCP_FIRESTORE_DEPLOYER_SA`, `FUNCTION_REGION`, and `HOSTING_URL`. WIF, identities, repository variables, runtime secret access, and the narrow Functions-deployer Cloud Run policy role are accepted. Routine releases require a separate owner-approved dispatch and normally do not require Cloud Shell.
+Required repository variables are `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_HOSTING_DEPLOYER_SA`, `GCP_FUNCTIONS_DEPLOYER_SA`, `GCP_FIRESTORE_DEPLOYER_SA`, `FUNCTION_REGION`, and `HOSTING_URL`. WIF, identities, repository variables, runtime secret access, and the narrow Functions-deployer Cloud Run policy role are accepted. Routine releases require applicable active class-based or separately granted owner authorization and normally do not require Cloud Shell.
 
 ### Issue #9 callable-boundary and invoker-IAM recovery record
 

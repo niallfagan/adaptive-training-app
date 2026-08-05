@@ -39,6 +39,8 @@ Early in repository work, determine which available actor and environment can pe
 
 Do not route an action back to an environment already known to lack the required capability merely because that environment completed the preceding step. If no safe capable route exists, state the exact blocker.
 
+Authenticated Chrome controlled from Codex Desktop is a currently verified Codex-capable route for deliberate GitHub Actions dispatch and authenticated production application inspection. Capability does not confer authority: each use still requires the applicable active class-based authorization, current session and target preflight, and the security procedure in [deployment security](app/current/DEPLOYMENT_SECURITY.md). If the authenticated session is unavailable, expired, or requires owner-only reauthentication, route that step to the product owner rather than weakening the boundary.
+
 Every external handoff identifies:
 
 - **Actor:** ChatGPT Project, Codex, or product owner;
@@ -162,6 +164,10 @@ Replace the bracketed fields with the approved outcome, exact accepted pull requ
 
 The active allowlist consists only of the named outcome, accepted or corrective repository heads, workflow and Firebase boundaries, marked-test pathway, browser-inspection pathway, rollback path, scope, and time limit. Authority expires when the owner accepts completion, revokes it, the approved outcome changes, the stated window expires, or a hard stop occurs.
 
+Within an active window, the current Codex task may continue bounded corrective work after a merge when it can safely fetch and independently verify the latest GitHub `main`, establish a clean baseline with no stale or unrelated task state, and create the corrective branch directly from that exact baseline. If the existing task cannot prove those conditions, use a fresh Codex task for the correction. The active authorization carries through either route without repetition or renewed owner approval while the work remains within the same outcome, allowlist, scope, and unexpired window. The continued or fresh task must reverify the latest `main`, current authorization, expected SHA, technical capabilities, and external state before acting. A changed outcome, expired or revoked window, hard stop, or action outside the allowlist still requires fresh owner authority.
+
+All Codex-managed merges use the exact-head-SHA-guarded squash procedure governed by [AGENTS.md](../AGENTS.md). An active window supplies merge authority only for its allowlisted pull requests; it never relaxes that execution safeguard.
+
 The initial qualifying enhancement or milestone receives independent review of the exact published candidate before first release. A patch has no intervening independent-review gate after patch launch approval. Bounded corrective pull requests inside an open window need no repeated independent review before merge or redeployment. Before final owner acceptance for production-requiring work, the ChatGPT Project independently reviews the cumulative exact deployed repository state and evidence once. Codex then presents a **live result candidate**; the owner inspects the live application and explicitly accepts completion before formal closeout can begin.
 
 The non-live closeout exception below applies when neither deployment nor live-app inspection is required.
@@ -198,9 +204,9 @@ Detailed milestone expectations are in [docs/history/README.md](history/README.m
 
 ## Task and branch continuity
 
-Use one Codex task, one task branch, and one draft pull request for one substantial unmerged workstream. Keep implementation, debugging, plan revisions, validation, and review corrections together while that task retains the required baseline and capabilities.
+Use one task branch and one draft pull request for each substantial unmerged workstream. Keep implementation, debugging, plan revisions, validation, and review corrections together while that workstream retains the required baseline and capabilities. An active production-iteration window may retain the same Codex task across sequential bounded corrective branches and pull requests when the baseline procedure above succeeds.
 
-After a merge changes the repository baseline, any new repository-writing lifecycle phase—especially post-deployment documentation closeout—must begin in a fresh Codex task from the latest verified `main`. The launch handoff must name the repository, verified `main` SHA, fresh-task requirement, dedicated branch expectation, and required pull-request draft state.
+A fresh Codex task is required when the existing task cannot safely re-establish the latest verified `main` as a clean corrective baseline, when a new product outcome begins, or when formal post-acceptance closeout begins. When a fresh task is needed only for the baseline of bounded corrective work inside the same active window, the active authorization carries into it without renewed owner approval. A new-outcome or closeout handoff must name the repository, verified `main` SHA, fresh-task requirement, dedicated branch expectation, and required pull-request draft state; a new product outcome follows its applicable launch and authority path.
 
 ## Documentation and operational closeout timing
 
@@ -288,4 +294,4 @@ At closeout, the product owner should be able to answer:
 
 ## Routine deployment after one-time setup
 
-The current operational route remains a deliberate manual `workflow_dispatch`: open Actions, select the focused production workflow (or controlled full release), choose `main`, paste the exact current full main SHA, and run it. Review the job summary and deployment-record artifact. A person performs this step unless a then-current, verified Codex-capable dispatch route is included in the active class-based authorization; governance approval alone does not create that capability. Do not use Cloud Shell for routine releases and never add a Google key or `FIREBASE_TOKEN`.
+The operational route remains deliberate `workflow_dispatch`: open Actions, select the focused production workflow (or controlled full release), choose `main`, paste the exact current full main SHA, and run it. Review the job summary and deployment-record artifact. Within an applicable active authorization, Codex may perform this step through the verified authenticated Chrome pathway; otherwise the product owner remains the actor. Follow [deployment security](app/current/DEPLOYMENT_SECURITY.md) and [deployment operations](app/current/DEPLOYMENT_AND_OPERATIONS.md), do not use Cloud Shell for routine releases, and never add a Google key or `FIREBASE_TOKEN`.
