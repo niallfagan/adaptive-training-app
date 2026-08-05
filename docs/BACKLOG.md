@@ -26,16 +26,15 @@ Review, but do not delete without separate authorization: `metadata.json`, incom
 
 The historical custom-control-plane Phase 1 remains deferred and is not the approved architecture. The installed GitHub integration can inspect repository and Actions information and merge an exact pull-request head but does not expose initial production workflow dispatch. Authenticated Chrome controlled from Codex Desktop is now the verified supportable Codex pathway for deliberate GitHub Actions dispatch and authenticated production application inspection under an active class-based authorization. The earlier possible MCP/app, OAuth, Cloud Run, Auth0, dedicated GitHub App, transactional challenge, audit-storage, and revocation design was assessed but not implemented and is not needed for the current route.
 
-The remaining gaps are automatic or reliably repeatable post-deployment smoke verification, first-class network-request and page-error capture, an authoritative live deployed-SHA marker, action-specific permission preflight, exact marked-test cleanup evidence when that pathway is used, and a verified direct rollback route. The current guarded workflows deploy only exact current `main`, so rollback still requires the intended reviewed revision to become current `main` before focused dispatch. Do not revive the historical custom service by default.
+The current implementation candidate adds automatic post-Hosting deployment smoke verification, an authoritative non-cacheable live build-SHA/run marker, and a checked revert-PR recovery procedure that restores an approved boundary through exact current `main`. The marker is not live until an authorized Hosting deployment after merge. Remaining optional gaps are first-class network-request and page-error capture, action-specific permission preflight, exact marked-test cleanup evidence when that pathway is used, CLI/PAT parity, and a direct rollback workflow. None is required for the intended low-intervention workflow once the candidate is accepted, merged, and first exercised. Do not revive the historical custom service by default.
 
 Prefer incremental improvements to the current native Chrome/GitHub route unless evidence establishes that a narrower supportable capability is insufficient. Any capability task must verify then-current tools and permissions, preserve deliberate workflow triggers, current-main-SHA and boundary guards, WIF, audit, revocation, hard stops, and current production safeguards, and obtain separate implementation authorization. Governance and documented capability never authorize production use without the applicable active class-based authorization.
 
-## Temporary unpublished previews and deployment checks
+## Temporary unpublished previews
 
 Keep these as separate deferred enhancements, not part of the Phase 1 closeout and not automatically next:
 
-- temporary browser-accessible previews for an exact unpublished branch or pull-request SHA, preferably through a separate preview project and narrow identity with expiration and cleanup; and
-- read-only production preflight plus automated post-deployment smoke checks.
+- temporary browser-accessible previews for an exact unpublished branch or pull-request SHA, preferably through a separate preview project and narrow identity with expiration and cleanup.
 
 No GitHub Issues have been created. Each enhancement requires a separate product decision, security review, prioritization, and authorization.
 

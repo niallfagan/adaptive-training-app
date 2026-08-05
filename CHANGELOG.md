@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-08-05 — Harden production identity, smoke verification, and rollback preparation
+
+- Added a non-cacheable production Hosting build marker containing the exact guarded source SHA and workflow run identity, excluded it from service-worker precaching, and made guarded Hosting deployment fail unless bounded live checks confirm the marker and app shell.
+- Extended deployment audit evidence with deployment/smoke outcomes and the observed Hosting identity; added checked release-control validation and fast regression coverage for build identity, stale-marker failure, bounded retry, app-shell verification, Actions allowlist compatibility, and single-boundary revert-PR validation.
+- Established the ordinary recovery path as a rehearsable, single-boundary Git revert PR from exact current `main`, followed only under separate merge/deployment authority by the matching focused workflow. Direct rollback workflow and CLI/PAT parity remain optional.
+- Applied compatible GitHub Free hardening outside the repository: squash-only merging, production-environment deployment restricted to `main`, selective Actions permissions, and full-SHA enforcement. The read-only workflow-token and prohibition on Actions-created/approved PRs were preserved. Paid branch protection remains an accepted procedural risk.
+- This substantial enhancement is an implementation candidate only. It does not merge, deploy, change Firebase production state, mutate live data, alter IAM/secrets, or modify the live Strength AI GPT.
+
 ## 2026-08-05 — Authorize the governed Codex Chrome production pathway
 
 - Recognized authenticated Chrome controlled from Codex Desktop as the verified Codex-capable route for deliberate GitHub Actions dispatch and authenticated production application inspection, subject to active class-based authorization, session preflight, exact current-main SHA, workflow evidence, genuine-data protection, and explicit observability limits.

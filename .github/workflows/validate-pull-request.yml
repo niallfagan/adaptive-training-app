@@ -37,7 +37,9 @@ jobs:
 
       - name: Run fast tests
         shell: bash
-        run: npm test
+        run: |
+          npm test
+          npm run validate:production-release-controls
 
       - name: Lint and build application
         shell: bash
@@ -130,15 +132,31 @@ jobs:
           if (/GITHUB_TOKEN[^\n]*(?:>>|GITHUB_ENV|GITHUB_OUTPUT)|persist-credentials:\s*true/.test(action)) {
             fail('GitHub token or checkout credentials must not be persisted');
           }
-          if (!action.includes('if [ "$status" = "skipped" ]; then status="not-run"; fi')) {
+          if (!action.includes("process.env.DEPLOY_OUTCOME === 'skipped'")) {
             fail('skipped deployment outcome must map to not-run');
           }
           if (!/^  project_number:\s*\{[^}]*required:\s*true[^}]*\}/m.test(action)) {
             fail('composite action must declare required project_number input');
           }
           const projectNumberReferences = (action.match(/\$\{\{\s*inputs\.project_number\s*\}\}/g) || []).length;
-          if (projectNumberReferences < 2 || !action.includes('"projectNumber":"%s"')) {
+          if (projectNumberReferences < 1 || !action.includes('projectNumber: process.env.AUDIT_PROJECT_NUMBER')) {
             fail('deployment audit JSON and step summary must use the supplied project_number input');
+          }
+          for (const requiredControl of [
+            'STRENGTH_AI_BUILD_SHA:',
+            'node scripts/verify-live-hosting.mjs',
+            'SMOKE_OUTCOME: ${{ steps.smoke.outcome }}',
+            "'verification-failed'",
+            'hosting-smoke-record.json',
+          ]) {
+            if (!action.includes(requiredControl)) fail(`deployment action is missing release verification control: ${requiredControl}`);
+          }
+          const auditScript = action.match(/node <<'NODE'\r?\n([\s\S]*?)\r?\n\s*NODE/)?.[1];
+          if (!auditScript) {
+            fail('deployment audit JavaScript block is missing');
+          } else {
+            try { new Function(auditScript); }
+            catch (error) { fail(`deployment audit JavaScript is invalid: ${error.message}`); }
           }
 
           let sharedActionInvocations = 0;

@@ -52,11 +52,17 @@ runs:
         cache: npm
     - name: Install and validate application
       shell: bash
+      env:
+        STRENGTH_AI_BUILD_SHA: ${{ inputs.component == 'hosting' && inputs.expected_sha || '' }}
+        STRENGTH_AI_BUILD_RUN_ID: ${{ inputs.component == 'hosting' && github.run_id || '' }}
+        STRENGTH_AI_BUILD_RUN_ATTEMPT: ${{ inputs.component == 'hosting' && github.run_attempt || '' }}
       run: |
+        set -euo pipefail
         npm ci
         npm --prefix functions ci
         npm --prefix functions run sync:shared
         npm run validate:production-functions
+        npm run validate:production-release-controls
         npm run lint
         npm run build
         npx --yes yaml-lint@1.7.0 .github/workflows/*.yml
@@ -81,37 +87,106 @@ runs:
       id: deploy
       shell: bash
       run: firebase deploy --project "${{ inputs.project_id }}" --only "${{ inputs.firebase_only }}"
+    - name: Verify live Hosting identity and app shell
+      id: smoke
+      if: inputs.component == 'hosting' && steps.deploy.outcome == 'success'
+      shell: bash
+      run: |
+        set -euo pipefail
+        node scripts/verify-live-hosting.mjs \
+          --url "${{ inputs.target }}" \
+          --git-sha "${{ inputs.expected_sha }}" \
+          --workflow-run-id "${{ github.run_id }}" \
+          --workflow-run-attempt "${{ github.run_attempt }}" \
+          --attempts 6 \
+          --delay-ms 5000 \
+          --timeout-ms 10000 \
+          --output hosting-smoke-record.json
     - name: Write audit record
       if: always()
       shell: bash
       env:
         DEPLOY_OUTCOME: ${{ steps.deploy.outcome }}
+        SMOKE_OUTCOME: ${{ steps.smoke.outcome }}
+        AUDIT_ACTOR: ${{ github.actor }}
+        AUDIT_PROJECT: ${{ inputs.project_id }}
+        AUDIT_PROJECT_NUMBER: ${{ inputs.project_number }}
+        AUDIT_COMPONENT: ${{ inputs.component }}
+        AUDIT_WORKFLOW: ${{ github.workflow }}
+        AUDIT_SHA: ${{ inputs.expected_sha }}
+        AUDIT_BOUNDARY: ${{ inputs.firebase_only }}
+        AUDIT_TARGET: ${{ inputs.target }}
+        AUDIT_RUN_ID: ${{ github.run_id }}
+        AUDIT_RUN_ATTEMPT: ${{ github.run_attempt }}
       run: |
+        set -euo pipefail
         ended_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-        status="${DEPLOY_OUTCOME:-not-run}"
-        if [ "$status" = "skipped" ]; then status="not-run"; fi
         commit_message="$(git log -1 --pretty=%s 2>/dev/null || printf unavailable)"
-        printf '{"actor":"%s","project":"%s","projectNumber":"%s","component":"%s","workflow":"%s","gitSha":"%s","commitMessage":"%s","boundary":"%s","startedAt":"%s","endedAt":"%s","status":"%s","target":"%s","rollback":"Dispatch the boundary workflow for a previously approved SHA after it is current main."}\n' "${{ github.actor }}" "${{ inputs.project_id }}" "${{ inputs.project_number }}" "${{ inputs.component }}" "${{ github.workflow }}" "${{ inputs.expected_sha }}" "$commit_message" "${{ inputs.firebase_only }}" "$DEPLOYMENT_STARTED_AT" "$ended_at" "$status" "${{ inputs.target }}" > deployment-record.json
-        {
-          echo "## Production deployment record"
-          echo "- Actor: ${{ github.actor }}"
-          echo "- Project: ${{ inputs.project_id }} (${{ inputs.project_number }})"
-          echo "- Component: ${{ inputs.component }}"
-          echo "- Workflow: ${{ github.workflow }}"
-          echo "- Git SHA: ${{ inputs.expected_sha }}"
-          echo "- Commit: $commit_message"
-          echo "- Boundary: ${{ inputs.firebase_only }}"
-          echo "- Started: $DEPLOYMENT_STARTED_AT"
-          echo "- Ended: $ended_at"
-          echo "- Status: $status"
-          echo "- Target: ${{ inputs.target }}"
-          echo "- Rollback: deliberately dispatch the matching boundary workflow for a previously approved SHA after it is current main."
-        } >> "$GITHUB_STEP_SUMMARY"
+        export AUDIT_ENDED_AT="$ended_at" AUDIT_COMMIT_MESSAGE="$commit_message"
+        node <<'NODE'
+        const fs = require('node:fs');
+        const deploymentStatus = !process.env.DEPLOY_OUTCOME || process.env.DEPLOY_OUTCOME === 'skipped'
+          ? 'not-run'
+          : process.env.DEPLOY_OUTCOME;
+        let smoke = {status: process.env.AUDIT_COMPONENT === 'hosting' ? 'not-run' : 'not-applicable'};
+        if (fs.existsSync('hosting-smoke-record.json')) {
+          try {
+            smoke = JSON.parse(fs.readFileSync('hosting-smoke-record.json', 'utf8'));
+          } catch (error) {
+            smoke = {status: 'failure', error: `Unreadable smoke record: ${error.message}`};
+          }
+        } else if (process.env.AUDIT_COMPONENT === 'hosting' && process.env.SMOKE_OUTCOME === 'failure') {
+          smoke = {status: 'failure', error: 'Smoke step failed before producing its record.'};
+        }
+        const status = deploymentStatus !== 'success'
+          ? deploymentStatus
+          : smoke.status === 'failure' ? 'verification-failed' : 'success';
+        const record = {
+          actor: process.env.AUDIT_ACTOR,
+          project: process.env.AUDIT_PROJECT,
+          projectNumber: process.env.AUDIT_PROJECT_NUMBER,
+          component: process.env.AUDIT_COMPONENT,
+          workflow: process.env.AUDIT_WORKFLOW,
+          workflowRunId: process.env.AUDIT_RUN_ID,
+          workflowRunAttempt: process.env.AUDIT_RUN_ATTEMPT,
+          gitSha: process.env.AUDIT_SHA,
+          commitMessage: process.env.AUDIT_COMMIT_MESSAGE,
+          boundary: process.env.AUDIT_BOUNDARY,
+          startedAt: process.env.DEPLOYMENT_STARTED_AT,
+          endedAt: process.env.AUDIT_ENDED_AT,
+          deploymentStatus,
+          smoke,
+          status,
+          target: process.env.AUDIT_TARGET,
+          rollback: 'Create and validate a governed revert PR from current main, merge only with separate authority, then dispatch the matching focused workflow for the resulting exact current-main SHA.',
+        };
+        fs.writeFileSync('deployment-record.json', `${JSON.stringify(record)}\n`);
+        fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+          '## Production deployment record',
+          `- Actor: ${record.actor}`,
+          `- Project: ${record.project} (${record.projectNumber})`,
+          `- Component: ${record.component}`,
+          `- Workflow run: ${record.workflowRunId} (attempt ${record.workflowRunAttempt})`,
+          `- Git SHA: ${record.gitSha}`,
+          `- Commit: ${record.commitMessage}`,
+          `- Boundary: ${record.boundary}`,
+          `- Started: ${record.startedAt}`,
+          `- Ended: ${record.endedAt}`,
+          `- Deployment status: ${record.deploymentStatus}`,
+          `- Smoke status: ${record.smoke.status}`,
+          `- Overall status: ${record.status}`,
+          `- Target: ${record.target}`,
+          `- Rollback: ${record.rollback}`,
+          '',
+        ].join('\n'));
+        NODE
     - name: Upload deployment record
       if: always()
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
       with:
         name: deployment-record-${{ inputs.component }}-${{ github.run_id }}-${{ github.job }}
-        path: deployment-record.json
+        path: |
+          deployment-record.json
+          hosting-smoke-record.json
         if-no-files-found: error
         retention-days: 90

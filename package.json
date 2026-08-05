@@ -13,6 +13,7 @@
     "test": "npm run test:fast",
     "test:fast": "tsx --test \"tests/fast/**/*.test.ts\"",
     "validate:production-functions": "tsx scripts/validate-production-functions-boundary.ts",
+    "validate:production-release-controls": "tsx scripts/validate-production-release-controls.ts",
     "test:exercise-search": "tsx scripts/test-exercise-search.ts",
     "test:protocol-runtime:emulator": "tsx scripts/test-protocol-runtime-emulator.ts",
     "test:local:isolation": "tsx scripts/local/test-isolation.ts",
