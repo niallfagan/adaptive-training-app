@@ -39,6 +39,8 @@ Early in repository work, determine which available actor and environment can pe
 
 Do not route an action back to an environment already known to lack the required capability merely because that environment completed the preceding step. If no safe capable route exists, state the exact blocker.
 
+Authenticated Chrome controlled from Codex Desktop is a currently verified Codex-capable route for deliberate GitHub Actions dispatch and authenticated production application inspection. Capability does not confer authority: each use still requires the applicable active class-based authorization, current session and target preflight, and the security procedure in [deployment security](app/current/DEPLOYMENT_SECURITY.md). If the authenticated session is unavailable, expired, or requires owner-only reauthentication, route that step to the product owner rather than weakening the boundary.
+
 Every external handoff identifies:
 
 - **Actor:** ChatGPT Project, Codex, or product owner;
@@ -161,6 +163,10 @@ Replace the bracketed fields with the approved outcome, exact accepted pull requ
 ### Window controls and review sequence
 
 The active allowlist consists only of the named outcome, accepted or corrective repository heads, workflow and Firebase boundaries, marked-test pathway, browser-inspection pathway, rollback path, scope, and time limit. Authority expires when the owner accepts completion, revokes it, the approved outcome changes, the stated window expires, or a hard stop occurs.
+
+An active authorization carries across the fresh Codex task and branch required after a merge when the corrective work remains within that same outcome, allowlist, scope, and unexpired window. The fresh task protects repository baseline and ancestry; it does not terminate, renew, or require repetition of the authorization. The corrective task must reverify the latest `main`, current authorization, expected SHA, technical capabilities, and external state before acting. A changed outcome, expired or revoked window, hard stop, or action outside the allowlist still requires fresh owner authority.
+
+All Codex-managed merges use the exact-head-SHA-guarded squash procedure governed by [AGENTS.md](../AGENTS.md). An active window supplies merge authority only for its allowlisted pull requests; it never relaxes that execution safeguard.
 
 The initial qualifying enhancement or milestone receives independent review of the exact published candidate before first release. A patch has no intervening independent-review gate after patch launch approval. Bounded corrective pull requests inside an open window need no repeated independent review before merge or redeployment. Before final owner acceptance for production-requiring work, the ChatGPT Project independently reviews the cumulative exact deployed repository state and evidence once. Codex then presents a **live result candidate**; the owner inspects the live application and explicitly accepts completion before formal closeout can begin.
 
@@ -288,4 +294,4 @@ At closeout, the product owner should be able to answer:
 
 ## Routine deployment after one-time setup
 
-The current operational route remains a deliberate manual `workflow_dispatch`: open Actions, select the focused production workflow (or controlled full release), choose `main`, paste the exact current full main SHA, and run it. Review the job summary and deployment-record artifact. A person performs this step unless a then-current, verified Codex-capable dispatch route is included in the active class-based authorization; governance approval alone does not create that capability. Do not use Cloud Shell for routine releases and never add a Google key or `FIREBASE_TOKEN`.
+The operational route remains deliberate `workflow_dispatch`: open Actions, select the focused production workflow (or controlled full release), choose `main`, paste the exact current full main SHA, and run it. Review the job summary and deployment-record artifact. Within an applicable active authorization, Codex may perform this step through the verified authenticated Chrome pathway; otherwise the product owner remains the actor. Follow [deployment security](app/current/DEPLOYMENT_SECURITY.md) and [deployment operations](app/current/DEPLOYMENT_AND_OPERATIONS.md), do not use Cloud Shell for routine releases, and never add a Google key or `FIREBASE_TOKEN`.

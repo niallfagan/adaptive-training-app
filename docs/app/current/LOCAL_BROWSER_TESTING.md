@@ -8,7 +8,7 @@ This workflow lets Codex or a developer launch and inspect the current branch as
 
 The workflow is not staging or production testing. It must not use a genuine account, OAuth session, credential, cookie, token, browser storage state, Firebase record, or service-account key. The only permitted Firebase project ID is `demo-strength-ai-local`; Firebase treats the `demo-` namespace as non-production and fails attempts to use non-emulated services. The synthetic workout date, browser context, and status-transition helper all use `America/Chicago` so acceptance remains deterministic across developer machines and CI runners.
 
-This authority does not govern authenticated production inspection. A class-based production authorization may permit live inspection only through a separately documented and verified Codex Desktop browser pathway that identifies the actor, account/session boundary, Developer-mode or inspection procedure, permitted interactions, marked-test pathway, monitoring, cleanup, and hard stops. No such Codex production-browser procedure is currently established by the repository. Never adapt this emulator workflow, its synthetic identity, or its production-isolation exceptions into a production route.
+This authority does not govern authenticated production inspection. The verified authenticated Chrome pathway is governed by [deployment security](DEPLOYMENT_SECURITY.md), with the operating sequence in [deployment operations](DEPLOYMENT_AND_OPERATIONS.md) and authorization in [owner workflow](../../OWNER_WORKFLOW.md). Never adapt this emulator workflow, its synthetic identity, or its production-isolation exceptions into a production route.
 
 ## Prerequisites and first-time setup
 
