@@ -3,7 +3,7 @@
 ## 2026-08-05 — Authorize the governed Codex Chrome production pathway
 
 - Recognized authenticated Chrome controlled from Codex Desktop as the verified Codex-capable route for deliberate GitHub Actions dispatch and authenticated production application inspection, subject to active class-based authorization, session preflight, exact current-main SHA, workflow evidence, genuine-data protection, and explicit observability limits.
-- Clarified that an unexpired active authorization carries across the fresh corrective tasks and branches required after merges when outcome, allowlist, and scope remain unchanged; the fresh task preserves baseline and ancestry without creating another approval gate.
+- Clarified that bounded corrective work may continue in the current Codex task after it safely re-establishes verified latest `main` as a clean baseline and creates a new corrective branch. A fresh task is required only when that baseline cannot be proven, a new product outcome begins, or formal post-acceptance closeout begins; active authorization carries through either corrective-task route without renewed owner approval.
 - Required every Codex-managed merge to use an exact-head-SHA-guarded squash operation with authoritative GitHub state verified immediately before and after merge; this safeguard does not grant merge authority.
 - Reconciled owner workflow, deployment security and operations, current project state, local-browser separation, repository orientation, and residual backlog context without adding a parallel authority. This governance-only enhancement changes no application code, workflow, GitHub setting, Firebase configuration, production system, live data, or locked Strength AI GPT baseline. No deployment is required.
 

@@ -164,7 +164,7 @@ Replace the bracketed fields with the approved outcome, exact accepted pull requ
 
 The active allowlist consists only of the named outcome, accepted or corrective repository heads, workflow and Firebase boundaries, marked-test pathway, browser-inspection pathway, rollback path, scope, and time limit. Authority expires when the owner accepts completion, revokes it, the approved outcome changes, the stated window expires, or a hard stop occurs.
 
-An active authorization carries across the fresh Codex task and branch required after a merge when the corrective work remains within that same outcome, allowlist, scope, and unexpired window. The fresh task protects repository baseline and ancestry; it does not terminate, renew, or require repetition of the authorization. The corrective task must reverify the latest `main`, current authorization, expected SHA, technical capabilities, and external state before acting. A changed outcome, expired or revoked window, hard stop, or action outside the allowlist still requires fresh owner authority.
+Within an active window, the current Codex task may continue bounded corrective work after a merge when it can safely fetch and independently verify the latest GitHub `main`, establish a clean baseline with no stale or unrelated task state, and create the corrective branch directly from that exact baseline. If the existing task cannot prove those conditions, use a fresh Codex task for the correction. The active authorization carries through either route without repetition or renewed owner approval while the work remains within the same outcome, allowlist, scope, and unexpired window. The continued or fresh task must reverify the latest `main`, current authorization, expected SHA, technical capabilities, and external state before acting. A changed outcome, expired or revoked window, hard stop, or action outside the allowlist still requires fresh owner authority.
 
 All Codex-managed merges use the exact-head-SHA-guarded squash procedure governed by [AGENTS.md](../AGENTS.md). An active window supplies merge authority only for its allowlisted pull requests; it never relaxes that execution safeguard.
 
@@ -204,9 +204,9 @@ Detailed milestone expectations are in [docs/history/README.md](history/README.m
 
 ## Task and branch continuity
 
-Use one Codex task, one task branch, and one draft pull request for one substantial unmerged workstream. Keep implementation, debugging, plan revisions, validation, and review corrections together while that task retains the required baseline and capabilities.
+Use one task branch and one draft pull request for each substantial unmerged workstream. Keep implementation, debugging, plan revisions, validation, and review corrections together while that workstream retains the required baseline and capabilities. An active production-iteration window may retain the same Codex task across sequential bounded corrective branches and pull requests when the baseline procedure above succeeds.
 
-After a merge changes the repository baseline, any new repository-writing lifecycle phase—especially post-deployment documentation closeout—must begin in a fresh Codex task from the latest verified `main`. The launch handoff must name the repository, verified `main` SHA, fresh-task requirement, dedicated branch expectation, and required pull-request draft state.
+A fresh Codex task is required when the existing task cannot safely re-establish the latest verified `main` as a clean corrective baseline, when a new product outcome begins, or when formal post-acceptance closeout begins. When a fresh task is needed only for the baseline of bounded corrective work inside the same active window, the active authorization carries into it without renewed owner approval. A new-outcome or closeout handoff must name the repository, verified `main` SHA, fresh-task requirement, dedicated branch expectation, and required pull-request draft state; a new product outcome follows its applicable launch and authority path.
 
 ## Documentation and operational closeout timing
 
