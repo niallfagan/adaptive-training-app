@@ -34,7 +34,7 @@ export function validateProductionReleaseControls(root = repositoryRoot): void {
     header.key?.toLowerCase() === 'cache-control' && header.value?.includes('no-store')),
   'Firebase Hosting must serve build-info.json with Cache-Control: no-store.');
 
-  for (const relativePath of ['scripts/build-info.ts', 'scripts/verify-live-hosting.mjs', 'scripts/verify-revert-pr.mjs']) {
+  for (const relativePath of ['scripts/build-info.ts', 'scripts/verify-live-hosting.mjs', 'scripts/verify-revert-pr.mjs', 'scripts/write-deployment-audit.mjs']) {
     requireCondition(existsSync(resolve(root, relativePath)), `${relativePath} is missing.`);
   }
 
@@ -44,14 +44,17 @@ export function validateProductionReleaseControls(root = repositoryRoot): void {
     'STRENGTH_AI_BUILD_RUN_ID:',
     'STRENGTH_AI_BUILD_RUN_ATTEMPT:',
     'node scripts/verify-live-hosting.mjs',
+    'node scripts/write-deployment-audit.mjs',
     'SMOKE_OUTCOME: ${{ steps.smoke.outcome }}',
     'hosting-smoke-record.json',
-    "'verification-failed'",
-    'governed revert PR',
   ]) requireCondition(action.includes(required), `deployment action is missing ${required}.`);
-  const auditScript = action.match(/node <<'NODE'\r?\n([\s\S]*?)\r?\n\s*NODE/)?.[1];
-  requireCondition(auditScript, 'deployment audit JavaScript block is missing.');
-  assertJavaScriptSyntax(auditScript, 'deployment audit JavaScript');
+  const auditWriter = readFileSync(resolve(root, 'scripts/write-deployment-audit.mjs'), 'utf8');
+  for (const required of [
+    "smoke.status !== 'success'",
+    "'verification-failed'",
+    "verificationOutcome",
+    'governed revert PR',
+  ]) requireCondition(auditWriter.includes(required), `deployment audit writer is missing ${required}.`);
 
   const operations = readFileSync(resolve(root, 'docs/app/current/DEPLOYMENT_AND_OPERATIONS.md'), 'utf8');
   requireCondition(operations.includes('scripts/verify-revert-pr.mjs'), 'operations runbook must invoke the checked revert-PR verifier.');
@@ -67,14 +70,6 @@ export function validateProductionReleaseControls(root = repositoryRoot): void {
         `${file} references ${target}, which is outside the repository Actions allowlist.`,
       );
     }
-  }
-}
-
-function assertJavaScriptSyntax(source: string, label: string): void {
-  try {
-    new Function(source);
-  } catch (error) {
-    throw new Error(`Production release control validation failed: ${label} is invalid: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 

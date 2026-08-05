@@ -123,63 +123,7 @@ runs:
         ended_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
         commit_message="$(git log -1 --pretty=%s 2>/dev/null || printf unavailable)"
         export AUDIT_ENDED_AT="$ended_at" AUDIT_COMMIT_MESSAGE="$commit_message"
-        node <<'NODE'
-        const fs = require('node:fs');
-        const deploymentStatus = !process.env.DEPLOY_OUTCOME || process.env.DEPLOY_OUTCOME === 'skipped'
-          ? 'not-run'
-          : process.env.DEPLOY_OUTCOME;
-        let smoke = {status: process.env.AUDIT_COMPONENT === 'hosting' ? 'not-run' : 'not-applicable'};
-        if (fs.existsSync('hosting-smoke-record.json')) {
-          try {
-            smoke = JSON.parse(fs.readFileSync('hosting-smoke-record.json', 'utf8'));
-          } catch (error) {
-            smoke = {status: 'failure', error: `Unreadable smoke record: ${error.message}`};
-          }
-        } else if (process.env.AUDIT_COMPONENT === 'hosting' && process.env.SMOKE_OUTCOME === 'failure') {
-          smoke = {status: 'failure', error: 'Smoke step failed before producing its record.'};
-        }
-        const status = deploymentStatus !== 'success'
-          ? deploymentStatus
-          : smoke.status === 'failure' ? 'verification-failed' : 'success';
-        const record = {
-          actor: process.env.AUDIT_ACTOR,
-          project: process.env.AUDIT_PROJECT,
-          projectNumber: process.env.AUDIT_PROJECT_NUMBER,
-          component: process.env.AUDIT_COMPONENT,
-          workflow: process.env.AUDIT_WORKFLOW,
-          workflowRunId: process.env.AUDIT_RUN_ID,
-          workflowRunAttempt: process.env.AUDIT_RUN_ATTEMPT,
-          gitSha: process.env.AUDIT_SHA,
-          commitMessage: process.env.AUDIT_COMMIT_MESSAGE,
-          boundary: process.env.AUDIT_BOUNDARY,
-          startedAt: process.env.DEPLOYMENT_STARTED_AT,
-          endedAt: process.env.AUDIT_ENDED_AT,
-          deploymentStatus,
-          smoke,
-          status,
-          target: process.env.AUDIT_TARGET,
-          rollback: 'Create and validate a governed revert PR from current main, merge only with separate authority, then dispatch the matching focused workflow for the resulting exact current-main SHA.',
-        };
-        fs.writeFileSync('deployment-record.json', `${JSON.stringify(record)}\n`);
-        fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
-          '## Production deployment record',
-          `- Actor: ${record.actor}`,
-          `- Project: ${record.project} (${record.projectNumber})`,
-          `- Component: ${record.component}`,
-          `- Workflow run: ${record.workflowRunId} (attempt ${record.workflowRunAttempt})`,
-          `- Git SHA: ${record.gitSha}`,
-          `- Commit: ${record.commitMessage}`,
-          `- Boundary: ${record.boundary}`,
-          `- Started: ${record.startedAt}`,
-          `- Ended: ${record.endedAt}`,
-          `- Deployment status: ${record.deploymentStatus}`,
-          `- Smoke status: ${record.smoke.status}`,
-          `- Overall status: ${record.status}`,
-          `- Target: ${record.target}`,
-          `- Rollback: ${record.rollback}`,
-          '',
-        ].join('\n'));
-        NODE
+        node scripts/write-deployment-audit.mjs
     - name: Upload deployment record
       if: always()
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a

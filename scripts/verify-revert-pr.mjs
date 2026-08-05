@@ -45,6 +45,25 @@ export function verifyRevertPullRequest({root = '.', baseSha, headSha, revertedS
   if (revertedParents.length !== 1) {
     throw new Error('Reverted SHA must be a single-parent commit; merge and root-commit recovery require owner review.');
   }
+  let expectedTree;
+  try {
+    expectedTree = runGit(
+      root,
+      'merge-tree',
+      '--write-tree',
+      '--no-messages',
+      '--merge-base',
+      revertedSha,
+      baseSha,
+      revertedParents[0],
+    );
+  } catch {
+    throw new Error('Reverted SHA cannot be cleanly reverted from the supplied current-main base.');
+  }
+  const candidateTree = runGit(root, 'show', '-s', '--format=%T', headSha);
+  if (!/^[0-9a-f]{40,64}$/.test(expectedTree) || candidateTree !== expectedTree) {
+    throw new Error('Revert PR tree does not exactly match Git\'s clean revert result from the supplied base.');
+  }
 
   const message = runGit(root, 'show', '-s', '--format=%B', headSha);
   if (!message.includes(`This reverts commit ${revertedSha}.`)) {

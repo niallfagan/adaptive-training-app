@@ -9,6 +9,35 @@ import {buildInfoFromEnvironment} from '../../scripts/build-info';
 import {validateProductionReleaseControls} from '../../scripts/validate-production-release-controls';
 
 const sha = '0123456789abcdef0123456789abcdef01234567';
+const auditEnvironment = {
+  DEPLOY_OUTCOME: 'success',
+  SMOKE_OUTCOME: 'success',
+  AUDIT_ACTOR: 'test-actor',
+  AUDIT_PROJECT: 'test-project',
+  AUDIT_PROJECT_NUMBER: '123',
+  AUDIT_COMPONENT: 'hosting',
+  AUDIT_WORKFLOW: 'test-workflow',
+  AUDIT_SHA: sha,
+  AUDIT_BOUNDARY: 'hosting:test',
+  AUDIT_TARGET: 'https://example.test',
+  AUDIT_RUN_ID: '77',
+  AUDIT_RUN_ATTEMPT: '1',
+  AUDIT_COMMIT_MESSAGE: 'Test deployment',
+  DEPLOYMENT_STARTED_AT: '2026-08-05T00:00:00Z',
+  AUDIT_ENDED_AT: '2026-08-05T00:01:00Z',
+};
+const successfulSmokeEvidence = {
+  kind: 'parsed',
+  value: {
+    status: 'success',
+    attempts: 1,
+    target: 'https://example.test/',
+    schemaVersion: 1,
+    gitSha: sha,
+    workflowRunId: '77',
+    workflowRunAttempt: '1',
+  },
+};
 
 test('production build identity is absent locally and exact when fully configured', () => {
   assert.equal(buildInfoFromEnvironment({}), null);
@@ -98,6 +127,44 @@ test('live Hosting smoke rejects a matching marker when the app shell is unavail
   }), /root mount point/);
 });
 
+test('Hosting audit succeeds only for explicit matching smoke success', async () => {
+  const {createDeploymentRecord} = await import('../../scripts/write-deployment-audit.mjs');
+  const record = createDeploymentRecord(auditEnvironment, successfulSmokeEvidence);
+  assert.equal(record.deploymentStatus, 'success');
+  assert.equal(record.smoke.status, 'success');
+  assert.equal(record.status, 'success');
+
+  const failedDeployment = createDeploymentRecord({...auditEnvironment, DEPLOY_OUTCOME: 'failure'}, successfulSmokeEvidence);
+  assert.equal(failedDeployment.status, 'failure');
+});
+
+test('Hosting audit fails closed for every absent or non-success smoke state', async () => {
+  const {createDeploymentRecord} = await import('../../scripts/write-deployment-audit.mjs');
+  const cases = [
+    ['missing', auditEnvironment, {kind: 'missing'}, 'missing-smoke-record'],
+    ['not-run', auditEnvironment, {kind: 'parsed', value: {status: 'not-run'}}, 'smoke-result-not-successful'],
+    ['skipped', {...auditEnvironment, SMOKE_OUTCOME: 'skipped'}, successfulSmokeEvidence, 'smoke-step-not-successful'],
+    ['cancelled', {...auditEnvironment, SMOKE_OUTCOME: 'cancelled'}, successfulSmokeEvidence, 'smoke-step-not-successful'],
+    ['malformed', auditEnvironment, {kind: 'malformed', error: 'Unexpected token'}, 'malformed-smoke-record'],
+    ['unknown', auditEnvironment, {kind: 'parsed', value: {status: 'mystery'}}, 'smoke-result-not-successful'],
+    ['malformed success', auditEnvironment, {kind: 'parsed', value: {status: 'success'}}, 'malformed-or-mismatched-success-record'],
+  ] as const;
+  for (const [label, environment, evidence, expectedOutcome] of cases) {
+    const record = createDeploymentRecord(environment, evidence);
+    assert.equal(record.status, 'verification-failed', label);
+    assert.equal(record.smoke.status, 'failure', label);
+    assert.equal(record.smoke.verificationOutcome, expectedOutcome, label);
+    assert.ok(record.smoke.error, `${label} must retain failure evidence`);
+  }
+
+  const retainedFailure = createDeploymentRecord(
+    {...auditEnvironment, SMOKE_OUTCOME: 'failure'},
+    {kind: 'parsed', value: {status: 'failure', error: 'stale marker remained live'}},
+  );
+  assert.equal(retainedFailure.status, 'verification-failed');
+  assert.equal(retainedFailure.smoke.error, 'stale marker remained live');
+});
+
 test('revert-PR verifier accepts a single-boundary Git revert and rejects boundary crossing', async () => {
   const {verifyRevertPullRequest} = await import('../../scripts/verify-revert-pr.mjs');
   const baseSha = 'a'.repeat(40);
@@ -108,6 +175,8 @@ test('revert-PR verifier accepts a single-boundary Git revert and rejects bounda
     [`show -s --format=%P ${headSha}`, baseSha],
     [`merge-base --is-ancestor ${revertedSha} ${baseSha}`, ''],
     [`show -s --format=%P ${revertedSha}`, 'd'.repeat(40)],
+    [`merge-tree --write-tree --no-messages --merge-base ${revertedSha} ${baseSha} ${'d'.repeat(40)}`, 'e'.repeat(40)],
+    [`show -s --format=%T ${headSha}`, 'e'.repeat(40)],
     [`show -s --format=%B ${headSha}`, `Revert release\n\nThis reverts commit ${revertedSha}.`],
     [`diff --name-only ${baseSha} ${headSha}`, 'components/AppShell.tsx\ndocs/app/current/DEPLOYMENT_AND_OPERATIONS.md'],
     [`diff-tree --no-commit-id --name-only -r ${revertedSha}`, 'components/AppShell.tsx\ndocs/app/current/DEPLOYMENT_AND_OPERATIONS.md'],
@@ -145,13 +214,52 @@ test('revert-PR verifier passes a rehearsed real Git revert branch', async () =>
     git('add', 'components/AppShell.tsx');
     git('commit', '-m', 'Release Hosting change');
     const revertedSha = git('rev-parse', 'HEAD');
-    const baseSha = revertedSha;
+    writeFileSync(join(root, 'components', 'Unrelated.tsx'), 'export const retained = true;\n');
+    git('add', 'components/Unrelated.tsx');
+    git('commit', '-m', 'Later unrelated main change');
+    const baseSha = git('rev-parse', 'HEAD');
     git('revert', '--no-edit', revertedSha);
     const headSha = git('rev-parse', 'HEAD');
 
     const report = verifyRevertPullRequest({root, baseSha, headSha, revertedSha, boundary: 'hosting'});
     assert.equal(report.status, 'success');
     assert.deepEqual(report.paths, ['components/AppShell.tsx']);
+  } finally {
+    rmSync(root, {recursive: true, force: true});
+  }
+});
+
+test('revert-PR verifier rejects correct ancestry, trailer, and paths with incorrect content', async () => {
+  const {verifyRevertPullRequest} = await import('../../scripts/verify-revert-pr.mjs');
+  const root = mkdtempSync(join(tmpdir(), 'strength-ai-false-revert-'));
+  const git = (...args: string[]) => execFileSync('git', ['-C', root, ...args], {encoding: 'utf8'}).trim();
+  try {
+    git('init', '--initial-branch=main');
+    git('config', 'user.name', 'Strength AI Test');
+    git('config', 'user.email', 'strength-ai-test@example.invalid');
+    mkdirSync(join(root, 'components'));
+    writeFileSync(join(root, 'components', 'AppShell.tsx'), 'export const version = 1;\n');
+    git('add', 'components/AppShell.tsx');
+    git('commit', '-m', 'Initial Hosting state');
+
+    writeFileSync(join(root, 'components', 'AppShell.tsx'), 'export const version = 2;\n');
+    git('add', 'components/AppShell.tsx');
+    git('commit', '-m', 'Release Hosting change');
+    const revertedSha = git('rev-parse', 'HEAD');
+    writeFileSync(join(root, 'components', 'Unrelated.tsx'), 'export const retained = true;\n');
+    git('add', 'components/Unrelated.tsx');
+    git('commit', '-m', 'Later unrelated main change');
+    const baseSha = git('rev-parse', 'HEAD');
+
+    writeFileSync(join(root, 'components', 'AppShell.tsx'), 'export const version = 999;\n');
+    git('add', 'components/AppShell.tsx');
+    git('commit', '-m', 'Pretend to revert Hosting change', '-m', `This reverts commit ${revertedSha}.`);
+    const headSha = git('rev-parse', 'HEAD');
+
+    assert.throws(
+      () => verifyRevertPullRequest({root, baseSha, headSha, revertedSha, boundary: 'hosting'}),
+      /tree does not exactly match Git's clean revert result/,
+    );
   } finally {
     rmSync(root, {recursive: true, force: true});
   }
