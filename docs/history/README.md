@@ -131,7 +131,7 @@ Record exactly one:
 - deployment completed and verified; or
 - deployment failed or rolled back.
 
-Merge and deployment are separately controlled unless expressly combined by an applicable patch launch or first-live-release authorization. For production-requiring work, formal closeout remains blocked until cumulative independent review, owner live inspection, and explicit owner completion acceptance. The non-live closeout exception above applies when neither deployment nor live-app inspection is required.
+Implementation merge and deployment are separately controlled unless expressly combined by an applicable patch launch or first-live-release authorization. For production-requiring work, formal closeout remains blocked until cumulative independent review, owner live inspection, and explicit owner completion acceptance. Under [owner workflow](../OWNER_WORKFLOW.md), that acceptance ends production authority and automatically authorizes the fresh documentation-only closeout through guarded merge, verification, reconciliation, and operational closure; it does not authorize another deployment or live-data action. The non-live closeout exception above applies when neither deployment nor live-app inspection is required.
 
 ### 11. Final closeout report
 

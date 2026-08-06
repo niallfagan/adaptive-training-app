@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-08-06 — Synchronize lifecycle authorization and closeout governance
+
+- Adopted the short enhancement-or-milestone first-live-release command, **“I approve the accepted candidate’s first live release. Launch deployment.”**, with the full governed merge-deploy-inspect-diagnose-correct-redeploy authority already established by the task.
+- Allowed unambiguous same-task branches, SHAs, workflows, boundaries, recovery conditions, safeguards, and other variables to be incorporated by reference while preserving Codex’s exact-head, current-`main`, allowlist, recovery, and safeguard verification obligations.
+- Made explicit owner acceptance of the cumulative live result automatically end production authority and authorize fresh documentation-only closeout through guarded merge, post-merge verification, reconciliation, and operational closure without another routine launch, pre-merge Project review, or closeout-merge authorization.
+- Preserved nonblocking investigate-record-and-proceed authority, the distinction among independent candidate acceptance, production authority, owner live acceptance, and operational closure, and all security, genuine-record, migration, compatibility, data-loss, IAM, secret, billing, cleanup, deployment-verification, and rollback hard stops.
+- This documentation-only governance enhancement changes no application code, deployment or security configuration, Firebase state, production system, live data, or locked Strength AI GPT baseline. No deployment is required.
+
 ## 2026-08-05 — Harden production identity, smoke verification, and rollback preparation
 
 - Added a non-cacheable production Hosting build marker containing the exact guarded source SHA and workflow run identity, excluded it from service-worker precaching, and made guarded Hosting deployment fail unless bounded live checks confirm the marker and app shell.
