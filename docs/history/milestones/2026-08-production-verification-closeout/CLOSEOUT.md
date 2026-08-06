@@ -8,7 +8,7 @@
 
 This feature/enhancement hardened production identity, post-deployment Hosting verification, audit truthfulness, GitHub Free repository controls, and governed rollback preparation. Its production release and security evidence have meaningful audit value, so this proportional milestone record preserves the formal closeout without reclassifying the approved product scope as a milestone.
 
-The implementation and its first live release are complete. This closeout task is documentation-only and began from verified `main` commit `f8b2c9622199a1853efe3665c3b78b4b56e1a3ed` on branch `codex/close-production-verification`. Closeout Draft PR [#48](https://github.com/niallfagan/adaptive-training-app/pull/48) records the exact published head authoritatively; a documentation commit cannot contain its own eventual commit identity.
+The implementation and its first live release are complete. This closeout task is documentation-only and began from verified `main` commit `f8b2c9622199a1853efe3665c3b78b4b56e1a3ed` on branch `codex/close-production-verification`. Closeout PR [#48](https://github.com/niallfagan/adaptive-training-app/pull/48) records the exact published head authoritatively; a documentation commit cannot contain its own eventual commit identity.
 
 ## Implementation and repository acceptance
 

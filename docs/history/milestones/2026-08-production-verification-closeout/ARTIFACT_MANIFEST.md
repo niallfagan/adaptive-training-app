@@ -15,7 +15,7 @@
 | `docs/app/current/DEPLOYMENT_SECURITY.md` | Current normative authorization and security controls |
 | `docs/history/milestones/2026-08-production-verification-closeout/CLOSEOUT.md` | Final operational, documentation, Issue, backlog, supersession, structure, and acceptance disposition |
 | `docs/history/milestones/2026-08-production-verification-closeout/ACCEPTANCE_EVIDENCE.md` | Chronological implementation, deployment, live-inspection, owner-acceptance, and closeout evidence |
-| Closeout Draft PR [#48](https://github.com/niallfagan/adaptive-training-app/pull/48) | Authoritative final closeout head, diff, checks, review state, and merge disposition |
+| Closeout PR [#48](https://github.com/niallfagan/adaptive-training-app/pull/48) | Authoritative final closeout head, diff, checks, review state, and merge disposition |
 
 ## External implementation and deployment evidence
 
