@@ -25,12 +25,12 @@ Current repository and tool evidence establishes the following boundaries:
 
 - the installed GitHub connector can inspect pull requests, Actions runs, evidence, and merge an exact pull-request head, but does not expose initial `workflow_dispatch`; authenticated Chrome controlled from Codex Desktop is the verified Codex dispatch route when the applicable authorization and session preflight succeed;
 - all five production workflows require deliberate `workflow_dispatch` from current `main` with the exact full SHA, whether the authorized actor is Codex through Chrome or the product owner;
-- repository files do not establish production-environment approval settings or every merge permission, so those must be verified before use;
+- GitHub Free repository hardening currently limits merge methods to squash, limits the `production` environment to `main`, limits Actions to owner-local actions, GitHub-authored actions, and `google-github-actions/auth`, and requires full-length action SHAs; the read-only workflow-token default and prohibition on Actions-created or approved pull requests remain enabled;
 - the owner-only Test Workout Loader and strict-marker cleanup UI are implemented application pathways, but production use still requires an active authorization and exact cleanup verification;
-- authenticated Chrome can inspect the private production application's visible rendered state, navigation, authentication, approved interactions, reload behavior, and exposed console messages; it does not provide first-class network-request or page-error capture, and the live application exposes no authoritative deployed-SHA marker;
+- authenticated Chrome can inspect the private production application's visible rendered state, navigation, authentication, approved interactions, reload behavior, and exposed console messages; it does not provide first-class network-request or page-error capture;
 - the production-isolated local browser foundation remains a separate emulator-only pathway and must never be adapted to production;
-- deployment records establish workflow outcome and target metadata, but no automatic post-deployment production smoke check is implemented; and
-- no dedicated rollback workflow exists. The current guard deploys only exact current `main`, so rollback requires the intended reviewed revision to become current `main` through an authorized repository change before the matching focused workflow can deploy it.
+- every production Hosting build emits non-cacheable `/build-info.json` identity for the exact guarded SHA and workflow run; the Hosting deployment step polls that marker and the live app shell before succeeding, and the deployment audit reports success only when both deployment and explicit, matching smoke evidence succeed, retaining a non-success verification outcome otherwise; and
+- no direct rollback workflow exists. The governed recovery path is a checked, single-boundary revert pull request from exact current `main`, followed—only after separate merge and deployment authority—by the matching focused workflow for the resulting exact current-main SHA.
 
 The dispatch and authenticated-application-inspection portions of the bounded loop are technically available through Chrome, but each use remains contingent on its exact authorization, session, target, permission, verification, cleanup, and rollback preflight. Do not weaken a current-main guard, substitute direct Firebase deployment, use Cloud Shell routinely, or improvise production access.
 
@@ -41,9 +41,9 @@ The security and session boundary is governed by [deployment security](DEPLOYMEN
 1. Confirm that the active authorization names the outcome, repository head, exact workflow and Firebase boundary, expected current `main`, Chrome inspection and marked-test pathways, rollback path, and expiry.
 2. Independently verify GitHub `main`, then confirm the existing Chrome session shows the intended GitHub account and `niallfagan/adaptive-training-app`. Stop for reauthentication, step-up, account mismatch, or uncertain session state; Codex must not handle session credentials.
 3. Open the exact allowlisted Actions workflow, select `main`, enter the independently verified full current-main SHA in `expected_sha`, and reread the visible form before one deliberate submission.
-4. Identify the resulting run and verify its workflow, event, actor, head SHA, jobs, conclusion, summary, deployment boundary, and deployment-record artifact. Submission alone is not success.
+4. Identify the resulting run and verify its workflow, event, actor, head SHA, jobs, conclusion, summary, deployment boundary, and deployment-record artifact. For Hosting, require `smoke.status: success` and require the observed `/build-info.json` SHA, run ID, and run attempt to match the run. Submission or Firebase CLI success alone is not success.
 5. Open only the approved production application URL in the existing authenticated application session. Inspect the allowlisted behavior and available console evidence; do not alter genuine records, and use marked test records only when expressly authorized with exact cleanup verification.
-6. Correlate the live inspection with the workflow evidence, disclose the lack of first-class network/page-error capture and a live deployed-SHA marker, and stop when unavailable evidence prevents the required claim.
+6. Correlate the live inspection with the authoritative Hosting marker and workflow evidence, disclose the remaining lack of first-class network/page-error capture, and stop when unavailable evidence prevents the required claim.
 
 ## Prerequisites
 
@@ -92,6 +92,7 @@ From the repository root:
 ```bash
 npm ci
 npm run validate:production-functions
+npm run validate:production-release-controls
 npm run lint
 npm run build
 ```
@@ -185,7 +186,9 @@ npm run build
 firebase deploy --only hosting
 ```
 
-The production application is `https://adaptive-training-app-48892.web.app`. Verify authentication, readiness, locations, workout overview, start/log/complete/cancel behavior, history, and error presentation appropriate to the deployed scope.
+The production application is `https://adaptive-training-app-48892.web.app`. A guarded production build emits `/build-info.json` with the exact source SHA, workflow run ID, and run attempt. Firebase serves that marker with `Cache-Control: no-store`, and the service worker excludes it from precaching. The guarded Hosting action polls the marker with cache-busting query parameters and verifies the HTML app shell before reporting success. `deployment-record.json` reports overall success only when deployment succeeds and the smoke step supplies an explicit, structurally valid success record matching that SHA and workflow run; missing, not-run, skipped, cancelled, malformed, mismatched, or unknown smoke evidence produces an explicit non-success verification result and retains its failure evidence. Ordinary local and pull-request builds omit the marker unless all three production identity values are supplied.
+
+After the automated check passes, verify authentication, readiness, locations, workout overview, start/log/complete/cancel behavior, history, and error presentation appropriate to the deployed scope. The marker proves deployed build identity and app-shell reachability, not authenticated product acceptance.
 
 ## Combined deployments
 
@@ -238,15 +241,29 @@ Repository source and deployed Builder configuration are separate artifacts. Rec
 
 Never preserve a revoked credential value merely to document that it was revoked.
 
-## Rollback
+## Governed revert-PR rollback
 
-- **Hosting:** redeploy the last accepted repository commit or use the prior Hosting release through Firebase tooling.
-- **Functions:** restore the last accepted commit and redeploy the exact five-Function boundary, or route traffic to the prior Cloud Run revisions when operationally appropriate.
-- **Rules/indexes:** redeploy the last reviewed files; validate access and queries immediately.
-- **Secrets:** restore an approved secret version and redeploy the Function, then update the Action credential if required.
-- **Catalog migration:** use the migration-specific backup and rollback evidence; do not improvise reverse writes.
+The ordinary repository rollback path is a new pull request that reverts one identified squash commit while preserving current-main history. It is rehearsable without production access and does not grant merge or deployment authority. Do not reset, force-push, deploy a non-main SHA, use Firebase's direct release rollback, or bypass review.
 
-Rollback does not replace root-cause review. Record the failed revision, symptoms, restored revision, data impact, and follow-up work. Starting or dispatching rollback is not recovery. Verify the rollback workflow result, intended last-known-good SHA and Firebase boundary, live application load and authentication, restoration of critical behavior, and absence of obvious console, network, or backend failure before reporting recovery.
+1. Record the failed deployed SHA and run, exact failed behavior, last-known-good evidence, affected Firebase boundary, data/migration impact, and active rollback authorization. A migration, schema incompatibility, partial multi-boundary release, uncertain data effect, secret/IAM change, genuine-record risk, or unclear last-known-good state is a hard stop for owner/security/recovery judgment.
+2. Fetch and independently verify GitHub `main`. Require a clean checkout, create a new rollback branch directly from that exact SHA, and record it as `BASE_SHA`.
+3. Run `git revert --no-edit REVERTED_SHA`. Resolve no conflict by guesswork. If Git cannot produce a clean single revert commit, stop for review.
+4. Verify the candidate before publication, substituting the exact values and one of `hosting`, `functions`, `firestore-rules`, or `firestore-indexes`:
+
+```bash
+node scripts/verify-revert-pr.mjs \
+  --base-sha BASE_SHA \
+  --head-sha HEAD_SHA \
+  --reverted-sha REVERTED_SHA \
+  --boundary hosting
+```
+
+The verifier requires a single-parent source commit, one non-merge Git revert commit directly above the recorded current-main base, Git's exact full-SHA revert trailer, and a candidate tree exactly equal to Git's clean inverse of the selected commit applied to that base. It also preserves an exact changed-file-set match and rejects crossing into another deployable boundary. Documentation may accompany the selected boundary. A conflict or any content difference is rejected, even when ancestry, trailer, and filenames appear valid. Merge/root-commit recovery, shared frontend/Functions runtime source, and deployment-control changes are rejected as consequential. Run the normal tests, validators, builds, final-diff and ancestry checks, then publish a Draft PR for independent review.
+
+5. Merge only with separately granted authority and the repository's exact-head guarded squash procedure. Reverify the resulting GitHub `main`; then dispatch only the matching focused production workflow with that exact new current-main SHA under active deployment authority.
+6. For Hosting, require the deployment artifact and live marker to identify the new revert merge SHA and require the automated app-shell smoke check to succeed. Perform the authorized live acceptance appropriate to the recovered behavior. For Functions, rules, or indexes, perform the boundary-specific checks above. Record whether data changed and any follow-up Issue proposal.
+
+Rollback does not replace root-cause review. Starting a revert PR, merging it, or dispatching the focused workflow is not recovery. Recovery requires the exact workflow result, intended boundary, authoritative deployed identity where available, restored critical behavior, and reconciled data impact. Direct rollback workflow and CLI/PAT parity remain optional deferred improvements, not prerequisites for this path.
 
 ## Owner-facing workflow
 
@@ -254,7 +271,7 @@ Give the product owner one safe command group at a time when the owner remains t
 
 ## GitHub production release boundary
 
-Production deployments use deliberate `workflow_dispatch` GitHub Actions. Focused workflows deploy Hosting, the exact five-Function boundary, Firestore rules, or indexes independently; the full-release workflow sequences the same boundaries with separate jobs and identities. Every run requires the expected full current-main SHA, refuses other refs/events or stale commits, validates before WIF authentication, serializes through `production-deployment`, targets project `adaptive-training-app-48892` explicitly, and records an audit artifact. The authorized actor may be Codex through the verified authenticated Chrome pathway or the product owner; actor choice never changes the workflow safeguards or evidence requirements.
+Production deployments use deliberate `workflow_dispatch` GitHub Actions. Focused workflows deploy Hosting, the exact five-Function boundary, Firestore rules, or indexes independently; the full-release workflow sequences the same boundaries with separate jobs and identities. Every run requires the expected full current-main SHA, refuses other refs/events or stale commits, validates both the Function boundary and release controls before WIF authentication, serializes through `production-deployment`, targets project `adaptive-training-app-48892` explicitly, and records an audit artifact. Hosting cannot complete successfully until the live marker and app shell match the exact run. The authorized actor may be Codex through the verified authenticated Chrome pathway or the product owner; actor choice never changes the workflow safeguards or evidence requirements.
 
 Required repository variables are `GCP_PROJECT_ID`, `GCP_PROJECT_NUMBER`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_HOSTING_DEPLOYER_SA`, `GCP_FUNCTIONS_DEPLOYER_SA`, `GCP_FIRESTORE_DEPLOYER_SA`, `FUNCTION_REGION`, and `HOSTING_URL`. WIF, identities, repository variables, runtime secret access, and the narrow Functions-deployer Cloud Run policy role are accepted. Routine releases require applicable active class-based or separately granted owner authorization and normally do not require Cloud Shell.
 
@@ -420,8 +437,8 @@ The latest Hosting-only deployment serves main SHA `7d6f2ec0cd319668f6f6b417dc03
 
 The product owner accepted the Mobile Navigation Pilot in production on 2026-07-27, covering the three-item navigation, More drawer, direct Locations context, responsive desktop/mobile behavior, and ordinary navigation operation. No known functional blocker remains. This run deployed Hosting only: it did not deploy or modify Cloud Functions, Firestore rules, Firestore indexes, catalog data, workout data, readiness data, location data, or other live data. Those boundaries retain their separately deployed or stored baselines. No further deployment is required for this enhancement, and later documentation-only closeout commits do not change the deployed application revision.
 
-Rollback is a new deliberate focused dispatch after the desired previously reviewed commit is restored as current main. For a partial full release, inspect the per-boundary results and deliberately roll forward or roll back only boundaries that changed.
+Rollback uses the governed revert-PR procedure above and then a deliberate focused dispatch for the resulting exact current-main SHA. For a partial full release, inspect the per-boundary results and stop for consequential recovery judgment before reverting or deploying any boundary whose state or data effect is uncertain.
 
 ## Pull-request validation
 
-Pull requests targeting `main` automatically run a read-only validation workflow covering fast tests, the production Function boundary, root install/lint/build, Functions install/build, production workflow YAML, and static deployment-safety invariants. It has no OIDC permission, Google authentication, Firebase deployment, or production effect. Automatic validation is permitted; automatic deployment remains prohibited.
+Pull requests targeting `main` automatically run a read-only validation workflow covering fast tests, the production Function boundary, production release controls, root install/lint/build, Functions install/build, production workflow YAML, and static deployment-safety invariants. It has no OIDC permission, Google authentication, Firebase deployment, or production effect. Automatic validation is permitted; automatic deployment remains prohibited.

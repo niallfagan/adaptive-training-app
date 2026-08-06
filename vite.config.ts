@@ -4,11 +4,14 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
+import {buildInfoPlugin} from './scripts/build-info';
+
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      buildInfoPlugin(),
       VitePWA({
         registerType: 'prompt',
         injectRegister: 'auto',
@@ -44,6 +47,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,json}'],
+          globIgnores: ['build-info.json'],
           navigateFallback: '/index.html'
         }
       })
