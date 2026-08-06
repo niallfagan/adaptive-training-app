@@ -10,7 +10,7 @@
 | `.github/workflows/deploy-hosting-production.yml` | Deliberate exact-current-main Hosting deployment boundary |
 | `scripts/verify-live-hosting.mjs` | Public marker and app-shell verifier |
 | `scripts/write-deployment-audit.mjs` | Structurally validated fail-closed deployment audit writer |
-| `scripts/validate-revert-pr.mjs` | Checked single-boundary revert-PR verifier |
+| `scripts/verify-revert-pr.mjs` | Checked single-boundary revert-PR verifier |
 | `docs/app/current/DEPLOYMENT_AND_OPERATIONS.md` | Current reusable operations and recovery guidance |
 | `docs/app/current/DEPLOYMENT_SECURITY.md` | Current normative authorization and security controls |
 | `docs/history/milestones/2026-08-production-verification-closeout/CLOSEOUT.md` | Final operational, documentation, Issue, backlog, supersession, structure, and acceptance disposition |

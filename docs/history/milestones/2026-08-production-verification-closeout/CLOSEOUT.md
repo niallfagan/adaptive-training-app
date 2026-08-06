@@ -1,6 +1,6 @@
 # Production verification enhancement closeout
 
-**Status:** Operational closeout candidate — owner live acceptance complete; independent closeout review pending
+**Status:** Operationally closed
 
 **Owner acceptance:** 2026-08-05 America/Chicago
 
@@ -72,6 +72,10 @@ No Issue was created for this warning because this task has no Issue-creation au
 
 No Issue was created for this finding. It is not a closeout blocker because it predates this documentation-only task and no application, dependency, or production state changed here; it is nevertheless actionable and requires durable security triage.
 
+## Independent closeout review decision
+
+Independent review of PR #48 at exact head `6c7620fca98c9cf9c853a0581c99155f18976ed2` confirmed the closeout except for one factual manifest path: `scripts/validate-revert-pr.mjs` did not exist. Repository inspection confirmed that the checked verifier is `scripts/verify-revert-pr.mjs`, which is imported by the fast tests and required by the production release-control validator. This deterministic documentation correction was approved together with expected-head guarded squash-merge authority for the corrected PR head.
+
 ## Final disposition
 
-The implementation is repository accepted, deployed, verified, and owner accepted, and every substantive prerequisite for operational closure is reconciled in this record. This documentation-only Draft PR is the formal closeout candidate; durable operational closure follows exact-head independent review and repository acceptance of this record. Nothing here authorizes later deployment, merge, live-data mutation, security administration, dependency remediation, or Strength AI GPT changes.
+The implementation is repository accepted, deployed, verified, and owner accepted. Independent closeout review is complete, every substantive prerequisite for operational closure is reconciled in this record, and repository acceptance is established by the expected-head guarded squash merge recorded authoritatively in PR #48. Nothing here authorizes later deployment, live-data mutation, security administration, dependency remediation, or Strength AI GPT changes.
