@@ -34,6 +34,8 @@ Current repository and tool evidence establishes the following boundaries:
 
 The dispatch and authenticated-application-inspection portions of the bounded loop are technically available through Chrome, but each use remains contingent on its exact authorization, session, target, permission, verification, cleanup, and rollback preflight. Do not weaken a current-main guard, substitute direct Firebase deployment, use Cloud Shell routinely, or improvise production access.
 
+The first accepted exercise of the Hosting identity and smoke controls deployed exact current-main commit `f8b2c9622199a1853efe3665c3b78b4b56e1a3ed` through Hosting-only [run 31060147406](https://github.com/niallfagan/adaptive-training-app/actions/runs/31060147406), attempt 1. The deployment, marker/app-shell smoke check, authenticated live inspection, and owner acceptance succeeded. This is historical evidence, not reusable authorization; exact records are in the [production-verification closeout](../../history/milestones/2026-08-production-verification-closeout/CLOSEOUT.md).
+
 ### Authenticated Chrome dispatch and inspection
 
 The security and session boundary is governed by [deployment security](DEPLOYMENT_SECURITY.md). For an authorized production action:
