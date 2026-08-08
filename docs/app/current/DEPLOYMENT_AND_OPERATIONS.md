@@ -190,6 +190,8 @@ firebase deploy --only hosting
 
 The production application is `https://adaptive-training-app-48892.web.app`. A guarded production build emits `/build-info.json` with the exact source SHA, workflow run ID, and run attempt. Firebase serves that marker with `Cache-Control: no-store`, and the service worker excludes it from precaching. The guarded Hosting action polls the marker with cache-busting query parameters and verifies the HTML app shell before reporting success. `deployment-record.json` reports overall success only when deployment succeeds and the smoke step supplies an explicit, structurally valid success record matching that SHA and workflow run; missing, not-run, skipped, cancelled, malformed, mismatched, or unknown smoke evidence produces an explicit non-success verification result and retains its failure evidence. Ordinary local and pull-request builds omit the marker unless all three production identity values are supplied.
 
+The generated production service worker automatically activates updates and claims application clients. This prevents an already-open PWA from remaining indefinitely on a superseded precached bundle when no update-prompt UI exists. After Hosting deployment, acceptance inspection must confirm that the controlled client loads the current asset bundle rather than relying only on the non-cacheable build marker.
+
 After the automated check passes, verify authentication, readiness, locations, workout overview, start/log/complete/cancel behavior, history, and error presentation appropriate to the deployed scope. The marker proves deployed build identity and app-shell reachability, not authenticated product acceptance.
 
 ## Combined deployments
