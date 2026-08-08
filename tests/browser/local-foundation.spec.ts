@@ -495,12 +495,14 @@ test('structured protocols render every family and preserve truthful manual, ear
   await expect(page.getByText(/Rounds recorded: 4/)).toBeVisible();
   await expect(page.getByText('Finished early', {exact: true}).first()).toBeVisible();
   const missedStep = page.getByText('Step 1: Didn’t go as planned', {exact: true}).locator('..');
-  await expect(missedStep).toContainText('Exercise 1: 1 reps');
+  await expect(missedStep).toContainText('Kettlebell Swing: 1 rep');
   await expect(page.getByText('Step 2: Skipped', {exact: true})).toBeVisible();
   await expect(page.getByText(/adjusted result/).first()).toBeVisible();
   await expect(page.getByText('Block note: Fixed rounds block note shown in History.', {exact: true})).toBeVisible();
   await expect(page.getByText(/Pending/, {exact: true})).toHaveCount(0);
   await expect(page.getByText(/AsPrescribed|EarlyPartial|CancelledReset|Exception/, {exact: true})).toHaveCount(0);
+  await expect(page.getByTestId('structured-history-results')).not.toContainText(/position \d+/i);
+  await expect(page.getByTestId('structured-history-results')).not.toContainText(/exercise \d+:/i);
   await mkdir('artifacts/browser', {recursive: true});
   await page.screenshot({path: 'artifacts/browser/structured-protocol-history.png', fullPage: true});
   expect(browserFailures, browserFailures.join('\n')).toEqual([]);

@@ -6,6 +6,7 @@ import {
   isAutomaticBlockProtocol,
   formatProtocolDuration,
   formatProtocolTimer,
+  formatTargetReps,
   optimisticAttemptForStart,
   protocolPhaseLabel,
   protocolResultLabel,
@@ -43,6 +44,10 @@ test('protocol durations and live timers use natural athlete-facing units', () =
   assert.equal(formatProtocolTimer(59), '59 sec');
   assert.equal(formatProtocolTimer(60), '1:00');
   assert.equal(formatProtocolTimer(125), '2:05');
+  assert.equal(formatTargetReps('5'), '5 reps');
+  assert.equal(formatTargetReps('8-12'), '8-12 reps');
+  assert.equal(formatTargetReps('4 per side'), '4 per side');
+  assert.equal(formatTargetReps('5 seconds'), '5 seconds');
 });
 
 test('automatic block protocols are identified for simplified active presentation', () => {
