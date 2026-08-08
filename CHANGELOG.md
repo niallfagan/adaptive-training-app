@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-08-08 — Preserve standing production authority across tool provenance checks
+
+- Distinguished the substantive patch or deployment-iteration authority governed by the repository from an execution tool's separate requirement to receive consequential authorization through a trusted direct owner message.
+- Established that one direct owner authorization covers every allowlisted merge, deployment, inspection, correction, cleanup, redeployment, and rollback operation in the active window; restating unchanged authority in a fresh corrective task is transmission, not renewed approval or another lifecycle gate.
+- Clarified that unhealthy or unavailable local `gh` authentication is not a universal blocker when an approved connector or other existing route can perform and verify the operation. The installed connector still exposes no initial production-workflow dispatch, so authenticated Chrome remains the current Codex dispatch path and the separate authenticated live-application inspection path.
+- Preserved exact-head, current-`main`, WIF, deployment-boundary, production-isolation, genuine-record, cleanup, rollback, IAM, credential, secret, billing, and recovery safeguards. This governance-only enhancement changes no application code, workflow, Firebase resource, GitHub setting, production state, live data, or locked Strength AI GPT baseline. No deployment is required.
+
 ## 2026-08-08 — Ensure deployed PWA updates reach existing clients
 
 - Changed the generated service worker from prompt-based registration to automatic update activation and client claiming. This closes the production acceptance defect where a newer worker could remain waiting indefinitely because the application exposed no update prompt, leaving an authenticated client on a superseded cached bundle after a successful Hosting deployment.
