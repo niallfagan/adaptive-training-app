@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-08-08 — Ensure deployed PWA updates reach existing clients
+
+- Changed the generated service worker from prompt-based registration to automatic update activation and client claiming. This closes the production acceptance defect where a newer worker could remain waiting indefinitely because the application exposed no update prompt, leaving an authenticated client on a superseded cached bundle after a successful Hosting deployment.
+- Added one application-owned registration path that reloads an open client when an updated worker activates, extended the checked production-release validator to preserve that contract, and documented the fresh-client and upgrade-path acceptance expectation.
+- This is a Hosting-only correction; Functions, Firestore rules and indexes, IAM, secrets, genuine user records, and the locked Strength AI GPT baseline are unchanged. A focused Hosting deployment is required before the correction can affect production clients.
+
 ## 2026-08-06 — Synchronize lifecycle authorization and closeout governance
 
 - Adopted the short enhancement-or-milestone first-live-release command, **“I approve the accepted candidate’s first live release. Launch deployment.”**, with the full governed merge-deploy-inspect-diagnose-correct-redeploy authority already established by the task.

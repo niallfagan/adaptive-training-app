@@ -13,8 +13,8 @@ export default defineConfig(() => {
       tailwindcss(),
       buildInfoPlugin(),
       VitePWA({
-        registerType: 'prompt',
-        injectRegister: 'auto',
+        registerType: 'autoUpdate',
+        injectRegister: false,
         manifest: {
           name: 'Strength AI',
           short_name: 'Strength AI',
@@ -46,6 +46,8 @@ export default defineConfig(() => {
           ]
         },
         workbox: {
+          skipWaiting: true,
+          clientsClaim: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,json}'],
           globIgnores: ['build-info.json'],
           navigateFallback: '/index.html'

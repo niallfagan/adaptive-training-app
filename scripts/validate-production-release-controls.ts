@@ -26,7 +26,15 @@ function workflowFiles(root: string): string[] {
 export function validateProductionReleaseControls(root = repositoryRoot): void {
   const vite = readFileSync(resolve(root, 'vite.config.ts'), 'utf8');
   requireCondition(vite.includes('buildInfoPlugin()'), 'Vite must emit the checked build identity.');
+  requireCondition(/registerType:\s*['"]autoUpdate['"]/.test(vite), 'The PWA must automatically activate deployed service-worker updates.');
+  requireCondition(/injectRegister:\s*false/.test(vite), 'The PWA must not add a second service-worker registration path.');
+  requireCondition(/skipWaiting:\s*true/.test(vite), 'The generated service worker must activate without an unavailable prompt.');
+  requireCondition(/clientsClaim:\s*true/.test(vite), 'The updated service worker must claim open application clients.');
   requireCondition(/globIgnores:\s*\[\s*['"]build-info\.json['"]\s*\]/.test(vite), 'build-info.json must be excluded from the service-worker precache.');
+
+  const main = readFileSync(resolve(root, 'src/main.tsx'), 'utf8');
+  requireCondition(main.includes("from 'virtual:pwa-register'"), 'The application must own service-worker update registration.');
+  requireCondition(/\bregisterSW\(\);/.test(main), 'The application must register the auto-update service worker.');
 
   const firebase = JSON.parse(readFileSync(resolve(root, 'firebase.json'), 'utf8'));
   const markerHeaders = firebase.hosting?.headers?.find((entry: {source?: string}) => entry.source === '/build-info.json')?.headers ?? [];
