@@ -9,7 +9,7 @@ import type { BlockProtocol, IntraSetProtocol, ProtocolActual, ProtocolAttempt, 
 import { deriveProtocolView, expectedExerciseOrders, protocolUnitCount, protocolUnitKind, supportsManualProgression } from '../../shared/protocols';
 import type { StructuredProtocolBlock, StructuredProtocolExercise, StructuredProtocolSet, WorkoutRecord } from '../types';
 import { WorkoutStatus } from '../types';
-import { formatProtocolDuration, formatProtocolTimer, optimisticAttemptForStart, protocolResultLabel, protocolSummaryLabel, protocolUnitLabel, protocolUnitStatusLabel, setProtocolResultLabel } from '../utils/structuredProtocolUi';
+import { formatProtocolDuration, formatProtocolTimer, formatTargetReps, optimisticAttemptForStart, protocolResultLabel, protocolSummaryLabel, protocolUnitLabel, protocolUnitStatusLabel, setProtocolResultLabel } from '../utils/structuredProtocolUi';
 import { formatLoad } from '../utils/formatters';
 
 interface Props {
@@ -57,7 +57,7 @@ function exercisePrescription(exercise: StructuredProtocolExercise, protocol?: B
     ? protocol.steps[position - 1]?.targets.find(target => target.exerciseOrderInBlock === exercise.exerciseOrderInBlock)?.targetReps
     : undefined;
   const reps = ladderReps !== undefined ? `${ladderReps} reps` : exercise.targetReps
-    ? (/\b(?:secs?|seconds?|minutes?|mins?)\b/i.test(exercise.targetReps) ? exercise.targetReps : `${exercise.targetReps} reps`)
+    ? formatTargetReps(exercise.targetReps)
     : null;
   const parts = [
     reps,

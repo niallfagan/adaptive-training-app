@@ -63,6 +63,14 @@ export function formatProtocolTimer(seconds: number | null): string {
   return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, '0')}`;
 }
 
+export function formatTargetReps(targetReps: string): string {
+  const value = targetReps.trim();
+  if (!value) return value;
+  if (/\b(?:secs?|seconds?|minutes?|mins?)\b/i.test(value)) return value;
+  if (/^\d+(?:\s*[-–]\s*\d+)?$/.test(value)) return `${value} reps`;
+  return value;
+}
+
 export function protocolSummaryLabel(protocol: BlockProtocol): string {
   switch (protocol.kind) {
     case 'RepeatingInterval': return `${protocol.preset ?? 'Intervals'} · ${protocol.intervalCount} intervals of ${formatProtocolDuration(protocol.intervalSec)}`;
