@@ -4,7 +4,10 @@ import test from 'node:test';
 import {deriveProtocolView, type BlockProtocol} from '../../shared/protocols';
 import {
   isAutomaticBlockProtocol,
+  formatProtocolDuration,
+  formatProtocolTimer,
   optimisticAttemptForStart,
+  protocolPhaseLabel,
   protocolResultLabel,
   protocolUnitLabel,
   protocolUnitStatusLabel,
@@ -26,7 +29,20 @@ test('runner labels keep internal result and unit enums out of athlete-facing co
   assert.equal(protocolResultLabel('Exception'), 'Didn’t go as planned');
   assert.equal(protocolUnitStatusLabel('Recorded'), 'Done');
   assert.equal(protocolUnitLabel('Round', 1), 'Round 1');
-  assert.equal(protocolUnitLabel('Item', 2), 'Chipper item 2');
+  assert.equal(protocolUnitLabel('Item', 2), 'Exercise 2');
+  assert.equal(protocolPhaseLabel('Rest'), 'Recovery');
+  assert.equal(protocolPhaseLabel('Manual'), 'Work');
+});
+
+test('protocol durations and live timers use natural athlete-facing units', () => {
+  assert.equal(formatProtocolDuration(20), '20 sec');
+  assert.equal(formatProtocolDuration(60), '1 min');
+  assert.equal(formatProtocolDuration(90), '1 min 30 sec');
+  assert.equal(formatProtocolTimer(null), '—');
+  assert.equal(formatProtocolTimer(9), '9 sec');
+  assert.equal(formatProtocolTimer(59), '59 sec');
+  assert.equal(formatProtocolTimer(60), '1:00');
+  assert.equal(formatProtocolTimer(125), '2:05');
 });
 
 test('automatic block protocols are identified for simplified active presentation', () => {

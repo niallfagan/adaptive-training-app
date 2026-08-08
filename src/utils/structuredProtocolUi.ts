@@ -3,6 +3,7 @@ import type {
   IntraSetProtocol,
   ProtocolAttempt,
   ProtocolResultCategory,
+  ProtocolPhase,
   ProtocolUnitKind,
   ProtocolUnitStatus,
 } from '../../shared/protocols';
@@ -35,20 +36,42 @@ export function protocolUnitStatusLabel(status: ProtocolUnitStatus): string {
 }
 
 export function protocolUnitLabel(kind: ProtocolUnitKind, position: number): string {
-  const label = kind === 'Item' ? 'Chipper item' : kind;
+  const label = kind === 'Item' ? 'Exercise' : kind;
   return `${label} ${position}`;
 }
 
+export function protocolPhaseLabel(phase: ProtocolPhase): string {
+  switch (phase) {
+    case 'Rest': return 'Recovery';
+    case 'Finished': return 'Finished';
+    default: return 'Work';
+  }
+}
+
+export function formatProtocolDuration(seconds: number): string {
+  const safe = Math.max(0, Math.floor(seconds));
+  const minutes = Math.floor(safe / 60);
+  const remainder = safe % 60;
+  if (minutes === 0) return `${remainder} sec`;
+  return `${minutes} min${remainder > 0 ? ` ${remainder} sec` : ''}`;
+}
+
+export function formatProtocolTimer(seconds: number | null): string {
+  if (seconds === null) return '—';
+  const safe = Math.max(0, Math.floor(seconds));
+  if (safe < 60) return `${safe} sec`;
+  return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, '0')}`;
+}
+
 export function protocolSummaryLabel(protocol: BlockProtocol): string {
-  const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
   switch (protocol.kind) {
-    case 'RepeatingInterval': return `${protocol.preset ?? 'Intervals'} · ${protocol.intervalCount} intervals of ${protocol.intervalSec}s`;
-    case 'WorkRecovery': return `${protocol.preset ?? 'Work / Recovery'} · ${protocol.rounds} rounds · ${protocol.workSec}s work / ${protocol.recoverySec}s recovery`;
-    case 'AMRAP': return `As many rounds as possible in ${clock(protocol.durationSec)}`;
-    case 'ForTime': return `${protocol.targetRounds} rounds for time${protocol.timeCapSec ? ` · ${clock(protocol.timeCapSec)} cap` : ''}`;
-    case 'FixedRounds': return `${protocol.rounds} rounds${protocol.timeCapSec ? ` · ${clock(protocol.timeCapSec)} cap` : ''}`;
-    case 'Ladder': return `${protocol.steps.length}-step ladder${protocol.timeCapSec ? ` · ${clock(protocol.timeCapSec)} cap` : ''}`;
-    case 'Chipper': return `Chipper${protocol.timeCapSec ? ` · ${clock(protocol.timeCapSec)} cap` : ''}`;
+    case 'RepeatingInterval': return `${protocol.preset ?? 'Intervals'} · ${protocol.intervalCount} intervals of ${formatProtocolDuration(protocol.intervalSec)}`;
+    case 'WorkRecovery': return `${protocol.preset ?? 'Work / Recovery'} · ${protocol.rounds} rounds · ${formatProtocolDuration(protocol.workSec)} work / ${formatProtocolDuration(protocol.recoverySec)} recovery`;
+    case 'AMRAP': return `As many rounds as possible in ${formatProtocolDuration(protocol.durationSec)}`;
+    case 'ForTime': return `${protocol.targetRounds} rounds for time${protocol.timeCapSec ? ` · ${formatProtocolDuration(protocol.timeCapSec)} cap` : ''}`;
+    case 'FixedRounds': return `${protocol.rounds} rounds${protocol.timeCapSec ? ` · ${formatProtocolDuration(protocol.timeCapSec)} cap` : ''}`;
+    case 'Ladder': return `${protocol.steps.length}-step ladder${protocol.timeCapSec ? ` · ${formatProtocolDuration(protocol.timeCapSec)} cap` : ''}`;
+    case 'Chipper': return `Chipper${protocol.timeCapSec ? ` · ${formatProtocolDuration(protocol.timeCapSec)} cap` : ''}`;
   }
 }
 

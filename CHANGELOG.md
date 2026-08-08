@@ -7,11 +7,19 @@
 - Clarified that unhealthy or unavailable local `gh` authentication is not a universal blocker when an approved connector or other existing route can perform and verify the operation. The installed connector still exposes no initial production-workflow dispatch, so authenticated Chrome remains the current Codex dispatch path and the separate authenticated live-application inspection path.
 - Preserved exact-head, current-`main`, WIF, deployment-boundary, production-isolation, genuine-record, cleanup, rollback, IAM, credential, secret, billing, and recovery safeguards. This governance-only enhancement changes no application code, workflow, Firebase resource, GitHub setting, production state, live data, or locked Strength AI GPT baseline. No deployment is required.
 
+## 2026-08-08 — Correct structured workout execution presentation
+
+- Restored warm-up and cooldown to schema-4 Workout and History flows, placed the complete current exercise prescription in the primary execution area for every structured family, and moved coaching, exercise notes, optional performance details, and the single optional block note into secondary controls.
+- Made Start Block immediately present the optimistic Work phase, full prescription, and natural countdown without a blocking spinner while the authoritative callable reconciles. Work uses a strong green phase panel, Recovery uses amber, and seconds/minutes are displayed without unnecessary `00:00` formatting.
+- Removed future set-level and result-dialog note entry while preserving stored historical notes read-only, kept one editable note per exercise, retained one compact optional block note, and replaced internal owner/protocol terminology with block, set, workout-section, and performance language.
+- Expanded local browser acceptance for warm-up/cooldown placement, multi-exercise Work presentation, phase color semantics, nonblocking start feedback, block-note persistence, simplified note controls, natural duration copy, History language, and unfinished-work completion copy.
+- This is a Hosting-only implementation candidate inside the active Issue #9 production-correction window. Functions, Firestore rules and indexes, schemas, IAM, secrets, genuine user records, and the locked Strength AI GPT baseline are unchanged; deployment and bounded live verification remain pending.
+
 ## 2026-08-08 — Ensure deployed PWA updates reach existing clients
 
 - Changed the generated service worker from prompt-based registration to automatic update activation and client claiming. This closes the production acceptance defect where a newer worker could remain waiting indefinitely because the application exposed no update prompt, leaving an authenticated client on a superseded cached bundle after a successful Hosting deployment.
 - Added one application-owned registration path that reloads an open client when an updated worker activates, extended the checked production-release validator to preserve that contract, and documented the fresh-client and upgrade-path acceptance expectation.
-- This is a Hosting-only correction; Functions, Firestore rules and indexes, IAM, secrets, genuine user records, and the locked Strength AI GPT baseline are unchanged. A focused Hosting deployment is required before the correction can affect production clients.
+- This Hosting-only correction was squash-merged through PR #50 as main SHA `1f417faf9db62ce1972e47d6f4c32b74b11bdd60` and deployed by focused Hosting [run 31266695814](https://github.com/niallfagan/adaptive-training-app/actions/runs/31266695814). Functions, Firestore rules and indexes, IAM, secrets, genuine user records, and the locked Strength AI GPT baseline were unchanged.
 
 ## 2026-08-06 — Synchronize lifecycle authorization and closeout governance
 
