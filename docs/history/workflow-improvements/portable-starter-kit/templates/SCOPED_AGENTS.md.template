@@ -1,0 +1,12 @@
+# Scoped repository instructions
+
+> INERT TEMPLATE — Non-controlling derivative/reference. Optional: adapt to an actual directory's AGENTS.md only when its local differences justify it. Replace placeholders and remove this note upon deliberate adoption.
+
+- Scope: `{{DIRECTORY_AND_PURPOSE}}`. Root instructions remain the source for repository-wide execution and authority policy. Read `{{ROOT_AGENTS_PATH}}` and `{{TECHNICAL_GUIDE_PATH}}`.
+- Local invariants: `{{SUBSYSTEM_INVARIANTS}}`.
+- Relevant setup/check commands and runtime: `{{LOCAL_COMMANDS_AND_APPLICABILITY}}`.
+- Source versus generated artifacts and regeneration ownership: `{{SOURCE_GENERATION_BOUNDARY}}`.
+- Test fixtures, isolation and ignored evidence location: `{{LOCAL_TEST_BOUNDARY}}`.
+- Escalate contradictions to the relevant owner before dependent edits. This scope adds no merge, deployment, live-data or destructive authority.
+
+Keep only differences that apply here. Verify the active instruction chain from the root and this directory in the receiving environment; file placement alone is not proof it was loaded.

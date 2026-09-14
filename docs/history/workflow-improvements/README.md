@@ -24,6 +24,8 @@ Do not preserve current branch, pull-request, deployment, production, or reposit
 - [archive/2026.md](archive/2026.md) contains implemented, rejected, superseded, or otherwise closed observations from 2026.
 - Add later yearly archive files as needed. Split a year further only when file size or targeted retrieval quality materially requires it.
 
+The [portable repository-governance starter kit](portable-starter-kit/README.md) is a non-controlling generalized derivative for adaptation in other projects. It is not part of ordinary Strength AI task reading, changes no current authority, and contains inert templates rather than active repository instructions.
+
 ## Observation statuses
 
 - **Active — observe:** a genuinely new insight is being tested for recurrence or significance.

@@ -1,0 +1,31 @@
+# Requirement, implementation and proof record
+
+> INERT TEMPLATE — Non-controlling derivative/reference. Use for consequential integrated work; an ordinary task may use a short checklist. This is an engineering instrument, not an added owner checkpoint. Fill claims only after evidence exists.
+
+Outcome/source revision: `{{OUTCOME_AND_SOURCES}}`. Required base: `{{BASE}}`. Current candidate/review/evidence locators: `{{REVISION_AND_EVIDENCE}}`. Status: `{{ACTUAL_STATUS}}`.
+
+## Strategy and coverage
+
+Material risks and selected proof: `{{RISKS_AND_STRATEGY}}`. Deliberately omitted layers/scenarios and reasons: `{{OMISSIONS}}`.
+
+| Requirement and observable behavior | Representation and mutation path | Lifecycle, rendered and derived/history reads | Authorization, immutable and stale-write boundaries | Falsifying scenarios and exact evidence locator | Status and residual uncertainty |
+|---|---|---|---|---|---|
+| `{{REQUIREMENT}}` | `{{IMPLEMENTATION}}` | `{{READ_AND_LIFECYCLE}}` | `{{BOUNDARIES}}` | `{{POSITIVE_NEGATIVE_AND_ASSERTIONS}}` | `{{STATUS_AND_GAPS}}` |
+
+Mark non-applicable dimensions with reasons. Missing required representation or untested behavior remains visible; passing tests alone do not close a requirement.
+
+## Chronological evidence
+
+| Revision, date and environment/runtime | Check or operated scenario | Actual result and material assertion | Artifact/source locator and evidence limit |
+|---|---|---|---|
+| `{{TESTED_STATE}}` | `{{CHECK}}` | `{{RESULT}}` | `{{LOCATOR_AND_LIMIT}}` |
+
+Distinguish local from CI, scripted from exploratory, generated from inspected, synthetic from live and planned from executed. Repeat relevant checks after correction. Final published head may be recorded in the PR or later evidence rather than embedded in its own commit.
+
+## Adversarial acceptance sweep
+
+Record the actual representative paths challenged after normal validation: missing representation; authorization; stale input; cancellation; early/ordinary finish; correction; reload; derived/history/runtime output; lossy transitions; stale summaries; happy-path-only coverage. Omit irrelevant concerns with reasons.
+
+Findings and corrections: `{{SWEEP_RESULTS}}`. Post-correction proof: `{{REPEATED_EVIDENCE}}`. Remaining limits and owner decisions if needed: `{{RESIDUALS}}`.
+
+Reviewer identity/role, exact reviewed revision, result and limits: `{{REVIEW_RECORD_OR_PENDING}}`. Label engineering self-review separately from independent acceptance. Live evidence and owner acceptance remain separate when applicable.

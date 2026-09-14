@@ -1,0 +1,18 @@
+# Outcome-focused task brief
+
+> INERT TEMPLATE — Non-controlling derivative/reference. Fill for the actual task; it is not standing authority. Omit irrelevant fields, but never omit scope or permission limits.
+
+- Repository and fresh/continuing task: `{{REPOSITORY_AND_CONTINUITY}}`.
+- Starting baseline: `{{VERIFIED_BASE_OR_CURRENT_BASE_VERIFICATION_INSTRUCTION}}`.
+- Apply standing repository rules at: `{{GOVERNANCE_ENTRY_POINT}}`.
+- Outcome and why it matters: `{{OBSERVABLE_OUTCOME}}`.
+- Classification and consequential risks: `{{CLASSIFICATION_AND_RISKS}}`.
+- In scope, exclusions and protected boundaries: `{{SCOPE_AND_EXCLUSIONS}}`.
+- Acceptance criteria and material limitations allowed by the owner: `{{ACCEPTANCE}}`.
+- Sources, pinned reference paths/revisions, precedence and final dispositions if applicable: `{{INPUT_AUTHORITY_OR_NONE}}`.
+- Unresolved product decisions: `{{OPEN_DECISIONS_OR_NONE}}`.
+- Launch state and explicit authority: `{{INVESTIGATION_ONLY_OR_IMPLEMENTATION_AUTHORIZED}}`.
+- Merge, deployment, live-data, destructive and security-sensitive limits: `{{CONTROLLED_ACTION_LIMITS}}`.
+- Delivery: `{{DRAFT_PR_AND_EVIDENCE_EXPECTATION}}`.
+
+Codex owns repository investigation, technical plan, implementation, debugging and proportionate proof within this outcome. Do not restate all standing procedure or dictate files/tests before investigation unless an actual product constraint requires it. No merge or deployment is authorized unless the controlled-action field explicitly grants it under adopted policy.

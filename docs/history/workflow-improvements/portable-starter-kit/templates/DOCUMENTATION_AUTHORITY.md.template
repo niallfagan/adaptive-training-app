@@ -1,0 +1,29 @@
+# Documentation authority
+
+> INERT TEMPLATE — Non-controlling derivative/reference. Optional: use a README section until this separate file improves clarity. Replace placeholders, reconcile old wording and remove this note upon adoption.
+
+## Owners
+
+| Domain | Single current source |
+|---|---|
+| Repository engineering execution | `{{ROOT_AGENTS_PATH}}` |
+| Owner decisions, authority and lifecycle | `{{OWNER_POLICY_PATH}}` |
+| Product behavior and subsystem contracts | `{{CURRENT_SPEC_PATHS}}` |
+| Testing and operations mechanics | `{{TECHNICAL_GUIDE_PATHS}}` |
+| Evidence/history conventions | `{{EVIDENCE_POLICY_PATH}}` |
+| Dated project orientation | `{{CURRENT_STATE_PATH_OR_README}}` |
+| Durable actionable work and enduring context | `{{ISSUES_AND_BACKLOG_PATHS}}` |
+
+Each rule has one narrow owner. Summaries link to that owner and do not compete with it. External coordination notes, archived designs and runtime-agent prompts are not repository-execution authorities.
+
+## Truth, status and conflict
+
+Implementation/configuration establish current behavior; the named current specification establishes intended behavior. Inspect enforcing validators, permissions and relevant tests before claiming correctness. Record material disagreement and resolve it through reviewed change; do not silently normalize intent to match a defect.
+
+Use only statuses that are useful: Current — Normative for intended rules; Current — Reference for summaries; Deployment artifact for material installed elsewhere; Executable authority for implementation/enforcement; Historical evidence for past facts; Archived — Superseded for retired sources; Backlog — Unimplemented for future context. A deployment artifact in Git is not proof of live installation.
+
+Current documents explain today's intended contract. History records decisions and evidence at named revisions. Archive preserves replaced material with a replacement link and disposition. Create separate folders/registers only when volume or retrieval warrants them; do not create empty taxonomies.
+
+## Changes
+
+For material governing changes, map each source requirement to one destination or a reason for exclusion. Check contradictions, duplicate rules, misplaced authority, links, terminology, dates/statuses and supersession. Retire or redirect the old authority when moving a rule. Do not copy a migration source wholesale as another current authority. Structural or authority changes follow the owner policy; routine documentation accuracy work within an authorized outcome stays with engineering.

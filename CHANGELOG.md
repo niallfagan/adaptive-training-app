@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-09-14 — Portable repository-governance reference kit
+
+- Added a [non-controlling starter kit](docs/history/workflow-improvements/portable-starter-kit/README.md) with staged adoption, architectural reasoning, inert templates, source traceability and transfer validation for other repositories.
+- Implementation candidate; no deployment required. Existing Strength AI authority and application behavior are unchanged. The portable ZIP is an external export of the validated committed source, not a repository binary.
+
 ## 2026-08-08 — Preserve standing production authority across tool provenance checks
 
 - Distinguished the substantive patch or deployment-iteration authority governed by the repository from an execution tool's separate requirement to receive consequential authorization through a trusted direct owner message.
