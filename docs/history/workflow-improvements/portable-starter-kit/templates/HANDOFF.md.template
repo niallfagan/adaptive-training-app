@@ -1,0 +1,31 @@
+# Task handoff and follow-up
+
+> INERT TEMPLATE — Non-controlling derivative/reference. Adapt the report to actual scope and evidence; do not retain empty ceremony. This report records authority and results, it does not grant new permissions.
+
+Classification/outcome: `{{CLASSIFICATION_AND_OUTCOME}}`. State: `{{ACTUAL_COMPLETION_STATE}}`.
+
+Repository, verified starting SHA, branch, published head, confirmed PR/base/draft state: `{{PUBLISHED_IDENTITY}}`. Distinguish a local commit from host-confirmed identity.
+
+Changed files and result: `{{CHANGES}}`. Checks/scenarios, tested revisions, results, evidence locators and limits: `{{VALIDATION}}`. Independent review: `{{EXACT_REVIEWED_HEAD_AND_RESULT_OR_PENDING}}`.
+
+## Documentation and operations disposition
+
+| Area | Updated path or no-update reason |
+|---|---|
+| README and routing | `{{ENTRY_POINT_DISPOSITION}}` |
+| Agent/owner/authority guidance | `{{GOVERNANCE_DISPOSITION}}` |
+| Current state and affected subsystem docs | `{{CURRENT_DOCS_DISPOSITION}}` |
+| Changelog | `{{CHANGELOG_DISPOSITION}}` |
+| Issues and backlog | `{{FOLLOWUP_DISPOSITION}}` |
+| Milestone, evidence and artifact inventory | `{{RECORD_DISPOSITION}}` |
+| Archive/supersession and repository structure | `{{STRUCTURE_DISPOSITION}}` |
+
+Deployment disposition: `{{NO_DEPLOYMENT_REQUIRED_OR_ACTUAL_RELEASE_STATUS}}`. Did production state change, what evidence supports that and what is cleanup status? `{{PRODUCTION_STATE}}`.
+
+## Findings and proposed Issues
+
+Classify all material discoveries as resolved in scope, proposed Issue, backlog context, accepted limitation or not actionable. For each unresolved actionable item, link an existing Issue or record a proposal here/in another durable approved location; do not leave it only in chat. “Accepted limitation” must identify applicable scope exclusion or owner acceptance.
+
+For each proposed Issue record title; type and suggested labels; problem/current versus expected behavior; reproduction or evidence; acceptance outcome; impact and urgency; dependencies/blockers; file/commit/PR references; duplicate-search result; and readiness for engineering versus a product decision. Create only authorized Issues. Record “none” if none are warranted.
+
+Next actor/action, current authority and target, evidence to return, and owner decisions still needed: `{{NEXT_HANDOFF}}`. For exports, include source revision, inventory/hash evidence, stable filename and location; protect private data. Final head belongs here only when this report is outside that commit or records an earlier revision.

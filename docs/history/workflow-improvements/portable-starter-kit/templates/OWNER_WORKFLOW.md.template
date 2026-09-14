@@ -1,0 +1,27 @@
+# Owner and engineering workflow
+
+> INERT TEMPLATE — Non-controlling derivative/reference. Optional separate policy for coordination. Replace placeholders, reconcile any README policy and remove this note only when adopted. This template grants no release authority.
+
+## Roles and authority
+
+Product owner: `{{OWNER_ROLE}}`. Engineering actor: `{{ENGINEERING_ROLE}}`. Coordination/review arrangement, including absent roles: `{{COORDINATION_AND_REVIEW}}`.
+
+The owner decides outcomes, scope, priority, acceptance and consequential authority. Engineering owns repository investigation, technical planning, implementation, debugging, validation, required docs and confirmed publication within that scope. Coordination supports product decisions and actor handoffs; runtime-agent behavior belongs to product contracts, not repository governance.
+
+Launch policy: `{{LAUNCH_POLICY}}`. Suggested lean default: clear ordinary requests authorize bounded implementation; substantial or ambiguous work needs an agreed outcome and plan. An existing valid grant is not repeated at routine corrections. Stop for genuine ambiguity, expanded scope, authority limits or missing safe capability. No task class independently authorizes merge, release or live data.
+
+Merge policy and approved method/actor: `{{MERGE_POLICY}}`. Default is separate explicit owner authority, fresh checks/review/head verification, an expected-head guarded operation and verified result. Production policy: `{{PRODUCTION_POLICY_OR_NONE}}`. If absent, no production actions are permitted. If adopted, reference one operations/security authority; do not reproduce its mechanics here.
+
+Issue policy: propose before creation unless expressly authorized. The tracker is `{{ISSUE_TRACKER}}`; enduring product context is `{{BACKLOG_PATH_OR_NONE}}`. Backlog and history authorize no work.
+
+## Task and handoff
+
+A task brief states repository/base, fresh or continuing work, outcome, exclusions, acceptance, source/input authority, launch state, controlled-action limits and delivery. Engineering chooses implementation details. Handoffs name actor, action, authority, target and expected evidence; use existing capable routes before asking the owner to act as courier.
+
+Repository execution belongs to `{{ROOT_AGENTS_PATH}}`. Evidence/history standards belong to `{{EVIDENCE_POLICY_PATH}}`, which may initially be a README section. Avoid repeating those rules here.
+
+## Review and closure
+
+Validated published work is an implementation candidate. Required independent review examines the exact published diff and proof; changes to its head need renewed relevant review. Self-review is labeled as such. Corrections continue on the valid branch/PR under the existing scope.
+
+Repository acceptance requires applicable approval and confirmed merge. Deployment and live-result acceptance, when relevant, require separate evidence and authority. Non-live work needs no inspection of an unchanged app. Closure reconciles documentation, evidence, owner acceptance, follow-up and any authorized test-data cleanup. Acceptance does not create future production authority unless a separately adopted, explicit policy says so.

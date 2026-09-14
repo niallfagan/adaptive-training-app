@@ -1,0 +1,29 @@
+# Production, isolation and recovery policy
+
+> INERT TEMPLATE — Non-controlling derivative/reference. Stage 3 or later only. This is not executable configuration and grants no authority. Replace placeholders and validate the actual safeguards before adopting or using them. A project without production should omit this file.
+
+## Boundaries and authorization
+
+Owner authority source: `{{OWNER_POLICY_PATH}}`. Environments and exact deployment targets: `{{ENVIRONMENTS_AND_TARGETS}}`. Allowed actor/tool routes and current verification limits: `{{CAPABILITIES}}`.
+
+Implementation authorization does not grant release, authenticated live inspection, live data, secrets/IAM, destructive changes or rollback. An action needs both valid authority and a verified safe capability. If bounded iteration is chosen, its grant must identify outcome, allowed actions/targets, revisions, test-data pathway, recovery, expiry/revocation and hard stops. Absent that grant, actions remain separately controlled. Do not use prior success or an open session as authority.
+
+## Synthetic testing and genuine data
+
+Testing authority, commands and validated runtime: `{{LOCAL_TEST_GUIDE}}`. Required isolated services, identity, endpoints, safe reset and teardown: `{{ISOLATION_CONTRACT}}`. Executable guards and negative checks: `{{ISOLATION_PROOF}}`.
+
+Never connect implementation tests to genuine identities, production stores or private browser state. A preview frontend connected to production is not staging. Fail before effects for missing services, ambiguous targets, live credentials or unsafe network routes. Do not bypass a guard to make a test pass.
+
+If authorized live acceptance needs test records, use only a trusted creation/marking path, strict eligibility, owner/descendant inventory and exact cleanup with re-query. Marker and cleanup contract: `{{MARKED_DATA_CONTRACT_OR_PROHIBITED}}`. No name/date heuristic can establish deletion authority. Genuine records remain protected. Preserve session confidentiality; the owner handles reauthentication without transferring credentials to the agent.
+
+## Release and recovery
+
+Document the selected deliberate release mechanism, exact revision/target guard, minimum permissions, short-lived credential route, dependency/action pinning strategy and audit output: `{{RELEASE_CONTROL_IMPLEMENTATION}}`. Policy text does not implement these controls. Choose the trigger model for this project's risk; do not inherit another project's workflow-dispatch-only rule without deciding it.
+
+Preflight: verify current authority, revision, environment, affected boundary, required checks, actor permissions and recovery. Stop for mismatched/stale state, unapproved targets, absent evidence, uncertain recovery or sensitive scope expansion. Avoid package resolution while live credentials exist where the toolchain permits preparing dependencies beforehand.
+
+After dispatch: identify the exact run and attempt, outcome, deployed revision at every affected boundary, relevant load/authentication/behavior and errors, plus test-data disposition. Deployment verification protocol: `{{DEPLOYMENT_PROOF}}`. A workflow start or CLI success is not sufficient proof of the served result.
+
+Recovery: `{{RECOVERY_PATH_AND_VALIDATION}}`. Define the intended known-good state, backward-compatibility/data limits, authorized actor, verification and escalation. A code revert need not undo data effects. Do not call recovery complete without direct verification.
+
+Evidence storage/access/retention/redaction: `{{EVIDENCE_HANDLING}}`. Final closure requires applicable independent review, owner live inspection/acceptance and verified cleanup. Owner acceptance ends a bounded release window; it does not authorize a new release unless the adopted policy expressly says otherwise.
